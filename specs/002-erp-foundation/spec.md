@@ -290,7 +290,7 @@ Rules:
 7. الاستيراد
 8. النقل للإنتاج (packages, diff, approvals)
 
-**Delivery agent app (Android):** شحناتي النهارده · استلام من الفرع/التاجر · التسليم · التحصيل · تسليم الفلوس · حسابي. Detailed in feature 009.
+**Delivery agent app (Android):** النهارده · استلامات · توصيلات · فلوسي · حسابي (bottom tabs; same names as 009 Information Architecture). Detailed in feature 009.
 
 **Sales agent app/portal:** عملائي · طلب جديد · زياراتي · تحصيلاتي · هدفي وعمولتي. Detailed in feature 008.
 
