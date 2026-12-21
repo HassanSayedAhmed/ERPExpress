@@ -139,7 +139,7 @@ Tiers can be set:
 - **Manual orders' fee** (001 C3, resolved 2026-12-21) → the «يدوي» card is locked to the storefront schedule and charged at creation. If WhatsApp confirmation is ticked, the storefront moments apply.
 - **Cancel-then-re-enter** → a storefront order cancelled before confirmation and re-entered in any channel (manual, sales agent, B2B) with the same phone hash within 7 days is charged normally for its channel and flagged «اتلغى واتدخّل تاني» (001 FR-064).
 - **Retail order keyed as B2B** → refused: a B2B order needs a customer marked «عميل تجاري» with a tax ID or commercial registry (FR-046).
-- **Schedule below the floor** → the admin cannot save a channel schedule whose fee is below 50% of the storefront fee for any base; the editor shows the failing band (FR-047).
+- **Schedule below the channel minimum** (only when the optional minimum is on) → in warn mode the editor highlights the failing band and saves; in block mode it cannot save until the band is fixed (FR-047).
 - **A marketplace-imported order** (003 US5) → charged once on import acceptance from the «ماركت بليس» schedule. No WhatsApp confirmation unless the connection enables it.
 - **A channel with schedule «مجاني»** → the fee is 0, and the wallet still records a 0 line for the audit trail.
 - An agent works offline (no signal) → orders and collections are saved on the phone, synced later with conflict checks (price changed, credit exceeded). They are marked "مستني مزامنة".
@@ -215,7 +215,7 @@ Tiers can be set:
 - **FR-044**: The fee MUST be visible to merchant users with the wallet permission, on the order, the approval screen and the wallet line. It is never shown to sales agents, B2B customers or shoppers.
 - **FR-045**: Platform invoices (006 US3) MUST group fees by channel and schedule, and fee postings (005) carry the channel for reporting (004).
 - **FR-046**: Channel arbitrage guard (analysis B-13): a B2B-portal or sales-agent order MUST belong to a customer marked «عميل تجاري» with a tax ID or commercial-registry number and a credit term. Marking a customer «عميل تجاري» needs the permission «إدارة العملاء التجاريين» and is audited.
-- **FR-047**: No channel schedule MAY charge less than 50% of the storefront fee for the same base (check run on every band when the admin saves a version; marketplace import and POS included). The 50% is a platform setting per market.
+- **FR-047**: The platform admin MAY switch on an optional channel minimum per market («أقل رسوم للقناة»): a percentage of the storefront fee for the same base, in **warn** or **block** mode. It is **off by default**. When on, the check runs on every band when the admin saves a version (marketplace import and POS included). All tier tables (number of tiers, boundaries, amounts) are fully editable; every amount in this spec is an example of the tier system (founder, 2026-12-21).
 - **FR-048**: A marketplace connection (003) MUST be refused when its shop URL or domain matches one of the tenant's own storefront domains.
 - **FR-049**: Platform admin MUST have the report «توزيع الطلبات على القنوات» per store compared with peers of the same category and size, flagging stores whose share of cheaper channels jumps by more than 20 points in 30 days, and listing «اتلغى واتدخّل تاني» flags.
 
@@ -269,7 +269,7 @@ Tiers can be set:
 - POS is designed for but delivered in phase 2.
 - GPS check-in needs the agent's consent and is used only during working hours.
 - Fee schedule amounts for the non-storefront channels (10 / 40 / 75 on <5,000 / 5,000–25,000 / >25,000; 0.25% min 10 max 100) are placeholders. The founder sets the real values per market before launch.
-- Constitution Principle I (v1.2.0) governs all channels: storefront moments for the storefront and for any WhatsApp-confirmed order, storefront tiers at creation for manual orders, and per-channel schedules for sales agent, B2B portal and marketplace import (with the 50% floor and arbitrage rules FR-046–FR-049).
+- Constitution Principle I (v1.2.0) governs all channels: storefront moments for the storefront and for any WhatsApp-confirmed order, storefront tiers at creation for manual orders, and per-channel schedules for sales agent, B2B portal and marketplace import (with the optional channel minimum and arbitrage rules FR-046–FR-049).
 
 ## Screens to design
 

@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.1 → 1.2.0 (MINOR: Principles I, II, III and the preamble materially expanded; no principle removed)
+- Version change: 1.2.0 → 1.2.1 (PATCH: clarification in Principle I, no principle added, removed or redefined)
+- 1.2.1 (2026-12-21): the founder clarified that all fee and quantity numbers are examples of a configurable tier system. Principle I now states that tier tables (count, boundaries, amounts) are admin-configured per market, currency and channel; the 50% channel minimum became an optional admin setting (off by default, warn or block). Dependent: specs/008 FR-047 ✅, specs/duet/00-README.md ✅, specs/duet/06 SL-16 ✅.
+- Previous change: 1.1.1 → 1.2.0 (MINOR: Principles I, II, III and the preamble materially expanded; no principle removed)
 - 1.2.0 founder decisions (2026-12-21):
   1. ERP modules are billed FROM THE SAME WALLET (monthly, per active user and/or per module), on the one platform invoice. No separate subscription. When the balance cannot cover a module charge the module becomes read-only («موقوف لعدم الرصيد»); data is never deleted. «منتهي الاشتراك» is retired everywhere.
   2. Manual orders use the storefront tier table (5/15/30) and are charged at creation (resolves 001 C3, analysis B-12). A storefront order cancelled before confirmation and re-entered with the same phone hash within 7 days is auto-flagged.
@@ -39,7 +41,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 
 ### I. Pay Only for Confirmed Orders (NON-NEGOTIABLE)
 
-- The platform charges a fixed **order fee** ("رسوم الطلب") per order, picked from cart-value tiers: under 500 = 5, 500 to 2,000 = 15, over 2,000 = 30 (EGP, placeholders per market and currency).
+- The platform charges a fixed **order fee** ("رسوم الطلب") per order, picked from a cart-value tier table. The table is fully configurable by the platform admin per market, currency and channel: any number of tiers, any boundaries, any amounts, with effective dates. The default example is: under 500 = 5, 500 to 2,000 = 15, over 2,000 = 30 (EGP). Every number in specs and designs is an example of the tier system, never a fixed rule (founder, 2026-12-21). The same applies to product quantity-break prices (e.g. 1–5 pieces, 6–15 pieces …).
 - The tier is computed on **products after discount, excluding shipping**. Every screen that shows a tier MUST show its base ("الشريحة محسوبة على 749 ج.م").
 - The fee is charged at exactly one of three moments: the shopper confirms on WhatsApp, the merchant reveals a no-reply order, or a card payment succeeds.
 - The fee is kept on returned, refused and reveal-then-cancel orders. It is refunded only through an admin adjustment (for example a duplicate message). Cancelling before confirmation is free.
@@ -49,7 +51,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
   - **Sales agent, B2B portal, marketplace import:** their own fee schedule and charge moment, configured by the platform admin per market and currency with effective dates (008 FR-040). Amounts are placeholders until the founder sets them.
   - **Any order of any channel that is sent for WhatsApp confirmation** uses the storefront moments.
 - The fee base rule (products after discount, excluding shipping) and "never changes after charge" apply to every channel.
-- **Channel arbitrage is prevented by rule:** a B2B order needs a registered business customer (tax ID or commercial registry); no channel schedule may go below 50% of the storefront tier for the same base; a marketplace connection may not point at the tenant's own storefront domain; the admin gets a detection report (channel share per store vs peers).
+- **Channel arbitrage is prevented by rule:** a B2B order needs a registered business customer (tax ID or commercial registry); an optional channel minimum («أقل رسوم للقناة») can be switched on by the platform admin per market, as a percentage of the storefront fee for the same base, in warn or block mode; it is off by default; a marketplace connection may not point at the tenant's own storefront domain; the admin gets a detection report (channel share per store vs peers).
 - **Fake orders never cost the merchant extra.** The platform protects itself with automatic limits only: checkout velocity limits per phone hash, IP and device; a per-store budget of unconfirmed WhatsApp messages; and the admin KPI «تكلفة واتساب لكل طلب مؤكد» with an alert per store.
 
 ### II. Prepaid Wallet
@@ -231,4 +233,4 @@ This constitution overrides designs, specs and plans. A conflict with a MUST is 
 
 Implementer rule: a tenant requirement is met by configuration first. If configuration cannot meet it, the product team decides whether it becomes a generic, configurable product feature for all tenants. It never becomes a one-off code branch.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-21
+**Version**: 1.2.1 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-21
