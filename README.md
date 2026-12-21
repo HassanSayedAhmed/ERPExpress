@@ -16,6 +16,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
    7. [specs/duet/06-purchasing-inventory-sales-agents.md](specs/duet/06-purchasing-inventory-sales-agents.md): purchasing, inventory, sales channels and agents.
    8. [specs/duet/07-erp-foundation-implementer-admin.md](specs/duet/07-erp-foundation-implementer-admin.md): ERP setup, implementer console, platform admin.
 4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
+5. **Round 6 retest and fixes (send next):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
 
 ## Specifications (Spec Kit)
 
