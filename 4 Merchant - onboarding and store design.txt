@@ -186,7 +186,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -205,7 +205,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -233,7 +233,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -246,7 +246,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -712,7 +712,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -731,7 +731,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -759,7 +759,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -772,7 +772,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -1242,7 +1242,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -1261,7 +1261,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -1289,7 +1289,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -1302,7 +1302,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -1776,7 +1776,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -1795,7 +1795,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -1823,7 +1823,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -1836,7 +1836,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -2303,7 +2303,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -2322,7 +2322,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -2350,7 +2350,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -2363,7 +2363,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -2840,7 +2840,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -2859,7 +2859,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -2887,7 +2887,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -2900,7 +2900,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -3366,7 +3366,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -3385,7 +3385,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -3413,7 +3413,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -3426,7 +3426,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -3892,7 +3892,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -3911,7 +3911,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -3939,7 +3939,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -3952,7 +3952,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -4421,7 +4421,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -4440,7 +4440,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -4468,7 +4468,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -4481,7 +4481,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -4943,7 +4943,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -4962,7 +4962,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -4990,7 +4990,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -5003,7 +5003,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -5474,7 +5474,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -5493,7 +5493,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -5521,7 +5521,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -5534,7 +5534,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -6089,7 +6089,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -6108,7 +6108,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -6136,7 +6136,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -6149,7 +6149,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -6704,7 +6704,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -6723,7 +6723,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -6751,7 +6751,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -6764,7 +6764,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -7319,7 +7319,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -7338,7 +7338,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -7366,7 +7366,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -7379,7 +7379,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -7855,7 +7855,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -7874,7 +7874,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -7902,7 +7902,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -7915,7 +7915,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -8382,7 +8382,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -8401,7 +8401,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -8429,7 +8429,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -8442,7 +8442,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -8901,7 +8901,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -8920,7 +8920,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -8948,7 +8948,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -8961,7 +8961,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -9153,7 +9153,7 @@ a.btn{text-decoration:none}
 &lt;/helmet&gt;&lt;div id=&quot;dc-root&quot;&gt;&lt;/div&gt;&lt;/x-dc&gt;&lt;template id=&quot;dc-tpl&quot;&gt;
 &lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:1760px;min-height:1020px;box-sizing:border-box;background:#efece6;padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
 &lt;p style=&quot;margin:0;max-width:1100px;font:400 14px/22px var(--font-ui);color:#4a463f&quot;&gt;أي تغيير بيبان في الشريط اللي تحت لحد ما يتحفظ. توليد الألوان من الوصف بيسأل الأول وبيدّي «تراجع».&lt;/p&gt;
-&lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;1. تأكيد قبل ما نغيّر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div style=&quot;position:relative;min-height:820px;display:flex;flex-direction:column&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot;&gt;وصف البراند&lt;/label&gt;&lt;textarea class=&quot;input&quot; rows=&quot;3&quot;&gt;فساتين وعبايات كتان وقطن للبنات. ألوان هادية.&lt;/textarea&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 5v5h-5&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M19.5 10A7.5 7.5 0 1 0 18 16.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;اعمل ألوان وخطوط جديدة من الوصف&lt;/button&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;&lt;div style=&quot;position:absolute;inset:0;background:var(--overlay)&quot;&gt;&lt;/div&gt;&lt;section role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;نغيّر الألوان والخطوط؟&quot; style=&quot;position:absolute;inset-inline:16px;top:220px;background:var(--bg);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sheet)&quot;&gt;&lt;h2 style=&quot;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;نغيّر الألوان والخطوط؟&lt;/h2&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-weight:400;margin:0&quot;&gt;هنعمل ألوان وخطوط جديدة من الوصف. اللوجو والمنتجات والصفحات مش هيتغيروا.&lt;/p&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;تقدر ترجع للي قبلها من «تراجع» بعدها على طول.&lt;/span&gt;&lt;div style=&quot;display:flex;gap:8px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; style=&quot;flex:1&quot;&gt;غيّرها&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot; style=&quot;flex:1&quot;&gt;رجوع&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;2. اتغيّرت + تراجع&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div style=&quot;position:relative&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot;&gt;وصف البراند&lt;/label&gt;&lt;textarea class=&quot;input&quot; rows=&quot;3&quot;&gt;فساتين وعبايات كتان وقطن للبنات. ألوان هادية.&lt;/textarea&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 5v5h-5&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M19.5 10A7.5 7.5 0 1 0 18 16.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;اعمل ألوان وخطوط جديدة من الوصف&lt;/button&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;الألوان&lt;/h2&gt;&lt;/div&gt;&lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#5b6b4f;flex:none&quot;&gt;&lt;/span&gt;الأساسي&lt;/span&gt;&lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#c9a46b;flex:none&quot;&gt;&lt;/span&gt;التمييز&lt;/span&gt;&lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#f6f1e8;flex:none&quot;&gt;&lt;/span&gt;الخلفية&lt;/span&gt;&lt;/section&gt;&lt;/main&gt;&lt;div role=&quot;status&quot; style=&quot;position:sticky;bottom:0;margin-top:auto;display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--ink);color:var(--bg)&quot;&gt;&lt;span style=&quot;flex:1;font:500 14px/22px var(--font-ui)&quot;&gt;في تغييرات ما اتحفظتش&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:transparent;color:var(--bg);border-color:rgba(255,255,255,.35)&quot;&gt;تجاهل&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:var(--accent);color:var(--on-accent);border-color:var(--accent)&quot;&gt;احفظ&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;position:absolute;inset-inline:16px;bottom:80px;display:flex;justify-content:center;z-index:5&quot;&gt;&lt;div class=&quot;toast ok&quot; role=&quot;status&quot; style=&quot;width:100%&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;اتعملت ألوان وخطوط جديدة&lt;/span&gt;&lt;button type=&quot;button&quot;&gt;تراجع&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;3. اللون مش واضح&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;الألوان&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;field is-error&quot;&gt;&lt;label class=&quot;field-label&quot; for=&quot;cb1&quot;&gt;لون الزرار&lt;/label&gt;&lt;div style=&quot;display:flex;gap:8px;align-items:center&quot;&gt;&lt;span style=&quot;width:44px;height:44px;border-radius:12px;background:#e8d9a8;border:1px solid var(--line);flex:none&quot;&gt;&lt;/span&gt;&lt;input class=&quot;input ltr&quot; id=&quot;cb1&quot; value=&quot;#E8D9A8&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field-msg&quot; role=&quot;alert&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:16px;height:16px&quot;&gt;&lt;path d=&quot;M12 3.5l9.5 16.5h-19z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 10v4.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;17.3&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;span&gt;الكلام الأبيض على اللون ده صعب يتقري (1.6 من 4.5). جرّب لون أغمق.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;gap:8px;align-items:center&quot;&gt;&lt;span class=&quot;btn&quot; style=&quot;background:#e8d9a8;color:#fff;border-color:#e8d9a8&quot;&gt;اطلب الآن&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;كده هيبان الزرار&lt;/span&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary btn-sm&quot; style=&quot;align-self:flex-start&quot;&gt;استخدم &lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#7a6431;flex:none&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;bdi dir=&quot;ltr&quot;&gt;#7A6431&lt;/bdi&gt;&lt;/button&gt;&lt;/section&gt;&lt;/main&gt;&lt;div role=&quot;status&quot; style=&quot;position:sticky;bottom:0;margin-top:auto;display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--ink);color:var(--bg)&quot;&gt;&lt;span style=&quot;flex:1;font:500 14px/22px var(--font-ui)&quot;&gt;في تغييرات ما اتحفظتش&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:transparent;color:var(--bg);border-color:rgba(255,255,255,.35)&quot;&gt;تجاهل&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:var(--accent);color:var(--on-accent);border-color:var(--accent)&quot;&gt;احفظ&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;4. معاينة عربي / إنجليزي&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div class=&quot;chips&quot; role=&quot;radiogroup&quot; aria-label=&quot;لغة المعاينة&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot;&gt;عربي&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot;&gt;English&lt;/button&gt;&lt;/div&gt;&lt;div dir=&quot;ltr&quot; lang=&quot;en&quot; style=&quot;border:8px solid var(--ink);border-radius:24px;overflow:hidden;background:#f6f1e8;font-family:var(--font-en)&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:12px 12px;background:#fff&quot;&gt;&lt;b style=&quot;font:700 18px/28px var(--font-en)&quot;&gt;Lamsa&lt;/b&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;9&quot; cy=&quot;20&quot; r=&quot;1.3&quot;&gt;&lt;/circle&gt;&lt;circle cx=&quot;17&quot; cy=&quot;20&quot; r=&quot;1.3&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div style=&quot;height:220px&quot;&gt;&lt;svg viewBox=&quot;0 0 200 200&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; role=&quot;img&quot; aria-label=&quot;Linen midi dress&quot; style=&quot;display:block;width:100%;height:100%&quot;&gt;&lt;rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;#f3ebe8&quot;&gt;&lt;/rect&gt;&lt;ellipse cx=&quot;100&quot; cy=&quot;180&quot; rx=&quot;60&quot; ry=&quot;7&quot; fill=&quot;#000&quot; opacity=&quot;.07&quot;&gt;&lt;/ellipse&gt;&lt;path d=&quot;M82 24h36l-4 30 34 124H52L86 54z&quot; fill=&quot;#2f3a32&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M86 54h28&quot; stroke=&quot;#4d5c50&quot; stroke-width=&quot;5&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M78 24l8 30M122 24l-8 30&quot; stroke=&quot;#2f3a32&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M70 120l60 0&quot; stroke=&quot;#3d4a40&quot; stroke-width=&quot;3&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div style=&quot;padding:12px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;b style=&quot;font:600 16px/24px var(--font-en)&quot;&gt;New linen collection&lt;/b&gt;&lt;span style=&quot;font:400 14px/22px var(--font-en);color:#555&quot;&gt;Cash on delivery across Egypt&lt;/span&gt;&lt;span class=&quot;btn&quot; style=&quot;background:#5b6b4f;color:#fff;border-color:#5b6b4f;align-self:flex-start&quot;&gt;Shop now&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;الإنجليزي بيظهر لو العميل قلب اللغة. الأسماء بالإنجليزي من صفحة كل منتج.&lt;/span&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;1. تأكيد قبل ما نغيّر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div style=&quot;position:relative;min-height:820px;display:flex;flex-direction:column&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot;&gt;وصف البراند&lt;/label&gt;&lt;textarea class=&quot;input&quot; rows=&quot;3&quot;&gt;فساتين وعبايات كتان وقطن للبنات. ألوان هادية.&lt;/textarea&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 5v5h-5&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M19.5 10A7.5 7.5 0 1 0 18 16.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;اعمل ألوان وخطوط جديدة من الوصف&lt;/button&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;&lt;div style=&quot;position:absolute;inset:0;background:var(--overlay)&quot;&gt;&lt;/div&gt;&lt;section role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;نغيّر الألوان والخطوط؟&quot; style=&quot;position:absolute;inset-inline:16px;top:220px;background:var(--bg);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sheet)&quot;&gt;&lt;h2 style=&quot;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;نغيّر الألوان والخطوط؟&lt;/h2&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-weight:400;margin:0&quot;&gt;هنعمل ألوان وخطوط جديدة من الوصف. اللوجو والمنتجات والصفحات مش هيتغيروا.&lt;/p&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;تقدر ترجع للي قبلها من «تراجع» بعدها على طول.&lt;/span&gt;&lt;div style=&quot;display:flex;gap:8px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; style=&quot;flex:1&quot;&gt;غيّرها&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot; style=&quot;flex:1&quot;&gt;رجوع&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;2. اتغيّرت + تراجع&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div style=&quot;position:relative&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot;&gt;وصف البراند&lt;/label&gt;&lt;textarea class=&quot;input&quot; rows=&quot;3&quot;&gt;فساتين وعبايات كتان وقطن للبنات. ألوان هادية.&lt;/textarea&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 5v5h-5&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M19.5 10A7.5 7.5 0 1 0 18 16.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;اعمل ألوان وخطوط جديدة من الوصف&lt;/button&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;الألوان&lt;/h2&gt;&lt;/div&gt;&lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#5b6b4f;flex:none&quot;&gt;&lt;/span&gt;الأساسي&lt;/span&gt;&lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#c9a46b;flex:none&quot;&gt;&lt;/span&gt;التمييز&lt;/span&gt;&lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#f6f1e8;flex:none&quot;&gt;&lt;/span&gt;الخلفية&lt;/span&gt;&lt;/section&gt;&lt;/main&gt;&lt;div role=&quot;status&quot; style=&quot;position:sticky;bottom:0;margin-top:auto;display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--ink);color:var(--bg)&quot;&gt;&lt;span style=&quot;flex:1;font:500 14px/22px var(--font-ui)&quot;&gt;في تغييرات ما اتحفظتش&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:transparent;color:var(--bg);border-color:rgba(255,255,255,.35)&quot;&gt;تجاهل&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:var(--accent);color:var(--on-accent);border-color:var(--accent)&quot;&gt;احفظ&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;position:absolute;inset-inline:16px;bottom:80px;display:flex;justify-content:center;z-index:5&quot;&gt;&lt;div class=&quot;toast ok&quot; role=&quot;status&quot; style=&quot;width:100%&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;اتعملت ألوان وخطوط جديدة&lt;/span&gt;&lt;button type=&quot;button&quot;&gt;تراجع&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;3. اللون مش واضح&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;الألوان&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;field is-error&quot;&gt;&lt;label class=&quot;field-label&quot; for=&quot;cb1&quot;&gt;لون الزرار&lt;/label&gt;&lt;div style=&quot;display:flex;gap:8px;align-items:center&quot;&gt;&lt;span style=&quot;width:44px;height:44px;border-radius:12px;background:#e8d9a8;border:1px solid var(--line);flex:none&quot;&gt;&lt;/span&gt;&lt;input class=&quot;input ltr&quot; id=&quot;cb1&quot; value=&quot;#E8D9A8&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field-msg&quot; role=&quot;alert&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:16px;height:16px&quot;&gt;&lt;path d=&quot;M12 3.5l9.5 16.5h-19z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 10v4.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;17.3&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;span&gt;الكلام الأبيض على اللون ده صعب يتقري (1.6 من 4.5). جرّب لون أغمق.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;gap:8px;align-items:center&quot;&gt;&lt;span class=&quot;btn&quot; style=&quot;background:#e8d9a8;color:#fff;border-color:#e8d9a8&quot;&gt;اطلب الآن&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;كده هيبان الزرار&lt;/span&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary btn-sm&quot; style=&quot;align-self:flex-start&quot;&gt;استخدم &lt;span style=&quot;display:flex;align-items:center;gap:8px&quot;&gt;&lt;span style=&quot;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#7a6431;flex:none&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;bdi dir=&quot;ltr&quot;&gt;#7A6431&lt;/bdi&gt;&lt;/button&gt;&lt;/section&gt;&lt;/main&gt;&lt;div role=&quot;status&quot; style=&quot;position:sticky;bottom:0;margin-top:auto;display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--ink);color:var(--bg)&quot;&gt;&lt;span style=&quot;flex:1;font:500 14px/22px var(--font-ui)&quot;&gt;في تغييرات ما اتحفظتش&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:transparent;color:var(--bg);border-color:rgba(255,255,255,.35)&quot;&gt;تجاهل&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-sm&quot; style=&quot;background:var(--accent);color:var(--on-accent);border-color:var(--accent)&quot;&gt;احفظ&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;4. معاينة عربي / إنجليزي&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:820px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div class=&quot;chips&quot; role=&quot;radiogroup&quot; aria-label=&quot;لغة المعاينة&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot;&gt;عربي&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;chip&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot;&gt;English&lt;/button&gt;&lt;/div&gt;&lt;div dir=&quot;ltr&quot; lang=&quot;en&quot; style=&quot;border:8px solid var(--ink);border-radius:24px;overflow:hidden;background:#f6f1e8;font-family:var(--font-en)&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;padding:12px 12px;background:#fff&quot;&gt;&lt;b style=&quot;font:700 18px/28px var(--font-en)&quot;&gt;Lamsa&lt;/b&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;9&quot; cy=&quot;20&quot; r=&quot;1.3&quot;&gt;&lt;/circle&gt;&lt;circle cx=&quot;17&quot; cy=&quot;20&quot; r=&quot;1.3&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div style=&quot;height:220px&quot;&gt;&lt;svg viewBox=&quot;0 0 200 200&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; role=&quot;img&quot; aria-label=&quot;Linen midi dress&quot; style=&quot;display:block;width:100%;height:100%&quot;&gt;&lt;rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;#f3ebe8&quot;&gt;&lt;/rect&gt;&lt;ellipse cx=&quot;100&quot; cy=&quot;180&quot; rx=&quot;60&quot; ry=&quot;7&quot; fill=&quot;#000&quot; opacity=&quot;.07&quot;&gt;&lt;/ellipse&gt;&lt;path d=&quot;M82 24h36l-4 30 34 124H52L86 54z&quot; fill=&quot;#2f3a32&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M86 54h28&quot; stroke=&quot;#4d5c50&quot; stroke-width=&quot;5&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M78 24l8 30M122 24l-8 30&quot; stroke=&quot;#2f3a32&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M70 120l60 0&quot; stroke=&quot;#3d4a40&quot; stroke-width=&quot;3&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div style=&quot;padding:12px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;b style=&quot;font:600 16px/24px var(--font-en)&quot;&gt;New linen collection&lt;/b&gt;&lt;span style=&quot;font:400 14px/22px var(--font-en);color:#555&quot;&gt;Cash on delivery · Ships to 25 governorates&lt;/span&gt;&lt;span class=&quot;btn&quot; style=&quot;background:#5b6b4f;color:#fff;border-color:#5b6b4f;align-self:flex-start&quot;&gt;Shop now&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;الإنجليزي بيظهر لو العميل قلب اللغة. الأسماء بالإنجليزي من صفحة كل منتج.&lt;/span&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/template&gt;
 &lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:1760,&quot;height&quot;:1020}}&#x27;&gt;
 class Component extends DCLogic {
@@ -9416,7 +9416,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -9435,7 +9435,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -9463,7 +9463,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -9476,7 +9476,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -9668,7 +9668,7 @@ a.btn{text-decoration:none}
 &lt;/helmet&gt;&lt;div id=&quot;dc-root&quot;&gt;&lt;/div&gt;&lt;/x-dc&gt;&lt;template id=&quot;dc-tpl&quot;&gt;
 &lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:1330px;min-height:980px;box-sizing:border-box;background:#efece6;padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
 
-&lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;1. نوع المتجر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:860px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;نوع المتجر&lt;/h2&gt;&lt;/div&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-weight:400;margin:0;color:var(--ink-2);font-size:14px&quot;&gt;النوع بيغيّر حاجتين مع بعض: شكل صفحة المنتج وترتيب الصفحة الرئيسية.&lt;/p&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; checked style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;أزياء وموضة&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مقاسات وألوان ودليل مقاسات · الرئيسية تبدأ بالجديد والأقسام&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;إلكترونيات&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مواصفات وضمان · الرئيسية تبدأ بالعروض والماركات&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;أكل وتجميل&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;الوزن والمكونات · الرئيسية تبدأ بالأكثر مبيعًا&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;متجر عام&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;صفحة منتج بسيطة · الرئيسية تبدأ بالأقسام&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;2. عنوان العميل في الطلب&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:860px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;العنوان اللي بنطلبه من العميل&lt;/h2&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;المحافظة والمدينة والعنوان دايمًا مطلوبين، عشان شركات الشحن.&lt;/span&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked disabled style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot; style=&quot;color:var(--ink-3)&quot;&gt;المحافظة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مطلوب&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked disabled style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot; style=&quot;color:var(--ink-3)&quot;&gt;المدينة أو المنطقة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مطلوب&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked disabled style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot; style=&quot;color:var(--ink-3)&quot;&gt;العنوان بالتفصيل&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مطلوب&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;علامة مميزة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;اختياري للعميل&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;رقم موبايل تاني&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;اختياري للعميل&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;إيميل&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مش بيظهر&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/section&gt;&lt;div class=&quot;banner info&quot; role=&quot;status&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 11v5.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;span&gt;كل حقل زيادة بيقلل الطلبات شوية. الأقل أحسن.&lt;/span&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;3. طريقة مخاطبة العملاء&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:860px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;طريقة مخاطبة العملاء&lt;/h2&gt;&lt;/div&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-weight:400;margin:0;color:var(--ink-2);font-size:14px&quot;&gt;بتتطبق على كل صفحات المتجر، من الرئيسية لحد رسالة واتساب. صيغة واحدة في المتجر كله.&lt;/p&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;voice&quot; checked style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;محايد&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;بأسماء من غير مخاطبة: «إتمام الطلب»، «الطلب الآن»، «امسح الفلاتر» · الافتراضي&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;voice&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;مؤنث&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;«اطلبي الآن»، «اختاري المقاس»&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;voice&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;مذكر&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;«اطلب الآن»، «اختار المقاس»&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;كده هيبان في متجرك&lt;/h2&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)&quot;&gt;&lt;span&gt;إتمام الطلب&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;محايد&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)&quot;&gt;&lt;span&gt;اختيار المقاس&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;محايد&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)&quot;&gt;&lt;span&gt;مسح الفلاتر&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;محايد&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;1. نوع المتجر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:860px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;نوع المتجر&lt;/h2&gt;&lt;/div&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-weight:400;margin:0;color:var(--ink-2);font-size:14px&quot;&gt;النوع بيغيّر حاجتين مع بعض: شكل صفحة المنتج وترتيب الصفحة الرئيسية.&lt;/p&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; checked style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;أزياء وموضة&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مقاسات وألوان ودليل مقاسات · الرئيسية تبدأ بالجديد والأقسام&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;إلكترونيات&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مواصفات وضمان · الرئيسية تبدأ بالعروض والماركات&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;أكل وتجميل&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;الوزن والمكونات · الرئيسية تبدأ بالأكثر مبيعًا&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;st&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;متجر عام&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;صفحة منتج بسيطة · الرئيسية تبدأ بالأقسام&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;2. عنوان العميل في الطلب&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:860px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;العنوان اللي بنطلبه من العميل&lt;/h2&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;المحافظة والمدينة والعنوان دايمًا مطلوبين، عشان شركات الشحن.&lt;/span&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked disabled style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot; style=&quot;color:var(--ink-3)&quot;&gt;المحافظة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مطلوب&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked disabled style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot; style=&quot;color:var(--ink-3)&quot;&gt;المدينة أو المنطقة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مطلوب&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked disabled style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot; style=&quot;color:var(--ink-3)&quot;&gt;العنوان بالتفصيل&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مطلوب&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;علامة مميزة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;اختياري للعميل&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; checked style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;رقم موبايل تاني&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;اختياري للعميل&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer&quot;&gt;&lt;input class=&quot;cb&quot; type=&quot;checkbox&quot; style=&quot;margin-top:2px&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;إيميل&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مش بيظهر&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/section&gt;&lt;div class=&quot;banner info&quot; role=&quot;status&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 11v5.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;span&gt;كل حقل زيادة بيقلل الطلبات شوية. الأقل أحسن.&lt;/span&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;3. طريقة مخاطبة العملاء&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:860px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative;overflow:hidden&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;h1 style=&quot;flex:1;margin:0;font:700 18px/28px var(--font-ui)&quot;&gt;تصميم المتجر&lt;/h1&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot;&gt;احفظ&lt;/button&gt;&lt;/header&gt;&lt;main style=&quot;padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;طريقة مخاطبة العملاء&lt;/h2&gt;&lt;/div&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-weight:400;margin:0;color:var(--ink-2);font-size:14px&quot;&gt;بتتطبق على كل صفحات المتجر، من الرئيسية لحد رسالة واتساب. صيغة واحدة في المتجر كله.&lt;/p&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;voice&quot; checked style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;محايد&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;بأسماء من غير مخاطبة: «إتمام الطلب»، «الطلب الآن»، «مسح الفلاتر» · الافتراضي&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;voice&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;مؤنث&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;«اطلبي الآن»، «اختاري المقاس»&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;label style=&quot;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--bg);cursor:pointer&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;voice&quot; style=&quot;width:20px;height:20px;margin:0;accent-color:var(--ink)&quot;&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;مذكر&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;«اطلب الآن»، «اختار المقاس»&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:8px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 16px/24px var(--font-ui)&quot;&gt;كده هيبان في متجرك&lt;/h2&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)&quot;&gt;&lt;span&gt;إتمام الطلب&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;محايد&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)&quot;&gt;&lt;span&gt;اختيار المقاس&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;محايد&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)&quot;&gt;&lt;span&gt;مسح الفلاتر&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;محايد&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/template&gt;
 &lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:1330,&quot;height&quot;:980}}&#x27;&gt;
 class Component extends DCLogic {
@@ -9931,7 +9931,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -9950,7 +9950,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -9978,7 +9978,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -9991,7 +9991,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
@@ -10186,7 +10186,7 @@ a.btn{text-decoration:none}
 &lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;1. Name&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;ltr&quot; lang=&quot;en&quot; style=&quot;width:390px;min-height:860px;background:var(--bg);color:var(--ink);font-family:var(--font-en);display:flex;flex-direction:column;position:relative&quot;&gt;
 &lt;header style=&quot;display:flex;align-items:center;gap:8px;padding:8px 8px 0;min-height:56px&quot;&gt;&lt;span style=&quot;width:44px&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;text-align:center;font:500 14px/22px var(--font-en);color:var(--ink-2)&quot;&gt;Step &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt; of &lt;bdi class=&quot;num&quot;&gt;8&lt;/bdi&gt;&lt;/span&gt;&lt;span style=&quot;width:44px;display:grid;place-items:center&quot;&gt;&lt;/span&gt;&lt;/header&gt;
 &lt;div role=&quot;progressbar&quot; aria-label=&quot;Progress&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;8&quot; aria-valuenow=&quot;1&quot; style=&quot;margin:4px 16px 0;height:4px;border-radius:4px;background:var(--line)&quot;&gt;&lt;div style=&quot;width:12.5%;height:100%;border-radius:4px;background:var(--accent)&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;main style=&quot;padding:20px 16px;display:flex;flex-direction:column;gap:18px&quot;&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;h1 style=&quot;margin:0;font:700 24px/36px var(--font-en)&quot;&gt;Let’s build your store&lt;/h1&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-family:var(--font-en);font-weight:400;margin:0;color:var(--ink-2)&quot;&gt;Eight short steps, and you will have a live store link to share.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot; style=&quot;font-family:var(--font-en)&quot;&gt;Store name&lt;/label&gt;&lt;input class=&quot;input&quot; value=&quot;Lamsa&quot; style=&quot;font-family:var(--font-en)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot; style=&quot;font-family:var(--font-en)&quot;&gt;Arabic name &lt;span class=&quot;opt&quot;&gt;(optional)&lt;/span&gt;&lt;/label&gt;&lt;input class=&quot;input&quot; value=&quot;لمسة&quot; style=&quot;font-family:var(--font-en)&quot;&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;gap:8px;padding:12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-en)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:18px;height:18px;flex:none;margin-top:2px&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 11v5.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;span&gt;No subscription. You pay a small fee on every order the customer confirms, that you reveal, or that is paid by card, from a wallet you top up.&lt;/span&gt;&lt;/div&gt;&lt;/main&gt;
+&lt;main style=&quot;padding:20px 16px;display:flex;flex-direction:column;gap:18px&quot;&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;h1 style=&quot;margin:0;font:700 24px/36px var(--font-en)&quot;&gt;Let’s build your store&lt;/h1&gt;&lt;p class=&quot;t-ui&quot; style=&quot;font-family:var(--font-en);font-weight:400;margin:0;color:var(--ink-2)&quot;&gt;Eight short steps, and you will have a live store link to share.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot; style=&quot;font-family:var(--font-en)&quot;&gt;Store name&lt;/label&gt;&lt;input class=&quot;input&quot; value=&quot;Lamsa&quot; style=&quot;font-family:var(--font-en)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field-label&quot; style=&quot;font-family:var(--font-en)&quot;&gt;Arabic name &lt;span class=&quot;opt&quot;&gt;(optional)&lt;/span&gt;&lt;/label&gt;&lt;input class=&quot;input&quot; value=&quot;لمسة&quot; style=&quot;font-family:var(--font-en)&quot;&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;gap:8px;padding:12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-en)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:18px;height:18px;flex:none;margin-top:2px&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 11v5.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;span&gt;No monthly fee for the store. You pay a small fee on every order the customer confirms, that you reveal, or that is paid by card, from a wallet you top up.&lt;/span&gt;&lt;/div&gt;&lt;/main&gt;
 &lt;div style=&quot;position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;a class=&quot;btn btn-primary btn-lg btn-block&quot; href=&quot;#next&quot; style=&quot;font-family:var(--font-en)&quot;&gt;Next&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;2. Store type&lt;/figcaption&gt;&lt;div style=&quot;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;ltr&quot; lang=&quot;en&quot; style=&quot;width:390px;min-height:860px;background:var(--bg);color:var(--ink);font-family:var(--font-en);display:flex;flex-direction:column;position:relative&quot;&gt;
 &lt;header style=&quot;display:flex;align-items:center;gap:8px;padding:8px 8px 0;min-height:56px&quot;&gt;&lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;#back&quot; aria-label=&quot;Back&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;span style=&quot;flex:1;text-align:center;font:500 14px/22px var(--font-en);color:var(--ink-2)&quot;&gt;Step &lt;bdi class=&quot;num&quot;&gt;2&lt;/bdi&gt; of &lt;bdi class=&quot;num&quot;&gt;8&lt;/bdi&gt;&lt;/span&gt;&lt;span style=&quot;width:44px;display:grid;place-items:center&quot;&gt;&lt;/span&gt;&lt;/header&gt;
 &lt;div role=&quot;progressbar&quot; aria-label=&quot;Progress&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;8&quot; aria-valuenow=&quot;2&quot; style=&quot;margin:4px 16px 0;height:4px;border-radius:4px;background:var(--line)&quot;&gt;&lt;div style=&quot;width:25%;height:100%;border-radius:4px;background:var(--accent)&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -10462,7 +10462,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .mask{font-family:var(--font-en);letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
 .cust{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3)}
 .cust h3{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--font-ui)}
-.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font-size:15px;line-height:24px}
+.cust dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-4);font:500 15px/24px var(--font-ui)}
 .cust dt{color:var(--ink-2)}.cust dd{margin:0}
 .cust .locked{color:var(--ink-3)}
 .cust .note{display:flex;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface);font:400 14px/22px var(--font-ui);color:var(--ink-2)}
@@ -10481,7 +10481,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.done .dot{background:var(--success);color:var(--bg)}
 .tl li.now .dot{background:var(--warning-soft);color:var(--warning);box-shadow:0 0 0 2px var(--warning)}
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
-.tl b{font:600 15px/28px var(--font-ui)}
+.tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
 .tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
@@ -10509,7 +10509,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .state .ring .ic{width:28px;height:28px}
 .state.err .ring{background:var(--danger-soft);color:var(--danger)}
 .state h3{font:700 18px/28px var(--font-ui)}
-.state p{font:400 15px/25px var(--font-ui);color:var(--ink-2);max-width:32ch}
+.state p{font:400 16px/27px var(--font-ui);color:var(--ink-2);max-width:32ch}
 .state .btn{margin-top:var(--space-3)}
 
 .banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px var(--space-4);border-radius:var(--radius-md);font:400 14px/22px var(--font-ui);background:var(--surface);color:var(--ink)}
@@ -10522,7 +10522,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .banner.ok{background:var(--success-soft)}.banner.ok&gt;.ic{color:var(--success)}
 .banner.dark{background:var(--ink);color:var(--bg);border-radius:0}
 
-.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/22px var(--font-ui);max-width:420px}
+.toast{display:flex;gap:var(--space-3);align-items:center;padding:12px 12px 12px var(--space-4);border-radius:var(--radius-md);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-pop);font:500 15px/24px var(--font-ui);max-width:420px}
 [dir=rtl] .toast{padding:12px var(--space-4) 12px 12px}
 .toast .ic{flex:none}
 .toast.ok .ic{color:var(--success-on-inverse)}
