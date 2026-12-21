@@ -35,4 +35,4 @@ Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [U
 
 ## Design exports
 
-Files `1`–`7` in the root are the Claude Duet HTML exports (round 4). For files 5 and 6 the `.bin` versions are the current ones; the `.txt` versions are older.
+Files `1`–`14` in the root are the Claude Duet HTML exports (round 6, 21 December 2026; 434 screens), saved as `.txt`; rename to `.html` to open in a browser. Files `8`–`14` are new in round 6: 8 App shell and navigation, 9 Delivery ops and courier app, 10 Accounting, invoices and tax, 11 Integrations and marketplaces, 12 Reports and dashboards, 13 Purchasing, inventory, sales and agents, 14 ERP setup and implementer console. For files 5 and 6 the `.bin` and `.txt` copies are identical. What each round changed is in [Round 5 report.md](Round%205%20report.md) and [Round 6 report.md](Round%206%20report.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
