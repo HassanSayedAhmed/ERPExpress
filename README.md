@@ -35,4 +35,4 @@ Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [U
 
 ## Design exports
 
-Files `1`–`7` in the root are the Claude Duet HTML exports (round 4). For files 5 and 6 the `.bin` versions are the current ones; the `.txt` versions are older.
+Files `1`–`7` in the root are the Claude Duet HTML exports (round 5, 21 December 2026), saved as `.txt`; rename to `.html` to open in a browser. For files 5 and 6 the `.bin` and `.txt` copies are now identical. What round 5 changed is in [Round 5 report.md](Round%205%20report.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
