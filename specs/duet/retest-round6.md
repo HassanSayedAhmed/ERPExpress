@@ -97,9 +97,9 @@ Nothing is missing. Every requested screen exists, and the one Fail is an emoji 
 ## 5. Open items for the founder and specs (not Duet defects)
 
 - Spec 009 FR-040 words three next-step lines differently from message 03 (#3, #5, #17), and seeds 16 + 5 reasons where the message lists 13 + 4. Duet followed the message. Align the spec when 009 is next touched.
-- Still unanswered from earlier rounds:
-  - Does the −500 floor also block manual orders, or only card payment?
-  - Is a COD OTP threshold of 2,000 ج.م right?
+- Answered by the founder after this retest:
+  - The debt floor is an admin setting per market: on/off, −250 / −500, and it blocks card + manual orders (default), card only or manual only, with a per-company override (constitution 1.2.2, 001 FR-069). Added to the fix messages as DL-16.
+  - The 2,000 ج.م delivery-code threshold is a platform default per market that the admin can change or turn off, and each account can change it (009 FR-065). Added to the fix messages as OP-20b.
 - Legal items still open: C4, C5, C6, B-07, B-08, B-24, X-05–X-12 ([analysis-cross-feature.md](../analysis-cross-feature.md)).
 
 ## 6. Next round

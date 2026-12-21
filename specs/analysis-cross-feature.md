@@ -96,10 +96,10 @@ The module set is complete and coherent in intent. **It is not ready for `/speck
 | X-02 ERP pricing vs "No subscription" | ERP modules billed monthly from the same wallet (per module and/or active user), one platform invoice; unpaid module → «موقوف لعدم الرصيد» (read-only). «منتهي الاشتراك» retired. | Constitution preamble, II; 001 FR-072; 002 FR-003, FR-011, FR-011a, FR-011b, entities, screens 18–19 |
 | X-03 Principle III scope | Applies to storefront shoppers and any order awaiting WhatsApp confirmation; known parties follow role-based visibility; blocklist by phone hash only from confirmed/revealed orders. | Constitution III; 001 FR-073, FR-074; C6 (cross-store sharing) open |
 | X-04 channel arbitrage | B2B needs a registered business customer; optional channel minimum (admin setting, off by default, updated 2026-12-21); marketplace cannot point at own storefront domain; admin detection report; re-entry flag within 7 days. | Constitution I; 008 FR-046–FR-049; 001 FR-064 |
-| X-13 wallet floor / reveal | Floor for card and manual orders: warning −250, block at −500 (per market). Reveal needs balance − fee ≥ −50. Merchant pays Paymob top-up fee, shown as «رسوم الدفع»; minimum top-up 200. | Constitution II; 001 FR-069, FR-070, FR-071. B-08 (one wallet per tenant per currency) still open |
+| X-13 wallet floor / reveal | Floor is an admin setting per market: on/off, warning −250, block −500, scope card + manual (default) / card only / manual only, per-company override with reason. Reveal needs balance − fee ≥ −50. Merchant pays Paymob top-up fee, shown as «رسوم الدفع»; minimum top-up 200. | Constitution II; 001 FR-069, FR-070, FR-071. B-08 (one wallet per tenant per currency) still open |
 | Fake orders (B-01) | Automatic limits only (velocity per phone hash/IP/device, per-store unconfirmed-message budget, admin KPI «تكلفة واتساب لكل طلب مؤكد»); no extra merchant fee. | Constitution I; 001 FR-065–FR-068 |
 | X-26 spelling | «لسه بيجهّز» everywhere. | 002 FR-003 |
-| 009 defaults | «شركة شحن» P3; data lock 7 days; max 3 attempts; OTP for COD ≥ 2,000 ج.م; commission 10/5 samples. All configurable. | 009 Assumptions, FR-065, FR-067 |
+| 009 defaults | «شركة شحن» P3; data lock 7 days; max 3 attempts; delivery code for COD ≥ 2,000 ج.م (platform default per market, admin can change or turn off; each account can change it); commission 10/5 samples. All configurable. | 009 Assumptions, FR-065, FR-067 |
 
 ## 4. Glossary: one term per concept
 

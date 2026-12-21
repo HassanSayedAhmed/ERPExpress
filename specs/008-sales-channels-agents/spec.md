@@ -208,7 +208,7 @@ Tiers can be set:
   - manual: at creation, using the storefront tier table (001 FR-060, resolved 2026-12-21). If the merchant enables WhatsApp confirmation for that order, the storefront moments apply;
   - **any order of any channel sent for WhatsApp confirmation**: the storefront moments (constitution v1.2.0, Principle I).
 
-  Manual orders are subject to the debt floor (001 FR-069): at −500 new manual orders are blocked until top-up.
+  Manual orders are subject to the debt floor (001 FR-069) when the admin's floor scope includes them (default: yes): at the block amount (default −500) a new manual order can't be saved until top-up. The admin can set the scope to card only, manual only, or turn the floor off.
 
   The fee is charged once per order and never recalculated after charging (A1). It is kept on returns and refusals, and is refunded only through an admin adjustment (Principle I). Cancelling before the charge moment is free.
 - **FR-043**: The schedule in effect at the charge moment applies. A new version needs a reason, is audited, and is announced to affected merchants at least 7 days before its effective date (configurable). Past orders are never repriced.

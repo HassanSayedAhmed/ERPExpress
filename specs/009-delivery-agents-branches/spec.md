@@ -198,7 +198,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **FR-061**: 44 px tap targets, 16 px body, primary actions at the bottom for one-hand use, high-contrast mode for sunlight, WCAG AA (CA-20, Principle X).
 
 **Proof of delivery, location and privacy**
-- **FR-065**: Proof of delivery MUST be configurable per tenant and per payment type: any combination of shopper OTP (sent on WhatsApp from the platform number), signature, photo, GPS stamp. Default: OTP for COD of **2,000 ج.م or more** (per market, configurable), photo for "left with doorman". *Default decided 2026-12-21, configurable.*
+- **FR-065**: Proof of delivery MUST be configurable per tenant and per payment type: any combination of shopper OTP (sent on WhatsApp from the platform number), signature, photo, GPS stamp. Default: OTP for COD of **2,000 ج.م or more**, photo for "left with doorman". The 2,000 threshold is a platform-admin default per market (the admin can change it or turn the code off); each account can change its own threshold in delivery settings («كود الاستلام للطلبات من ... ج.م»). *Founder decision 2026-12-21.*
 - **FR-066**: GPS MUST be recorded only (a) at proof/outcome events and (b) while a run is active, with a visible foreground notification; never outside a shift (CA-10, ACC-32). The dispatcher map shows live positions during runs only; trails are kept for a configurable retention period.
 - **FR-067**: Couriers MUST only ever receive orders past their charge moment (constitution v1.2.0, Principle I): confirmed, revealed, card-paid, manual (charged at creation), or sales-agent / B2B / marketplace orders that reached «مؤكد»; the recipient phone and address appear only on shipments assigned to that courier, only until the shipment closes + **7 days** (configurable; default decided 2026-12-21), after which the app shows «البيانات اتقفلت». Every view of recipient data in the web ops screens is logged (Principles III, VIII).
 - **FR-068**: «إخفاء بيانات المندوب عن التاجر» and «إخفاء رقم الراسل» MUST be settings (ACC, «شركة شحن» mode).
@@ -275,7 +275,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - «شركة شحن» mode is **P3**, not needed at launch (model supports it from day one).
 - Recipient data locked **7 days** after the shipment closes.
 - Maximum delivery attempts before forced return: **3**.
-- Proof of delivery: OTP required for COD **≥ 2,000 ج.م** (per market).
+- Proof of delivery: OTP required for COD **≥ 2,000 ج.م** (platform default per market, editable by the admin and per account).
 - Courier commission **10 ج.م per delivered parcel, 5 ج.م per pickup** are **sample values** in the Egypt template; each tenant sets its own.
 - Couriers receive only orders whose fee was charged under Principle I (v1.2.0): confirmed, revealed, card-paid, or manual orders (charged at creation).
 

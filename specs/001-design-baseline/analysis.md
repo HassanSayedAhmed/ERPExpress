@@ -257,7 +257,7 @@ The U findings are graded by impact: U-01, U-10 and U-11 are HIGH, the others ME
 | B-12 manual orders | Storefront tiers (5/15/30), charged at creation; re-entry with same phone hash within 7 days auto-flagged | Constitution I; spec FR-060, FR-063, FR-064; 008 |
 | B-01 fake orders / WhatsApp cost | Automatic limits only (velocity per phone hash/IP/device, per-store unconfirmed-message budget, KPI «تكلفة واتساب لكل طلب مؤكد»); no cost-recovery fee | Constitution I; FR-065–FR-068 |
 | B-03 top-up fee | Merchant pays the Paymob fee, shown as «رسوم الدفع» before paying; minimum top-up 200 ج.م | Constitution II; FR-071 |
-| B-05 card-only floor | Warning −250; new card **and manual** orders blocked at −500 (per market); a banner, not a store status | Constitution II, VI; FR-069 |
+| B-05 card-only floor | Admin setting per market: on/off, warning −250, block −500, scope card + manual (default) / card only / manual only, per-company override with reason; a banner, not a store status | Constitution II, VI; FR-069 |
 | B-06 reveal while paused | Reveal needs balance − fee ≥ −50, else «اشحن عشان تكشف» with the amount | Constitution II; FR-070 |
 | B-13 channel arbitrage | B2B needs «عميل تجاري»; 50% floor; no marketplace link to own storefront; admin detection report | Constitution I; 008 FR-046–FR-049 |
 | B-14 blocklist | Only from confirmed/revealed orders; matched by phone hash, no digits; cross-store sharing = C6 open | Constitution III; FR-073, FR-075 |

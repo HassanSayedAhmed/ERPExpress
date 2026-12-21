@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 1.2.0 → 1.2.1 (PATCH: clarification in Principle I, no principle added, removed or redefined)
+- Version change: 1.2.1 → 1.2.2 (PATCH: clarification in Principle II, no principle added, removed or redefined)
+- 1.2.2 (2026-12-21): founder answer: the debt floor is an admin setting per market (platform admin), default ON: warning at −250, block at −500, applied to «الكارت والطلبات اليدوية» (default), «الكارت بس», «الطلبات اليدوية بس», or turned off; the amounts are editable, and the admin can override it per company with a logged reason. The COD delivery-code threshold (2,000 ج.م) is a platform default per market that the admin can change or turn off, and each account can change it in its delivery settings. Dependent: specs/001 FR-069 ✅, specs/008 ✅, specs/009 FR-065 ✅, specs/analysis-cross-feature.md ✅, specs/duet/08-retest-fixes.md ✅.
+- Previous change: 1.2.0 → 1.2.1 (PATCH: clarification in Principle I, no principle added, removed or redefined)
 - 1.2.1 (2026-12-21): the founder clarified that all fee and quantity numbers are examples of a configurable tier system. Principle I now states that tier tables (count, boundaries, amounts) are admin-configured per market, currency and channel; the 50% channel minimum became an optional admin setting (off by default, warn or block). Dependent: specs/008 FR-047 ✅, specs/duet/00-README.md ✅, specs/duet/06 SL-16 ✅.
 - Previous change: 1.1.1 → 1.2.0 (MINOR: Principles I, II, III and the preamble materially expanded; no principle removed)
 - 1.2.0 founder decisions (2026-12-21):
@@ -60,7 +62,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 - Low-balance alert at 150. Grace limit −50.
 - Below −50 the store enters **"التأكيد متوقف"**: orders are still received, but no WhatsApp message is sent and no timer runs until the merchant tops up. After a top-up, the waiting messages go out and the shopper still has to confirm.
 - The grace limit is checked when a message is sent. Card-paid orders are charged even while confirmations are paused, so the balance may go below −50.
-- **Debt floor** (system rule, per market) for orders charged without the grace check (card orders, manual orders): warning at −250; at **−500 new card and manual orders are blocked** («لازم تشحن عشان تستقبل طلبات كارت») until a top-up brings the balance above −500. Orders already paid are never affected.
+- **Debt floor** (admin setting per market, default ON) for orders charged without the grace check: warning at −250; at **−500** the floor blocks what the admin chose: card payment and manual orders (default), card payment only, or manual orders only. The admin can also turn the floor off, change both amounts, and override it per company with a logged reason. Blocked card payment means the card option is simply not offered at checkout (cash on delivery stays); blocked manual orders means the merchant cannot save a new manual order until a top-up brings the balance above the floor. Orders already paid or saved are never affected.
 - **Reveal needs room:** a reveal is allowed only when balance − fee ≥ −50. Otherwise the action shows «اشحن عشان تكشف» with the exact amount needed.
 - **Top-up fee:** the Paymob fee is paid by the merchant and shown as a «رسوم الدفع» line with the net amount credited before paying. Minimum top-up 200 ج.م (per market).
 - **ERP module billing:** enabled modules and active users are charged monthly from the same wallet and listed on the platform invoice. If the balance cannot cover a module charge (after the grace limit), that module becomes **«موقوف لعدم الرصيد»**: read-only, all data kept and exportable, back to normal on top-up. Store orders and accounting postings already made are never blocked or lost.
@@ -233,4 +235,4 @@ This constitution overrides designs, specs and plans. A conflict with a MUST is 
 
 Implementer rule: a tenant requirement is met by configuration first. If configuration cannot meet it, the product team decides whether it becomes a generic, configurable product feature for all tenants. It never becomes a one-off code branch.
 
-**Version**: 1.2.1 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-21
+**Version**: 1.2.2 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-21

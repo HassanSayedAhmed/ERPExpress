@@ -55,6 +55,7 @@ DL-11 File 7 "Merchants": add the filter chip "الكارت متوقف (−500) 
 DL-09 File 7: make per-store WhatsApp cost identical in "Integrations" and "Protection limits…" (one set of numbers); change the signal "طلبات كتير من غير تأكيد" sample to one that fits the limits, e.g. "38 طلب من 13 رقم في ساعة · 0 اتأكد", on a store other than تك زون; add both new signal types to the "Abuse monitoring" type tabs and case list.
 DL-12 Files 4 "English onboarding 1–4" and 6 "English": replace "No subscription." with "No monthly fee for the store."
 DL-15 Spec "قرارات 21 ديسمبر 2026": for decisions 3–9, add the exact frame captions created and the exact strings (block dialog, "رقم انت حاظره" row and its 2 actions, −250 / −500 card copy, "حدود الحماية" values, "رسوم شحن المحفظة" table).
+DL-16 NEW FOUNDER DECISION · the debt floor is an admin setting, not a fixed rule. (a) File 7 "Protection limits, WhatsApp cost, top-up fee settings": add a card «حد المديونية» with: switch «شغال» (on by default), «تنبيه عند» −250 ج.م, «يقفل عند» −500 ج.م, and «بيقفل إيه» as 3 choices: «الدفع بالكارت والطلبات اليدوية» (selected, «الافتراضي»), «الدفع بالكارت بس», «الطلبات اليدوية بس»; help line «لما الحد يتقفل، الطلبات اللي اتدفعت أو اتسجلت قبل كده مش بتتأثر». Add a second frame with the switch off: «الحد مقفول · التاجر يقدر يفضل يستقبل طلبات كارت ويدوي مهما كان رصيده». (b) File 7 "Merchant detail": add «حد المديونية لـ الشركة دي» with «زي إعداد السوق» / «إعداد خاص» and, when خاص, the same 3 choices + amounts + «السبب (مطلوب)» and the line «العملية دي بتتسجّل باسمك في سجل العمليات». (c) File 3 "سيناريو: الرصيد −500": change the danger card to «الدفع بالكارت والطلبات اليدوية متوقفين · الرصيد وصل −500 ج.م» + «العملاء يقدروا يطلبوا دفع عند الاستلام، ورسايل التأكيد واقفة لحد ما تشحن»; and add one what-if frame «سيناريو: طلب يدوي والرصيد −500» on the manual-order form: «احفظ» disabled, line «لازم تشحن المحفظة علشان تسجّل طلبات يدوي · رصيدك −500 ج.م» + «اشحن المحفظة». (d) File 7 Merchants chip: rename to «وصل حد المديونية (−500) 3». Never add a new store status.
 Reply with: ID | Done / Partly | frame captions changed.
 ```
 
@@ -116,6 +117,7 @@ OP-18: change the calc line to "تحصيل 1% من 1,000 (اللي فوق 3,000)
 OP-07: change the wrong-route title from "مش بتاعة الفرع ده" to "خط تاني".
 X-03 (file 8, SH-16): change the login sample company code "VOLT-7731" to "VOLT-24".
 X-04 (OP-22, OP-24): change the sidebar note to "(P3 · وضع شركة شحن) · حساب «سريع للتوصيل» · الصفحة دي مش في قايمة فولت".
+OP-20b NEW FOUNDER DECISION · the delivery code threshold is a setting. File 9 "OP-20 Delivery settings" proof block: make it an editable row «كود الاستلام على واتساب للطلبات من [2,000] ج.م» with a switch and the hint «الافتراضي من المنصة 2,000 ج.م · غيّره براحتك أو اقفله». File 7 "Protection limits…" (or the market settings page): add «كود الاستلام الافتراضي» per market: switch + «من 2,000 ج.م» + «الحسابات تقدر تغيّره». Keep VLT-5530127 (14,549) asking for the code.
 Reply with: ID | Done | frame caption changed.
 ```
 
