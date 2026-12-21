@@ -1,0 +1,38 @@
+# ERPExpress: store platform + configurable ERP
+
+A multi-tenant store platform (Egypt first, then the Gulf) growing into a configurable ERP: an online store, wallet and WhatsApp confirmation, plus accounting, invoicing, purchasing and inventory, sales agents, delivery agents, integrations and reporting.
+
+## For Claude Duet: what to read, in order
+
+1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.2.0). Every design must follow it.
+2. **Send order and how to check replies:** [specs/duet/00-README.md](specs/duet/00-README.md).
+3. **Design messages, one at a time:**
+   1. [specs/001-design-baseline/duet-master-message.md](specs/001-design-baseline/duet-master-message.md): round 5 fixes to the existing 187 screens.
+   2. [specs/duet/01b-delta.md](specs/duet/01b-delta.md): changes from the 2026-12-21 decisions.
+   3. [specs/duet/02-shell-ia-design-system.md](specs/duet/02-shell-ia-design-system.md): app shell, navigation, ERP components.
+   4. [specs/duet/03-delivery-ops-courier-app.md](specs/duet/03-delivery-ops-courier-app.md): delivery operations and the courier app.
+   5. [specs/duet/04-accounting-invoicing-tax.md](specs/duet/04-accounting-invoicing-tax.md): accounting, invoices, tax and service charges.
+   6. [specs/duet/05-integrations-reporting.md](specs/duet/05-integrations-reporting.md): integrations, reports, dashboards and charts.
+   7. [specs/duet/06-purchasing-inventory-sales-agents.md](specs/duet/06-purchasing-inventory-sales-agents.md): purchasing, inventory, sales channels and agents.
+   8. [specs/duet/07-erp-foundation-implementer-admin.md](specs/duet/07-erp-foundation-implementer-admin.md): ERP setup, implementer console, platform admin.
+4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
+
+## Specifications (Spec Kit)
+
+| # | Feature | Spec |
+|---|---|---|
+| 001 | Store, checkout, WhatsApp confirmation, wallet, admin (design baseline) | [spec](specs/001-design-baseline/spec.md) · [analysis](specs/001-design-baseline/analysis.md) · [100 scenarios](specs/001-design-baseline/scenarios.md) |
+| 002 | ERP foundation, implementer console | [spec](specs/002-erp-foundation/spec.md) |
+| 003 | Integrations hub (5 open-source marketplaces) | [spec](specs/003-integrations-hub/spec.md) |
+| 004 | Reporting, dashboards, charts | [spec](specs/004-reporting-analytics/spec.md) |
+| 005 | Accounting | [spec](specs/005-accounting/spec.md) |
+| 006 | Invoicing, tax and service charges | [spec](specs/006-invoicing-tax-charges/spec.md) |
+| 007 | Purchasing, inventory, vendors | [spec](specs/007-purchasing-inventory-vendors/spec.md) |
+| 008 | Sales channels, sales agents, quantity pricing | [spec](specs/008-sales-channels-agents/spec.md) |
+| 009 | Delivery agents, branches, courier app | [spec](specs/009-delivery-agents-branches/spec.md) |
+
+Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
+
+## Design exports
+
+Files `1`–`7` in the root are the Claude Duet HTML exports (round 4). For files 5 and 6 the `.bin` versions are the current ones; the `.txt` versions are older.
