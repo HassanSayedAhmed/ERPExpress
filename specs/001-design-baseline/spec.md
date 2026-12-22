@@ -180,7 +180,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - The shopper goes offline at submit → the order is queued: "هنبعت الطلب أول ما النت يرجع".
 - A store under review gets orders → the storefront stays open, messages are paused, card orders are accepted.
 - The shared database reaches 7 GB → an alert, and the largest stores are moved to dedicated databases (Express limit of 10 GB per database).
-- The merchant edits a confirmed order and crosses a tier → the fee difference is shown before saving.
+- The merchant edits a confirmed order and crosses a tier → the order total changes and the fee stays as charged. The form says «الرسوم مش بتتغير بعد التأكيد» (A1).
 - The same owner farms the grace balance with many stores → an abuse signal.
 - The merchant cancels a storefront order before confirmation and enters it again as a manual order with the same phone within 7 days → the new order is charged at creation and flagged «اتلغى واتدخّل تاني» for the merchant and the admin (FR-064).
 - A bot places 40 COD orders from one phone hash in 10 minutes → orders after the velocity limit are held «محتاج مراجعة», no WhatsApp message is sent, and no fee is charged (FR-066).
@@ -208,7 +208,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-012**: The system MUST charge the order fee exactly once per order: on WhatsApp confirmation, on reveal, on card payment, or when the merchant confirms by hand while the phone is visible (010 FR-072). The tier is computed on products after discount, excluding shipping.
 - **FR-013**: What the merchant sees before confirmation MUST follow the mode the platform admin sets for the company (010 FR-070): «مخفي» (default), «جزئي» or «ظاهر». In «مخفي» the system MUST hide the customer's name, phone, district and street from everyone except the shopper until confirmation or reveal. That covers lists, details, exports, notifications, shipments, pixels and the admin. In every mode, carriers and pixels get nothing before confirmation. *Founder decision 2026-12-22.*
 - **FR-014**: The system MUST block a reveal that would take the balance below the grace limit (ST-043), and offer a top-up.
-- **FR-015**: The system MUST allow restoring a cancelled order from WhatsApp within 30 minutes.
+- **FR-015**: The system MUST allow restoring a cancelled order from WhatsApp within 30 minutes (default, ST-020).
 - **FR-016**: The system MUST handle undeliverable messages per C1.
 
 **Wallet**
@@ -218,14 +218,14 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-023**: The wallet MUST show the fees still on the way ("مستني تأكيد: N طلب ≈ X ج.م") as the real sum of the tier fees of the waiting orders.
 
 **Orders and shipping**
-- **FR-030**: The system MUST allow shipping only confirmed or revealed orders, and only through connected carriers.
+- **FR-030**: The system MUST allow shipping only orders past their charge moment (the list is in 009 FR-067), through a connected carrier or the company's own couriers «مندوبينا» (009 FR-080).
 - **FR-031**: Order detail MUST support these states: waiting, no reply, confirmed, confirmed by the merchant (010 FR-072), revealed, card-paid, paused, shipped, delivered, partially delivered, returned, money returned to the customer in full or in part (FR-076), cancelled before confirmation, cancelled after confirmation.
 - **FR-032**: Merchants MUST be able to report a problem on an order (fake, duplicate, refused). The report's outcome is linked to a ledger adjustment.
 - **FR-033**: The system MUST record the carrier return cost, and let the merchant restock returned items.
 
 **Merchant settings and team**
 - **FR-040**: The COD switch MUST NOT be turned off unless a card gateway is connected ("متجرك محتاج طريقة دفع واحدة على الأقل").
-- **FR-041**: Team permissions MUST separate seeing orders, seeing customer data, reveal, cancel, export, seeing the wallet and fees, and top-up. A daily reveal limit per staff member is optional.
+- **FR-041**: Team permissions MUST separate seeing orders, seeing customer data, reveal, cancel, export, seeing the wallet and fees, and top-up. A daily reveal limit per staff member is optional (no limit by default, ST-026).
 - **FR-042**: Only the merchant can close the store ("اقفل المتجر مؤقتًا"). The storefront then shows the closed page.
 - **FR-043**: Free shipping MUST be configured in one place only (Shipping settings).
 - **FR-044**: Custom domains MUST go through verification and automatic SSL, with pending, active and failed states, and a primary domain.
@@ -233,31 +233,32 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 **Platform admin**
 - **FR-050**: Every admin action affecting a merchant MUST open a confirmation with a required reason, the impact on the merchant and on shoppers, and the notification text, and MUST be written to an immutable audit log.
 - **FR-051**: Adjustments MUST be approved by a different admin than the requester.
-- **FR-052**: Admin access to customer data MUST be tied to a reason, one order and a time limit, and MUST never show a field that is still hidden for that company.
-- **FR-053**: Admins MUST be able to set and lift "قيد المراجعة". It pauses confirmations, keeps the storefront open and accepts card orders.
+- **FR-052**: Admin access to customer data MUST be tied to a reason, one order and a time limit (default 30 minutes, ST-013), and MUST never show a field that is still hidden for that company.
+- **FR-053**: Admins MUST be able to set and lift "قيد المراجعة". By default (ST-032) it pauses confirmations, keeps the storefront open and accepts card orders.
 - **FR-054**: System health MUST show the shared and dedicated databases against the size limit of the database edition (10 GB each on Express) with an alert the admin sets (default 7 GB, ST-152), the last backup per database, SSL certificate status, and a failed-webhook queue with retry.
-- **FR-055**: Admins MUST be able to move a store to a dedicated database and back, with progress, success and rolled-back states. The storefront keeps accepting orders during a move.
+- **FR-055**: Admins MUST be able to move a company, with all its storefronts, to a dedicated database and back, with progress, success and rolled-back states. The storefront keeps accepting orders during a move.
 - **FR-056**: Fee changes MUST show the old and new tiers, an effective date, the merchant notification and a simulation, and MUST require a reason.
 
 **Founder decisions 2026-12-21 (constitution v1.2.0)**
 - **FR-060**: Manual orders (for example from Instagram DMs) use the **storefront tier table** (5/15/30, same base rule) and are **charged at creation**. No WhatsApp confirmation by default; if the merchant ticks «ابعت تأكيد واتساب», the storefront charge moments apply instead (charged on confirmation or reveal). *Resolved C3, founder 2026-12-21.*
-- **FR-063**: The manual-order form MUST show the fee and its tier base before saving («رسوم الطلب 15 ج.م · الشريحة محسوبة على 749 ج.م»), and MUST follow the wallet rules: like a card order, a manual order is charged even in «التأكيد متوقف», and it counts toward the same debt floor (FR-069): at −500 new manual orders are blocked until top-up, so manual entry can never grow the debt without limit.
-- **FR-064**: A storefront order cancelled before confirmation and re-entered (manual or any channel) with the same phone hash within 7 days MUST be auto-flagged «اتلغى واتدخّل تاني» on the order and in the admin abuse report. The flag never shows phone digits.
+- **FR-063**: The manual-order form MUST show the fee and its tier base before saving («رسوم الطلب 15 ج.م · الشريحة محسوبة على 749 ج.م»), and MUST follow the wallet rules: like a card order, a manual order is charged even in «التأكيد متوقف», and it counts toward the same debt floor (FR-069): when the floor covers manual orders (the default), new ones are blocked at the block amount (default −500, ST-044) until a top-up, so manual entry does not grow the debt without limit.
+- **FR-064**: A storefront order cancelled before confirmation and re-entered (manual or any channel) with the same phone hash within 7 days (default, ST-027) MUST be auto-flagged «اتلغى واتدخّل تاني» on the order and in the admin abuse report. The flag never shows phone digits.
 - **FR-065**: Unconfirmed orders MUST never cost the merchant anything beyond the existing rules. No "cost-recovery" fee exists.
-- **FR-066**: Checkout MUST enforce automatic velocity limits per phone hash, IP and device (defaults, per market: 3 COD orders per phone hash per hour, 10 per IP per hour). Orders over the limit are saved as «محتاج مراجعة», no WhatsApp message is sent and no fee is charged; the merchant can release them (then the normal flow starts) or cancel them.
-- **FR-067**: Each store MUST have a daily budget of unconfirmed WhatsApp messages (default: max(30, 3 × the store's 30-day average confirmed orders per day)). Over budget, new messages wait in «في الانتظار» and the admin is alerted; the merchant sees a plain explanation, not an error.
-- **FR-068**: Platform admin MUST show the KPI «تكلفة واتساب لكل طلب مؤكد» per store and platform-wide, with an alert when a store's cost is above 25% of its average fee for 7 days.
-- **FR-069**: Debt floor for orders charged without the grace check. It MUST be a platform-admin setting per market: on/off (default on), warning amount (default −250), block amount (default −500), and scope: «الكارت والطلبات اليدوية» (default), «الكارت بس» or «الطلبات اليدوية بس». The admin MAY override it per company with a required reason (audited). At the warning amount the merchant sees a warning banner. At the block amount, depending on scope: the card option is not offered at checkout (cash on delivery stays; the shopper sees nothing about the merchant's balance), and/or a new manual order can't be saved («لازم تشحن المحفظة علشان تسجّل طلبات يدوي»), until a top-up brings the balance above the block amount. Already paid or saved orders are never affected. This is a banner, not a store status.
-- **FR-070**: Reveal is allowed only when balance − fee ≥ −50. Otherwise the reveal button opens «اشحن عشان تكشف» with the exact amount needed and a top-up shortcut that returns to the order.
-- **FR-071**: The top-up screen MUST show the amount, the line «رسوم الدفع» (Paymob fee for the chosen method, paid by the merchant) and «هيتضاف لمحفظتك», before payment. Minimum top-up 200 ج.م (per market); quick amounts start at 200.
+- **FR-066**: Checkout MUST enforce automatic velocity limits per phone hash, IP and device (defaults, per market: 3 COD orders per phone hash per hour, ST-023; 10 per IP per hour, ST-024). Orders over the limit are saved as «محتاج مراجعة», no WhatsApp message is sent and no fee is charged; the merchant can release them (then the normal flow starts) or cancel them.
+- **FR-067**: Each store MUST have a daily budget of unconfirmed WhatsApp messages (default: max(30, 3 × the store's 30-day average confirmed orders per day), ST-025). Over budget, new messages wait in «في الانتظار» and the admin is alerted; the merchant sees a plain explanation, not an error.
+- **FR-068**: Platform admin MUST show the KPI «تكلفة واتساب لكل طلب مؤكد» per store and platform-wide, with an alert when a store's cost is above 25% of its average fee for 7 days (defaults, ST-046).
+- **FR-069**: Debt floor for orders charged without the grace check. It MUST be a platform-admin setting per market (ST-044): on/off (default on), warning amount (default −250), block amount (default −500), and scope: «الكارت والطلبات اليدوية» (default), «الكارت بس» or «الطلبات اليدوية بس». The admin MAY override it per company with a required reason (audited). At the warning amount the merchant sees a warning banner. At the block amount, depending on scope: the card option is not offered at checkout (cash on delivery stays; the shopper sees nothing about the merchant's balance), and/or a new manual order can't be saved («لازم تشحن المحفظة علشان تسجّل طلبات يدوي»), until a top-up brings the balance above the block amount. Already paid or saved orders are never affected. This is a banner, not a store status.
+- **FR-070**: Reveal is allowed only when balance − fee stays at or above the grace limit (default −50, ST-043). Otherwise the reveal button opens «اشحن عشان تكشف» with the exact amount needed and a top-up shortcut that returns to the order.
+- **FR-071**: The top-up screen MUST show the amount, the line «رسوم الدفع» (Paymob fee for the chosen method, paid by the merchant) and «هيتضاف لمحفظتك», before payment. Minimum top-up 200 ج.م (default per market, ST-041); quick amounts start at the minimum.
 - **FR-072**: ERP modules and active users are charged monthly from the same wallet and appear on the platform invoice. If the balance cannot cover a module charge (after the grace limit), the module becomes «موقوف لعدم الرصيد»: read-only, export allowed, back on top-up. Storefront orders, WhatsApp confirmation and automatic postings are never blocked by a module state.
 - **FR-073**: A merchant MAY block a shopper only from an order whose phone it can see («احظر الرقم ده»), with a reason. Future orders from the same phone hash are marked «طلب من رقم انت حاظره · مش هيتبعتله تأكيد», get no WhatsApp message and no fee, and show no digits. Unblock is available from «الأرقام المحظورة» in settings (list shows order number and date, never the phone).
 - **FR-074**: Principle III scope: the company's data mode (010 FR-070) applies to storefront orders and any order awaiting WhatsApp confirmation. Manual orders entered by the merchant show the data the merchant typed.
 - **FR-075**: Cross-store sharing of blocked shoppers [NEEDS CLARIFICATION C6: personal data across tenants, PDPL review].
 
 **Added from the review of 2026-12-22**
-- **FR-076**: Card refunds. The refund itself happens in the merchant's own gateway (Principle V). When the gateway reports it, the order MUST show «الفلوس رجعت للعميل» or «جزء من الفلوس رجع للعميل», with the amount, the date and the gateway reference. A repeated gateway message changes nothing. If Invoicing is on, a credit note is created (006). Stock goes back only after the goods are received back, or at once if they never left. The order fee is kept (Principle I). *From finding B-19.*
+- **FR-076**: Card refunds. The refund itself happens in the merchant's own gateway (Principle V). When the gateway reports it, the order MUST show «الفلوس رجعت للعميل» or «جزء من الفلوس رجع للعميل», with the amount, the date and the gateway reference. A repeated gateway message changes nothing. If the Accounts service is on (002 FR-010), a credit note is created (006). Stock goes back only after the goods are received back, or at once if they never left. The order fee is kept (Principle I). *From finding B-19.*
 - **FR-077**: Every screen MUST open in the light theme. A dark phone or computer MUST NOT turn a screen dark by itself. Dark mode is a setting (ST-144), closed by default, and is opened only after the main screens are drawn and checked in dark.
+- **FR-078**: Product reviews MUST be a setting (ST-053, on by default). A review link goes out after delivery. A review shows in the store only after the merchant approves it, with the first name and city only.
 
 **Clarifications needed** (all open items: [open-items.md](../open-items.md))
 - **FR-061**: Wallet balance when a merchant leaves [NEEDS CLARIFICATION C4: legal review].
@@ -281,18 +282,18 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 
 ### Key Entities
 
-- **Store (Tenant)**: name, subdomain and domains, category, country and currency, voice (محايد/مؤنث/مذكر), status (Principle VI), database placement (shared or dedicated), brand theme.
+- **Storefront**: one of the company's stores (002 FR-005). Name, subdomain and domains, category, currency, voice (محايد/مؤنث/مذكر), status (Principle VI), brand theme. The company (tenant) holds the country, the wallet and the database placement (shared or dedicated). In this spec, "store" means the storefront, and "merchant" means the company.
 - **Merchant user / Staff**: role and permissions, daily reveal limit, 2FA (admins).
 - **Product / Variant**: AR and EN content, price, compare-at price, stock per variant, weight, SEO, status (ظاهر/مسودة/مخفي), category-specific attributes.
-- **Order**: per-store sequence number, tracking token, items, products subtotal after discount, shipping by zone, total, payment method (COD or card), confirmation state, fee charged (tier, base, trigger), voice and language at checkout.
+- **Order**: storefront, per-storefront sequence number for the shopper (not a document series, 002 FR-022), tracking token, items, products subtotal after discount, shipping by zone, total, payment method (COD or card), confirmation state, fee charged (tier, base, trigger), voice and language at checkout.
 - **Confirmation message**: template, language, sent, delivered, read and failed timestamps, reply, reminder, auto-cancel.
-- **Customer**: created only on confirmation or reveal. Phone, name, addresses, blocked flag.
+- **Customer**: created when the order passes its charge moment (FR-012, FR-060). Phone, name, addresses, blocked flag.
 - **Wallet / Ledger entry**: type (top-up, fee for confirmation, reveal or card, adjustment, refund), reference, method, base, actor, amount, running balance.
 - **Top-up**: Paymob method, reference (TP-…), status, expiry (Fawry code).
 - **Shipment**: carrier, status, failure reason, return cost, restocked flag.
 - **Carrier connection / Gateway connection**: credentials (masked), test or live mode, last check.
 - **Shipping zone**: governorates, price, delivery time, overrides, unserved list. Free-shipping threshold.
-- **Admin action / Audit entry**: admin, action, merchant, before and after, reason, IP, time.
+- **Admin action / Audit entry**: admin, action, merchant, before and after, reason, IP, time. Customer personal data is never stored in it (002 FR-027).
 - **Adjustment**: requester, approver, type, linked order or top-up, status.
 - **Abuse case**: type (fee evasion, fake orders, multi-store/same device), signals, evidence, actions, status.
 - **Fee schedule**: market, currency, tiers, effective date, history.
@@ -310,6 +311,23 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **SC-007**: 100% of admin actions affecting a merchant have a reason and an audit entry.
 - **SC-008**: Every screen passes WCAG 2.2 AA contrast, 44 px tap targets and a 13 px minimum text size.
 - **SC-009**: Design and spec reach zero contradictions between files, with one sample dataset (the design review gate in the constitution).
+
+## First build slice
+
+*Founder decision 2026-12-22 (Y-12).* After 002 and 010, the first thing built is a small working slice: a shopper orders a product, the order is confirmed, and the fee leaves the wallet. It is planned as one Spec Kit feature. It takes the requirements below as they are, and changes none of them.
+
+| Part | Owner of the model | In the slice | Later, with its own feature |
+|---|---|---|---|
+| Storefront | 002 FR-005 (record), 001 (pages) | FR-001 to FR-003, FR-005 to FR-008 | coupons FR-004, custom domains FR-044, reviews FR-078 |
+| Product | 007 FR-001 | product, variants, price, one warehouse, on hand / reserved / available (007 FR-003) | purchasing, transfers, counts, batches, serials, costing |
+| Order | 008 FR-001, FR-002 | the full order-state table, with two channels only: store and manual. FR-010 to FR-016, FR-031 (up to «confirmed» and cancelled), FR-060, FR-063 to FR-067 | agents, B2B, marketplace, quantity tiers, card payment |
+| Wallet | 001 (rules), 005 (books) | FR-020 to FR-023, FR-069 to FR-071 | module billing FR-072, entries in the books (005) |
+
+- **Models are built whole, screens are not.** The tables keep the fields that 005, 007 and 008 need, so later features add to them and do not rebuild them.
+- The wallet record carries the company and the currency from the start, so either answer to F-01 works without a rebuild.
+- Every wallet movement is saved as an event with the data 005 needs. When 005 is built, it posts the old events too.
+- The slice is a build step, not a launch. Real merchants also need shipping (FR-030, 009 or 003), onboarding, team permissions and the platform admin screens (FR-050 to FR-056).
+- After the slice, the build order in the constitution continues: 005 → 006 → 003 → 004 → 007 → 008 → 009.
 
 ## Assumptions
 

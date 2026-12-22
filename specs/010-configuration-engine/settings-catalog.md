@@ -1,12 +1,12 @@
 # Settings catalogue · كتالوج الإعدادات
 
-The starting list of settings, collected from specs 001–009. It belongs to [spec.md](spec.md) FR-001.
+The starting list of settings, collected from specs 001–010. It belongs to [spec.md](spec.md) FR-001.
 
 - Every value here is a **default**. The platform admin can change it, and can add new settings and list items.
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 156) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 170 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -15,7 +15,7 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-001 | كل خدمة: المتجر، الحسابات، المخزون، التوصيل، المبيعات، التقارير، الربط، الدعم | switch each | by profile | market → company | الأدمن بس | 002 FR-010 |
 | ST-002 | شكل الخدمة المقفولة | choice | تختفي | platform → company | الأدمن بس | 010 FR-013 |
 | ST-003 | بيانات الخدمة المقفولة | choice | للقراية بس | platform → company | الأدمن بس | 010 FR-012 |
-| ST-004 | حدود الخدمة: مستخدمين، فروع، مخازن، مناديب، طلبات | limit | من غير حد | profile → company | الأدمن بس | 002 FR-011 |
+| ST-004 | حدود الخدمة: مستخدمين، فروع، مخازن، متاجر، مناديب، طلبات | limit | من غير حد | profile → company | الأدمن بس | 002 FR-011, FR-005 |
 | ST-005 | وضع «شركة شحن» | switch | off | profile → company | الأدمن بس | 009 FR-076, FR-077, FR-090 |
 | ST-006 | فورم الطلب في صفحة المنتج | switch | off | company | الأدمن والحساب | 001 FR-002 |
 | ST-007 | بيئة التجربة | switch | on | profile → company | الأدمن بس | 002 FR-033 |
@@ -71,7 +71,7 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-039 | طرق شحن المحفظة | list | كارت، محفظة موبايل، كود فوري | market | الأدمن بس | 001 FR-020 |
 | ST-040 | مين يدفع رسوم الشحن | choice | التاجر | market → profile | الأدمن بس | 001 FR-071 |
 | ST-041 | أقل مبلغ شحن | limit | 200 ج.م | market → profile | الأدمن بس | 001 FR-071 |
-| ST-042 | تنبيه الرصيد القليل | limit | 150 ج.م | market → company | الأدمن والحساب | Principle II |
+| ST-042 | تنبيه الرصيد القليل | limit | 150 ج.م | market → company | الأدمن والحساب | 001 US4 |
 | ST-043 | حد السماح | limit | −50 ج.م | market → company | الأدمن بس | 001 FR-021 |
 | ST-044 | حد المديونية: شغال، تنبيه، قفل، بيقفل إيه | switch + limit | on, −250 / −500, الكارت والطلبات اليدوية | market → company | الأدمن بس | 001 FR-069 |
 | ST-045 | موافقة تانية على تعديل الرصيد | switch | on | platform | الأدمن بس | 001 FR-051 |
@@ -79,6 +79,8 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-143 | تذكير إن الرصيد مش هيكفي رسوم الخدمات | limit | 7 days and 1 day before | market | الأدمن بس | 002 FR-011b |
 
 ## المتجر · Store
+
+A company with more than one storefront can give each one its own value in this group.
 
 | ID | Setting | Kind | Default | Levels | Who may change it | Source |
 |---|---|---|---|---|---|---|
@@ -88,8 +90,8 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-050 | لغات المتجر | list | عربي، إنجليزي | market → company | الأدمن والحساب | 001 FR-007 |
 | ST-051 | الشحن المجاني | switch + limit | off | company | الأدمن والحساب | 001 FR-043 |
 | ST-052 | الكوبونات | switch | on | profile → company | الأدمن والحساب | 001 FR-004 |
-| ST-053 | التقييمات | switch | on | profile → company | الأدمن والحساب | 001 |
-| ST-054 | مين يدفع لو العميل رفض الاستلام | choice | store setting | company | الأدمن والحساب | D17 |
+| ST-053 | التقييمات | switch | on | profile → company | الأدمن والحساب | 001 FR-078 |
+| ST-054 | مين يدفع لو العميل رفض الاستلام | choice | مش بيدفع حاجة | company | الأدمن والحساب | 001 C2 (D17) |
 | ST-055 | دومين خاص | switch | on | profile → company | الأدمن بس | 001 FR-044 |
 | ST-056 | المتجر يتقفل مؤقتًا من التاجر | switch | on | profile → company | الأدمن بس | 001 FR-042 |
 | ST-057 | شكل المتجر حسب النشاط | choice | from business type | business type → company | الأدمن والحساب | 001 FR-003 |
@@ -111,12 +113,12 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-067 | أنواع الخدمة: عادي، سريع | list | عادي، سريع | company | الأدمن والحساب | 009 FR-004 |
 | ST-068 | المناطق وخطوط السير وأسعار التوصيل | list | market template | company → branch | الأدمن والحساب | 009 FR-002, FR-003, FR-010 |
 | ST-069 | عمولة المندوب | schedule | 10 / 5 ج.م (sample) | company → branch | الأدمن والحساب | 009 FR-073 |
-| ST-070 | قبول المندوب للاستلام | switch | optional | company | الأدمن والحساب | 009 FR-020 |
+| ST-070 | قبول المندوب للاستلام | switch | off | company | الأدمن والحساب | 009 FR-020 |
 | ST-071 | توزيع تلقائي على مندوب أو شركة شحن | switch + rule | off | company | الأدمن والمنفّذ | 009 FR-081 |
 | ST-072 | تتبع مكان المندوب أثناء المشوار | switch | on | company | الأدمن بس | 009 FR-066 |
 | ST-073 | تقييم المندوب | switch | off | company | الأدمن والحساب | 009 FR-092 |
 | ST-074 | مين يدفع رسوم المرتجع | choice | per price list | company | الأدمن والحساب | 009 FR-015 |
-| ST-075 | الوزن الحجمي | number | company factor | company | الأدمن والحساب | 009 FR-012 |
+| ST-075 | الوزن الحجمي | number | 5,000 سم³ لكل كيلو | company | الأدمن والحساب | 009 FR-012 |
 | ST-076 | أنواع الشحنة: كاملة، جزئية، تبديل، استرجاع | list | all on | profile → company | الأدمن والحساب | 009 FR-022 |
 | ST-077 | إخفاء بيانات المندوب أو الراسل | switch | off | company | الأدمن والحساب | 009 FR-068 |
 | ST-078 | الحالات الأساسية للشحنة: الاسم والخطوة الجاية | text | 19 statuses | platform → company | الأدمن بس | 009 FR-040 |
@@ -126,6 +128,9 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-153 | صرف فكة للمندوب قبل المشوار | switch + limit | off (when on: up to 500 ج.م) | market → company | الأدمن والحساب | 009 FR-078 |
 | ST-154 | فرق التبديل لو من حق العميل | choice | المتجر بيرجّعه بعد استلام القديم | company | الأدمن والحساب | 009 FR-022 |
 | ST-155 | نقل شحنات بعد ما المندوب يخرج | switch | on, with a reason | company | الأدمن والحساب | 009 FR-079 |
+| ST-168 | موافقة المندوب على التوصيل | switch | off | company | الأدمن والحساب | 009 US1 |
+| ST-169 | فصل الفروع | switch | off | company | الأدمن والمنفّذ | 009 FR-001 |
+| ST-170 | تحديث إجباري وإيقاف أبليكيشن المندوب | switch | off | platform → company | الأدمن بس | 009 FR-050 |
 
 ## المبيعات والمناديب · Sales and agents
 
@@ -133,13 +138,13 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 |---|---|---|---|---|---|---|
 | ST-080 | قنوات البيع المفتوحة | list | المتجر، يدوي | profile → company | الأدمن بس | 008 FR-001 |
 | ST-081 | مستويات أسعار الكميات | list | none | company | الأدمن والحساب | 008 FR-013 |
-| ST-082 | احسب الكمية على كل المقاسات | switch | off | company, product | الأدمن والحساب | 008 FR-015 |
+| ST-082 | احسب الكمية على كل المقاسات | switch | off | company → product | الأدمن والحساب | 008 FR-015 |
 | ST-083 | استرجع فرق شريحة الكمية | switch | off | company | الأدمن والحساب | 008 FR-018 |
-| ST-084 | حد الائتمان وأيام التأخير | limit | by customer | company | الأدمن والحساب | 008 FR-012 |
+| ST-084 | حد الائتمان وأيام التأخير | limit | 0 ج.م و0 يوم، لحد ما تتحدد للعميل | company → customer | الأدمن والحساب | 008 FR-012 |
 | ST-085 | أهداف وعمولات مناديب المبيعات | schedule | none | company | الأدمن والحساب | 008 FR-020, FR-021 |
 | ST-086 | حد خصم المندوب | limit | by commission plan | company | الأدمن والحساب | 008 FR-020 |
-| ST-087 | شروط عميل الجملة | list | رقم ضريبي أو سجل تجاري | market | الأدمن بس | 008 FR-046 |
-| ST-088 | عروض الأسعار ومدتها | switch + limit | on with sales | profile → company | الأدمن والحساب | 008 FR-003 |
+| ST-087 | شروط عميل الجملة | list | رقم ضريبي أو سجل تجاري، وشروط دفع | market | الأدمن بس | 008 FR-046 |
+| ST-088 | عروض الأسعار ومدتها | switch + limit | on with sales، 7 days | profile → company | الأدمن والحساب | 008 FR-003 |
 | ST-089 | منع ربط المتجر بنفسه كقناة | switch | on | platform → market | الأدمن بس | 008 FR-048 |
 | ST-090 | تنبيه التحول لقناة أرخص | limit | 20 points in 30 days | platform → market | الأدمن بس | 008 FR-049 |
 | ST-091 | مين يشوف رسوم الطلب | list | صلاحية المحفظة | platform → company | الأدمن بس | 008 FR-044 |
@@ -154,9 +159,13 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-095 | خطوات الشراء: طلب، أمر، استلام، فاتورة | switch each | all on | company | الأدمن والمنفّذ | 007 FR-010 |
 | ST-096 | أسباب تسوية المخزون | list | seed list | company | الأدمن والحساب | 007 FR-021 |
 | ST-097 | العدد المتوقع مخفي في الجرد | switch | on | company | الأدمن والحساب | 007 FR-022 |
-| ST-098 | تنبيه قرب انتهاء الصلاحية | limit | set by company | company | الأدمن والحساب | 007 FR-024 |
-| ST-099 | نقطة إعادة الطلب | limit | by product | company → warehouse | الأدمن والحساب | 007 FR-001, FR-023 |
+| ST-098 | تنبيه قرب انتهاء الصلاحية | limit | 30 days | company | الأدمن والحساب | 007 FR-024 |
+| ST-099 | نقطة إعادة الطلب | limit | off until set | company → product, warehouse | الأدمن والحساب | 007 FR-001, FR-023 |
 | ST-100 | توزيع التكاليف الإضافية: قيمة، كمية، وزن | choice | قيمة | company | الأدمن والمنفّذ | 007 FR-013 |
+| ST-164 | المخزون بالسالب | switch | off | company → warehouse | الأدمن والحساب | 007 Edge Cases |
+| ST-165 | طريقة التكلفة: المتوسط، الأقدم أولًا | choice | المتوسط (بتتقفل بعد أول حركة) | company | الأدمن والمنفّذ | 007 Edge Cases |
+| ST-166 | الطلب يتجهز من أنهي مخزن | choice | أقرب فرع للمحافظة | company → channel | الأدمن والحساب | 007 US1 |
+| ST-167 | تكلفة إضافية على بضاعة اتباعت | choice | الفرق يروح لتكلفة البضاعة المباعة | company | الأدمن والمنفّذ | 007 US3 |
 
 ## الحسابات والفواتير · Accounting and invoices
 
@@ -164,22 +173,25 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 |---|---|---|---|---|---|---|
 | ST-101 | دليل الحسابات | list | market template | company, legal entity | الأدمن والمنفّذ | 005 FR-001, FR-002 |
 | ST-102 | قواعد القيود | rule | default rules | company | الأدمن والمنفّذ | 005 FR-010 |
-| ST-103 | حد الموافقة على المدفوعات | limit | set by company | company | الأدمن والحساب | 005 FR-042 |
+| ST-103 | حد الموافقة على المدفوعات | limit | 50,000 ج.م (sample) | company | الأدمن والحساب | 005 FR-042 |
 | ST-104 | السنة المالية والفترات | schedule | calendar year | legal entity | الأدمن والمنفّذ | 005 FR-040 |
 | ST-105 | خطوات إقفال الشهر | list | default checklist | company | الأدمن والمنفّذ | 005 FR-041 |
-| ST-106 | أيام وصول كل طريقة دفع للبنك | limit | by method | market → company | الأدمن بس | 005 FR-032 |
+| ST-106 | أيام وصول كل طريقة دفع للبنك | limit | 3 days for each method (sample) | market → company | الأدمن بس | 005 FR-032 |
 | ST-107 | الضرايب ورسوم الخدمة | list | market rules | market → legal entity | الأدمن والحساب | 006 FR-001, FR-002 |
 | ST-108 | تعديل ضريبة السوق | switch | locked by market | market | الأدمن بس | 010 FR-021 |
-| ST-109 | وقت إصدار الفاتورة لكل قناة | choice | كاش: عند التسليم، كارت: عند الدفع، جملة ومناديب: عند التأكيد | company | الأدمن والحساب | 006 FR-011 |
+| ST-109 | وقت إصدار الفاتورة لكل قناة | choice | كاش: عند التسليم، كارت: عند الدفع، جملة ومناديب: عند التأكيد، يدوي: زي المتجر، ماركت بليس: عند التسليم، نقطة البيع: عند الدفع | company | الأدمن والحساب | 006 FR-011 |
 | ST-110 | شكل الفاتورة واللوجو والحقول | template | default template | company → branch | الأدمن والحساب | 006 FR-020, FR-021 |
 | ST-111 | ترقيم المستندات | rule | default series | legal entity → branch | الأدمن والمنفّذ | 002 FR-022 |
-| ST-112 | ترتيب الخصم والضريبة والتقريب | choice | market rule | company | الأدمن والمنفّذ | 006 FR-007 |
+| ST-112 | ترتيب الخصم والضريبة والتقريب | choice | الخصم ثم رسوم الخدمة ثم الضريبة | company | الأدمن والمنفّذ | 006 FR-007, Edge Cases |
 | ST-113 | الفاتورة الإلكترونية | switch | off | market → legal entity | الأدمن والمنفّذ | 006 FR-030 |
 | ST-114 | مراكز التكلفة والمشروعات | switch | off | company | الأدمن والمنفّذ | 005 FR-050 |
 | ST-115 | الميزانيات وحد التنبيه | switch + limit | off | company | الأدمن والحساب | 005 FR-052 |
 | ST-116 | طريقة تسليم الفاتورة: طباعة، PDF، واتساب، إيميل | list | all on | profile → company | الأدمن والحساب | 006 FR-022 |
 | ST-147 | شرايح أعمار الديون | list | 0–30, 31–60, 61–90, 90+ days | company | الأدمن والحساب | 005 FR-020 |
 | ST-148 | فرق الأيام المسموح في مطابقة البنك | limit | 3 days | company | الأدمن والمنفّذ | 005 US2 |
+| ST-161 | مستند بتاريخ في فترة مقفولة | choice | يتسجل في أول فترة مفتوحة، مع ملاحظة | company | الأدمن والمنفّذ | 005 Edge Cases |
+| ST-162 | فاتورة المنصة: كل شهر، أو مع كل شحن | choice | كل شهر | market | الأدمن بس | 006 US3 |
+| ST-163 | تصحيح بيانات غير مالية في فاتورة طلعت | switch | off | company | الأدمن والمنفّذ | 006 US5 |
 
 ## الفريق والموافقات · Team and approvals
 
@@ -188,7 +200,7 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-117 | الأدوار والصلاحيات | list | role templates | company | الأدمن والحساب | 002 FR-024 |
 | ST-118 | شاشة البداية لكل دور | layout | role home | business type → company | الأدمن والمنفّذ | 002 FR-040 |
 | ST-119 | موافقة تانية على تغييرات الأدمن | list | الرسوم، بيانات العملاء | platform | الأدمن بس | 010 FR-054 |
-| ST-120 | مدة دخول المنفّذ والدعم | limit | set at each access | platform | الأدمن بس | 002 FR-030, FR-061 |
+| ST-120 | مدة دخول المنفّذ والدعم | limit | 8 hours for support, 90 days for an implementer (sample) | platform | الأدمن بس | 002 FR-030, FR-061 |
 | ST-121 | مدة حفظ سجل العمليات | limit | longest legal period | market | الأدمن بس | 010 FR-080 |
 
 ## الرسايل والتقارير والربط · Messages, reports and connections
@@ -205,12 +217,16 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ST-129 | شركات الشحن والمتاجر المتاحة للربط | list | all available connectors | market → company | الأدمن بس | 003 FR-001 |
 | ST-130 | محاولات إعادة الإرسال | limit | 5 | platform | الأدمن بس | 003 FR-006 |
 | ST-131 | مدة سجل الربط | limit | 90 days | platform | الأدمن بس | 003 FR-005 |
-| ST-132 | رصيد الأمان لكل متجر مربوط | number | 0 | company | الأدمن والحساب | 003 FR-022 |
+| ST-132 | رصيد الأمان لكل متجر مربوط | number | 0 | company → connection | الأدمن والحساب | 003 FR-022 |
 | ST-133 | مفاتيح API و webhooks | switch | off | profile → company | الأدمن بس | 003 FR-011, FR-012 |
 | ST-149 | تنبيه أخطاء الربط | limit | 5% in 15 minutes | platform → company | الأدمن والمنفّذ | 003 FR-007 |
 | ST-150 | مدة حفظ الرسايل اللي فشلت كل محاولاتها | limit | 14 days | platform | الأدمن بس | 003 Edge Cases |
 | ST-151 | متجر من غير شحن: بعد كام يوم يتحسب واقف | limit | 30 days | platform → market | الأدمن بس | 004 FR-038 |
 | ST-156 | حد نداءات مفتاح الـ API | limit | 60 في الدقيقة | platform → company | الأدمن بس | 003 FR-017 |
+| ST-157 | سرعة النداءات على متجر مربوط | limit | 2 in a second | platform → connection | الأدمن والمنفّذ | 003 FR-027 |
+| ST-158 | تأكيد واتساب لطلبات الكاش المستوردة | switch | off | company → connection | الأدمن بس | 003 FR-024 |
+| ST-159 | صفوف المعاينة في عمل التقارير | limit | 1,000 | platform | الأدمن بس | 004 US2 |
+| ST-160 | التقرير يكمل في الخلفية بعد | limit | 1M rows or 30 seconds | platform | الأدمن بس | 004 FR-041 |
 | ST-152 | تنبيه حجم قاعدة البيانات | limit | 7 GB (the 10 GB limit comes from the database edition) | platform | الأدمن بس | 001 FR-054 |
 
 ## السوق والنشاط والكلام · Market, business type and words
@@ -218,7 +234,7 @@ The starting list of settings, collected from specs 001–009. It belongs to [sp
 | ID | Setting | Kind | Default | Levels | Who may change it | Source |
 |---|---|---|---|---|---|---|
 | ST-134 | الأسواق: العملة، الموبايل، العنوان، الضريبة | list | مصر | platform | الأدمن بس | 002 FR-002 |
-| ST-135 | أنواع النشاط | list | 6 templates | platform | الأدمن بس | 002 FR-032, 010 US8 |
+| ST-135 | أنواع النشاط | list | 7 templates | platform | الأدمن بس | 002 FR-032, 010 US8 |
 | ST-136 | أسماء الكلمات: العميل، الطلب، المندوب | text | glossary | business type → company | الأدمن والمنفّذ | 010 FR-064 |
 | ST-137 | اللغات | list | عربي، إنجليزي | market → company | الأدمن والحساب | 002 FR-050 |
 | ST-138 | ملف التعاقد الافتراضي | choice | المتجر الأساسي | market | الأدمن بس | 010 FR-032 |

@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Founder: "A payment invoice with a customized logo, and a tax and service fee that can vary or not exist, set by the admin."
 **Decision (2026-12-21)**: Both invoice families: (A) store → its customer, with the store's logo; (B) platform → merchant, with the platform's logo.
-**Constitution**: v1.1.0, Principles XII, XI, VIII, XIII
+**Constitution**: v2.0.0, Principles XII, XI, VIII, XIII, XVI
 
 ---
 
@@ -48,7 +48,7 @@ The tax and charges screen is used at two levels:
 ### User Story 3 - Platform invoice to the merchant (Priority: P1)
 
 **Acceptance Scenarios**:
-1. **Given** the merchant's wallet fees for a period, **When** the platform's billing cycle runs (monthly, or per top-up, as the admin configures), **Then** a platform invoice is issued with the platform's logo. It lists the charged orders grouped by channel and fee schedule (storefront tiers 5/15/30, and the sales-agent, B2B, marketplace and manual schedules per 008 FR-040), the reveal fees and the taxes per the platform's rules, and links to the wallet statement.
+1. **Given** the merchant's wallet fees for a period, **When** the platform's billing cycle runs (monthly by default, or per top-up, as the admin configures, ST-162), **Then** a platform invoice is issued with the platform's logo. It lists the charged orders grouped by channel and fee schedule (storefront tiers 5/15/30, and the sales-agent, B2B, marketplace and manual schedules per 008 FR-040), the reveal fees and the taxes per the platform's rules, and links to the wallet statement.
 2. **Given** a fee reversed by an admin decision, **When** the invoice for the period exists, **Then** a credit note is issued, never an edited invoice.
 3. **Given** a top-up receipt, **When** Paymob confirms, **Then** a receipt («إيصال شحن رصيد») is issued with the platform's branding.
 
@@ -63,7 +63,7 @@ The tax and charges screen is used at two levels:
 
 **Acceptance Scenarios**:
 1. **Given** a return of 1 of 3 items, **When** a credit note is created from the invoice, **Then** quantities default to the returnable amounts, taxes and charges are reversed proportionally, numbering follows the credit-note series, and accounting reverses (005).
-2. **Given** an invoice issued with a wrong customer name, **When** the user tries to edit it, **Then** the system offers «إلغاء بإشعار دائن وإصدار فاتورة جديدة» (when e-invoicing is enabled) or a correction allowed only for non-financial fields (tenant setting), audited.
+2. **Given** an invoice issued with a wrong customer name, **When** the user tries to edit it, **Then** the system offers «إلغاء بإشعار دائن وإصدار فاتورة جديدة» (when e-invoicing is enabled) or a correction allowed only for non-financial fields (tenant setting, off by default, ST-163), audited.
 
 ### Edge Cases
 
@@ -89,7 +89,7 @@ The tax and charges screen is used at two levels:
 - **FR-004**: Rule changes MUST be versioned with effective dates. Documents keep the rule version used.
 - **FR-005**: Optional charges MUST be removable per document by permitted roles, with the removal recorded.
 - **FR-006**: Exemptions MUST be supported per customer (with certificate attachment and expiry) and per product category.
-- **FR-007**: Discount/charge/tax order of operations and rounding mode MUST be configurable per tenant, with a live example in the settings.
+- **FR-007**: Discount/charge/tax order of operations and rounding mode MUST be configurable per tenant (ST-112; default order: discount → service charge → tax), with a live example in the settings.
 
 **Documents**
 - **FR-010**: Document types:

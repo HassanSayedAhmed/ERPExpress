@@ -4,13 +4,19 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "I want my system to become a customizable ERP: I can hire implementers or functional business people to set it up for clients. Put vendors, sales, stores and agents in the admin. UI/UX must be easy, simple and self-explanatory."
-**Constitution**: v1.1.0, Principles XI, XIII, XV (plus I–X for e-commerce)
+**Constitution**: v2.0.0, Principles XI, XIII, XV, XVI (plus I–X for e-commerce)
 
 **Decisions (2026-12-21)**:
 - Modules are per tenant, and the platform's own books are one tenant.
 - Agents means delivery agents and sales agents.
 - Delivery uses the tenant's own agents plus external carriers.
 - There are two invoice families.
+
+**Decisions (2026-12-22)**, approved by the founder:
+- The storefront is its own record. A tenant has one or more (FR-005).
+- An agent is one record with roles: delivery, sales or both, with one custody account (FR-006).
+- The audit log never stores a customer's personal data, only a reference to it (FR-027).
+- After 002 and 010, the first slice to build is the storefront, product, order and wallet (001, "First build slice").
 
 ---
 
@@ -30,11 +36,11 @@ A platform admin creates a client company ("tenant"), picks its country and curr
 
 **Why this priority**: Every other module depends on tenants, modules and scopes.
 
-**Independent Test**: Create the tenant "لمسة للتجارة" with Store, Orders, Accounting and Invoicing. The owner signs in and sees only those 4 modules on their home page.
+**Independent Test**: Create the tenant "لمسة للتجارة" with the services «المتجر الإلكتروني» and «الحسابات». The owner signs in and sees only those 2 services, plus the free ones, on their home page.
 
 **Acceptance Scenarios**:
-1. **Given** the platform admin is on «الشركات», **When** they create a tenant with country مصر, currency EGP and the modules Store, Orders, Accounting and Invoicing, **Then** the tenant is created with status «لسه بيجهّز», a sandbox copy is created, and the owner gets a WhatsApp + email invitation.
-2. **Given** a tenant without Purchasing, **When** its users search "أمر شراء", **Then** the search offers "الموديول ده مش متفعّل · اطلب تفعيله" instead of an empty result.
+1. **Given** the platform admin is on «الشركات», **When** they create a tenant with country مصر, currency EGP, a business type, a contract profile (the market's default is already chosen, ST-138) and the services «المتجر الإلكتروني» and «الحسابات», **Then** the tenant is created with status «لسه بيجهّز», a sandbox copy is created, and the owner gets a WhatsApp + email invitation.
+2. **Given** a tenant without Purchasing, **When** its users search "أمر شراء", **Then** the normal empty result shows, because a closed service disappears from search (010 FR-011). If the admin set Purchasing to «تبان ومقفولة» (ST-002), the search shows «الخدمة دي مش شغالة عندك · اطلبها».
 3. **Given** a module is disabled after use, **When** the admin disables it, **Then** its data stays read-only, no posting rule fires, and a confirmation lists what stops working.
 
 ### User Story 2 - Implementer configures a tenant without code (Priority: P1)
@@ -68,6 +74,8 @@ An implementer opens the Implementer Console for an assigned tenant and:
 1. **Given** a tenant with one company, **When** the owner adds the branch «فرع المعادي» with the warehouse «مخزن المعادي», **Then** the branch appears in every branch picker, report filter and agent assignment.
 2. **Given** the role «محاسب الفرع» is scoped to «فرع المعادي», **When** that user opens journal entries, **Then** they see only that branch's entries and cannot post to other branches.
 3. **Given** the field «تكلفة المنتج» is hidden for the role «كاشير», **When** a cashier opens a product, **Then** the field is not shown in forms, lists, exports or reports.
+4. **Given** a company with one storefront, **When** the owner adds a second one linked to «فرع الإسكندرية», **Then** it gets its own link, status and order numbers, its orders reserve stock from its own source, its fees come from the same wallet, and a storefront picker appears in orders and reports.
+5. **Given** «تامر» is a sales agent, **When** the owner adds the delivery role, **Then** the record, the app sign-in and the custody account stay the same, and the delivery tabs appear in the app.
 
 ### User Story 4 - Anyone finds anything in two steps (Priority: P1)
 
@@ -120,15 +128,39 @@ The platform admin registers implementation partners, assigns them to tenants, s
 **Tenancy and structure**
 - **FR-001**: The system MUST support Platform → Tenant → Company (legal entity) → Branch → Warehouse / sales point. Every record carries the tenant, company and branch scope.
 - **FR-002**: Each tenant MUST have a country, base currency, additional currencies, time zone, language default (AR/EN), fiscal calendar and tax region.
-- **FR-003**: Tenant status MUST follow: لسه بيجهّز → شغال → (متوقف مؤقتًا by the tenant | قيد المراجعة by the platform with a reason) → مقفولة بطلب الشركة. The last one is the end state when a company leaves: its data is read-only and can still be exported, its storefronts show the closed page, and what happens to the wallet balance waits for 001 C4. This is the **account status**. It is separate from the **storefront status** (Principle VI): an account in «قيد المراجعة» puts all its storefronts in «قيد المراجعة». A module whose monthly charge cannot be paid shows the **module state** «موقوف لعدم الرصيد» (read-only); this is not a tenant status. «منتهي الاشتراك» is retired (founder decision 2026-12-21).
-- **FR-004**: The platform's own operations (fees, wallet, platform invoices) MUST run as a tenant using the same Accounting and Invoicing modules.
+- **FR-003**: Tenant status MUST follow: لسه بيجهّز → شغال → (متوقف مؤقتًا by the tenant | قيد المراجعة by the platform with a reason) → مقفولة بطلب الشركة. The last one is the end state when a company leaves: its data is read-only and can still be exported, its storefronts show the closed page, and what happens to the wallet balance waits for 001 C4. In «متوقف مؤقتًا» the storefronts show «المتجر مقفول» (the company chose it, Principle VI), and orders already made are finished first. This is the **account status**. It is separate from the **storefront status** (Principle VI): an account in «قيد المراجعة» puts all its storefronts in «قيد المراجعة». A module whose monthly charge cannot be paid shows the **module state** «موقوف لعدم الرصيد» (read-only); this is not a tenant status. «منتهي الاشتراك» is retired (founder decision 2026-12-21).
+- **FR-004**: The platform's own operations (fees, wallet, platform invoices) MUST run as a tenant using the same Accounts service (accounting and invoicing).
+- **FR-005**: The storefront («المتجر») MUST be its own record. A tenant with the store service has one or more.
+  - Each storefront is linked to one legal entity, one selling branch and one stock source (a warehouse, or the rule in ST-166). A storefront sells from a branch; it is not a branch.
+  - It has its own name, links and domains, look, languages, storefront status (Principle VI) and order numbers.
+  - Every online order stores its storefront. Reports and lists can filter by it.
+  - The wallet and the customer-data mode belong to the tenant, and all its storefronts share them. One wallet per currency waits for F-01 in [open-items.md](../open-items.md).
+  - A new company starts with one storefront. With only one, the storefront picker is hidden. The number allowed is a limit (ST-004). *Founder decision 2026-12-22 (X-07, B-22).*
+- **FR-006**: An agent MUST be one record per person in a tenant, with one role or more: delivery, sales or both («الاتنين»).
+  - The record holds: user, branch, phone, devices, active, and one custody account (005 FR-021).
+  - 009 adds the delivery part (route, commission list) and 008 adds the sales part (territory, customers, targets, commission plan). Adding or removing a role never makes a second record.
+  - All the cash the person holds, from deliveries and from sales collections, is in the one custody account and is handed over in one document (009 FR-071).
+  - There is one agent app, and its tabs follow the roles. *Founder decision 2026-12-22 (X-08).*
 
 **Modules and pricing (billed from the wallet)**
-- **FR-010**: A module catalog MUST define each module, its dependencies, its settings and its default roles. Examples of dependencies: Invoicing needs Accounting; Delivery needs Orders.
+- **FR-010**: A module catalog MUST define each module, its dependencies, its settings and its default roles. This is the one list of services (ST-001), as drawn in ER-01:
+
+  | Service | Modules inside (Principle XI) | Needs |
+  |---|---|---|
+  | المتجر الإلكتروني | Store, Orders & Confirmation | — |
+  | الحسابات | Accounting, Invoicing | — |
+  | المخزون والمشتريات | Purchasing & Inventory | — |
+  | التوصيل ومناديبي | Delivery & Agents | المخزون والمشتريات |
+  | المبيعات والمناديب | Sales & Sales Agents | المخزون والمشتريات |
+  | التقارير | Reporting | — |
+  | الربط | Integrations | — |
+  | الدعم والشكاوى (P3) | support desk (009 FR-091) | المتجر الإلكتروني |
+
+  The order pipeline (008 FR-002) is shared: it works when the store, sales or delivery service is on. Accounting works in one of two modes: our books, or outside books in a connected system (003 US5). With outside books, the money events are exported to that system and are not posted here.
 - **FR-011**: Module pricing MUST be configured by the platform admin per market and currency with effective dates: a monthly price per enabled module and/or per active user (a user who signed in during the month), optional bundles («باقة» = a named set of modules with a combined monthly price, no contract), and limits per module (branches, agents, warehouses). There is **no separate subscription and no card on file**: charges are taken monthly **from the same prepaid wallet** and listed on the one platform invoice (006). *Founder decision 2026-12-21.*
-- **FR-011a**: Before enabling a module, the tenant owner and the implementer MUST see its monthly price, the expected charge this month (pro-rated by day) and the current wallet balance; the charge date is the 1st of each month.
+- **FR-011a**: Before enabling a module, the tenant owner and the implementer MUST see its monthly price, the expected charge this month (pro-rated by day) and the current wallet balance; the charge date is the 1st of each month (default, ST-038).
 - **FR-011b**: 7 days and 1 day (defaults, ST-143) before the monthly charge, if the balance will not cover it, the owner MUST get «رصيدك مش هيكفي رسوم الموديولات يوم 1» with the exact amount. If unpaid after the grace limit, each unpaid module enters «موقوف لعدم الرصيد» (read-only, export allowed) until a top-up; the charge is retried automatically on top-up. Order fees always have priority over module charges.
-- **FR-012**: Enabling a module MUST start its guided setup checklist. Disabling it MUST keep its data read-only and stop its posting rules.
+- **FR-012**: Enabling a module MUST start its guided setup checklist. Disabling it MUST keep its data (read-only by default, ST-003) and close its screens. Accounting entries continue in the background, so the books stay complete (010 Edge Cases).
 
 **Configuration (metadata)**
 - **FR-020**: Custom fields MUST be addable to every major entity, with:
@@ -137,7 +169,7 @@ The platform admin registers implementation partners, assigns them to tenants, s
   - Help text in AR + EN.
   - Visibility per role.
 - **FR-021**: The form layout editor MUST allow reordering sections and fields, hiding optional fields, and adding help text. Mandatory system fields cannot be hidden.
-- **FR-022**: Numbering series MUST be configurable per document type, company and branch, with prefixes, date tokens, padding and a yearly reset. Gaps are logged.
+- **FR-022**: Numbering series MUST be configurable per document type, company and branch, with prefixes, date tokens, padding and a yearly reset. Gaps are logged. The order number a shopper sees is a short number per storefront (001). It is not a document series; invoices, receipts and entries use these series.
 - **FR-023**: The workflow/approval engine MUST support:
   - conditions (amount, branch, category, custom field);
   - sequential or parallel approvers (person, role, manager of the requester);
@@ -146,9 +178,9 @@ The platform admin registers implementation partners, assigns them to tenants, s
   - required reasons on rejection;
   - versioned definitions.
 - **FR-024**: Roles MUST combine module access, actions (view, create, edit, approve, post, export, delete, print), field visibility and editability, and record scope (own / branch / company / all).
-- **FR-025**: Notification rules MUST be configurable per event, channel (in-app, WhatsApp, email, SMS) and recipient (role, person, record owner), with AR/EN templates.
-- **FR-026**: Document attachments MUST be supported on every document (images, PDF, up to 10 MB each), with preview.
-- **FR-027**: Every create, change, approve, post, export and delete-attempt MUST be written to an immutable audit trail (who, when, before → after, IP, reason where required).
+- **FR-025**: Notification rules MUST be configurable per event, channel (in-app, WhatsApp, email, SMS) and recipient (role, person, record owner), with AR/EN templates. This is the only notification matrix: other features register their events and default recipients in it (009 FR-095). The WhatsApp confirmation templates (001) show in it as read-only.
+- **FR-026**: Document attachments MUST be supported on every document (images, PDF, up to 10 MB each by default, ST-127), with preview.
+- **FR-027**: Every create, change, approve, post, export and delete-attempt MUST be written to an immutable audit trail (who, when, before → after, IP, reason where required). The trail MUST NOT hold a customer's personal data (name, phone, address). For these fields it stores which field changed and a reference to the record, and it shows «بيانات عميل · اتغيّرت». The old and new values stay in the record's own history, under the same permission, data mode (010 FR-070) and retention time as the record. Opening them from the trail is itself logged. Once they are deleted, the trail keeps its line and shows «البيانات اتمسحت». *Founder decision 2026-12-22 (X-18).*
 
 **Implementer console**
 - **FR-030**: Implementers MUST access only the tenants assigned to them, for a set period. Every action is audited, and the tenant owner can revoke access at any time.
@@ -170,7 +202,8 @@ The platform admin registers implementation partners, assigns them to tenants, s
   - متجر عام
   - توزيع وجملة (sales agents)
   - شركة توصيل داخلي (own delivery agents)
-- **FR-033**: Every tenant MUST have a sandbox. Configuration packages can be exported (file), imported, diffed against production, and promoted atomically after the tenant owner's approval.
+  - شركة شحن (P3, delivers for other shippers, 009)
+- **FR-033**: Every tenant MUST have a sandbox by default (ST-007). It holds the configuration and masked sample data. A full copy of the company's data is made only on request, and is masked too. Configuration packages can be exported (file), imported, diffed against production, and promoted atomically after the tenant owner's approval. A package holds only settings its author may change. Admin-only settings are left out and listed as «محتاجة الأدمن», and the admin changes them by the rules in 010 (FR-050 to FR-054).
 - **FR-034**: Data import MUST support Excel/CSV templates for these entities, with column mapping, validation per row, a dry run and a result report:
   - products
   - customers
@@ -216,8 +249,10 @@ The platform admin registers implementation partners, assigns them to tenants, s
 
 ### Key Entities
 
-- **Tenant**: name, country, base currency, enabled modules (each with its module state: شغال / موقوف لعدم الرصيد), status, implementer(s), sandbox link, go-live date, wallet.
+- **Tenant**: name, market (country), base currency, business type, contract profile (one, 010 FR-032), enabled modules (each with its module state: شغال / موقوف لعدم الرصيد), status, implementer(s), sandbox link, go-live date, wallet.
 - **Company**: legal name AR/EN, tax registration number, commercial registry, logo, address, fiscal calendar.
+- **Storefront**: tenant, company (legal entity), selling branch, stock source, name, links and domains, look, voice, languages, status, next order number.
+- **Agent**: user, branch, phone, devices, roles (delivery, sales), custody account, active. Extended by 009 (delivery) and 008 (sales).
 - **Branch / Warehouse / Sales point**: code, name, type, address, governorate, manager, linked company.
 - **Module / ModulePrice / ModuleCharge**: module code, dependencies, limits; price per month and/or per active user per market and currency with effective dates; optional bundle; monthly charge lines (tenant, module, period, users counted, amount, wallet transaction, platform invoice line, status paid / unpaid).
 - **Role / Permission / Scope**: actions per module, field rules, record scope.
@@ -226,7 +261,7 @@ The platform admin registers implementation partners, assigns them to tenants, s
 - **Workflow definition / Approval request**: conditions, steps, approvers, escalation, version; request status and decisions.
 - **Configuration package**: tenant, source (sandbox), changes, diff, approvals, promoted at.
 - **Implementer / Partner**: company, people, certifications, assigned tenants, access window.
-- **Audit entry**: actor, action, record, before/after, reason, IP, time.
+- **Audit entry**: actor, action, record, before/after (for customer personal data: the field name and a reference only), reason, IP, time.
 - **Notification rule / template**: event, channel, recipients, AR/EN text.
 
 ## Information Architecture (navigation designed for simplicity)
@@ -306,7 +341,7 @@ Rules:
 - **SC-003**: A first-time user completes their role's top task without help in ≤ 3 minutes, in moderated tests with 5 users per role.
 - **SC-004**: 95% of frequent actions are reachable in ≤ 2 clicks or taps from the role home or Ctrl+K.
 - **SC-005**: Sandbox → production promotion is atomic: 0 partial promotions in testing.
-- **SC-006**: 100% of create, change, approve, post and export actions appear in the audit trail.
+- **SC-006**: 100% of create, change, approve, post and export actions appear in the audit trail, and 0 customer names, phones or addresses are stored in it.
 
 ## Assumptions
 
@@ -320,8 +355,8 @@ Rules:
 | # | Screen | Purpose | Key components | States | Self-explanatory hints |
 |---|---|---|---|---|---|
 | 1 | Role home (tenant) | Start of the day per role | task cards with counts, alerts, shortcuts, KPI tiles, setup checklist | first day (checklist only), normal, no permission tiles hidden | each card says what happens on click; "إيه المطلوب منك النهارده" headline |
-| 2 | Command palette (Ctrl+K / phone search) | Reach anything | grouped results (records, actions, reports, settings), recent, AR/EN | no results ("جرّب «فاتورة» أو «مندوب»"), module disabled hint | example queries under the box |
-| 3 | Module catalog (tenant settings) | See and request modules | module cards (what it does, status, dependency) | enabled, disabled, pending request | "بيعمل إيه" + "محتاج إيه قبله" |
+| 2 | Command palette (Ctrl+K / phone search) | Reach anything | grouped results (records, actions, reports, settings), recent, AR/EN | no results ("جرّب «فاتورة» أو «مندوب»"), a «تبان ومقفولة» service (lock + «اطلبها») | example queries under the box |
+| 3 | Module catalog (tenant settings) | See and request modules | the services open to the company, plus those set to «تبان ومقفولة»: module cards (what it does, status, dependency) | enabled, disabled, pending request | "بيعمل إيه" + "محتاج إيه قبله" |
 | 4 | Company, branches and warehouses | Structure | tree + form, map pin, manager | empty (teach), error (duplicate code) | diagram of company → branch → warehouse |
 | 5 | Users and roles | Access | role list, permission matrix (module × action), field rules, record scope, user invite sheet | role in use (can't delete), self-lockout warning | preview "الدور ده هيشوف إيه" |
 | 6 | Custom fields | Extend entities | entity picker, field list, field editor (type, rules, help, visibility) | archived field, used field warning | live form preview |

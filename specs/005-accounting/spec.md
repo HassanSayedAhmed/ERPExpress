@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "A complete accounting module."
-**Constitution**: v1.1.0, Principles XII (non-negotiable), VIII, XI, XV
+**Constitution**: v2.0.0, Principles XII (non-negotiable), VIII, XI, XV, XVI
 
 Accounting is a module per tenant. The **platform itself is a tenant**: its fees, wallet liabilities, Paymob receipts and platform invoices post to the platform's books through the same engine.
 
@@ -36,10 +36,11 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
      - Dr «التزامات المحفظة (أرصدة التجار)» 15 / Cr «إيراد رسوم الطلبات» 15.
      - When the platform charges VAT on fees, the platform's books also post the output VAT, and the tenant's books post the input VAT (see 006; legal item still open).
 2. **Wallet top-up via Paymob**
-   - **Given** the merchant tops up 500 ج.م, **When** Paymob confirms, **Then**:
-     - Tenant: Dr «رصيد المحفظة» 500 / Cr «البنك/الكاش» 500.
-     - Platform: Dr «مستحقات من Paymob» 500 / Cr «التزامات المحفظة» 500.
-   - Later, on the Paymob settlement: Dr «البنك» net / Dr «عمولة بوابة الدفع» fee / Cr «مستحقات من Paymob».
+   - **Given** the merchant adds 500 ج.م to the wallet and pays 513 (the payment fee of 13 is on the merchant, 001 FR-071, ST-040), **When** Paymob confirms, **Then**:
+     - Tenant: Dr «رصيد المحفظة» 500 / Dr «مصروف رسوم الدفع» 13 / Cr «البنك/الكاش» 513.
+     - Platform: Dr «مستحقات من Paymob» 513 / Cr «التزامات المحفظة» 500 / Cr «رسوم دفع محصّلة من التجار» 13.
+   - Later, on the Paymob settlement: Dr «البنك» 500 / Dr «عمولة بوابة الدفع» 13 / Cr «مستحقات من Paymob» 513.
+   - If the platform pays the fee (ST-040), the merchant pays 500, the line of 13 disappears from both entries, and the platform carries the fee at settlement.
 3. **Sales invoice / delivery (COD)**
    - **Given** the order is delivered by the tenant's agent, **When** the invoice is issued, **Then**:
      - Dr «عهدة المندوب أحمد (COD)» 1,250 / Cr «المبيعات» net / Cr «ضريبة القيمة المضافة المستحقة» tax / Cr «إيراد الشحن» shipping.
@@ -47,7 +48,7 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
 4. **Agent hands over cash at the branch**
    - **Given** agent أحمد hands over 1,250, **When** the cashier confirms receipt, **Then**:
      - Dr «خزينة فرع المعادي» 1,250 / Cr «عهدة المندوب أحمد» 1,250.
-     - A difference (short or over) posts to «فروقات تحصيل المناديب» after approval, with a reason.
+     - A difference needs approval and a reason (009 FR-071). A shortage posts Dr «مديونية مندوب – أحمد» / Cr «عهدة المندوب أحمد». Extra cash posts to the suspense account «زيادة في الخزنة».
 5. **Carrier COD (Bosta etc.)**
    - **Given** Bosta delivers with COD 1,250 and a shipping charge of 60, **When** delivery is confirmed, **Then**:
      - Dr «مستحقات من Bosta» 1,250 / Cr sales/VAT/shipping income.
@@ -113,7 +114,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 ### Edge Cases
 
 - A posting rule is missing for an event → the event is held in «أحداث مش متسجلة محاسبيًا», the accountant is notified, and the period cannot close until it is resolved.
-- Back-dated documents fall into a closed period → they post to the first open period with a note, or need a reopen (tenant setting).
+- Back-dated documents fall into a closed period → they post to the first open period with a note, or need a reopen (tenant setting, ST-161).
 - An agent loses cash → the shortage is posted to a receivable from the agent (approval required) and recovered through future commissions or a deduction (hook).
 - A carrier settles in bulk without references → the import is matched on tracking numbers. Unmatched lines stay in suspense, aged.
 - Rounding differences on tax → line-level vs document-level rounding is set in 006. Residual piastres post to «فروقات تقريب».
@@ -148,13 +149,19 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
   - gateway fees
   - shipping income
   - COD shortage/overage
+  - change money given to a courier before the run (009 FR-078)
+  - price difference on an exchange, paid by the customer or returned to them (009 FR-022)
   - stock transfers between branches (in transit)
+  - monthly service charge from the wallet (002 FR-011)
+  - delivery commission (009 US3)
+  - sales commission and its clawback (008 US4)
 - **FR-012**: Unposted or failed events MUST be visible in a queue with the cause and a "retry after fixing the rule" action.
 - **FR-013**: Each payment method at the door (009 FR-069) MUST have its own posting rule. A «كاش مع المندوب» method debits the courier's custody. A «مش كاش» method debits a clearing account («1340 مدفوعات لسه ما وصلتش البنك»), by method. Adding a method without a posting rule is blocked with the reason.
+- **FR-014**: When the company keeps its books in a connected system (002 FR-010, 003 US5), the posting engine MUST prepare the same entries and export them. It does not post them here, and the accounting screens say where the books are kept.
 
 **Sub-ledgers and parties**
 - **FR-020**: AR and AP MUST be kept per customer/vendor with invoices, credit notes, receipts/payments, allocations, aging (default buckets 0–30/31–60/61–90/90+, editable, ST-147) and statements (PDF/WhatsApp/email).
-- **FR-021**: Agent custody (delivery agents and sales agents with collections) MUST be a sub-ledger with a balance, aging and hand-over history, reconciled to its control account.
+- **FR-021**: Agent custody MUST be a sub-ledger with one account per agent, whatever the agent's roles (002 FR-006). Delivery cash and sales collections go to the same account. It has a balance, aging and hand-over history, reconciled to its control account.
 - **FR-022**: Carrier accounts MUST track COD receivable, shipping payable, settlements and differences per carrier.
 - **FR-023**: Wallet sub-ledgers MUST reconcile the platform's liability to the sum of merchant wallet balances, with zero difference as a daily check.
 

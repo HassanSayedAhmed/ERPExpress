@@ -8,7 +8,7 @@
 **Decision (2026-12-21, founder)**: Sales-agent and B2B orders have a different platform price from storefront orders. Some products have quantity price segments. Founder's example: "from 1 to 5 pieces the unit price is X, from 5 to 15 it is Y, and so on". This becomes:
 - a platform fee schedule per channel (US6);
 - quantity-break pricing per product/variant and per price list (US7).
-**Constitution**: v1.1.0, Principles I–III (for the online channel), XI, XII, XIII, XV
+**Constitution**: v2.0.0, Principles I–III (for the online channel), XI, XII, XIII, XV, XVI
 
 ---
 
@@ -138,7 +138,7 @@ Tiers can be set:
 - **Minimum order quantity** on a B2B list (e.g. 50) → a smaller line shows "أقل كمية للجملة 50" and cannot be submitted on that list.
 - **Manual orders' fee** (001 C3, resolved 2026-12-21) → the «يدوي» card is locked to the storefront schedule and charged at creation. If WhatsApp confirmation is ticked, the storefront moments apply.
 - **Cancel-then-re-enter** → a storefront order cancelled before confirmation and re-entered in any channel (manual, sales agent, B2B) with the same phone hash within 7 days is charged normally for its channel and flagged «اتلغى واتدخّل تاني» (001 FR-064).
-- **Retail order keyed as B2B** → refused: a B2B order needs a customer marked «عميل تجاري» with a tax ID or commercial registry (FR-046).
+- **Retail order keyed as B2B** → refused: a B2B order needs a customer marked «عميل جملة» with a tax ID or commercial registry (FR-046).
 - **Schedule below the channel minimum** (only when the optional minimum is on) → in warn mode the editor highlights the failing band and saves; in block mode it cannot save until the band is fixed (FR-047).
 - **A marketplace-imported order** (003 US5) → charged once on import acceptance from the «ماركت بليس» schedule. No WhatsApp confirmation unless the connection enables it.
 - **A channel with schedule «مجاني»** → the fee is 0, and the wallet still records a 0 line for the audit trail.
@@ -154,7 +154,7 @@ Tiers can be set:
 ### Functional Requirements
 
 **Channels and orders**
-- **FR-001**: Channels MUST include the online store (001), manual orders, the sales agent app, the B2B portal, marketplace import (003 US5), and POS-ready (phase 2). Each order stores its channel, branch, agent (if any) and source.
+- **FR-001**: Channels MUST include the online store (001), manual orders, the sales agent app, the B2B portal, marketplace import (003 US5), and POS-ready (phase 2). Each order stores its channel, storefront (online orders, 002 FR-005), branch, agent (if any) and source.
 - **FR-002**: One order pipeline MUST cover all channels:
   - draft
   - pending approval (if rules apply)
@@ -165,14 +165,34 @@ Tiers can be set:
   - returned/cancelled
   
   Channel-specific steps (WhatsApp confirmation) apply only where the constitution requires them.
-- **FR-003**: Quotations MUST support validity, versions, PDF/WhatsApp send, online acceptance and conversion to an order (full or partial).
+
+  The first build slice (001) creates this pipeline for the store and manual channels, and this feature completes it.
+
+  This is the only order state. The labels in 001 and the shipment statuses in 009 are read from this table:
+
+  | Order state | Label on the order (001 FR-031) | Shipment status (009 FR-040) | Moved by |
+  |---|---|---|---|
+  | draft | not shown to the shopper | — | the person entering the order |
+  | waiting for confirmation (only orders sent for WhatsApp confirmation) | waiting, no reply, paused | — | the shopper, the timer, the wallet |
+  | pending approval | مستني موافقة | — | the approver (002) |
+  | confirmed | confirmed, confirmed by the merchant, revealed, card-paid | — | the charge moment (FR-042) |
+  | preparing | confirmed + the shipment stage | 1–3 and 5–8, before the parcel leaves the store | creating the shipment |
+  | shipped/with agent | shipped | from the first 4 or 9, then 5–10, 12–14, 18, 19 | the shipment |
+  | delivered | delivered, or partially delivered with the quantities | 11 | the shipment |
+  | returned | returned | 15–17 | the shipment |
+  | cancelled | cancelled before confirmation, cancelled after confirmation | — | the merchant, the shopper, the timer |
+
+  - After an order is shipped it does not go back to «preparing», even if the parcel enters a warehouse again.
+  - «Money returned to the customer» (001 FR-076) is a payment label shown beside the state. It is not a state.
+  - Carrier statuses are first mapped to the 19 statuses (009 FR-080).
+- **FR-003**: Quotations MUST support validity, versions, PDF/WhatsApp send, online acceptance and conversion to an order (full or partial). Default validity: 7 days (ST-088).
 - **FR-004**: Invoices are generated from orders per 006 triggers, with partial invoicing for partial deliveries.
 
 **Customers and pricing**
 - **FR-010**: Customers MUST have type, territory, owner agent, price list, credit limit and terms, tax data/exemption (006), addresses, and custom fields (002).
 - **FR-011**: Price lists MUST support currency, validity, quantity breaks (FR-013…FR-019), customer/segment assignment, channel assignment and a minimum order quantity. Agent discount allowances are set per role/agent.
 - **FR-012**: Credit control MUST hold orders above the credit limit or with overdue balance beyond N days, routing them for approval.
-- **FR-013**: Quantity tiers MUST be definable on a product or variant (default tiers) and on any price list line, with these rules:
+- **FR-013**: Quantity tiers MUST be definable on a product or variant (default tiers) and on any price list line, with the rules below. Sales and purchase prices (007 FR-015) share one quantity-tier model and one editor.
   - ranges are contiguous from 1, or from the list's minimum order quantity;
   - no gaps or overlaps;
   - the last range is open-ended ("16+");
@@ -193,6 +213,23 @@ Tiers can be set:
 - **FR-018**: Returns of tiered lines MUST credit at the invoiced unit price by default. The tenant setting «استرجع فرق شريحة الكمية» may reprice the kept quantity, and the difference is shown as a separate credit-note line (006).
 - **FR-019**: Discounts and coupons MUST apply after the tier price, in the 006 order of operations. Coupons may be flagged as not combinable with quantity tiers.
 
+**Sales agents**
+- **FR-020**: A sales agent is the agent record of 002 FR-006 with the sales role. Sales agents MUST have territories (governorate/city/area lists or a drawn map area), assigned customers, targets (amount/quantity/visits per period), commission plans, discount allowances and the agent's one custody account (005).
+- **FR-021**: Commission plans MUST support percentage or fixed per unit, basis (invoiced, collected, margin), tiers, a bonus over target, clawback on returns, approval and posting/export.
+- **FR-022**: The sales tabs of the one agent app (002 FR-006, 009 FR-050), and the portal, MUST be mobile-first, Arabic-first and offline-capable, and MUST provide:
+  - my customers
+  - new order/quotation (with price list and stock availability)
+  - visits with check-in
+  - collections with a receipt
+  - my custody
+  - target and commission progress
+  - notifications
+- **FR-023**: Managers MUST see agents' performance: sales vs target, visits, collections, custody, commission, plus a map of today's visits.
+- **FR-024**: Collections by sales agents MUST post to the agent custody sub-ledger and be handed over at a branch (005 US2) in the same document as delivery cash (009 FR-071).
+
+**Stores and branches**
+- **FR-030**: A sales point is a branch that sells in person. It is not a storefront (002 FR-005). Any branch MAY be marked as a sales point with its own warehouse, cash box, series, templates, tax rules and staff.
+
 **Platform fee by channel**
 - **FR-040**: The platform admin MUST manage a fee schedule per channel: storefront, manual, sales agent, B2B portal, marketplace import, and POS (phase 2). Each schedule is per market and currency, with versions and effective dates. Schedule types are:
   - tiered fixed fee: bands on the base;
@@ -202,7 +239,7 @@ Tiers can be set:
   The storefront schedule MUST follow constitution Principle I: it stays a tiered fixed fee, and its type cannot be changed. The number of tiers, their limits, amounts and dates are all editable by the platform admin (ST-033).
 - **FR-041**: The fee base for every channel MUST be products after all discounts (tier prices included), excluding shipping and taxes. This is the same base rule as Principle I. Each channel's own schedule supplies the bands. Every screen that shows the fee shows its schedule name and base.
 - **FR-042**: The charge moment MUST be:
-  - storefront: the three moments of Principle I;
+  - storefront: the moments of Principle I (001 FR-012);
   - sales agent and B2B portal: the order reaching «مؤكد» after all approvals;
   - marketplace import: import acceptance;
   - manual: at creation, using the storefront tier table (001 FR-060, resolved 2026-12-21). If the merchant enables WhatsApp confirmation for that order, the storefront moments apply;
@@ -211,35 +248,18 @@ Tiers can be set:
   Manual orders are subject to the debt floor (001 FR-069) when the admin's floor scope includes them (default: yes): at the block amount (default −500) a new manual order can't be saved until top-up. The admin can set the scope to card only, manual only, or turn the floor off.
 
   The fee is charged once per order and never recalculated after charging (A1). It is kept on returns and refusals, and is refunded only through an admin adjustment (Principle I). Cancelling before the charge moment is free.
-- **FR-043**: The schedule in effect at the charge moment applies. A new version needs a reason, is audited, and is announced to affected merchants at least 7 days before its effective date (configurable). Past orders are never repriced.
+- **FR-043**: The schedule in effect at the charge moment applies. A new version needs a reason, is audited, and is announced to affected merchants at least 7 days before its effective date (default, ST-036). Past orders are never repriced.
 - **FR-044**: The fee MUST be visible to merchant users with the wallet permission, on the order, the approval screen and the wallet line. It is never shown to sales agents, B2B customers or shoppers.
 - **FR-045**: Platform invoices (006 US3) MUST group fees by channel and schedule, and fee postings (005) carry the channel for reporting (004).
-- **FR-046**: Channel arbitrage guard (analysis B-13): a B2B-portal or sales-agent order MUST belong to a customer marked «عميل تجاري» with a tax ID or commercial-registry number and a credit term. Marking a customer «عميل تجاري» needs the permission «إدارة العملاء التجاريين» and is audited.
-- **FR-047**: The platform admin MAY switch on an optional channel minimum per market («أقل رسوم للقناة»): a percentage of the storefront fee for the same base, in **warn** or **block** mode. It is **off by default**. When on, the check runs on every band when the admin saves a version (marketplace import and POS included). All tier tables (number of tiers, boundaries, amounts) are fully editable; every amount in this spec is an example of the tier system (founder, 2026-12-21).
+- **FR-046**: Channel arbitrage guard (analysis B-13): a B2B-portal or sales-agent order MUST belong to a customer marked «عميل جملة» with a tax ID or commercial-registry number and a credit term (ST-087). Sales-agent orders follow the B2B rule of Principle I on purpose, because both channels use the same cheaper schedule. Marking a customer «عميل جملة» needs the permission «إدارة عملاء الجملة» and is audited.
+- **FR-047**: The platform admin MAY switch on an optional channel minimum per market («أقل رسوم للقناة», ST-035): a percentage of the storefront fee for the same base, in **warn** or **block** mode. It is **off by default**. When on, the check runs on every band when the admin saves a version (marketplace import and POS included). All tier tables (number of tiers, boundaries, amounts) are fully editable; every amount in this spec is an example of the tier system (founder, 2026-12-21).
 - **FR-048**: A marketplace connection (003) MUST be refused when its shop URL or domain matches one of the tenant's own storefront domains.
-- **FR-049**: Platform admin MUST have the report «توزيع الطلبات على القنوات» per store compared with peers of the same category and size, flagging stores whose share of cheaper channels jumps by more than 20 points in 30 days, and listing «اتلغى واتدخّل تاني» flags.
-
-**Sales agents**
-- **FR-020**: Sales agents MUST have territories (governorate/city/area lists or a drawn map area), assigned customers, targets (amount/quantity/visits per period), commission plans, discount allowances and a custody account (005).
-- **FR-021**: Commission plans MUST support percentage or fixed per unit, basis (invoiced, collected, margin), tiers, a bonus over target, clawback on returns, approval and posting/export.
-- **FR-022**: The agent app/portal (mobile-first, Arabic-first, offline-capable) MUST provide:
-  - my customers
-  - new order/quotation (with price list and stock availability)
-  - visits with check-in
-  - collections with a receipt
-  - my custody
-  - target and commission progress
-  - notifications
-- **FR-023**: Managers MUST see agents' performance: sales vs target, visits, collections, custody, commission, plus a map of today's visits.
-- **FR-024**: Collections by sales agents MUST post to the agent custody sub-ledger and be handed over at a branch (005 US2), the same pattern as delivery agents (009).
-
-**Stores and branches**
-- **FR-030**: Any branch MAY be marked as a sales point with its own warehouse, cash box, series, templates, tax rules and staff.
+- **FR-049**: Platform admin MUST have the report «توزيع الطلبات على القنوات» per store compared with peers of the same category and size, flagging stores whose share of cheaper channels jumps by more than 20 points in 30 days (defaults, ST-090), and listing «اتلغى واتدخّل تاني» flags.
 
 ### Key Entities
 
 - **Channel**: type, settings, branch, warehouse rule.
-- **Order / Order line**: channel, customer, agent, branch, prices, discounts, taxes, status, links (quotation, invoices, shipments).
+- **Order / Order line**: channel, storefront, customer, agent, branch, prices, discounts, taxes, status, links (quotation, invoices, shipments).
 - **Quotation**: validity, version, status (draft/sent/accepted/expired/converted).
 - **Customer**: type, territory, owner agent, price list, credit, terms, addresses, balance.
 - **Price list / Price list line**: currency, validity, channels, assigned customers/groups, minimum order quantity; lines per product/variant with a base unit price and optional quantity tiers.
@@ -247,7 +267,7 @@ Tiers can be set:
 - **Customer group (segment)**: name, assigned price list, customers.
 - **Fee schedule**: channel, market, currency, type (tiered fixed / percentage with min-max / free), version, effective from/to, reason, created by; bands (from, to, fee) or rate with min/max.
 - **Fee charge**: order, channel, schedule version, base amount, fee amount, charge moment, wallet transaction, adjustment link.
-- **Sales agent**: user, territories, customers, targets, commission plan, allowance, custody balance, device.
+- **Sales agent**: the sales part of the agent record (002 FR-006): territories, customers, targets, commission plan, allowance.
 - **Territory**: name, areas.
 - **Target**: agent, period, measure, value.
 - **Commission plan / Commission statement**: rules, period, base, amount, status.
@@ -269,7 +289,7 @@ Tiers can be set:
 - POS is designed for but delivered in phase 2.
 - GPS check-in needs the agent's consent and is used only during working hours.
 - Fee schedule amounts for the non-storefront channels (10 / 40 / 75 on <5,000 / 5,000–25,000 / >25,000; 0.25% min 10 max 100) are placeholders. The founder sets the real values per market before launch.
-- Constitution Principle I (v1.2.0) governs all channels: storefront moments for the storefront and for any WhatsApp-confirmed order, storefront tiers at creation for manual orders, and per-channel schedules for sales agent, B2B portal and marketplace import (with the optional channel minimum and arbitrage rules FR-046–FR-049).
+- Constitution Principle I governs all channels: storefront moments for the storefront and for any WhatsApp-confirmed order, storefront tiers at creation for manual orders, and per-channel schedules for sales agent, B2B portal and marketplace import (with the optional channel minimum and arbitrage rules FR-046–FR-049).
 
 ## Screens to design
 

@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "Put vendors in the admin… become an ERP."
-**Constitution**: v1.1.0, Principles XI, XII, XIII, XV
+**Constitution**: v2.0.0, Principles XI, XII, XIII, XV, XVI
 
 ---
 
@@ -23,7 +23,7 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 
 **Acceptance Scenarios**:
 1. **Given** a product with variants (size × color), **When** the user opens «المخزون», **Then** they see quantity on hand, reserved (confirmed orders not shipped), available, incoming (open POs) and in transit, per warehouse and variant.
-2. **Given** an order is confirmed, **When** stock is reserved from the order's fulfilling warehouse (rule: nearest branch to the governorate, or a fixed warehouse per channel), **Then** the storefront availability updates.
+2. **Given** an order is confirmed, **When** stock is reserved from the order's fulfilling warehouse (rule in ST-166: nearest branch to the governorate by default, or a fixed warehouse per channel), **Then** the storefront availability updates.
 3. **Given** available stock reaches the reorder point, **When** the daily check runs, **Then** a reorder suggestion appears with the quantity (reorder quantity or up to max) and the preferred vendor, and a one-click purchase request can be made.
 
 ### User Story 2 - Buy from vendors with control (Priority: P1)
@@ -31,13 +31,13 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 **Acceptance Scenarios**:
 1. **Given** a purchase request from the warehouse, **When** the buyer converts it to a purchase order for vendor «مصنع النور» with prices from the vendor price list, **Then** approval rules apply (002) and the approved PO can be sent by WhatsApp/email as a PDF.
 2. **Given** a partial delivery (60 of 100), **When** the warehouse records a GRN, **Then** the PO shows 60 received / 40 open, stock increases at cost, and accounting posts GRNI (005).
-3. **Given** the vendor bill arrives with a different price, **When** it is matched to the PO and GRN (3-way match), **Then** price/quantity variances beyond tolerance (configurable, e.g. 2%) need approval.
+3. **Given** the vendor bill arrives with a different price, **When** it is matched to the PO and GRN (3-way match), **Then** price/quantity variances beyond the tolerance (default 0, ST-094; for example 2%) need approval.
 4. **Given** a defective batch, **When** a purchase return is created from the GRN, **Then** stock decreases, a debit note to the vendor is created, and AP is reduced.
 
 ### User Story 3 - Landed cost (Priority: P2)
 
 **Acceptance Scenario**:
-1. **Given** an import shipment with freight 5,000 and customs 3,000, **When** landed cost is applied to GRNs by value, quantity or weight, **Then** item costs update and the cost of already-sold units is adjusted per policy, with the posting shown before confirming.
+1. **Given** an import shipment with freight 5,000 and customs 3,000, **When** landed cost is applied to GRNs by value, quantity or weight, **Then** item costs update and the cost of already-sold units is adjusted per policy (ST-167), with the posting shown before confirming.
 
 ### User Story 4 - Transfers, adjustments and counts (Priority: P1)
 
@@ -49,7 +49,7 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 ### User Story 5 - Batches/expiry and serials (Priority: P2)
 
 **Acceptance Scenarios**:
-1. **Given** a food product tracked by batch, **When** goods are received, **Then** the batch number and expiry are required. Picking suggests FEFO (first-expiry-first-out), and expiring batches (≤ 30 days, configurable) raise alerts and appear in reports.
+1. **Given** a food product tracked by batch, **When** goods are received, **Then** the batch number and expiry are required. Picking suggests FEFO (first-expiry-first-out), and expiring batches (≤ 30 days by default, ST-098) raise alerts and appear in reports.
 2. **Given** an electronics product tracked by serial, **When** it is sold, **Then** the serial must be scanned or selected. The serial history (received, sold, returned, warranty) is searchable.
 
 ### User Story 6 - Vendors in one place (Priority: P1)
@@ -71,10 +71,11 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 
 ### Edge Cases
 
-- Negative stock → blocked by default. A tenant setting allows it for specific warehouses (e.g. made-to-order), with an alert.
+- Negative stock → blocked by default. A tenant setting (ST-164) allows it for specific warehouses (e.g. made-to-order), with an alert.
+- An order is confirmed after its stock ran out (the shopper may confirm up to 3 days later, ST-019, or restore a cancelled order) → the order is confirmed and marked «مفيش مخزون كفاية», nothing is reserved, and the merchant chooses «استنى توريد» or «إلغاء وإبلاغ العميل», as in 003 for imported orders. The fee follows Principle I. Stock that comes in goes to the oldest waiting order first.
 - An order is cancelled after reservation → the reservation is released immediately.
 - A return from a customer → the item is restocked to a "returns/inspection" location until inspected, then becomes available or is written off.
-- Costing method → moving weighted average by default; FIFO optional per tenant (chosen before the first transaction and locked after).
+- Costing method → moving weighted average by default; FIFO optional per tenant (ST-165; chosen before the first transaction and locked after).
 - Units of measure → purchase in cartons and sell in pieces, with conversion factors per product.
 - Multiple storefront channels share stock → availability is per channel, using the channel's warehouse rule.
 - A delivery agent's vehicle as a location (with 009) → stock loaded on the agent is tracked as its own location until delivered or returned.
@@ -84,7 +85,7 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 ### Functional Requirements
 
 **Items and locations**
-- **FR-001**: Products MUST support variants, barcodes, units of measure with conversions, tracking type (none/batch/serial), costing, reorder point/quantity/max per warehouse, preferred vendor, and custom fields (002).
+- **FR-001**: Products MUST support variants, barcodes, units of measure with conversions, tracking type (none/batch/serial), costing, reorder point/quantity/max per warehouse, preferred vendor, and custom fields (002). The first build slice (001) creates this product model, and this feature completes it.
 - **FR-002**: Locations MUST be: warehouse (per branch), optional bins, returns/inspection, in transit, and agent vehicle (009).
 - **FR-003**: Stock quantities MUST be tracked as on hand, reserved, available, incoming and in transit, per location, variant and batch/serial.
 
@@ -94,7 +95,7 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 - **FR-012**: 3-way match MUST compare PO, GRN and bill with configurable tolerance.
 - **FR-013**: Landed cost MUST allocate additional costs to receipts by value, quantity or weight, with an accounting preview.
 - **FR-014**: Purchase returns MUST create a debit note and reduce stock and AP.
-- **FR-015**: Vendor price lists MUST support currency, validity dates and quantity breaks. The last purchase price is shown on POs.
+- **FR-015**: Vendor price lists MUST support currency, validity dates and quantity breaks. Quantity breaks use the shared quantity-tier model and editor (008 FR-013). The last purchase price is shown on POs.
 
 **Inventory operations**
 - **FR-020**: Transfers MUST support dispatch → in transit → receive, discrepancy handling and approvals.
