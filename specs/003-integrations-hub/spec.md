@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Founder: "I want dynamic integration screens."
 **Clarified (2026-12-21)**: Marketplaces at launch are 5 open-source platforms (WooCommerce, Magento Open Source, PrestaShop, Bagisto, Odoo Community). Founder: "you pick 5 open-source marketplaces that are easy to integrate and that you can integrate without needing me." Amazon.eg, Noon and Jumia are phase 2.
-**Constitution**: v1.1.0, Principles XIV, XI, VIII, III
+**Constitution**: v2.0.0, Principles XIV, XI, VIII, III, XVI
 
 Integrations exist at two levels:
 - **Platform integrations**, run by the platform admin: the shared WhatsApp number, Paymob for wallet top-ups, the platform's email/SMS, and the e-invoice authority for platform invoices.
@@ -112,7 +112,7 @@ A tenant that already sells on one of these platforms can do three things:
 
 - Credentials expire or are rotated → the connector shows «محتاج تحديث», non-critical calls pause, and the owner is notified.
 - Sandbox and live are mixed up → a live switch needs a confirmation that names the effect ("الشحنات هتتعمل فعلًا وتتحاسب").
-- A webhook endpoint is down for 24 h → after 5 attempts the events are parked in a dead-letter queue, kept 14 days, and can be replayed.
+- A webhook endpoint is down for 24 h → after 5 attempts the events are parked in a dead-letter queue, kept 14 days (default, ST-150), and can be replayed.
 - The same event arrives twice → idempotency by event id; processed once.
 - A tenant disables a module → its connectors pause, and the configuration is kept.
 - A connector is used by several branches → credentials per branch are optional (e.g. a separate Bosta account per branch).
@@ -148,9 +148,9 @@ A tenant that already sells on one of these platforms can do three things:
   - concatenate / split
   - default value
   - lookup table
-- **FR-005**: The hub MUST keep a request/response log per connector (90 days; payloads with personal data are masked), searchable by reference and status.
-- **FR-006**: A retry queue MUST retry failures with exponential backoff (5 attempts), then send them to a dead-letter queue with manual replay and ignore-with-reason. All actions are audited.
-- **FR-007**: Health per connector MUST show success rate, average latency, last error and an alert threshold, with notifications to the configured recipients.
+- **FR-005**: The hub MUST keep a request/response log per connector (default 90 days, ST-131; payloads with personal data are masked), searchable by reference and status.
+- **FR-006**: A retry queue MUST retry failures with exponential backoff (default 5 attempts, ST-130), then send them to a dead-letter queue with manual replay and ignore-with-reason. All actions are audited.
+- **FR-007**: Health per connector MUST show success rate, average latency, last error and an alert threshold (default 5% in 15 minutes, ST-149), with notifications to the configured recipients.
 - **FR-008**: Rate limits per connector MUST be configurable and respected through queuing, with visible progress for bulk jobs.
 - **FR-009**: Connector definitions MUST be versioned (draft → active → retired), with one-click rollback.
 - **FR-010**: The custom REST connector builder MUST support:
@@ -160,7 +160,7 @@ A tenant that already sells on one of these platforms can do three things:
   - a test call.
 - **FR-011**: Outgoing webhooks MUST support event selection, signed payloads (HMAC), test send, a delivery log and replay.
 - **FR-012**: API keys MUST be scoped (resources + actions), have an expiry, be revocable, and be logged per call.
-- **FR-013**: Platform-level connectors MUST be managed only by platform admins: the shared WhatsApp number, Paymob for wallet top-up, platform email/SMS, and e-invoice for platform invoices. Tenants see them as read-only status where relevant.
+- **FR-013**: Platform-level connectors MUST be managed only by platform admins: the shared WhatsApp number, Paymob for wallet top-up, platform email/SMS, and e-invoice for platform invoices. Tenants see them as read-only status where relevant. The two uses of Paymob have different names and screens: «شحن المحفظة» for the platform's account, and «استلام فلوس عملائك بالكارت» for the merchant's own gateway (Principle V).
 - **FR-014**: Credentials MAY be set per branch for connectors that support it.
 - **FR-015**: In every customer-data mode (010 FR-070), customer personal data MUST NOT be sent to any connector before confirmation, except the WhatsApp confirmation itself and the carrier/agent after the order is confirmed (Principle III).
 - **FR-016**: The platform WhatsApp, SMS and email connectors MUST return a delivery status for each delivery code, so the next channel is tried when one fails (009 FR-065). The code is masked in logs.
@@ -178,7 +178,7 @@ A tenant that already sells on one of these platforms can do three things:
   | Odoo Community (external JSON-RPC/XML-RPC; newer JSON API where the server offers it) | server URL + database + user + API key | polling by "last modified" every 5 min; optional Odoo automation-rule webhook | two modes: (a) «Odoo هو المرجع»: products, variants, stock, price lists with minimum quantities → هنا; orders, invoices, payments, customers هنا → Odoo. (b) «إحنا المرجع»: products, stock, prices هنا → Odoo; confirmed orders, invoices, credit notes, payments, customers هنا → Odoo |
 
 - **FR-021**: Field ownership («مين المرجع») MUST be set per connection and per field group: content, price, quantity tiers, stock, orders, payment status, fulfilment status, customers. Defaults follow US5 scenario 3. The owner side always wins. The other side's changes go to the conflicts list, never applied silently.
-- **FR-022**: Stock MUST be one pool across channels (007). Every stock change is pushed to every linked connection with a per-connection safety buffer and a target lag of ≤ 5 minutes. Stock 0 is pushed first, ahead of other queued updates.
+- **FR-022**: Stock MUST be one pool across channels (007). Every stock change is pushed to every linked connection with a per-connection safety buffer (default 0, ST-132) and a target lag of ≤ 5 minutes. Stock 0 is pushed first, ahead of other queued updates. **Exception:** in the mode «Odoo هو المرجع» Odoo owns the stock. Its quantities come in and replace ours, our orders only reserve against them, and stock is not changed here by hand. If Odoo also keeps the books, 005 works in the "outside books" mode (002 FR-010).
 - **FR-023**: Product linking MUST match by SKU, then barcode, then manual linking. It MUST provide a dry run with counts and per-group actions (create here, create there, link, skip) before any write. Category, attribute/variant, payment method, shipping method, tax class, order status and warehouse/location mappings are edited on mapping screens (FR-004), with "remember this" for repeats.
 - **FR-024**: Imported orders MUST:
   - enter the single order pipeline (008) with channel «ماركت بليس», the platform name and the source order number;
@@ -186,10 +186,10 @@ A tenant that already sells on one of these platforms can do three things:
   - reserve stock on import;
   - follow the «ماركت بليس» fee schedule (008 FR-040).
 
-  WhatsApp confirmation is off by default for imported orders, because the order is already confirmed at its source. It is a per-connection option for COD orders; when enabled, the normal 001 flow applies.
+  WhatsApp confirmation is off by default for imported orders, because the order is already confirmed at its source. It is a per-connection option for COD orders (ST-158); when enabled, the normal 001 flow applies.
 - **FR-025**: Status and tracking write-back MUST use the status mapping. Any unmapped status blocks going live (US1 scenario 4).
 - **FR-026**: Quantity tiers (008) MUST map to Magento tier prices, PrestaShop quantity discounts, Bagisto customer-group prices and Odoo price-list minimum-quantity rules. Where a platform has no native tiers (WooCommerce core), the mapping screen says so, and only the base price syncs.
-- **FR-027**: Rate limits MUST be respected per platform (FR-008). Self-hosted platforms have no fixed published limit, so the default pacing is 2 requests per second per connection, editable. Bulk first syncs show progress and can be paused and resumed.
+- **FR-027**: Rate limits MUST be respected per platform (FR-008). Self-hosted platforms have no fixed published limit, so the default pacing is 2 requests per second per connection (ST-157). Bulk first syncs show progress and can be paused and resumed.
 - **FR-028**: Connector health (FR-007) for marketplaces MUST also show:
   - sync lag per entity («آخر مزامنة للمخزون: من دقيقتين»);
   - out-of-sync counts (unlinked products, open conflicts, failed write-backs);

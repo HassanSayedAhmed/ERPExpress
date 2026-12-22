@@ -402,13 +402,9 @@ Priorities: P1 = 30, P2 = 19, P3 = 1. All 161 screen references were checked aga
   2. Sara's phone is 010 4455 6677 in the dialogs but 011 2345 6789 in «Order detail · confirmed, choose carrier». Use 010 4455 6677.
 
 ### SC-066 · Edit a confirmed order that changes the tier · P2
-- **Given** #10486 confirmed (749, fee 15). **When** the merchant changes the quantity to 3 (2,247) before shipping and saves. **Then** the new total is 2,297, the message «هنخصم 15 ج.م فرق الشريحة (من 15 لـ 30)» appears, the customer gets the new total, and changing only the shipping fee never changes the tier.
-- **Principles:** I (tier base), X · **Screens:** F3 «Possible duplicate and edit order» (frames 2–3)
-- **Verdict:** ⚠️ · **Gap:**
-  1. "Charge the tier difference on edit" is not one of the three charge moments in Principle I. Add it to the constitution/spec (amendment), or remove it.
-  2. Draw the tier-down case (30 → 15: no refund, or an adjustment?).
-  3. Draw the matching wallet ledger row «فرق شريحة #10486 −15».
-  4. Draw the "editing locked after shipping" state.
+- **Given** #10486 confirmed (749, fee 15). **When** the merchant changes the quantity to 3 (2,247) before shipping and saves. **Then** the new total is 2,297, the fee stays 15 with the line «الرسوم مش بتتغير بعد التأكيد», no wallet line is added, and the customer gets the new total. A lower tier gives no refund. Changing only the shipping fee never touches the fee.
+- **Principles:** I (never changes after charge, A1), X · **Screens:** F3 «Possible duplicate and edit order» (frames 2–4)
+- **Verdict:** ✅ · corrected 2026-12-22. The accepted design shows this rule, the tier-down case and the locked state after shipping.
 
 ### SC-067 · Report a problem, and the admin approves an adjustment · P1
 - **Given** confirmed #10486 reported as «طلب وهمي». **When** support requests a +15 adjustment and a different finance admin approves it. **Then** the merchant sees «تحت المراجعة» → «اترجعت كتسوية +15» with a ledger row of type «تسوية» on the same order number, or «اترفض» with a reason.

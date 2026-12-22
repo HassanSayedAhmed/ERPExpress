@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "A dynamic reporting, statistics and charts module."
-**Constitution**: v1.1.0, Principles XV, XIII, XI, III
+**Constitution**: v2.0.0, Principles XV, XIII, XI, III, XVI
 
 ---
 
@@ -35,7 +35,7 @@ A sales manager builds "مبيعات كل مندوب حسب المنطقة لآ�
 - save and share with the role «مشرف مبيعات».
 
 **Acceptance Scenarios**:
-1. **Given** the builder, **When** the user drags fields, **Then** a live preview updates on a sample (first 1,000 rows) with the row count shown.
+1. **Given** the builder, **When** the user drags fields, **Then** a live preview updates on a sample (first 1,000 rows by default, ST-159) with the row count shown.
 2. **Given** a calculated field with a division by zero, **When** previewing, **Then** the cell shows "—" with a tooltip, not an error.
 3. **Given** a saved report, **When** a viewer clicks a bar for "أحمد", **Then** it drills down to that agent's orders, keeping the filters.
 4. **Given** a pivot (rows: governorate, columns: month, values: orders), **When** it is exported to Excel, **Then** the pivot layout and totals are kept.
@@ -115,14 +115,14 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 - **FR-015**: Scheduling MUST support daily/weekly/monthly at a time, channels (email, WhatsApp, in-app), recipients and format, with run history and failure alerts.
 
 **Dashboards**
-- **FR-020**: The dashboard builder MUST support a grid layout, widgets from saved reports or metrics, global filters (date, branch, channel), per-widget overrides, auto-refresh (min 5 min) and full-screen TV mode.
+- **FR-020**: The dashboard builder MUST support a grid layout, widgets from saved reports or metrics, global filters (date, branch, channel), per-widget overrides, auto-refresh (default every 5 minutes, ST-128) and full-screen TV mode.
 - **FR-021**: Dashboards MUST be assignable as a role home (002 FR-040).
 
 **KPI library (initial)**
 - **FR-030**: Sales & orders:
   - orders
-  - confirmed orders
-  - confirmation rate = confirmed ÷ (orders whose confirmation message was delivered + orders paid by card), as drawn in RP-08
+  - confirmed orders = orders past their charge moment (Principle I), in any channel
+  - confirmation rate = confirmed ÷ orders that could be confirmed, for orders sent for WhatsApp confirmation and orders paid by card. "Could be confirmed" = the message was delivered, or the order was paid by card, or it was revealed or confirmed by hand without a delivered message (010 FR-072, 001 C1). So the rate never passes 100%. Manual, agent, B2B and marketplace orders with no WhatsApp confirmation are left out
   - cancellation rate (by reason)
   - net sales
   - AOV
@@ -169,6 +169,8 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 - **FR-037**: Accounting:
   - trial balance
   - P&L (by branch/cost center)
+  - cost of goods sold = the total posted to the cost of goods sold account in the period (005 US1)
+  - gross margin % = (net sales − cost of goods sold) ÷ net sales × 100
   - balance sheet
   - cash flow
   - AR/AP aging
@@ -180,7 +182,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 
 **Security, performance, RTL**
 - **FR-040**: Row-level security MUST apply tenant, company, branch, warehouse, agent and record scope from the user's role to every report, dashboard, export and schedule. Field visibility rules (002 FR-024) and the company's customer-data mode (Principle III, 010 FR-071) MUST also apply.
-- **FR-041**: Interactive reports MUST return within 5 s for up to 1M source rows. Larger queries run in the background with a notification. Heavy queries never slow down operational screens.
+- **FR-041**: Interactive reports MUST return within 5 s for up to 1M source rows. Larger or slower queries (over 1M rows or 30 s by default, ST-160) run in the background with a notification. Heavy queries never slow down operational screens.
 - **FR-042**: Arabic RTL chart rules:
   - the time axis runs right-to-left in Arabic UI;
   - legends sit at the top, aligned to the start side;

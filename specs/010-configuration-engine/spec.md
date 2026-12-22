@@ -67,7 +67,7 @@ The admin builds a named profile («ملف التعاقد») once: modules, feat
 1. **Given** the profile «توزيع وجملة», **When** the admin puts a new company on it, **Then** a summary shows everything that will be set, before saving.
 2. **Given** a company on a profile, **When** the admin gives that company its own value for one setting, **Then** the value is marked «خاص بالشركة دي» and the rest still follow the profile.
 3. **Given** a profile used by 31 companies, **When** the admin edits it, **Then** they choose «كل الشركات», «الشركات الجديدة بس» or «شركات أختارها», and see the count and the effect of each choice.
-4. **Given** a contract with an end date, **When** it is 30 days from the end (default), **Then** the admin is alerted. **When** the date passes, **Then** the company moves to what the admin chose: renew, a default profile, or read-only.
+4. **Given** a contract with an end date, **When** it is 30 days from the end (default, ST-139), **Then** the admin is alerted. **When** the date passes, **Then** the company moves to what the admin chose: renew, a default profile, or read-only. «Read-only» closes the services with «للقراية بس» (FR-012, FR-014); it is not an account status, and the account stays «شغال» (002 FR-003).
 5. **Given** two profiles, **When** the admin compares them, **Then** only the differences are listed.
 
 ---
@@ -187,6 +187,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 - **Closing accounting for a company**: the screens close, and the entries still post in the background, so the books are complete if it opens again.
 - **The store module is left out of a company's contract**: the storefront shows the closed page, waiting orders are finished or cancelled free, and the merchant is told 7 days before (default, ST-141). This is not a store status.
 - **A contract gives free orders**: the tier amount is 0, and the wallet line still appears with 0, so every confirmed order has one fee line.
+- **WhatsApp confirmation is turned off (ST-016) while customer data is «مخفي»**: the save is blocked, because a cash order could then never be confirmed, revealed or charged. The message asks to open the phone number first («جزئي» with the phone, or «ظاهر») and to keep hand confirmation on (ST-022). The same check runs in the other direction, and for a profile.
 - **The data mode changes while orders wait**: waiting orders keep the mode they were created with, including the hidden parts.
 - **A company moves to a profile that closes something it uses**: the summary lists it in red, and saving needs a tick on each item.
 - **A market law needs a stricter rule**: the admin locks the value at market level, and no contract or company can loosen it.
@@ -214,7 +215,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 
 **Levels**
 
-- **FR-020**: A setting MAY have a value at these levels, from general to specific: المنصة → السوق → نوع النشاط → التعاقد → الشركة → الفرع. «الشركة» is the client company (002 tenant). Settings that follow the law or the books (tax, invoices, numbering) MAY also be set per legal entity, between the company and the branch.
+- **FR-020**: A setting MAY have a value at these levels, from general to specific: المنصة → السوق → نوع النشاط → التعاقد → الشركة → الفرع. «الشركة» is the client company (002 tenant). Settings that follow the law or the books (tax, invoices, numbering) MAY also be set per legal entity, between the company and the branch. Some settings have a company value that one record can replace: a product, a warehouse, a storefront (the «المتجر» group) or a connection. The catalogue names that record in the levels column.
 - **FR-021**: The most specific value MUST win, unless a higher level is locked. If two levels are locked, the higher one wins.
 - **FR-022**: Every setting MUST show the value in force, the level it comes from, and the value at each other level.
 - **FR-023**: A lower value MUST be removable with «ارجع للموروث».
@@ -223,7 +224,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 **Contract profiles**
 
 - **FR-030**: The admin MUST be able to create, copy, edit, compare, archive and schedule contract profiles.
-- **FR-031**: A profile MUST hold: modules and features, limits (users, branches, warehouses, agents, orders), order-fee tiers and module prices, customer-data mode, delivery and payment options, support level, start date, end date and what happens at the end.
+- **FR-031**: A profile MUST hold: modules and features, limits (users, branches, warehouses, storefronts, agents, orders), order-fee tiers and module prices, customer-data mode, delivery and payment options, support level, start date, end date and what happens at the end.
 - **FR-032**: Each company MUST be on exactly one profile. New companies start on the default profile, which the admin chooses per market.
 - **FR-033**: Applying or changing a profile MUST show the differences first. Editing a used profile MUST ask which companies it applies to.
 - **FR-034**: Prices in a profile MUST follow the same wallet and fee rules as standard prices (Principles I and II). A profile changes the amounts, never the way they are charged.
@@ -267,7 +268,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
   - «مخفي»: «الاسم والرقم مش بيظهروا للمتجر غير بعد تأكيد الطلب.»
   - «جزئي»: names the open fields, for example «المتجر بيشوف الاسم والرقم دلوقتي، والعنوان بعد التأكيد.»
   - «ظاهر»: «المتجر بيشوف الاسم والرقم والعنوان علشان يجهّز الطلب.»
-- **FR-077**: The admin MUST see, for companies in «جزئي» or «ظاهر», the share of orders cancelled before confirmation compared with similar companies, with an alert above a limit the admin sets (default 20 points), to catch orders completed outside the platform.
+- **FR-077**: The admin MUST see, for companies in «جزئي» or «ظاهر», the share of orders cancelled before confirmation compared with similar companies, with an alert above a limit the admin sets (default 20 points, ST-012), to catch orders completed outside the platform.
 - **FR-078**: «جزئي» and «ظاهر» MUST stay off for a market until the admin records that the legal review for that market is done.
 
 **What stays fixed**
