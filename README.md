@@ -4,7 +4,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 
 ## For Claude Duet: what to read, in order
 
-1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.2.0). Every design must follow it.
+1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.2.2). Every design must follow it.
 2. **Send order and how to check replies:** [specs/duet/00-README.md](specs/duet/00-README.md).
 3. **Design messages, one at a time:**
    1. [specs/001-design-baseline/duet-master-message.md](specs/001-design-baseline/duet-master-message.md): round 5 fixes to the existing 187 screens.
@@ -16,7 +16,8 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
    7. [specs/duet/06-purchasing-inventory-sales-agents.md](specs/duet/06-purchasing-inventory-sales-agents.md): purchasing, inventory, sales channels and agents.
    8. [specs/duet/07-erp-foundation-implementer-admin.md](specs/duet/07-erp-foundation-implementer-admin.md): ERP setup, implementer console, platform admin.
 4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
-5. **Round 6 retest and fixes (send next):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
+5. **Round 6 retest and fixes (done):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
+6. **Second retest and remaining fixes (send next):** [specs/duet/retest-round7.md](specs/duet/retest-round7.md) · fix messages [specs/duet/09-retest-fixes.md](specs/duet/09-retest-fixes.md).
 
 ## Specifications (Spec Kit)
 
