@@ -1,6 +1,6 @@
 # Round 11 · fixes from the full review · message for Claude Duet
 
-One box, 19 items (R11-01 to R11-19). R11-19 was delivered, retested and merged into `main` on 22 December 2026. **Still missing: R11-01 to R11-18.** They are not on any branch. Copy only the text inside the box.
+One box, 19 items (R11-01 to R11-19). **All 19 are accepted and merged into `main` (22 December 2026).** Seven of them were completed by us after the retest: see [retest-round11.md](retest-round11.md). Do not send this message again.
 
 Where each item comes from: [review-glm-2026-12-22.md](../review-glm-2026-12-22.md). R11-19 comes from [retest-round10-fixes.md](retest-round10-fixes.md).
 

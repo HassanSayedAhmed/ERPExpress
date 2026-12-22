@@ -1,6 +1,6 @@
 # Retest of round 11 · branch `duet/round-11` (`c80564c`) · 22 December 2026
 
-**Result: ready to merge with our fixes.** Duet delivered 11 of the 18 items complete and 7 in part. We completed the 7 ourselves, directly in the design files (section 5), so there is no message to send to Duet. All 18 items now pass.
+**Result: accepted and merged into `main` on 22 December 2026, with our fixes.** Duet delivered 11 of the 18 items complete and 7 in part. We completed the 7 ourselves, directly in the design files (section 5), so there is no message to send to Duet. All 18 items now pass.
 
 Sections 1 to 3 describe what Duet delivered, before our fixes.
 
@@ -89,6 +89,6 @@ The 18 items of round 11 come from that review. This time we also read GLM's own
 
 ## 7. التوصية
 
-**الجولة 11 جاهزة للـ merge بعد تعديلاتنا.** الـ 18 بند تمام، ومفيش رسالة تتبعت لـ Duet.
+**الجولة 11 اتقبلت واتدمجت في `main` بتعديلاتنا.** الـ 18 بند تمام، ومفيش رسالة تتبعت لـ Duet.
 
-لما نعمل merge، لازم نحدّث صفحات الحالة على `main` (468 شاشة بدل 457)، ولازم Duet يبدأ الجولة الجاية من `main`.
+لازم Duet يبدأ الجولة الجاية من `main`، علشان تعديلاتنا ماتضيعش.
