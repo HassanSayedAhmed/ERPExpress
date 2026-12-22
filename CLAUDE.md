@@ -1,0 +1,1 @@
+Use speckit flow in writting any analysis , business and tasks also write every work for easier way to find any shortage or mistakes on everything so you will not duplicate effort .delegate with GLM in simple tasks . if you confused in any business make all options configured by admin>
