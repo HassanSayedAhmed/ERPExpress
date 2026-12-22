@@ -1,8 +1,8 @@
 # Round 11 · fixes from the full review · message for Claude Duet
 
-One box, 18 items (R11-01 to R11-18). Send it **after the round 10 fixes (R10F-01 to R10F-16) are retested and merged into `main`**, because every item here changes files that round 10 also changed. Copy only the text inside the box.
+One box, 19 items (R11-01 to R11-19). **Ready to send:** round 10 and its fixes were merged into `main` on 22 December 2026. Copy only the text inside the box.
 
-Where each item comes from: [review-glm-2026-12-22.md](../review-glm-2026-12-22.md).
+Where each item comes from: [review-glm-2026-12-22.md](../review-glm-2026-12-22.md). R11-19 comes from [retest-round10-fixes.md](retest-round10-fixes.md).
 
 ```text
 ROUND 11 · FIXES FROM THE FULL REVIEW
@@ -78,6 +78,15 @@ R11-18  Three screens:
   - File 9, OP-08 dispatch board: the 4 states (فاضية · بتحمّل · خطأ · من غير نت). Without a connection it shows the last saved copy with its time, and "وزّع" is disabled.
   - File 11, IN-09: for each key "الحد 60 نداء في الدقيقة" and the version "v1". Scenario: "المفتاح عدّى الحد · استنى 20 ثانية".
   - File 14, ER-13: "صدّر الإعدادات كملف" and "استورد ملف إعدادات". Import opens the same differences list before anything changes.
+
+H · LEFT FROM ROUND 10
+
+R11-19  Leftovers from round 10:
+  - File 3, R10OrdersModes and R10VisibleData: replace min-height:100vh inside the frames with a fixed height (1000px and 1300px). The frames grow with the board, so making the board taller does not help.
+  - File 9, OP-20, rows كود الاستلام, طرق الدفع عند الباب and الموقع: a closing </span> is missing after the value text, so «اطلب تغيير» falls inside the text column. Close it before the lock hint. The button then sits at the side, as in the other 2 rows.
+  - File 8, SH-15, first search result: "الإعدادات · كانت «طرق الدفع عند الباب»" becomes "الإعدادات · فيها طرق الدفع عند الباب".
+  - File 7, PA-12: numbers from 11 up take "إعداد", not "إعدادات" (17 إعداد, 22 إعداد).
+  - File 3, R10VisibleData, desktop frame: the picture of «فستان سهرة ستان» is a dress, as in the phone frames.
 
 BEFORE YOU EXPORT
 - Open every changed board in a browser and measure its real height. Do not estimate it. Nothing is cut at the bottom.

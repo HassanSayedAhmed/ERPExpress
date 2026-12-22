@@ -281,10 +281,10 @@ The IDs of these rounds are tracked in their own message and report. This table 
 | Round | IDs | Message | Delivered | Retest |
 |---|---|---|---|---|
 | 7 | R7-01…R7-37 | [09-retest-fixes.md](09-retest-fixes.md) | yes, merged into `main` | accepted, [retest-round8.md](retest-round8.md) |
-| 8 | R8-01…R8-04 | [10-visual-polish.md](10-visual-polish.md) | branch `duet/round-10`, all Done | 3 pass, 1 partial; fixes R10F-01…R10F-16 not sent |
-| 9 | R9-01…R9-15 | [11-admin-options.md](11-admin-options.md) | branch `duet/round-10`, all Done | 8 pass, 7 partial; fixes R10F-01…R10F-16 not sent |
-| 10 | R10-01…R10-29 | [12-everything-configured.md](12-everything-configured.md) | branch `duet/round-10`; R10-27 Partly (settings screens of files 4, 10, 11, 12, 13 not reviewed) | 15 pass, 14 partial; fixes R10F-01…R10F-16 not sent |
-| 11 | R11-01…R11-18 | [13-review-fixes.md](13-review-fixes.md) | not sent | — |
+| 8 | R8-01…R8-04 | [10-visual-polish.md](10-visual-polish.md) | yes, merged into `main` | accepted after 16 fixes, [retest-round10-fixes.md](retest-round10-fixes.md) |
+| 9 | R9-01…R9-15 | [11-admin-options.md](11-admin-options.md) | yes, merged into `main` | accepted after 16 fixes, [retest-round10-fixes.md](retest-round10-fixes.md) |
+| 10 | R10-01…R10-29 | [12-everything-configured.md](12-everything-configured.md) | yes, merged into `main`; R10-27 Partly (settings screens of files 4, 10, 11, 12, 13 not reviewed) | accepted after 16 fixes, [retest-round10-fixes.md](retest-round10-fixes.md). R10-27 and the small leftovers moved to R11-12 and R11-19 |
+| 11 | R11-01…R11-19 | [13-review-fixes.md](13-review-fixes.md) | not sent | — |
 
 Checks T005, T008, T014, T084 and T222 were rewritten on 2026-12-22 to match constitution 2.0.0.
 
