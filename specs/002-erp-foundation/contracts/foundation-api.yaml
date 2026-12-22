@@ -1,0 +1,623 @@
+openapi: 3.1.0
+info:
+  title: Foundation API (feature 002)
+  version: 1.0.0
+  description: |
+    Internal API for the web dashboards. The public API for clients is in feature 003.
+
+    Common rules, also for the Settings API of 010:
+    - Sign-in: cookie `sid`. The agent app sends the same session key as a bearer key.
+    - `X-Tenant`: company code. Needed on /api/app. The server checks the person's right to it on every call.
+    - `X-Config-Version` on every answer (010 C-08).
+    - Ids are strings. Times are UTC. Amounts are { amount, currency } with the amount as a string.
+    - Errors: application/problem+json with a stable `code` and a text that says how to fix it.
+    - Lists: cursor paging, `q`, filters by field, `sort`, `view` (saved view).
+    - Changing a record: send `version`. An old one gives 409 `changed_by_other` with the name and time.
+    - Calls that move money or can run twice need `Idempotency-Key`.
+    - A closed service: see 010 settings-resolution §4.
+security:
+  - session: []
+tags:
+  - { name: session }
+  - { name: platform }
+  - { name: structure }
+  - { name: team }
+  - { name: configuration }
+  - { name: work }
+paths:
+  /api/auth/sign-in:
+    post:
+      tags: [session]
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [login, password], properties: { login: { type: string }, password: { type: string }, companyCode: { type: string, description: Agent app only } } } } }
+      responses:
+        '200': { description: Signed in, or a second factor is needed, content: { application/json: { schema: { type: object, required: [next], properties: { next: { type: string, enum: [done, second_factor] } } } } } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/auth/second-factor:
+    post:
+      tags: [session]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string } } } } } }
+      responses: { '204': { description: Signed in }, '401': { $ref: '#/components/responses/Problem' } }
+  /api/auth/sign-out:
+    post: { tags: [session], responses: { '204': { description: Session ended } } }
+  /api/invitations/{code}/accept:
+    post:
+      tags: [session]
+      security: []
+      parameters: [ { name: code, in: path, required: true, schema: { type: string } } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [password], properties: { password: { type: string } } } } } }
+      responses: { '204': { description: Accepted }, '410': { $ref: '#/components/responses/Problem' } }
+  /api/me/companies:
+    get:
+      tags: [session]
+      summary: Companies this person can open, with the way in (member, implementer, support)
+      responses: { '200': { description: Companies, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CompanyAccess' } } } } } }
+  /api/me/start:
+    get:
+      tags: [session]
+      summary: Everything a screen needs to start, for one company
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Start data, content: { application/json: { schema: { $ref: '#/components/schemas/Start' } } } } }
+  /api/admin/tenants:
+    get:
+      tags: [platform]
+      summary: Companies (screen 18) and the operations overview (screen 21), from TenantOverview
+      parameters:
+        - $ref: '#/components/parameters/Q'
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/TenantStatus' } }
+        - { name: module, in: query, schema: { type: string } }
+        - { name: implementerId, in: query, schema: { type: string } }
+        - $ref: '#/components/parameters/Cursor'
+      responses: { '200': { description: Companies, content: { application/json: { schema: { $ref: '#/components/schemas/TenantPage' } } } } }
+    post:
+      tags: [platform]
+      summary: Create a company (US1). Runs in steps and can be repeated with the same key
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TenantInput' } } } }
+      responses:
+        '202': { description: Started, content: { application/json: { schema: { $ref: '#/components/schemas/Tenant' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}:
+    get:
+      tags: [platform]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses: { '200': { description: Company, content: { application/json: { schema: { $ref: '#/components/schemas/Tenant' } } } } }
+  /api/admin/tenants/{id}/status:
+    post:
+      tags: [platform]
+      summary: Put under review, lift it, or close at the company's request. The reason is needed
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [status, reason], properties: { status: { type: string, enum: [under_review, lift_review, closed] }, reason: { type: string, minLength: 3 } } } } } }
+      responses: { '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/Tenant' } } } }, '409': { $ref: '#/components/responses/Problem' } }
+  /api/admin/partners:
+    get: { tags: [platform], responses: { '200': { description: Partners, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Partner' } } } } } } }
+    post:
+      tags: [platform]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Partner' } } } }
+      responses: { '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Partner' } } } } }
+  /api/admin/access-grants:
+    get:
+      tags: [platform]
+      parameters: [ { name: tenantId, in: query, schema: { type: string } }, { name: active, in: query, schema: { type: boolean } } ]
+      responses: { '200': { description: Grants, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AccessGrant' } } } } } }
+    post:
+      tags: [platform]
+      summary: Assign an implementer, or open support access (FR-030, FR-061)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AccessGrantInput' } } } }
+      responses: { '201': { description: Granted, content: { application/json: { schema: { $ref: '#/components/schemas/AccessGrant' } } } }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/access-grants:
+    get:
+      tags: [team]
+      summary: Who from outside can open this company
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Grants, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AccessGrant' } } } } } }
+  /api/app/access-grants/{id}/end:
+    post:
+      tags: [team]
+      summary: The owner ends the access. Its sessions close at once
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      responses: { '204': { description: Ended } }
+  /api/app/account/pause:
+    post:
+      tags: [structure]
+      summary: «متوقف مؤقتًا» by the owner, and back
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [paused, reason], properties: { paused: { type: boolean }, reason: { type: string, minLength: 3 } } } } } }
+      responses: { '204': { description: Changed }, '409': { $ref: '#/components/responses/Problem' } }
+  /api/app/modules:
+    get:
+      tags: [structure]
+      summary: Services open to the company, plus those set to «تبان ومقفولة» (screen 3)
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Services, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Module' } } } } } }
+  /api/app/modules/{code}/estimate:
+    get:
+      tags: [structure]
+      summary: Monthly price, expected charge for the current month, balance, and the date it is taken (FR-011a)
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { name: code, in: path, required: true, schema: { type: string } } ]
+      responses: { '200': { description: Estimate, content: { application/json: { schema: { $ref: '#/components/schemas/ModuleEstimate' } } } } }
+  /api/app/structure/{kind}:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - { name: kind, in: path, required: true, schema: { type: string, enum: [legal-entities, branches, warehouses, storefronts, agents] } }
+    get:
+      tags: [structure]
+      parameters: [ { $ref: '#/components/parameters/Q' }, { $ref: '#/components/parameters/Cursor' } ]
+      responses: { '200': { description: Records, content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/StructureRecord' } }, nextCursor: { type: [string, 'null'] } } } } } } }
+    post:
+      tags: [structure]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StructureRecord' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/StructureRecord' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/structure/{kind}/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - { name: kind, in: path, required: true, schema: { type: string, enum: [legal-entities, branches, warehouses, storefronts, agents] } }
+      - $ref: '#/components/parameters/Id'
+    get: { tags: [structure], responses: { '200': { description: Record, content: { application/json: { schema: { $ref: '#/components/schemas/StructureRecord' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+    patch:
+      tags: [structure]
+      summary: Change, or archive with state = archived
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StructureRecord' } } } }
+      responses: { '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/StructureRecord' } } } }, '409': { $ref: '#/components/responses/Problem' } }
+  /api/app/members:
+    parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+    get: { tags: [team], responses: { '200': { description: Team, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Member' } } } } } } }
+    post:
+      tags: [team]
+      summary: Invite a person
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }
+      responses: { '201': { description: Invited, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } } }
+  /api/app/members/{id}:
+    patch:
+      tags: [team]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }
+      responses: { '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }, '409': { description: last_owner or self_lockout, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } } }
+  /api/app/delegations:
+    post:
+      tags: [team]
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [toMemberId, from, to], properties: { toMemberId: { type: string }, from: { type: string, format: date }, to: { type: string, format: date }, reason: { type: string } } } } } }
+      responses: { '201': { description: Set } }
+  /api/app/config-items/{type}:
+    get:
+      tags: [configuration]
+      summary: Custom fields, layouts, numbering, workflows, roles, notification rules, role homes
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/ItemType' } ]
+      responses: { '200': { description: Items, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ConfigItem' } } } } } }
+  /api/app/config-items/{type}/{key}:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - $ref: '#/components/parameters/ItemType'
+      - { name: key, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [configuration]
+      parameters: [ { name: versionNo, in: query, schema: { type: integer } } ]
+      responses: { '200': { description: Item with its versions, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } } }
+    put:
+      tags: [configuration]
+      summary: Save a draft
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [body], properties: { body: { type: object }, version: { type: string } } } } } }
+      responses: { '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } }, '409': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/config-items/{type}/{key}/publish:
+    post:
+      tags: [configuration]
+      summary: >
+        Publish the draft here. In production this needs the right to change production. An implementer cannot publish
+        there an item whose owner is admin_account, such as a role (S-03): 403 `needs_sandbox`
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - $ref: '#/components/parameters/ItemType'
+        - { name: key, in: path, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 }, restoresVersionNo: { type: integer } } } } } }
+      responses: { '200': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } }, '403': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/sandbox/compare:
+    get:
+      tags: [configuration]
+      summary: «قارن مع الإنتاج»
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Changes, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PackageChange' } } } } } }
+  /api/app/sandbox/refresh:
+    post:
+      tags: [configuration]
+      summary: Copy production's setup again. `fullCopy` brings masked company data
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { fullCopy: { type: boolean, default: false } } } } } }
+      responses: { '202': { description: Started } }
+  /api/app/packages:
+    get:
+      tags: [configuration]
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Packages, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Package' } } } } } }
+    post:
+      tags: [configuration]
+      summary: Make a package from the sandbox, a file, or a template
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [source, name], properties: { source: { type: string, enum: [sandbox, file, template] }, name: { type: string }, fileId: { type: string }, templateId: { type: string }, items: { type: array, items: { type: string } } } } } } }
+      responses: { '201': { description: Made, content: { application/json: { schema: { $ref: '#/components/schemas/Package' } } } }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/packages/{id}:
+    get:
+      tags: [configuration]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      responses: { '200': { description: Package, content: { application/json: { schema: { $ref: '#/components/schemas/Package' } } } } }
+  /api/app/packages/{id}/{action}:
+    post:
+      tags: [configuration]
+      summary: submit (implementer) · approve or reject (owner). Approval applies everything or nothing
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - $ref: '#/components/parameters/Id'
+        - { name: action, in: path, required: true, schema: { type: string, enum: [submit, approve, reject] } }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [contentHash], properties: { contentHash: { type: string }, note: { type: string }, choices: { type: array, items: { type: object, required: [key, use], properties: { key: { type: string }, use: { type: string, enum: [production, sandbox] } } } } } } } } }
+      responses:
+        '200': { description: New state, content: { application/json: { schema: { $ref: '#/components/schemas/Package' } } } }
+        '409': { description: content_changed or has_conflicts, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /api/app/packages/{id}/file:
+    get:
+      tags: [configuration]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      responses: { '200': { description: File in the format of config-package.md, content: { application/json: { schema: { type: object } } } } }
+  /api/app/setup:
+    get:
+      tags: [configuration]
+      summary: Setup wizard and checklists with progress (FR-031, FR-012)
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Steps, content: { application/json: { schema: { type: array, items: { type: object, required: [module, code, state], properties: { module: { type: string }, code: { type: string }, state: { type: string, enum: [todo, done, skipped] }, route: { type: string } } } } } } } }
+  /api/app/imports:
+    post:
+      tags: [configuration]
+      summary: Upload a file for one kind of record
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, required: [kind, file], properties: { kind: { type: string }, file: { type: string, format: binary } } } } } }
+      responses: { '201': { description: Uploaded, content: { application/json: { schema: { $ref: '#/components/schemas/ImportRun' } } } } }
+  /api/app/imports/{id}:
+    get:
+      tags: [configuration]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      responses: { '200': { description: State and row errors, content: { application/json: { schema: { $ref: '#/components/schemas/ImportRun' } } } } }
+  /api/app/imports/{id}/{step}:
+    post:
+      tags: [configuration]
+      summary: check = dry run · run = save
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - $ref: '#/components/parameters/Id'
+        - { name: step, in: path, required: true, schema: { type: string, enum: [check, run] } }
+      requestBody: { content: { application/json: { schema: { type: object, properties: { columns: { type: object, additionalProperties: { type: string } } } } } } }
+      responses: { '202': { description: Started, content: { application/json: { schema: { $ref: '#/components/schemas/ImportRun' } } } } }
+  /api/app/approvals:
+    get:
+      tags: [work]
+      summary: What waits for me, with why (screen 10)
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Requests, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Approval' } } } } } }
+  /api/app/approvals/{id}/decision:
+    post:
+      tags: [work]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [decision], properties: { decision: { type: string, enum: [approve, reject] }, reason: { type: string, description: Needed to reject } } } } } }
+      responses: { '200': { description: Decided, content: { application/json: { schema: { $ref: '#/components/schemas/Approval' } } } }, '409': { $ref: '#/components/responses/Problem' } }
+  /api/app/search:
+    get:
+      tags: [work]
+      summary: Records for Ctrl+K. Screens, settings and actions are already in the start data
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Q' } ]
+      responses: { '200': { description: Groups, content: { application/json: { schema: { type: array, items: { type: object, required: [kind, items], properties: { kind: { type: string }, items: { type: array, items: { type: object, properties: { id: { type: string }, title: { type: string }, route: { type: string } } } } } } } } } } }
+  /api/app/notifications:
+    get:
+      tags: [work]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Cursor' } ]
+      responses: { '200': { description: My notifications, content: { application/json: { schema: { type: array, items: { type: object, properties: { id: { type: string }, text: { type: string }, route: { type: string }, at: { type: string, format: date-time }, read: { type: boolean } } } } } } } }
+  /api/app/saved-views/{listKey}:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - { name: listKey, in: path, required: true, schema: { type: string } }
+    get: { tags: [work], responses: { '200': { description: My views and shared ones, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SavedView' } } } } } } }
+    post:
+      tags: [work]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } }
+      responses: { '201': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } } }
+  /api/app/audit:
+    get:
+      tags: [work]
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - { name: actorId, in: query, schema: { type: string } }
+        - { name: recordKind, in: query, schema: { type: string } }
+        - { name: recordId, in: query, schema: { type: string } }
+        - { name: action, in: query, schema: { type: string } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - $ref: '#/components/parameters/Cursor'
+      responses: { '200': { description: Lines, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AuditLine' } } } } } }
+  /api/app/audit/personal/{historyId}:
+    get:
+      tags: [work]
+      summary: Old and new value of a personal field. Checks the record's permission and data mode, and is logged
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { name: historyId, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: Values, content: { application/json: { schema: { type: object, properties: { old: { type: [string, 'null'] }, new: { type: [string, 'null'] } } } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '410': { description: «البيانات اتمسحت», content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /api/app/attachments:
+    post:
+      tags: [work]
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, required: [recordKind, recordId, file], properties: { recordKind: { type: string }, recordId: { type: string }, file: { type: string, format: binary } } } } } }
+      responses: { '201': { description: Added, content: { application/json: { schema: { type: object, properties: { id: { type: string } } } } } }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/wallets:
+    get:
+      tags: [work]
+      summary: The company's wallets. One today; a list, so F-01 changes nothing here
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Wallets, content: { application/json: { schema: { type: array, items: { type: object, required: [id, balance], properties: { id: { type: string }, balance: { $ref: '#/components/schemas/Money' } } } } } } } }
+  /api/app/module-charges:
+    get:
+      tags: [work]
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { name: period, in: query, schema: { type: string, examples: ['2027-01'] } } ]
+      responses: { '200': { description: Monthly charges, content: { application/json: { schema: { type: array, items: { type: object, properties: { module: { type: string }, period: { type: string }, days: { type: integer }, usersCounted: { type: integer }, amount: { $ref: '#/components/schemas/Money' }, state: { type: string, enum: [unpaid, paid] } } } } } } } }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: sid }
+  parameters:
+    Tenant: { name: X-Tenant, in: header, required: true, schema: { type: string } }
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+    Q: { name: q, in: query, schema: { type: string } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+    ItemType: { name: type, in: path, required: true, schema: { type: string, enum: [custom_field, form_layout, number_series, workflow, role, notification_rule, notification_template, role_home] } }
+  responses:
+    Problem:
+      description: Error in plain words, with how to fix it
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+  schemas:
+    Problem:
+      type: object
+      required: [code, title, status]
+      properties:
+        code: { type: string }
+        title: { type: string }
+        detail: { type: string }
+        status: { type: integer }
+        fields: { type: object, additionalProperties: { type: string } }
+        changedBy: { type: string }
+        changedAt: { type: string, format: date-time }
+    Money: { type: object, required: [amount, currency], properties: { amount: { type: string, examples: ['749.00'] }, currency: { type: string, examples: [EGP] } } }
+    Text2: { type: object, required: [ar, en], properties: { ar: { type: string }, en: { type: string } } }
+    TenantStatus: { type: string, enum: [preparing, active, paused_by_tenant, under_review, closed] }
+    CompanyAccess:
+      type: object
+      required: [code, name, way]
+      properties:
+        code: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        way: { type: string, enum: [member, implementer, support] }
+        environment: { type: string, enum: [production, sandbox] }
+        until: { type: [string, 'null'], format: date-time }
+    Start:
+      type: object
+      required: [person, company, configVersion, features, permissions, menu, settings, labels]
+      properties:
+        person: { type: object, properties: { name: { type: string }, language: { type: string, enum: [ar, en] } } }
+        company: { type: object, properties: { code: { type: string }, name: { $ref: '#/components/schemas/Text2' }, status: { $ref: '#/components/schemas/TenantStatus' }, environment: { type: string }, currency: { type: string }, timeZone: { type: string }, preview: { type: boolean } } }
+        configVersion: { type: string }
+        features: { type: object, description: Feature key to state. Hidden features are left out, additionalProperties: { type: string, enum: [open, read_only, shown_locked] } }
+        permissions: { type: array, items: { type: string } }
+        branches: { type: array, items: { type: object, properties: { id: { type: string }, name: { $ref: '#/components/schemas/Text2' } } } }
+        storefronts: { type: array, items: { type: object, properties: { id: { type: string }, name: { $ref: '#/components/schemas/Text2' } } } }
+        menu: { type: array, items: { type: object, properties: { key: { type: string }, name: { $ref: '#/components/schemas/Text2' }, route: { type: string }, purpose: { $ref: '#/components/schemas/Text2' }, words: { type: array, items: { type: string } } } } }
+        settings: { type: object, description: Only values that the screens need, additionalProperties: true }
+        labels: { type: object, additionalProperties: { $ref: '#/components/schemas/Text2' } }
+    TenantInput:
+      type: object
+      required: [name, marketCode, baseCurrency, businessTypeId, owner]
+      properties:
+        name: { $ref: '#/components/schemas/Text2' }
+        marketCode: { type: string }
+        baseCurrency: { type: string }
+        otherCurrencies: { type: array, items: { type: string } }
+        businessTypeId: { type: string }
+        profileId: { type: string, description: 'Empty = the market default (ST-138)' }
+        modules: { type: array, items: { type: string }, description: Services that differ from the profile become the company's own values }
+        implementerId: { type: string }
+        owner: { type: object, required: [name, email, phone], properties: { name: { type: string }, email: { type: string }, phone: { type: string } } }
+    Tenant:
+      type: object
+      required: [id, code, name, status]
+      properties:
+        id: { type: string }
+        code: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        status: { $ref: '#/components/schemas/TenantStatus' }
+        statusReason: { type: [string, 'null'] }
+        marketCode: { type: string }
+        baseCurrency: { type: string }
+        profile: { type: string }
+        businessType: { type: string }
+        modules: { type: array, items: { $ref: '#/components/schemas/Module' } }
+        implementers: { type: array, items: { type: string } }
+        setupPercent: { type: integer }
+        goLiveOn: { type: [string, 'null'], format: date }
+        provisioning: { type: string, enum: [running, done, failed] }
+        overview:
+          type: object
+          properties:
+            storefronts: { type: integer }
+            branches: { type: integer }
+            deliveryAgents: { type: integer }
+            salesAgents: { type: integer }
+            vendors: { type: integer }
+            ordersThisMonth: { type: integer }
+            salesThisMonth: { $ref: '#/components/schemas/Money' }
+            cashWithAgents: { $ref: '#/components/schemas/Money' }
+            walletBalances: { type: array, items: { $ref: '#/components/schemas/Money' } }
+            unpaidServiceMonths: { type: integer }
+            unpaidServiceFees: { $ref: '#/components/schemas/Money' }
+            alerts: { type: integer }
+            updatedAt: { type: string, format: date-time }
+    TenantPage: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Tenant' } }, nextCursor: { type: [string, 'null'] } } }
+    Module:
+      type: object
+      required: [code, name, state]
+      properties:
+        code: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        purpose: { $ref: '#/components/schemas/Text2' }
+        needs: { type: array, items: { type: string } }
+        state: { type: string, enum: [open, unpaid, shown_locked, requested, closed], description: closed is sent to the platform admin only }
+    ModuleEstimate:
+      type: object
+      required: [monthly, thisMonth, balance, chargeOn]
+      properties:
+        monthly: { $ref: '#/components/schemas/Money' }
+        perUser: { $ref: '#/components/schemas/Money' }
+        thisMonth: { $ref: '#/components/schemas/Money' }
+        days: { type: integer, description: Days left in this month from the day it is enabled }
+        balance: { $ref: '#/components/schemas/Money' }
+        chargeOn: { type: string, format: date, description: The 1st of the next month by default (ST-038) }
+        missing: { oneOf: [ { $ref: '#/components/schemas/Money' }, { type: 'null' } ] }
+    Partner: { type: object, required: [name], properties: { id: { type: string }, name: { type: string }, state: { type: string, enum: [active, stopped] }, people: { type: array, items: { type: object, properties: { userId: { type: string }, name: { type: string }, certificates: { type: array, items: { type: string } } } } } } }
+    AccessGrantInput:
+      type: object
+      required: [userId, tenantId, kind, area, endsAt, reason]
+      properties:
+        userId: { type: string }
+        tenantId: { type: string }
+        kind: { type: string, enum: [implementer, support] }
+        area: { type: string, enum: [sandbox, production] }
+        readOnly: { type: boolean, default: true }
+        modules: { type: array, items: { type: string } }
+        endsAt: { type: string, format: date-time }
+        reason: { type: string, minLength: 3 }
+    AccessGrant:
+      allOf:
+        - $ref: '#/components/schemas/AccessGrantInput'
+        - { type: object, required: [id, state], properties: { id: { type: string }, state: { type: string, enum: [waiting_owner, active, ended] }, personName: { type: string } } }
+    StructureRecord:
+      type: object
+      description: The fields for each kind are in data-model.md, "Structure" and "Agent". A sales point is a branch with fields.isSalesPoint = true
+      required: [name]
+      properties:
+        id: { type: string }
+        code: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        legalEntityId: { type: string }
+        branchId: { type: string }
+        state: { type: string, enum: [active, archived] }
+        roles: { type: array, items: { type: string, enum: [delivery, sales] }, description: Agents only }
+        fields: { type: object, additionalProperties: true }
+        custom: { type: object, additionalProperties: true }
+        version: { type: string }
+    Member:
+      type: object
+      required: [name, roles]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        managerId: { type: [string, 'null'] }
+        state: { type: string, enum: [invited, active, disabled] }
+        roles: { type: array, minItems: 1, items: { type: object, required: [key, scope], properties: { key: { type: string }, scope: { type: string, enum: [own, branch, company, all] }, branchIds: { type: array, items: { type: string } }, legalEntityIds: { type: array, items: { type: string } } } } }
+        version: { type: string }
+    ConfigItem:
+      type: object
+      required: [type, key, state]
+      properties:
+        type: { type: string }
+        key: { type: string }
+        state: { type: string, enum: [active, archived] }
+        published: { type: [object, 'null'] }
+        draft: { type: [object, 'null'] }
+        versions: { type: array, items: { type: object, properties: { versionNo: { type: integer }, publishedAt: { type: string, format: date-time }, author: { type: string }, reason: { type: string } } } }
+        usedCount: { type: integer }
+        sentence: { $ref: '#/components/schemas/Text2' }
+        version: { type: string }
+    PackageChange:
+      type: object
+      required: [type, key, change]
+      properties:
+        type: { type: string }
+        key: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        change: { type: string, enum: [added, changed, removed] }
+        before: {}
+        after: {}
+        author: { type: string }
+        at: { type: string, format: date-time }
+        conflict: { type: string, enum: [none, choose, chosen] }
+    Package:
+      type: object
+      required: [id, name, state, contentHash, changes]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        state: { type: string, enum: [draft, submitted, approved, rejected, applied, failed] }
+        contentHash: { type: string }
+        changes: { type: array, items: { $ref: '#/components/schemas/PackageChange' } }
+        leftOut: { type: array, items: { type: object, properties: { key: { type: string }, reason: { type: string, enum: [admin_only, service_missing] } } } }
+        failedChange: { type: [string, 'null'] }
+        note: { type: [string, 'null'] }
+    ImportRun:
+      type: object
+      required: [id, kind, state]
+      properties:
+        id: { type: string }
+        kind: { type: string }
+        state: { type: string, enum: [uploaded, mapped, checked, running, done, failed] }
+        rows: { type: integer }
+        good: { type: integer }
+        bad: { type: integer }
+        errors: { type: array, items: { type: object, properties: { row: { type: integer }, column: { type: string }, message: { $ref: '#/components/schemas/Text2' } } } }
+    Approval:
+      type: object
+      required: [id, subject, state]
+      properties:
+        id: { type: string }
+        subject: { type: object, properties: { kind: { type: string }, id: { type: string }, title: { type: string }, route: { type: string } } }
+        why: { $ref: '#/components/schemas/Text2' }
+        amount: { $ref: '#/components/schemas/Money' }
+        state: { type: string, enum: [waiting, approved, rejected, withdrawn] }
+        dueAt: { type: [string, 'null'], format: date-time }
+        decisions: { type: array, items: { type: object, properties: { by: { type: string }, onBehalfOf: { type: [string, 'null'] }, decision: { type: string }, reason: { type: [string, 'null'] }, at: { type: string, format: date-time } } } }
+    SavedView:
+      type: object
+      required: [name, filters]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        shared: { type: boolean }
+        filters: { type: object }
+        columns: { type: array, items: { type: string } }
+        sort: { type: string }
+    AuditLine:
+      type: object
+      required: [id, at, actor, action]
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        actor: { type: string }
+        onBehalfOf: { type: [string, 'null'] }
+        action: { type: string }
+        recordKind: { type: string }
+        recordId: { type: string }
+        recordLabel: { type: string }
+        changes:
+          type: array
+          items:
+            type: object
+            required: [field]
+            properties:
+              field: { type: string }
+              before: {}
+              after: {}
+              personalHistoryId: { type: string, description: Set for a personal field. before and after are then left out }
+        reason: { type: [string, 'null'] }
+        ip: { type: string }

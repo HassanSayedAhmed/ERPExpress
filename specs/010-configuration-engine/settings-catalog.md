@@ -6,7 +6,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 170 is the last one) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 176 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -77,6 +77,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-045 | موافقة تانية على تعديل الرصيد | switch | on | platform | الأدمن بس | 001 FR-051 |
 | ST-046 | تنبيه تكلفة واتساب | limit | 25% for 7 days | market | الأدمن بس | 001 FR-068 |
 | ST-143 | تذكير إن الرصيد مش هيكفي رسوم الخدمات | limit | 7 days and 1 day before | market | الأدمن بس | 002 FR-011b |
+| ST-176 | أيام «موقوف لعدم الرصيد» في رسوم الخدمة: متتحسبش، تتحسب | choice | متتحسبش | market → company | الأدمن بس | 002 FR-011b |
 
 ## المتجر · Store
 
@@ -202,6 +203,11 @@ A company with more than one storefront can give each one its own value in this 
 | ST-119 | موافقة تانية على تغييرات الأدمن | list | الرسوم، بيانات العملاء | platform | الأدمن بس | 010 FR-054 |
 | ST-120 | مدة دخول المنفّذ والدعم | limit | 8 hours for support, 90 days for an implementer (sample) | platform | الأدمن بس | 002 FR-030, FR-061 |
 | ST-121 | مدة حفظ سجل العمليات | limit | longest legal period | market | الأدمن بس | 010 FR-080 |
+| ST-171 | مدة صلاحية الدعوة | limit | 7 days | platform → market | الأدمن بس | 002 US1 |
+| ST-172 | أقصى عدد صفوف في ملف الاستيراد | limit | 50,000 | platform → company | الأدمن بس | 002 FR-034 |
+| ST-173 | أنواع الملفات المسموحة في المرفقات | list | صور، PDF | platform → company | الأدمن بس | 002 FR-026 |
+| ST-174 | تنبيه قرب نهاية دخول المنفّذ | limit | 7 days before | platform | الأدمن بس | 002 screen 20 |
+| ST-175 | نقل سجل العمليات القديم للأرشيف | limit | after 3 months (still readable) | platform | الأدمن بس | 002 FR-027 |
 
 ## الرسايل والتقارير والربط · Messages, reports and connections
 
@@ -234,7 +240,7 @@ A company with more than one storefront can give each one its own value in this 
 | ID | Setting | Kind | Default | Levels | Who may change it | Source |
 |---|---|---|---|---|---|---|
 | ST-134 | الأسواق: العملة، الموبايل، العنوان، الضريبة | list | مصر | platform | الأدمن بس | 002 FR-002 |
-| ST-135 | أنواع النشاط | list | 7 templates | platform | الأدمن بس | 002 FR-032, 010 US8 |
+| ST-135 | أنواع النشاط | list | 6 templates at launch; the seventh, «شركة شحن», comes with 009 | platform | الأدمن بس | 002 FR-032, 010 US8 |
 | ST-136 | أسماء الكلمات: العميل، الطلب، المندوب | text | glossary | business type → company | الأدمن والمنفّذ | 010 FR-064 |
 | ST-137 | اللغات | list | عربي، إنجليزي | market → company | الأدمن والحساب | 002 FR-050 |
 | ST-138 | ملف التعاقد الافتراضي | choice | المتجر الأساسي | market | الأدمن بس | 010 FR-032 |
