@@ -151,7 +151,7 @@ Inside a tenant, the implementer works in the same workspace shell with the yell
 6. **الشركاء والمنفّذين**
 7. **النظام**: integrations at platform level, system health, databases.
 
-**Footer:** admin team, audit log, settings (tax defaults, markets, templates).
+**Footer:** admin team, audit log, settings («الاختيارات والحدود»: every option and limit per market, 002 FR-062; tax defaults, markets, templates).
 
 ### 4.5 Agent app (one app, role tabs)
 

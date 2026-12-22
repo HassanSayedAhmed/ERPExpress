@@ -99,7 +99,10 @@ The module set is complete and coherent in intent. **It is not ready for `/speck
 | X-13 wallet floor / reveal | Floor is an admin setting per market: on/off, warning −250, block −500, scope card + manual (default) / card only / manual only, per-company override with reason. Reveal needs balance − fee ≥ −50. Merchant pays Paymob top-up fee, shown as «رسوم الدفع»; minimum top-up 200. | Constitution II; 001 FR-069, FR-070, FR-071. B-08 (one wallet per tenant per currency) still open |
 | Fake orders (B-01) | Automatic limits only (velocity per phone hash/IP/device, per-store unconfirmed-message budget, admin KPI «تكلفة واتساب لكل طلب مؤكد»); no extra merchant fee. | Constitution I; 001 FR-065–FR-068 |
 | X-26 spelling | «لسه بيجهّز» everywhere. | 002 FR-003 |
-| 009 defaults | «شركة شحن» P3; data lock 7 days; max 3 attempts; delivery code for COD ≥ 2,000 ج.م (platform default per market, admin can change or turn off; each account can change it); commission 10/5 samples. All configurable. | 009 Assumptions, FR-065, FR-067 |
+| 009 defaults | «شركة شحن» P3; data lock 7 days; max 3 attempts; delivery code for COD ≥ 2,000 ج.م (set or turned off by the platform admin only, 2026-12-22); commission 10/5 samples. All configurable. | 009 Assumptions, FR-065, FR-067 |
+| Delivery code offline and channels (2026-12-22) | Check data downloads with the run sheet as a salted hash. WhatsApp, SMS or email, in the admin's order. After 3 wrong attempts: signature + photo + «محتاج مراجعة». | 009 FR-065, FR-065a; 003 FR-016 |
+| Payment at the door (2026-12-22) | A list the platform admin configures. Cash raises custody; other methods wait in a clearing account until matched to the bank. | 009 FR-069; 005 FR-013, FR-032 |
+| Admin controls the options (2026-12-22) | The admin can add, edit, turn on or turn off any option or limit. NON-NEGOTIABLE principles and the audit log cannot be turned off. | Constitution XVI; 002 FR-062–FR-065 |
 
 ## 4. Glossary: one term per concept
 

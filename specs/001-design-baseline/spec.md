@@ -270,6 +270,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **D18 Fake-order protection**: automatic limits only, no extra merchant fee. *Approved, 2026-12-21.* FR-065–FR-068.
 - **D19 Top-up fee and card-only floor**: merchant pays the Paymob fee (shown first), minimum top-up 200 ج.م, debt floor −250 / −500 as an admin setting per market (on/off; scope card + manual, card only or manual only; per-company override with reason). *Approved, 2026-12-21; scope made configurable the same day.* FR-069, FR-071.
 - **D20 ERP module billing**: monthly from the same wallet; «موقوف لعدم الرصيد» replaces «منتهي الاشتراك». *Approved, 2026-12-21.* FR-072.
+- **D21 The admin controls the options**: the platform admin can add, edit, turn on or turn off any option or limit (constitution XVI, 002 FR-062–FR-065). Applied first to the delivery code (channels and limit, admin only) and to payment methods at the door (009 FR-065, FR-065a, FR-069; 005 FR-013, FR-032). *Approved, 2026-12-22.*
 - **B-06 / B-14** (from the analysis, adopted with v1.2.0): reveal room rule FR-070; blocklist FR-073.
 - **C4–C6**: see FR-061, FR-062, FR-075.
 

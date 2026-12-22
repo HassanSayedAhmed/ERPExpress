@@ -208,6 +208,10 @@ The platform admin registers implementation partners, assigns them to tenants, s
 **Platform admin additions**
 - **FR-060**: The platform admin MUST have: tenants, modules and plans, implementers and partners, a cross-tenant overview of stores, branches, vendors, sales and delivery agents, and module health.
 - **FR-061**: Support access to tenant data MUST require a reason and a time limit, be read-only by default, and be audited (Principle VIII).
+- **FR-062**: The platform admin MUST have one screen, «الاختيارات والحدود», that lists every option, limit, method, reason and channel in the product, by group and by market, with search (Principle XVI). *Founder decision 2026-12-22.*
+- **FR-063**: Each option MUST allow: add, edit, reorder, turn on, turn off and archive. A limit MUST also allow «من غير حد». A used option is archived, not deleted. Turning off the last active option of a needed list is blocked with the reason.
+- **FR-064**: Each option MUST store who may change it («الأدمن بس» by default, or «الأدمن والحساب»), its market, its effective date and any company override. Accounts see admin-only options as read-only.
+- **FR-065**: Saving a change MUST show the effect first («هيأثر على كام شركة»), require a reason, and write the old and new value to the audit log. Rules that Principle XVI says cannot be turned off show a lock and a one-line explanation.
 
 ### Key Entities
 
@@ -278,7 +282,7 @@ Rules:
 4. الشركاء والمنفّذين
 5. التشغيل: the cross-tenant overview of stores, vendors, sales, agents and COD, plus abuse and health.
 6. فلوس المنصة: the platform tenant's accounting, fees, wallet and invoices.
-7. الإعدادات: fee schedules per channel (رسوم الطلب حسب القناة: storefront, manual, sales agent, B2B portal, marketplace import; per market, currency and effective date; see 008 FR-040), tax and charge defaults, integrations, audit log, admin team.
+7. الإعدادات: «الاختيارات والحدود» (every option and limit, FR-062), fee schedules per channel (رسوم الطلب حسب القناة: storefront, manual, sales agent, B2B portal, marketplace import; per market, currency and effective date; see 008 FR-040), tax and charge defaults, integrations, audit log, admin team.
 
 **Implementer console:**
 1. عملائي (assigned tenants with progress)

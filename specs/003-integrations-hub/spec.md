@@ -163,6 +163,7 @@ A tenant that already sells on one of these platforms can do three things:
 - **FR-013**: Platform-level connectors MUST be managed only by platform admins: the shared WhatsApp number, Paymob for wallet top-up, platform email/SMS, and e-invoice for platform invoices. Tenants see them as read-only status where relevant.
 - **FR-014**: Credentials MAY be set per branch for connectors that support it.
 - **FR-015**: Customer personal data MUST NOT be sent to any connector before confirmation, except the WhatsApp confirmation itself and the carrier/agent after the order is confirmed (Principle III).
+- **FR-016**: The platform WhatsApp, SMS and email connectors MUST return a delivery status for each delivery code, so the next channel is tried when one fails (009 FR-065). The code is masked in logs.
 
 **Marketplace and store-platform connectors (US5)**
 - **FR-020**: The catalog MUST include 5 launch connectors in the category «متاجر وماركت بليس», each with the capabilities below. "→ هنا" means into our system; "هنا →" means out to the platform.

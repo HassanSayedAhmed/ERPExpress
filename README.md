@@ -4,7 +4,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 
 ## For Claude Duet: what to read, in order
 
-1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.2.2). Every design must follow it.
+1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.3.0). Every design must follow it.
 2. **Send order and how to check replies:** [specs/duet/00-README.md](specs/duet/00-README.md).
 3. **Design messages, one at a time:**
    1. [specs/001-design-baseline/duet-master-message.md](specs/001-design-baseline/duet-master-message.md): round 5 fixes to the existing 187 screens.
@@ -20,6 +20,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 6. **Second retest and remaining fixes (done):** [specs/duet/retest-round7.md](specs/duet/retest-round7.md) · fix messages [specs/duet/09-retest-fixes.md](specs/duet/09-retest-fixes.md).
 7. **Corrections made directly in the exported files (22 December 2026):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md). They are already in files `1`–`14`.
 8. **Round 7 export retest: accepted, and visual polish (send next):** [specs/duet/retest-round8.md](specs/duet/retest-round8.md) · message [specs/duet/10-visual-polish.md](specs/duet/10-visual-polish.md).
+9. **The admin controls the options (send after item 8):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
 
 ## Specifications (Spec Kit)
 

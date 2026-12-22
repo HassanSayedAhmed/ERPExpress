@@ -149,6 +149,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
   - shipping income
   - COD shortage/overage
   - stock transfers between branches (in transit)
+- **FR-013**: Each payment method at the door (009 FR-069) MUST have its own posting rule. A «كاش مع المندوب» method debits the courier's custody. A «مش كاش» method debits a clearing account («1340 مدفوعات لسه ما وصلتش البنك»), by method. Adding a method without a posting rule is blocked with the reason.
 - **FR-012**: Unposted or failed events MUST be visible in a queue with the cause and a "retry after fixing the rule" action.
 
 **Sub-ledgers and parties**
@@ -159,6 +160,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 
 **Cash and bank**
 - **FR-030**: Cash boxes (per branch) and bank accounts MUST support receipts, payments, transfers and cash counts.
+- **FR-032**: Bank matching MUST include non-cash payments at the door. One bank line can match many payments of one method (a settlement batch). The provider's fee is posted as an expense, so: total of the payments − fee = the bank line. Payments past the method's expected days show as «اتأخرت» with the courier, the shipment and the reference. *Founder decision 2026-12-22.*
 - **FR-031**: Bank reconciliation MUST support statement import (Excel/CSV, bank feed via 003), auto-match rules, manual match, create-from-line and reconciliation reports.
 
 **Periods, closing, approvals**

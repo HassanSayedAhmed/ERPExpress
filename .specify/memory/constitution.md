@@ -1,6 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: 1.2.1 → 1.2.2 (PATCH: clarification in Principle II, no principle added, removed or redefined)
+- Version change: 1.2.2 → 1.3.0 (MINOR: new Principle XVI, no principle removed)
+- 1.3.0 founder decisions (2026-12-22):
+  1. New Principle XVI «الأدمن يتحكم»: the platform admin can add, edit, turn on or turn off any option, limit or method, per market, without code.
+  2. The delivery code is sent by WhatsApp, SMS or email; the admin picks the channels and their order. The data that checks the code downloads with the run sheet, so the courier can check it with no network.
+  3. Payment at the door is a list the admin configures (cash, card on the machine, Fawry, mobile wallet, InstaPay, or any method added later). Non-cash methods are matched to the bank.
+  4. The delivery-code limit is set by the platform admin only: every order, from an amount, or off. Accounts no longer change it. This replaces the account part of 1.2.2.
+- 1.3.0 dependent artifacts: specs/001 ✅ (D21), specs/002 ✅ (FR-062…FR-065), specs/003 ✅ (FR-016), specs/005 ✅ (FR-013, FR-032), specs/009 ✅ (FR-055, FR-057, FR-065, FR-065a, FR-070), specs/analysis-cross-feature.md ✅, specs/ux-information-architecture.md ✅, specs/duet/11-admin-options.md ✅. Designs (Claude Duet) ⚠ pending: message 11.
+- Previous change: 1.2.1 → 1.2.2 (PATCH: clarification in Principle II, no principle added, removed or redefined)
 - 1.2.2 (2026-12-21): founder answer: the debt floor is an admin setting per market (platform admin), default ON: warning at −250, block at −500, applied to «الكارت والطلبات اليدوية» (default), «الكارت بس», «الطلبات اليدوية بس», or turned off; the amounts are editable, and the admin can override it per company with a logged reason. The COD delivery-code threshold (2,000 ج.م) is a platform default per market that the admin can change or turn off, and each account can change it in its delivery settings. Dependent: specs/001 FR-069 ✅, specs/008 ✅, specs/009 FR-065 ✅, specs/analysis-cross-feature.md ✅, specs/duet/08-retest-fixes.md ✅.
 - Previous change: 1.2.0 → 1.2.1 (PATCH: clarification in Principle I, no principle added, removed or redefined)
 - 1.2.1 (2026-12-21): the founder clarified that all fee and quantity numbers are examples of a configurable tier system. Principle I now states that tier tables (count, boundaries, amounts) are admin-configured per market, currency and channel; the 50% channel minimum became an optional admin setting (off by default, warn or block). Dependent: specs/008 FR-047 ✅, specs/duet/00-README.md ✅, specs/duet/06 SL-16 ✅.
@@ -196,6 +203,16 @@ The platform never closes a store. The card-only debt floor (Principle II) block
 - **Row-level security:** a user sees only their tenant, and within it only the branches, warehouses, agents and records their role scope allows. Customer data is still masked under Principle III.
 - Reports and dashboards are configuration (Principle XI) and can be saved, shared, scheduled and exported. Heavy queries run on a reporting replica or snapshot, never blocking operations.
 
+### XVI. The Admin Controls the Options
+
+- Every option, limit, method, reason, channel and list the product offers is **data the platform admin manages**, per market, without code. The admin can add, edit, reorder, turn on, turn off or archive it. Examples: payment methods at the door, delivery-code channels and limit, debt floor, top-up methods and fees, failure reasons, attempt limits, fee tiers.
+- A limit can be **removed completely**, not only changed.
+- Each option says **who may change it**: «الأدمن بس» (the default for anything new) or «الأدمن والحساب». An account sees an admin-only option as read-only, with «بيتحكم فيها مدير المنصة».
+- The admin may override an option for one company, with a required reason.
+- Every change shows its effect before saving, needs a reason, has an effective date and is written to the audit log (Principle VIII). Orders and documents already made keep the option they were made with (Principle XI).
+- An option that was used is archived, never deleted. A list that a flow needs always keeps at least one active option.
+- **What cannot be turned off:** the principles marked NON-NEGOTIABLE (one fee per confirmed order, customer data hidden before confirmation, configuration never code, balanced and immutable books, self-explanatory screens) and the audit log. The admin sets the values inside them, not the rule itself.
+
 ## Platform Constraints
 
 - **Architecture:** .NET 10 modular monolith. Angular for the dashboards; Angular SSR for storefronts.
@@ -235,4 +252,4 @@ This constitution overrides designs, specs and plans. A conflict with a MUST is 
 
 Implementer rule: a tenant requirement is met by configuration first. If configuration cannot meet it, the product team decides whether it becomes a generic, configurable product feature for all tenants. It never becomes a one-off code branch.
 
-**Version**: 1.2.2 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-21
+**Version**: 1.3.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-22

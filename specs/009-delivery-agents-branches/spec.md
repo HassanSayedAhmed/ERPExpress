@@ -109,7 +109,9 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **Same action synced twice** (retry): idempotent; one event only.
 - **Courier deactivated with open custody**: deactivation is blocked until custody and goods are 0 ("أحمد معاه 3,200 ج.م و 2 شحنة – اقفل تسويته الأول").
 - **Duplicate receiver phone within the window** (ACC-55): new shipment flagged «ممكن تكون مكررة», needs confirmation.
-- **Card payment at the door** (courier POS or wallet transfer): recorded as non-cash; does not raise cash custody; reconciled with the provider (003, 005).
+- **Non-cash payment at the door** (card on the machine, Fawry, wallet, InstaPay): does not raise cash custody; waits in «لسه ما وصلتش البنك» until it is matched to the bank (005 FR-032).
+- **The admin turns a payment method off during a run**: shipments already on a run sheet keep the methods they left with; new run sheets do not show it.
+- **The code message was not delivered on any channel**: the dispatcher sees «الكود ما وصلش», and the courier uses the signature-and-photo path.
 - **Carrier status with no mapping**: shown as «حالة من شركة الشحن: …» under the last known stage; an alert goes to the implementer to map it.
 - **GPS denied** on the phone: the run can start; proofs record "الموقع مش متاح"; the tenant may require GPS for delivery proof (setting).
 - **Back-dated manifests**: only with permission and only within the open fiscal period (005).
@@ -189,22 +191,33 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **FR-052**: Pickups: accept/reject with reason, scan to confirm per parcel, bulk actions, count mismatch explanation (CA-04).
 - **FR-053**: Run: ordered list, drag to reorder, "رتّب بالمسافة", one tap «ابدأ اليوم» marks all out for delivery and triggers the shopper WhatsApp (CA-05).
 - **FR-054**: Shipment card shows only: name, phone with call/WhatsApp buttons, address + map pin, COD amount, open-parcel allowed flag, pieces, notes (CA-06).
-- **FR-055**: Outcomes: delivered (full / partial by item), not delivered (reason + retry date or return), refused (applies D17 sentence and amount), with collected amount ≤ due and a payment method: cash / card on device / wallet transfer (CA-07, CA-08).
+- **FR-055**: Outcomes: delivered (full / partial by item), not delivered (reason + retry date or return), refused (applies D17 sentence and amount), with collected amount ≤ due and a payment method from the list the platform admin configures (FR-069; CA-07, CA-08). One delivery MAY be paid with more than one method; the parts add up to the collected amount.
 - **FR-056**: Calls made from the app's call button are logged as attempt events (time, duration if the OS returns it). The app MUST NOT request READ_CALL_LOG or any SMS permission (CA-09).
-- **FR-057**: Offline queue: every action is stored locally with its original time and GPS, synced idempotently, with the «مستني نت – هيتبعت لوحده» badge and a "كل حاجة اتبعتت" confirmation (CA-11).
+- **FR-057**: Offline queue: every action is stored locally with its original time and GPS, synced idempotently, with the «مستني نت – هيتبعت لوحده» badge and a "كل حاجة اتبعتت" confirmation (CA-11). Proof with the delivery code works offline (FR-065a).
 - **FR-058**: Returns: bulk return to the hub or the shipper with piece counts and fees per rule (CA-12). Branch transfer scan-out/scan-in with a mismatch report (CA-17).
 - **FR-059**: «فلوسي» screen in plain words: «استلمت النهارده – سلّمت للخزنة – معاك دلوقتي – عمولتك – عليك (عجز)»; history by day; the accountant view is a separate web screen (CA-13, CA-14).
 - **FR-060**: Push notifications: new assignment, address changed, order cancelled, COD amount changed, clearance approved/rejected (CA-16). Every status in the app shows its "what next" line (CA-15).
 - **FR-061**: 44 px tap targets, 16 px body, primary actions at the bottom for one-hand use, high-contrast mode for sunlight, WCAG AA (CA-20, Principle X).
 
 **Proof of delivery, location and privacy**
-- **FR-065**: Proof of delivery MUST be configurable per tenant and per payment type: any combination of shopper OTP (sent on WhatsApp from the platform number), signature, photo, GPS stamp. Default: OTP for COD of **2,000 ج.م or more**, photo for "left with doorman". The 2,000 threshold is a platform-admin default per market (the admin can change it or turn the code off); each account can change its own threshold in delivery settings («كود الاستلام للطلبات من ... ج.م»). *Founder decision 2026-12-21.*
+- **FR-065**: Proof of delivery MUST be configurable by the platform admin per market and per payment type: any combination of delivery code, signature, photo and GPS stamp. Default: delivery code for COD of **2,000 ج.م or more**, photo for "left with doorman".
+  - **Limit:** the platform admin sets it to «كل الطلبات», «من مبلغ» (default 2,000 in Egypt) or «مقفول». Accounts see it read-only. The admin MAY override it per company with a required reason (audited). *Founder decision 2026-12-22; replaces the 2026-12-21 rule that let each account change it.*
+  - **Channels:** WhatsApp (from the platform number), SMS and email. The admin turns each one on or off per market and sets the order. If a message is not delivered, the next channel is tried. Email is used only when the order has an email address. At least one channel stays on while the code is on.
+  - **Sending:** the code is created when the shipment is put on a run sheet, and sent when the run starts. The courier never sees the code.
+- **FR-065a**: The delivery code MUST be checkable with no network. The data that checks it downloads with the run sheet, as a salted hash per shipment, never the code itself. The app allows 3 wrong attempts per shipment, counted on the phone; it then asks for a signature and a photo, and the delivery is marked «محتاج مراجعة» for the dispatcher. The server checks the result again on sync. A shipment added to the run while the phone is offline has no check data and follows the same signature-and-photo path. Check data is kept in the phone's encrypted storage and erased when the run closes. A 4-digit code can still be guessed on a tampered phone, so the dispatcher report lists couriers with unusual offline code results. *Founder decision 2026-12-22.*
 - **FR-066**: GPS MUST be recorded only (a) at proof/outcome events and (b) while a run is active, with a visible foreground notification; never outside a shift (CA-10, ACC-32). The dispatcher map shows live positions during runs only; trails are kept for a configurable retention period.
 - **FR-067**: Couriers MUST only ever receive orders past their charge moment (constitution v1.2.0, Principle I): confirmed, revealed, card-paid, manual (charged at creation), or sales-agent / B2B / marketplace orders that reached «مؤكد»; the recipient phone and address appear only on shipments assigned to that courier, only until the shipment closes + **7 days** (configurable; default decided 2026-12-21), after which the app shows «البيانات اتقفلت». Every view of recipient data in the web ops screens is logged (Principles III, VIII).
+- **FR-069**: Payment methods at the door MUST be a list the platform admin manages per market (Principle XVI): add, edit, reorder, turn on or off. Launch list for Egypt: كاش, كارت على الماكينة, فوري, محفظة موبايل, إنستاباي. Each method has:
+  - name and icon, on/off, smallest and largest amount;
+  - kind: **كاش مع المندوب** (raises custody) or **مش كاش** (does not);
+  - what the courier must enter: nothing, a reference number, or a photo of the receipt;
+  - whether it works with no network;
+  - the account it is posted to and whether it is matched to the bank (005 FR-013, FR-032).
+  The money goes to the company's own account with the provider, never to the platform (Principle V). At least one method stays on. *Founder decision 2026-12-22.*
 - **FR-068**: «إخفاء بيانات المندوب عن التاجر» and «إخفاء رقم الراسل» MUST be settings (ACC, «شركة شحن» mode).
 
 **Money: custody, clearance, commission, payouts**
-- **FR-070**: Each courier MUST have a custody sub-ledger (005 FR-021), created automatically. Cash COD increases custody at the delivered event; non-cash methods do not.
+- **FR-070**: Each courier MUST have a custody sub-ledger (005 FR-021), created automatically. COD paid with a «كاش مع المندوب» method increases custody at the delivered event; «مش كاش» methods do not (FR-069).
 - **FR-071**: **Courier clearance** («تسوية المندوب») MUST be one document per courier per run/day that links: cash counted vs expected, parcels returned vs expected (rcv/rits), and commission earned; it closes only when all three match or differences are approved. Closing posts entries per 005 (cash box ← custody; shortage → receivable from courier with approval; overage → suspense with approval).
 - **FR-072**: Cash boxes («الخزن») MUST have per-user access and allowed operations (005); clearance can only go to a cash box the cashier may use.
 - **FR-073**: Commission lists MUST support per zone: fixed per delivered parcel or % of delivery fee, pickup commission, and optional return commission; accrual on clearance; payout by voucher or auto-payout flag; export for payroll (005 hook).
@@ -265,7 +278,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 ## Assumptions
 
 - Couriers use Android phones (Android 8+). An iOS courier app is out of scope.
-- OTP delivery uses the platform WhatsApp number; SMS fallback uses a 003 SMS connector when WhatsApp is not delivered.
+- The delivery code uses the platform WhatsApp number, and the platform SMS and email connectors (003 FR-016), in the order the admin sets.
 - «شركة شحن» mode (US7, US8, FR-076, FR-077, FR-090, FR-091) is P3; the model supports it from day one so no schema change is needed later.
 - Number masking/proxy calls (shopper sees a masked number) is phase 2; at launch the app opens the normal dialer.
 - Egypt zone seed data is prepared once by the implementer team and shipped as a template (002 templates).
@@ -275,7 +288,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - «شركة شحن» mode is **P3**, not needed at launch (model supports it from day one).
 - Recipient data locked **7 days** after the shipment closes.
 - Maximum delivery attempts before forced return: **3**.
-- Proof of delivery: OTP required for COD **≥ 2,000 ج.م** (platform default per market, editable by the admin and per account).
+- Proof of delivery: code required for COD **≥ 2,000 ج.م** (sample value per market; set or turned off by the platform admin only, 2026-12-22).
 - Courier commission **10 ج.م per delivered parcel, 5 ج.م per pickup** are **sample values** in the Egypt template; each tenant sets its own.
 - Couriers receive only orders whose fee was charged under Principle I (v1.2.0): confirmed, revealed, card-paid, or manual orders (charged at creation).
 
@@ -320,7 +333,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 | W17 | Routes & zones | Map the area | zone tree, route editor with map, overlap warnings | — | — |
 | W18 | Price lists | Delivery pricing | grid editor (destinations × columns), "جرّب سعر" calculator, assignments | missing destination row | each column explained |
 | W19 | Commission lists | Pay couriers | per-zone rules, preview on last month | — | plain-language summary |
-| W20 | Delivery settings | Configure | mode, proof rules, max attempts, reasons, secondary statuses, return-payer default, acceptance settings, retention | — | implementer-only section marked |
+| W20 | Delivery settings | Configure | mode, proof rules (delivery code and payment methods read-only: the platform admin controls them), max attempts, reasons, secondary statuses, return-payer default, acceptance settings, retention | — | implementer-only section marked |
 | W21 | Notification matrix | Who hears what | events × recipients × channels grid, template editor AR/EN, preview | channel not connected (link to 003) | — |
 | W22 (P3) | Shipper statements & payouts | Pay shippers | due list by schedule, statement, payout voucher, method | — | — |
 | W23 (P3) | Shipper portal | Self-service | create/track, pickups, statement, requests | registration pending | — |
@@ -336,7 +349,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 | C4 | Pickups list + pickup | Collect from shipper | address, window, scan parcels, count mismatch | 38 of 40 | — |
 | C5 | Deliveries list | Run | ordered cards, reorder, «رتّب بالمسافة», filters (remaining/done/failed) | all done (celebrate + "روح سلّم الفلوس") | — |
 | C6 | Shipment card | Do the delivery | name, call/WhatsApp, map, COD, open-parcel flag, pieces, notes, actions at bottom | data locked after close | status "what next" |
-| C7 | Deliver (full/partial) | Record success | item ticks for partial, amount recomputed, payment method, proof steps (OTP/signature/photo) | OTP wrong, offline (queued) | "اطلب من العميل الكود اللي جاله واتساب" |
+| C7 | Deliver (full/partial) | Record success | item ticks for partial, amount recomputed, payment method, proof steps (OTP/signature/photo) | code wrong, code checked offline, 3 wrong attempts, code not delivered | "اطلب من العميل الكود اللي وصله" |
 | C8 | Not delivered | Record failure | reason list, retry date or return, refused (D17 sentence + amount) | max attempts reached | each reason shows its next step |
 | C9 | Returns | Hand back | bulk scan, piece counts | — | — |
 | C10 | Branch transfer | Carry between branches | scan out/in, mismatch | — | — |
