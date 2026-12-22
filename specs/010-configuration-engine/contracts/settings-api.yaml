@@ -1,0 +1,505 @@
+openapi: 3.1.0
+info:
+  title: Settings API (feature 010)
+  version: 1.0.0
+  description: >
+    Internal API for the platform admin, implementer and company screens. It is not the public API of 003.
+    Common rules (sign-in, X-Tenant, errors, paging, Idempotency-Key) are in
+    specs/002-erp-foundation/contracts/foundation-api.yaml. Ids are strings.
+tags:
+  - name: admin
+  - name: company
+security:
+  - session: []
+paths:
+  /api/admin/settings:
+    get:
+      tags: [admin]
+      summary: The catalogue «الاختيارات والحدود», with the value at one place (FR-001, FR-004, FR-022)
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: Arabic or English; name, effect or module }
+        - { name: group, in: query, schema: { type: string } }
+        - { name: level, in: query, schema: { $ref: '#/components/schemas/Level' } }
+        - { name: scopeId, in: query, schema: { type: string } }
+        - { name: ownValuesOnly, in: query, schema: { type: boolean } }
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Settings. The four fixed rules come last, with fixed = true and no value to change (FR-080)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/SettingRow' } }
+                  nextCursor: { type: [string, 'null'] }
+  /api/admin/settings/{key}:
+    get:
+      tags: [admin]
+      summary: One setting with its value at every level
+      parameters:
+        - $ref: '#/components/parameters/Key'
+        - { name: tenantId, in: query, schema: { type: string } }
+        - { name: legalEntityId, in: query, schema: { type: string } }
+        - { name: branchId, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Detail, content: { application/json: { schema: { $ref: '#/components/schemas/SettingDetail' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/settings/custom:
+    post:
+      tags: [admin]
+      summary: Add a setting (C-15). It starts as a draft and is published only when complete
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SettingDefinitionInput' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/SettingDetail' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/setting-changes/preview:
+    post:
+      tags: [admin]
+      summary: Show the effect before saving (FR-050)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeInput' } } } }
+      responses:
+        '200': { description: Effect and token, content: { application/json: { schema: { $ref: '#/components/schemas/ChangePreview' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/setting-changes:
+    get:
+      tags: [admin]
+      summary: The settings log «سجل الإعدادات» (US7)
+      parameters:
+        - { name: tenantId, in: query, schema: { type: string } }
+        - { name: key, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { $ref: '#/components/schemas/ChangeState' } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Changes, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Change' } }
+                  nextCursor: { type: [string, 'null'] }
+    post:
+      tags: [admin]
+      summary: Save a previewed change, now or on a date, for one place or many companies (FR-051, FR-055)
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeSave' } } } }
+      responses:
+        '201': { description: Applied or scheduled, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '202': { description: Waits for a second approval (FR-054) or runs as a batch, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '409':
+          description: >
+            stale_preview (someone changed the setting; the answer has the name and time), level_locked, or open_money_work
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/setting-changes/{id}/cancel:
+    post:
+      tags: [admin]
+      summary: Cancel a change that has not started
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReasonInput' } } } }
+      responses:
+        '200': { description: Cancelled, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/admin/features/{key}/closing-check:
+    get:
+      tags: [admin]
+      summary: What stops, what depends on it, and open work (FR-014)
+      parameters:
+        - $ref: '#/components/parameters/Key'
+        - { name: tenantId, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Check, content: { application/json: { schema: { $ref: '#/components/schemas/ClosingCheck' } } } }
+  /api/admin/setting-sets:
+    get:
+      tags: [admin]
+      summary: Contract profiles or business types
+      parameters:
+        - { name: kind, in: query, required: true, schema: { $ref: '#/components/schemas/SetKind' } }
+        - { name: includeArchived, in: query, schema: { type: boolean } }
+      responses:
+        '200': { description: Sets, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SettingSet' } } } } }
+    post:
+      tags: [admin]
+      summary: Create a set, empty or copied from another
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SettingSetInput' } } } }
+      responses:
+        '201': { description: Created with a draft version, content: { application/json: { schema: { $ref: '#/components/schemas/SettingSet' } } } }
+  /api/admin/setting-sets/compare:
+    get:
+      tags: [admin]
+      summary: Only the differences between two versions, or a version and a company (US2)
+      parameters:
+        - { name: left, in: query, required: true, schema: { type: string }, description: 'version:{id} or tenant:{id}' }
+        - { name: right, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Differences, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Difference' } } } } }
+  /api/admin/setting-sets/{id}/draft:
+    put:
+      tags: [admin]
+      summary: Save the draft version. A published version never changes
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SetVersionInput' } } } }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SetVersion' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/setting-sets/{id}/publish:
+    post:
+      tags: [admin]
+      summary: Publish the draft and choose the companies it applies to (FR-033)
+      description: The effect comes from setting-changes/preview with a publish_set item.
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [previewToken, reason, applyTo]
+              properties:
+                previewToken: { type: string }
+                reason: { type: string, minLength: 3 }
+                applyTo: { type: string, enum: [all, new_only, chosen] }
+                tenantIds: { type: array, items: { type: string } }
+                effectiveFrom: { type: [string, 'null'], format: date-time }
+                confirmedClosings: { type: array, items: { type: string }, description: Features the person ticked one by one }
+      responses:
+        '202': { description: Published; the companies move as a batch, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/admin/setting-sets/{id}/archive:
+    post:
+      tags: [admin]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReasonInput' } } } }
+      responses:
+        '204': { description: Archived }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/admin/change-requests:
+    get:
+      tags: [admin]
+      summary: Requests from companies «طلبات التغيير»
+      parameters:
+        - { name: state, in: query, schema: { type: string, enum: [waiting, accepted, refused, withdrawn] } }
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200': { description: Requests, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ChangeRequest' } } } } }
+  /api/admin/change-requests/{id}/answer:
+    post:
+      tags: [admin]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer]
+              properties:
+                answer: { type: string, enum: [accept, refuse] }
+                note: { type: string }
+                changeId: { type: string, description: Needed for accept. The saved change that answers the request }
+      responses:
+        '200': { description: Answered, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeRequest' } } } }
+  /api/admin/tenants/{id}/preview-session:
+    post:
+      tags: [admin]
+      summary: «اتفرّج كأنك الشركة». Read only, with no customer data (FR-057)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '201':
+          description: Session
+          content: { application/json: { schema: { type: object, required: [url, expiresAt], properties: { url: { type: string }, expiresAt: { type: string, format: date-time } } } } }
+  /api/app/settings:
+    get:
+      tags: [company]
+      summary: What this person may see. Closed features and hidden settings are left out (US6)
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: group, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Settings, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SettingRow' } } } } }
+  /api/app/setting-changes/preview:
+    post:
+      tags: [company]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeInput' } } } }
+      responses:
+        '200': { description: Effect and token, content: { application/json: { schema: { $ref: '#/components/schemas/ChangePreview' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/setting-changes:
+    post:
+      tags: [company]
+      summary: Same rules as the admin, only at company level or lower
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeSave' } } } }
+      responses:
+        '201': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/change-requests:
+    post:
+      tags: [company]
+      summary: «اطلب تغيير» or «اطلبها» (FR-042, FR-013)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, key]
+              properties:
+                kind: { type: string, enum: [change_setting, open_feature] }
+                key: { type: string }
+                wantedValue: {}
+                note: { type: string }
+      responses:
+        '201': { description: Sent, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeRequest' } } } }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: sid }
+  parameters:
+    Key: { name: key, in: path, required: true, schema: { type: string } }
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+  responses:
+    Problem:
+      description: Error in plain words, with how to fix it
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+  schemas:
+    Problem:
+      type: object
+      required: [code, title, status]
+      properties:
+        code:
+          type: string
+          description: >
+            value_out_of_range, level_not_allowed, level_locked, not_allowed_to_change, rule_broken, item_incomplete,
+            last_active_item, needs_other_feature, open_money_work, stale_preview, legal_review_missing, already_started
+        title: { type: string }
+        detail: { type: string }
+        status: { type: integer }
+        fields: { type: object, additionalProperties: { type: string } }
+        changedBy: { type: string }
+        changedAt: { type: string, format: date-time }
+    Level: { type: string, enum: [default, platform, market, business_type, profile, company, legal_entity, branch, record] }
+    Kind: { type: string, enum: [switch, limit, number, amount, choice, multi_choice, list, text, schedule, object, definition] }
+    Owner: { type: string, enum: [admin, admin_implementer, admin_account] }
+    SetKind: { type: string, enum: [profile, business_type] }
+    ChangeState: { type: string, enum: [pending_approval, scheduled, applied, rejected, cancelled, failed] }
+    Text2: { type: object, required: [ar, en], properties: { ar: { type: string }, en: { type: string } } }
+    SettingRow:
+      type: object
+      required: [key, name, group, kind, fixed]
+      properties:
+        key: { type: string }
+        catalogueId: { type: string, examples: [ST-063] }
+        name: { $ref: '#/components/schemas/Text2' }
+        effect: { $ref: '#/components/schemas/Text2' }
+        group: { type: string }
+        kind: { $ref: '#/components/schemas/Kind' }
+        fixed: { type: boolean }
+        value: { description: 'The value in force. The text "unlimited" means «من غير حد»' }
+        source: { $ref: '#/components/schemas/Level' }
+        lockedBy: { oneOf: [ { $ref: '#/components/schemas/Level' }, { type: 'null' } ] }
+        changeableBy: { $ref: '#/components/schemas/Owner' }
+        canChange: { type: boolean, description: For the person asking, at the place asked for }
+        nextChange: { type: [string, 'null'], format: date-time }
+    LevelValue:
+      type: object
+      required: [level]
+      properties:
+        level: { $ref: '#/components/schemas/Level' }
+        scopeId: { type: [string, 'null'] }
+        scopeName: { type: string }
+        value: {}
+        isLocked: { type: boolean }
+        inForce: { type: boolean }
+        planned: { type: array, items: { type: object, properties: { value: {}, from: { type: string, format: date-time }, changeId: { type: string } } } }
+    SettingDetail:
+      allOf:
+        - $ref: '#/components/schemas/SettingRow'
+        - type: object
+          properties:
+            example: { $ref: '#/components/schemas/Text2' }
+            range: { type: object }
+            allowedLevels: { type: array, items: { $ref: '#/components/schemas/Level' } }
+            recordTypes: { type: array, items: { type: string } }
+            dependsOn: { type: array, items: { type: string } }
+            levels: { type: array, items: { $ref: '#/components/schemas/LevelValue' } }
+            options: { type: array, items: { $ref: '#/components/schemas/Option' } }
+    Option:
+      type: object
+      required: [id, name, state]
+      properties:
+        id: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        state: { type: string, enum: ['on', 'off', archived] }
+        from: { $ref: '#/components/schemas/Level' }
+        fields: { type: object }
+        missing: { type: array, items: { type: string }, description: What it needs before it can be turned on (FR-062) }
+        usedCount: { type: integer }
+    SettingDefinitionInput:
+      type: object
+      required: [name, effect, group, kind, default, levels, changeableBy]
+      properties:
+        name: { $ref: '#/components/schemas/Text2' }
+        effect: { $ref: '#/components/schemas/Text2' }
+        example: { $ref: '#/components/schemas/Text2' }
+        group: { type: string }
+        kind: { $ref: '#/components/schemas/Kind' }
+        default: {}
+        range: { type: object }
+        levels: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Level' } }
+        changeableBy: { $ref: '#/components/schemas/Owner' }
+    ChangeItem:
+      type: object
+      required: [op]
+      description: One mechanism for every kind of change, so preview, reason, approval and log are the same for all
+      properties:
+        op:
+          type: string
+          enum: [set_value, inherit, lock, unlock, set_policy, add_option, edit_option, reorder_options,
+                 option_on, option_off, archive_option, set_label, assign_set, publish_set, restore_change, restore_tenant_date]
+        key: { type: string }
+        level: { $ref: '#/components/schemas/Level' }
+        scopeId: { type: string }
+        recordType: { type: string }
+        value: {}
+        option: { type: object }
+        order: { type: array, items: { type: string } }
+        policy: { type: object, properties: { changeableBy: { $ref: '#/components/schemas/Owner' }, visibleToCompany: { type: boolean }, range: { type: object } } }
+        setVersionId: { type: string }
+        contract: { type: object, properties: { start: { type: string, format: date }, end: { type: string, format: date }, endAction: { type: string, enum: [renew, default_profile, read_only] } } }
+        restoresChangeId: { type: string }
+        restoresDate: { type: string, format: date }
+    ChangeInput:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, minItems: 1, items: { $ref: '#/components/schemas/ChangeItem' } }
+        tenantIds: { type: array, items: { type: string }, description: Apply the same items to many companies (FR-055) }
+        effectiveFrom: { type: [string, 'null'], format: date-time, description: Empty means now. A past time is refused }
+    ChangePreview:
+      type: object
+      required: [previewToken, companies, canSave]
+      properties:
+        previewToken: { type: string }
+        canSave: { type: boolean }
+        companies: { type: integer }
+        ordersInProgress: { type: integer }
+        users: { type: integer }
+        stops: { type: array, items: { type: object, properties: { kind: { type: string }, name: { $ref: '#/components/schemas/Text2' }, count: { type: integer } } } }
+        differences: { type: array, items: { $ref: '#/components/schemas/Difference' } }
+        brokenRules: { type: array, items: { type: object, properties: { rule: { type: string }, message: { $ref: '#/components/schemas/Text2' }, tenantIds: { type: array, items: { type: string } }, onDate: { type: string, format: date-time } } } }
+        outOfRangeCompanies: { type: array, items: { type: string } }
+        needsApproval: { type: boolean }
+    ChangeSave:
+      type: object
+      required: [previewToken, reason]
+      properties:
+        previewToken: { type: string }
+        reason: { type: string, minLength: 3 }
+        confirmedClosings: { type: array, items: { type: string } }
+        outOfRange: { type: string, enum: [fix, keep_as_exception] }
+    Difference:
+      type: object
+      required: [key]
+      properties:
+        key: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        left: {}
+        right: {}
+        closes: { type: boolean, description: Shown in red; needs its own tick }
+    Change:
+      type: object
+      required: [id, state, reason, actor, at, items]
+      properties:
+        id: { type: string }
+        batchId: { type: [string, 'null'] }
+        tenantId: { type: [string, 'null'] }
+        state: { $ref: '#/components/schemas/ChangeState' }
+        actor: { type: string }
+        approvedBy: { type: [string, 'null'] }
+        reason: { type: string }
+        at: { type: string, format: date-time }
+        effectiveFrom: { type: string, format: date-time }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              key: { type: string }
+              level: { $ref: '#/components/schemas/Level' }
+              scopeId: { type: [string, 'null'] }
+              old: {}
+              new: {}
+    ClosingCheck:
+      type: object
+      required: [stops, neededBy, openWork, canClose]
+      properties:
+        canClose: { type: boolean }
+        stops: { type: array, items: { type: object, properties: { kind: { type: string }, name: { $ref: '#/components/schemas/Text2' }, count: { type: integer } } } }
+        neededBy: { type: array, items: { type: string } }
+        openWork: { type: array, items: { type: object, properties: { name: { $ref: '#/components/schemas/Text2' }, count: { type: integer }, isMoney: { type: boolean }, link: { type: string } } } }
+    SettingSetInput:
+      type: object
+      required: [kind, name]
+      properties:
+        kind: { $ref: '#/components/schemas/SetKind' }
+        name: { $ref: '#/components/schemas/Text2' }
+        marketCode: { type: string }
+        copyFromVersionId: { type: string }
+    SettingSet:
+      type: object
+      required: [id, kind, name, status]
+      properties:
+        id: { type: string }
+        kind: { $ref: '#/components/schemas/SetKind' }
+        name: { $ref: '#/components/schemas/Text2' }
+        status: { type: string, enum: [active, archived] }
+        isMarketDefault: { type: boolean }
+        companies: { type: integer }
+        published: { oneOf: [ { $ref: '#/components/schemas/SetVersion' }, { type: 'null' } ] }
+        draft: { oneOf: [ { $ref: '#/components/schemas/SetVersion' }, { type: 'null' } ] }
+    SetVersionInput:
+      type: object
+      required: [values]
+      properties:
+        values: { type: array, items: { type: object, required: [key, value], properties: { key: { type: string }, value: {}, isLocked: { type: boolean } } } }
+        startsOn: { type: [string, 'null'], format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        endAction: { type: string, enum: [renew, default_profile, read_only] }
+        supportLevel: { type: string }
+        starterPackageId: { type: [string, 'null'] }
+        expectedVersion: { type: string, description: Refused if another person saved the draft first }
+    SetVersion:
+      allOf:
+        - $ref: '#/components/schemas/SetVersionInput'
+        - type: object
+          required: [id, versionNo, status]
+          properties:
+            id: { type: string }
+            versionNo: { type: integer }
+            status: { type: string, enum: [draft, pending_approval, published] }
+    ChangeRequest:
+      type: object
+      required: [id, kind, key, state]
+      properties:
+        id: { type: string }
+        tenantId: { type: string }
+        kind: { type: string, enum: [change_setting, open_feature] }
+        key: { type: string }
+        currentValue: {}
+        wantedValue: {}
+        note: { type: string }
+        state: { type: string, enum: [waiting, accepted, refused, withdrawn] }
+        answerNote: { type: [string, 'null'] }
+    ReasonInput: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 } } }
