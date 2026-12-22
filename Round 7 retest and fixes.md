@@ -83,7 +83,7 @@ Smaller fixes of the same kind are in the commit diff.
 
 ## 4. Founder decisions (22 December 2026)
 
-Both are in box 5 of the Duet messages (R7-90 to R7-101). The exported files here do not show them yet.
+Both are in box 5 of the Duet messages (R7-90 to R7-101). They are in specs 005 (FR-032) and 009 (FR-069). The exported files here do not show them yet.
 
 1. **Delivery code with no network.** The code check is downloaded with the run sheet and verified on the phone, with the same 3 tries. The system checks it again when the delivery syncs.
 2. **Card on the courier's machine.** The payment sits in «فلوس كارت لسه ما وصلتش البنك» until it is matched in FN-08 by operation number, amount and date. The machine fee posts as an expense.

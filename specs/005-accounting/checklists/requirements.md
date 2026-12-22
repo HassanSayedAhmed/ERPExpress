@@ -33,3 +33,4 @@
 
 - Legal items carried from 001 (VAT on platform fees, wallet refund on exit) affect the posting rules. They are configured as data once decided and are not spec blockers.
 - The WHT rates and the ETA onboarding steps need an accountant's review before launch.
+- Card-machine payments are matched in bank reconciliation (FR-032, decided 2026-12-22). The real machine fee percentage comes from the tenant's bank contract.

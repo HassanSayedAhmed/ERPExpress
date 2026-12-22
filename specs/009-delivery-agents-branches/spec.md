@@ -47,6 +47,8 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 4. **Given** the shopper refuses at the door, **When** أحمد chooses «العميل رفض», **Then** the app applies the store's D17 setting with the one shared sentence: "العميل مش هيدفع حاجة" or "العميل هيدفع الشحن بس: 50 ج.م", and the parcel becomes «متسلمتش» → return path.
 5. **Given** the shopper asks to postpone, **When** أحمد picks reason «العميل طلب تأجيل الاستلام» and a date, **Then** the order turns «هنحاول تاني» with that date, and the shopper gets a WhatsApp confirming the new day.
 6. **Given** no network, **When** أحمد records outcomes, **Then** each shows the badge «مستني نت – هيتبعت لوحده», and sync later preserves the original time and location of each action.
+7. **Given** no network and a run sheet whose code checks were downloaded, **When** أحمد enters the shopper's correct code, **Then** the phone verifies it, the delivery completes, and it waits for sync. **When** the code is wrong 3 times, or the check was not downloaded, **Then** «أكّد التسليم» is blocked and he can only call the branch or record «متسلمتش».
+8. **Given** the shopper pays 14,549 ج.م on the courier's card machine, **When** the courier enters the operation number from the machine receipt and confirms, **Then** the order turns «اتسلمت», cash custody does not change, and the payment waits for bank matching (005 FR-032).
 
 ### User Story 3 - End-of-day clearance (تسوية المندوب) (Priority: P1)
 
@@ -109,7 +111,10 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **Same action synced twice** (retry): idempotent; one event only.
 - **Courier deactivated with open custody**: deactivation is blocked until custody and goods are 0 ("أحمد معاه 3,200 ج.م و 2 شحنة – اقفل تسويته الأول").
 - **Duplicate receiver phone within the window** (ACC-55): new shipment flagged «ممكن تكون مكررة», needs confirmation.
-- **Card payment at the door** (courier POS or wallet transfer): recorded as non-cash; does not raise cash custody; reconciled with the provider (003, 005).
+- **Card payment at the door** (courier's card machine): recorded as non-cash with the machine's operation number; does not raise cash custody; matched to the bank in 005 (FR-032).
+- **Wallet transfer at the door**: recorded as non-cash; does not raise cash custody; reconciled with the provider (003, 005).
+- **Offline code does not match at sync**: the delivery stays recorded and is flagged «الكود محتاج مراجعة»; the dispatcher gets a review task and decides with a reason (audited). Nothing is changed silently.
+- **App restarted or phone rebooted while offline**: the used code tries are kept; a restart never gives new tries.
 - **Carrier status with no mapping**: shown as «حالة من شركة الشحن: …» under the last known stage; an alert goes to the implementer to map it.
 - **GPS denied** on the phone: the run can start; proofs record "الموقع مش متاح"; the tenant may require GPS for delivery proof (setting).
 - **Back-dated manifests**: only with permission and only within the open fiscal period (005).
@@ -189,7 +194,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **FR-052**: Pickups: accept/reject with reason, scan to confirm per parcel, bulk actions, count mismatch explanation (CA-04).
 - **FR-053**: Run: ordered list, drag to reorder, "رتّب بالمسافة", one tap «ابدأ اليوم» marks all out for delivery and triggers the shopper WhatsApp (CA-05).
 - **FR-054**: Shipment card shows only: name, phone with call/WhatsApp buttons, address + map pin, COD amount, open-parcel allowed flag, pieces, notes (CA-06).
-- **FR-055**: Outcomes: delivered (full / partial by item), not delivered (reason + retry date or return), refused (applies D17 sentence and amount), with collected amount ≤ due and a payment method: cash / card on device / wallet transfer (CA-07, CA-08).
+- **FR-055**: Outcomes: delivered (full / partial by item), not delivered (reason + retry date or return), refused (applies D17 sentence and amount), with collected amount ≤ due and a payment method: cash / card on the courier's machine / wallet transfer (CA-07, CA-08). For card on the machine, the operation number from the machine receipt («رقم العملية من إيصال الماكينة») is required. *Founder decision 2026-12-22.*
 - **FR-056**: Calls made from the app's call button are logged as attempt events (time, duration if the OS returns it). The app MUST NOT request READ_CALL_LOG or any SMS permission (CA-09).
 - **FR-057**: Offline queue: every action is stored locally with its original time and GPS, synced idempotently, with the «مستني نت – هيتبعت لوحده» badge and a "كل حاجة اتبعتت" confirmation (CA-11).
 - **FR-058**: Returns: bulk return to the hub or the shipper with piece counts and fees per rule (CA-12). Branch transfer scan-out/scan-in with a mismatch report (CA-17).
@@ -199,12 +204,18 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 
 **Proof of delivery, location and privacy**
 - **FR-065**: Proof of delivery MUST be configurable per tenant and per payment type: any combination of shopper OTP (sent on WhatsApp from the platform number), signature, photo, GPS stamp. Default: OTP for COD of **2,000 ج.م or more**, photo for "left with doorman". The 2,000 threshold is a platform-admin default per market (the admin can change it or turn the code off); each account can change its own threshold in delivery settings («كود الاستلام للطلبات من ... ج.م»). *Founder decision 2026-12-21.*
+- **FR-069**: The shopper code MUST work without network. *Founder decision 2026-12-22.*
+  - Accepting the run sheet downloads a protected check for each shipment that needs a code, stored encrypted on the device. The code itself MUST NOT be shown to the courier or any team member, on any screen, export or log.
+  - The limit is 3 tries per shipment, online and offline tries counted together. After 3 wrong tries, or when the check is not on the phone, delivery cannot be confirmed; the courier calls the branch or records «متسلمتش».
+  - Before «ابدأ اليوم» the app MUST warn when checks are missing («أكواد 2 شحنات لسه ما اتحمّلتش») and offer «حمّلها دلوقتي».
+  - At sync the server MUST verify the entered code again. A mismatch opens a dispatcher review task with both times (on the phone, at the server).
+  - Resending the code needs network and is disabled offline with the reason «محتاجة نت».
 - **FR-066**: GPS MUST be recorded only (a) at proof/outcome events and (b) while a run is active, with a visible foreground notification; never outside a shift (CA-10, ACC-32). The dispatcher map shows live positions during runs only; trails are kept for a configurable retention period.
 - **FR-067**: Couriers MUST only ever receive orders past their charge moment (constitution v1.2.0, Principle I): confirmed, revealed, card-paid, manual (charged at creation), or sales-agent / B2B / marketplace orders that reached «مؤكد»; the recipient phone and address appear only on shipments assigned to that courier, only until the shipment closes + **7 days** (configurable; default decided 2026-12-21), after which the app shows «البيانات اتقفلت». Every view of recipient data in the web ops screens is logged (Principles III, VIII).
 - **FR-068**: «إخفاء بيانات المندوب عن التاجر» and «إخفاء رقم الراسل» MUST be settings (ACC, «شركة شحن» mode).
 
 **Money: custody, clearance, commission, payouts**
-- **FR-070**: Each courier MUST have a custody sub-ledger (005 FR-021), created automatically. Cash COD increases custody at the delivered event; non-cash methods do not.
+- **FR-070**: Each courier MUST have a custody sub-ledger (005 FR-021), created automatically. Cash COD increases custody at the delivered event; non-cash methods do not. The run sheet and the clearance show card payments on their own line («مش من الكاش»), outside expected cash.
 - **FR-071**: **Courier clearance** («تسوية المندوب») MUST be one document per courier per run/day that links: cash counted vs expected, parcels returned vs expected (rcv/rits), and commission earned; it closes only when all three match or differences are approved. Closing posts entries per 005 (cash box ← custody; shortage → receivable from courier with approval; overage → suspense with approval).
 - **FR-072**: Cash boxes («الخزن») MUST have per-user access and allowed operations (005); clearance can only go to a cash box the cashier may use.
 - **FR-073**: Commission lists MUST support per zone: fixed per delivered parcel or % of delivery fee, pickup commission, and optional return commission; accrual on clearance; payout by voucher or auto-payout flag; export for payroll (005 hook).
@@ -243,7 +254,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **Manifest**: type, code (002 numbering), branch, courier, route, status (draft/approved), lines (shipment, scan time, result).
 - **Pickup request**: shipper, address, window, expected count, vehicle, courier, acceptance, status.
 - **Courier**: user, branch, route, commission list, custody account, devices, rating, active, consent flags.
-- **Proof of delivery**: type (OTP/signature/photo/GPS), value ref, time, location.
+- **Proof of delivery**: type (OTP/signature/photo/GPS), value ref, time, location; for OTP: verified on (phone/server), tries used, server re-check result; for card: machine operation number.
 - **Clearance**: courier, date, cash box, expected vs counted cash, expected vs returned parcels, commission, differences, approvals, journal link, closed flag.
 - **Commission list / rule**: zone, type (fixed/%), amount, pickup amount, return amount.
 - **Reason**: type, label AR/EN, next step, active (soft delete).
@@ -258,6 +269,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **SC-003**: A cashier closes a clearance of 40 deliveries and 6 returns in ≤ 5 minutes.
 - **SC-004**: Courier custody per the sub-ledger equals cash COD collected minus cash handed over, with 0 difference in all tests; the trial balance balances after every clearance.
 - **SC-005**: 100% of offline actions sync with original time and location, with 0 duplicates in a 500-action chaos test (network on/off, app killed).
+- **SC-009**: With no network, 100% of correct codes complete the delivery and 0 deliveries that need a code are confirmed after 3 wrong tries or without a check, including after an app restart.
 - **SC-006**: 100% of shipment statuses shown to merchants carry a "what next" line; merchants answer "فين شحنتي وإيه اللي جاي؟" correctly from the order page in 5 of 5 tests.
 - **SC-007**: The released app's permission list contains no call-log, SMS or background-location-outside-run permission usage (store listing audit).
 - **SC-008**: Own-courier and carrier shipments appear in one timeline and one cost report, with 0 unmapped carrier statuses older than 24 h in production.
@@ -303,13 +315,13 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 |---|---|---|---|---|---|
 | W1 | Delivery home | Today at a glance | 5 stage tiles, «فلوس مع المناديب» with aging, approvals, alerts, quick actions (امسح · وزّع · سوّي) | first-day (setup checklist), loading skeleton per tile | each tile says what it counts |
 | W2 | Shipments list | Find any parcel | 6-stage tabs, 4 filters, smart search, saved views, column chooser, bulk actions, export | empty (teach: "الطلبات المأكدة بتظهر هنا لوحدها"), masked data | status chip + "what next" on hover |
-| W3 | Shipment page | Everything about one parcel | header with status + next line, 4 money milestones, stage progress, tabs (timeline, attempts, proofs, money, audit, integration) | carrier shipment (logo), closed data locked | each milestone explains itself |
+| W3 | Shipment page | Everything about one parcel | header with status + next line, 4 money milestones, stage progress, tabs (timeline, attempts, proofs, money, audit, integration) | carrier shipment (logo), closed data locked, code needs review | each milestone explains itself |
 | W4 | Create shipment | Manual / phone orders | simple form (default) with "advanced" toggle, live fee breakdown, duplicate-phone warning | validation inline | field help on weight/volumetric |
 | W5 | Import shipments | Bulk create | template download, upload, row validation report, fix-and-retry | partial success | sample file |
 | W6 | Pickup requests | Plan pickups | list by window, assign courier/vehicle, acceptance status | courier rejected (reason) | — |
 | W7 | Scan station | All physical moves | job picker (استلام/توزيع/مرتجعات/تحويل), big scan input, running counter, expected vs scanned, sounds, approve | wrong-branch, duplicate, unexpected, offline scanner | "امسح الباركود أو اكتب الكود" |
 | W8 | Dispatch board | Assign runs | routes with counts and COD, suggested courier, drag parcels, capacity hint, approve & notify | courier at capacity, unconfirmed order blocked | "الشحنة دي تبع خط…" |
-| W9 | Run sheet (manifest) | One courier's run | header, parcels, progress live, print | courier didn't accept yet | — |
+| W9 | Run sheet (manifest) | One courier's run | header, parcels, progress live, cash and card totals apart, print | courier didn't accept yet | — |
 | W10 | Live map | Where are runs | couriers during runs only, last event, delays | no active runs (explains privacy rule) | legend |
 | W11 | Undelivered & returns | Decide the next step | grouped by reason, bulk «حاول تاني بكرة» / «رجّع للتاجر», attempts count | max attempts reached | reason → next step shown |
 | W12 | Branch transfer | Move between branches | scan out, in-transit list, scan in, mismatch incident | partial arrival | — |
@@ -332,11 +344,11 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 |---|---|---|---|---|---|
 | C1 | Company code + login | Enter | company code, phone, password, PIN setup | wrong code, disabled courier | "الكود من الشركة اللي شغال معاها" |
 | C2 | النهارده (home) | My day | counters, «معاك دلوقتي» cash, commission today, «ابدأ اليوم» | no run yet, offline banner, sync pending | big buttons |
-| C3 | Accept run / pickup | Confirm work | list summary, accept / reject with reason | — | — |
+| C3 | Accept run / pickup | Confirm work | list summary, accept / reject with reason, code checks downloaded line | some checks not downloaded | "أكواد التسليم اتحمّلت · هتشتغل من غير نت" |
 | C4 | Pickups list + pickup | Collect from shipper | address, window, scan parcels, count mismatch | 38 of 40 | — |
 | C5 | Deliveries list | Run | ordered cards, reorder, «رتّب بالمسافة», filters (remaining/done/failed) | all done (celebrate + "روح سلّم الفلوس") | — |
 | C6 | Shipment card | Do the delivery | name, call/WhatsApp, map, COD, open-parcel flag, pieces, notes, actions at bottom | data locked after close | status "what next" |
-| C7 | Deliver (full/partial) | Record success | item ticks for partial, amount recomputed, payment method, proof steps (OTP/signature/photo) | OTP wrong, offline (queued) | "اطلب من العميل الكود اللي جاله واتساب" |
+| C7 | Deliver (full/partial) | Record success | item ticks for partial, amount recomputed, payment method, machine operation number for card, proof steps (OTP/signature/photo) | OTP wrong, offline (queued), offline code correct, offline 3 wrong tries, offline check missing | "اطلب من العميل الكود اللي جاله واتساب" |
 | C8 | Not delivered | Record failure | reason list, retry date or return, refused (D17 sentence + amount) | max attempts reached | each reason shows its next step |
 | C9 | Returns | Hand back | bulk scan, piece counts | — | — |
 | C10 | Branch transfer | Carry between branches | scan out/in, mismatch | — | — |

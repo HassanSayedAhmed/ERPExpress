@@ -59,7 +59,10 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
 7. **Card order via the merchant's gateway**: Dr «مستحقات من بوابة الدفع» / Cr sales and VAT; then settlement as in scenario 2.
 8. **Purchases**: the GRN posts Dr «المخزون» / Cr «بضاعة مستلمة لم تصل فواتيرها». The vendor bill clears it: Cr «الموردين» + input VAT; any price difference goes to the variance account.
 9. **Adjustments**: stock adjustment → Dr/Cr «فروقات جرد». A manual wallet adjustment by the admin is posted on the platform and tenant books with the reason (Principle VIII).
-10. **Payroll-ready hooks**: an "external payroll journal" import (Excel/API) posts salary accruals per cost center. There is no payroll calculation.
+10. **Card on the courier's machine** (009): two events. The fee percentage is a setting; 2% is only an example.
+   - **Given** the shopper pays 14,549 on the machine, **When** the delivery is recorded, **Then**: Dr «فلوس كارت لسه ما وصلتش البنك» 14,549 / Cr «المبيعات» net / Cr «ضريبة القيمة المضافة المستحقة» tax / Cr «إيراد الشحن» shipping, plus cost of goods as in scenario 3. The courier's cash custody does not change.
+   - **When** the bank pays 14,258.02 and the match is approved, **Then**: Dr «البنك» 14,258.02 / Dr «مصاريف ماكينة الكارت» 290.98 / Cr «فلوس كارت لسه ما وصلتش البنك» 14,549.
+11. **Payroll-ready hooks**: an "external payroll journal" import (Excel/API) posts salary accruals per cost center. There is no payroll calculation.
 
 ### User Story 2 - Accountant runs daily cash, bank and reconciliation (Priority: P1)
 
@@ -69,6 +72,7 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
    - unmatched lines can be matched manually or turned into an entry (bank fees, interest);
    - reconciliation is finished when the difference is 0.
 2. **Given** the agent settlement screen (with 009), **When** the accountant filters "عهد مفتوحة > يومين", **Then** each agent's custody balance, aging and last hand-over are listed, with «اطلب تسليم» via WhatsApp.
+3. **Given** a card-machine payment of 14,549 with operation number 482913 and a bank line of 14,258.02 the next day, **When** auto-match runs, **Then** the pair is suggested with the fee calculation shown (14,549 × 2% = 290.98). If the bank pays 14,000 instead, the difference of 258.02 blocks the match until the accountant writes a reason and it is approved.
 
 ### User Story 3 - AR/AP, statements, receipts and payments (Priority: P1)
 
@@ -80,7 +84,7 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
 
 **Acceptance Scenarios**:
 1. **Given** month-end, **When** the accountant opens «إقفال الفترة», **Then** a checklist shows the reconciliation status:
-   - bank
+   - bank (with card-machine payments not yet in the bank)
    - agents' custody
    - carriers
    - wallet
@@ -116,6 +120,8 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 - Back-dated documents fall into a closed period → they post to the first open period with a note, or need a reopen (tenant setting).
 - An agent loses cash → the shortage is posted to a receivable from the agent (approval required) and recovered through future commissions or a deduction (hook).
 - A carrier settles in bulk without references → the import is matched on tracking numbers. Unmatched lines stay in suspense, aged.
+- The bank pays several card-machine payments in one amount → one bank line can match several payments; the total less fees must equal the line, or the difference rule in FR-032 applies.
+- The bank has not paid a card-machine payment after 3 days → the payment is flagged with its operation number so the accountant can ask the bank.
 - Rounding differences on tax → line-level vs document-level rounding is set in 006. Residual piastres post to «فروقات تقريب».
 - Chart of accounts changes → accounts with postings cannot be deleted, only deactivated, and parent/child changes keep history.
 - Negative wallet (grace −50) → the tenant's prepaid asset goes negative, shown as «مستحق للمنصة» in the statements.
@@ -131,6 +137,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
   - agent custody per agent (sub-ledger)
   - carrier receivables/payables per carrier
   - gateway clearing
+  - card-machine payments not yet in the bank («فلوس كارت لسه ما وصلتش البنك») and card-machine fees («مصاريف ماكينة الكارت»)
   - VAT input/output
   - withholding tax
   - GRNI
@@ -141,7 +148,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 
 **Posting engine**
 - **FR-010**: Posting rules MUST map event types to debit/credit lines with account selection by condition (branch, channel, product category, payment method, carrier, agent), including tax and cost center derivation. Rules are versioned and editable by implementers.
-- **FR-011**: The default rules MUST cover the events in User Story 1 (1–10), plus:
+- **FR-011**: The default rules MUST cover the events in User Story 1 (1–11), plus:
   - wallet manual adjustment
   - fee reversal on admin decision
   - reveal fee
@@ -160,6 +167,11 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 **Cash and bank**
 - **FR-030**: Cash boxes (per branch) and bank accounts MUST support receipts, payments, transfers and cash counts.
 - **FR-031**: Bank reconciliation MUST support statement import (Excel/CSV, bank feed via 003), auto-match rules, manual match, create-from-line and reconciliation reports.
+- **FR-032**: Payments on the courier's card machine MUST be matched in bank reconciliation. *Founder decision 2026-12-22.*
+  - Until matched, they sit in «فلوس كارت لسه ما وصلتش البنك», never in courier custody or in the bank balance.
+  - Suggestions MUST use the operation number, the amount less the machine fee, and the date (±3 days).
+  - The fee percentage MUST be a tenant setting. The fee posts to «مصاريف ماكينة الكارت» on matching.
+  - Any difference beyond the fee needs a reason and an approval before the match can finish.
 
 **Periods, closing, approvals**
 - **FR-040**: Fiscal years and periods MUST be configurable (calendar or custom). Periods can be open, soft-closed (only accountants post) or closed.
@@ -222,14 +234,14 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 
 | # | Screen | Purpose | Key components | States | Self-explanatory hints |
 |---|---|---|---|---|---|
-| 1 | Accounting home (owner/accountant) | "فلوسي فين" | cash, bank, agents' custody, carriers due, wallet, AR, AP tiles; tasks (unposted events, reconciliations, approvals); P&L this month | first-time (setup checklist) | each tile explains what it includes |
+| 1 | Accounting home (owner/accountant) | "فلوسي فين" | cash, bank, agents' custody, card payments not yet in the bank, carriers due, wallet, AR, AP tiles; tasks (unposted events, reconciliations, approvals); P&L this month | first-time (setup checklist) | each tile explains what it includes |
 | 2 | Chart of accounts | Manage accounts | tree + table, search, account sheet, template import | account in use (deactivate only) | account type explanations |
 | 3 | Journal entries list | Find entries | filters (date, journal, source, status, account), saved views | empty | source icon links to document |
 | 4 | Journal entry (document) | View/create | header, lines grid with live balance indicator, dimensions, attachments, timeline, reverse action | draft, posted (locked), reversed | "القيد ده متوازن ✓" / difference shown |
 | 5 | Posting rules | Configure automation | event list, rule editor (conditions → lines), test with sample event, versions | missing rule warning | plain-language preview "لما المندوب يسلّم فلوس…" |
 | 6 | Unposted events queue | Fix gaps | event, cause, fix link, retry | empty ("كل حاجة متسجلة") | — |
 | 7 | Cash & bank accounts | Treasury | accounts list with balances, receipt/payment/transfer actions, cash count | — | — |
-| 8 | Bank reconciliation | Match | statement lines vs ledger lines side-by-side, auto-match suggestions, create entry from line, difference meter | difference ≠ 0 blocks finish | progress "اتطابق 84 من 90" |
+| 8 | Bank reconciliation | Match | statement lines vs ledger lines side-by-side, auto-match suggestions, create entry from line, card-machine match with fee calculation, difference meter | difference ≠ 0 blocks finish, card amount differs, card payment late from the bank | progress "اتطابق 84 من 90" |
 | 9 | Agent custody & hand-over | COD control | agents list (custody, aging, last hand-over), receive cash sheet (expected vs counted), shortage flow | shortage needs approval | colour by aging |
 | 10 | Carrier settlements | Carrier COD | settlement import, matching by tracking number, differences, post | unmatched lines | — |
 | 11 | Customers & vendors balances | AR/AP | aging buckets, statement, receipt/payment with allocation | — | — |

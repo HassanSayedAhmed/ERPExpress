@@ -49,3 +49,4 @@
 3. ✅ Maximum delivery attempts before forced return: 3 (configurable).
 4. ✅ OTP required for COD ≥ 2,000 ج.م (per market, configurable).
 5. ✅ Courier commission 10 ج.م per delivery / 5 per pickup are sample values in the Egypt template.
+6. ✅ The shopper code works without network: 3 tries in total, checked again at sync (FR-069, decided 2026-12-22).
