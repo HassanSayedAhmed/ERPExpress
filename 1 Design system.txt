@@ -58,11 +58,13 @@ brand-coloured "Order now · Cash on delivery".</li>
 <li><strong>Money is never a surprise.</strong> Any action that spends
 the merchant's balance shows the fee, the balance before and after, and
 asks once (ConfirmDialog).</li>
-<li><strong>Privacy until confirmation.</strong> Before confirmation the
-merchant sees only the products, the total, the governorate and the
-city. Name, phone digits, district and street stay hidden until the
-shopper confirms on WhatsApp or the merchant pays to reveal
-(MaskedCustomer). The design always says how the data unlocks.</li>
+<li><strong>Privacy until confirmation.</strong> By default (mode
+«مخفي»; the platform admin sets the mode for each company: مخفي · جزئي ·
+ظاهر), before confirmation the merchant sees only the products, the
+total, the governorate and the city. Name, phone digits, district and
+street stay hidden until the shopper confirms on WhatsApp or the
+merchant pays to reveal (MaskedCustomer). The design always says how the
+data unlocks.</li>
 <li><strong>Light and fast.</strong> System-weight pages: few images per
 screen, minimal motion, skeletons for loading, usable on a 360px Android
 with a 3G connection.</li>
@@ -177,6 +179,17 @@ photos, and store names are sample content.</li>
 3D blobs, emoji as icons, three-card feature rows, oversized empty
 heroes, dark mode by default, spinners for page loads, text under 13px,
 tap targets under 44px, and colour as the only signal.</p>
+<h2 id="settings-components-22-december-2026">Settings components (22
+December 2026)</h2>
+<p>Every feature, rule, limit and number is a setting. Six cards in the
+«Settings» group carry that idea into every screen: SettingRow (one row
+per setting, 6 states), SourceChip «جاية من» (which of the 6 levels the
+value comes from), LockedSetting (read-only, «بيتحكم فيها مدير المنصة»,
+«اطلب تغيير»), EffectBox (what changes, the date, and a required reason
+before saving), ClosedFeature (page and locked card) and DataMode (مخفي
+· جزئي · ظاهر, icon and word). Only 4 rules have no switch: رسوم الطلب
+مرة واحدة للطلب المؤكد · القيود متوازنة ومش بتتمسح · سجل العمليات شغال
+دايمًا · أي تخصيص لعميل بالإعدادات، مش بكود خاص بيه.</p>
 </div></section><section class="grp" id="g-theming"><div class="md"><h1 id="theming-one-smart-theme">Theming: one smart theme</h1>
 <p>The storefront has one theme. It adapts in three ways, all by
 swapping tokens and data, never by swapping templates.</p>
