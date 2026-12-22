@@ -75,7 +75,7 @@
 2. **الطلبات**: all orders; saved views for «مستني التأكيد», «من غير رد», «مستني شحنة», «اتشحن», «مرتجع».
 3. **التوصيل**: shipments, carriers, zones and prices; «مناديبي» appears if own agents are enabled.
 4. **المنتجات**: products, categories, stock, import.
-5. **العملاء**: customers (masked by Principle III), blocked list.
+5. **العملاء**: customers (by the company's data mode, Principle III), blocked list.
 6. **المتجر**: design, pages and menus, discounts, domain, WhatsApp messages, ad pixels.
 7. **التقارير**: store summary, sales, confirmation, delivery, fees.
 
@@ -151,7 +151,7 @@ Inside a tenant, the implementer works in the same workspace shell with the yell
 6. **الشركاء والمنفّذين**
 7. **النظام**: integrations at platform level, system health, databases.
 
-**Footer:** admin team, audit log, settings («الاختيارات والحدود»: every option and limit per market, 002 FR-062; tax defaults, markets, templates).
+**Footer:** admin team, audit log, settings («الاختيارات والحدود», «ملفات التعاقد», «أنواع النشاط», «سجل الإعدادات», «طلبات التغيير»: feature 010; tax defaults, markets, templates).
 
 ### 4.5 Agent app (one app, role tabs)
 
@@ -198,7 +198,7 @@ Homes are dashboards (004 FR-021). The implementer may add tiles, but the task c
   5. **Help articles**: «الرسوم بتتخصم إمتى؟»
 - **Language:** Arabic and English, tolerant of spelling (ة/ه, ي/ى, أ/ا, Arabic and Western digits). «فاتوره» finds «فاتورة».
 - **Shortcuts:** `#10489` jumps to the order; `@احمد` to an agent or user; `>` lists actions only.
-- **Masking:** unconfirmed orders are found by order number only, never by phone or name (Principle III). Results respect role scope (Principle XV).
+- **Masking:** an unconfirmed order is found by order number, and by phone or name only if that field is visible in the company's data mode (Principle III). Results respect role scope (Principle XV).
 - **Empty state:** «جرّب «فاتورة» أو «مندوب» أو رقم الطلب». Disabled modules show «الخدمة دي مش شغالة عندك · اعرف أكتر».
 - **Recent items and pinned actions** appear before typing.
 - **Performance:** results within 300 ms for ≤ 1M records per tenant (indexed); actions and settings are indexed locally.

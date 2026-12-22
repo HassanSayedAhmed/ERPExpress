@@ -4,7 +4,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 
 ## For Claude Duet: what to read, in order
 
-1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.3.0). Every design must follow it.
+1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v2.0.0). Every design must follow it.
 2. **Send order and how to check replies:** [specs/duet/00-README.md](specs/duet/00-README.md).
 3. **Design messages, one at a time:**
    1. [specs/001-design-baseline/duet-master-message.md](specs/001-design-baseline/duet-master-message.md): round 5 fixes to the existing 187 screens.
@@ -21,6 +21,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 7. **Corrections made directly in the exported files (22 December 2026):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md). They are already in files `1`–`14`.
 8. **Round 7 export retest: accepted, and visual polish (send next):** [specs/duet/retest-round8.md](specs/duet/retest-round8.md) · message [specs/duet/10-visual-polish.md](specs/duet/10-visual-polish.md).
 9. **The admin controls the options (send after item 8):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
+10. **Everything is configured (send after item 9):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md).
 
 ## Specifications (Spec Kit)
 
@@ -35,6 +36,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 | 007 | Purchasing, inventory, vendors | [spec](specs/007-purchasing-inventory-vendors/spec.md) |
 | 008 | Sales channels, sales agents, quantity pricing | [spec](specs/008-sales-channels-agents/spec.md) |
 | 009 | Delivery agents, branches, courier app | [spec](specs/009-delivery-agents-branches/spec.md) |
+| 010 | Everything is configured: settings, contract profiles, opening and closing features | [spec](specs/010-configuration-engine/spec.md) · [settings catalogue](specs/010-configuration-engine/settings-catalog.md) |
 
 Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
 

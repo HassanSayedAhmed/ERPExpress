@@ -39,7 +39,7 @@ Orders from the online store, manual entry, sales agents and (later) POS all lan
 
 **Acceptance Scenarios**:
 1. **Given** a customer page, **When** it opens, **Then** one page shows:
-   - contact (masked per role and Principle III for online shoppers before confirmation)
+   - contact (by role, and by the company's data mode for online shoppers before confirmation)
    - type (B2C/B2B)
    - territory
    - assigned sales agent
@@ -147,7 +147,7 @@ Tiers can be set:
 - Two agents claim the same customer → a customer has one owner agent. A territory overlap warning is shown, and the manager decides.
 - Discount above the agent's allowance → approval through the workflow (002).
 - A returned invoice after commission was paid → a commission clawback in the next period (plan setting).
-- Customer data visibility → sales agents see only their customers' details. The online shopper's data stays hidden until confirmation (Principle III).
+- Customer data visibility → sales agents see only their customers' details. The online shopper's data follows the company's data mode until confirmation (Principle III).
 
 ## Requirements *(mandatory)*
 

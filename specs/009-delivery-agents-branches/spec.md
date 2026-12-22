@@ -206,7 +206,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
   - **Sending:** the code is created when the shipment is put on a run sheet, and sent when the run starts. The courier never sees the code.
 - **FR-065a**: The delivery code MUST be checkable with no network. The data that checks it downloads with the run sheet, as a salted hash per shipment, never the code itself. The app allows 3 wrong attempts per shipment, counted on the phone; it then asks for a signature and a photo, and the delivery is marked «محتاج مراجعة» for the dispatcher. The server checks the result again on sync. A shipment added to the run while the phone is offline has no check data and follows the same signature-and-photo path. Check data is kept in the phone's encrypted storage and erased when the run closes. A 4-digit code can still be guessed on a tampered phone, so the dispatcher report lists couriers with unusual offline code results. *Founder decision 2026-12-22.*
 - **FR-066**: GPS MUST be recorded only (a) at proof/outcome events and (b) while a run is active, with a visible foreground notification; never outside a shift (CA-10, ACC-32). The dispatcher map shows live positions during runs only; trails are kept for a configurable retention period.
-- **FR-067**: Couriers MUST only ever receive orders past their charge moment (constitution v1.2.0, Principle I): confirmed, revealed, card-paid, manual (charged at creation), or sales-agent / B2B / marketplace orders that reached «مؤكد»; the recipient phone and address appear only on shipments assigned to that courier, only until the shipment closes + **7 days** (configurable; default decided 2026-12-21), after which the app shows «البيانات اتقفلت». Every view of recipient data in the web ops screens is logged (Principles III, VIII).
+- **FR-067**: Couriers MUST only ever receive orders past their charge moment (Principle I): confirmed on WhatsApp or by the merchant, revealed, card-paid, manual (charged at creation), or sales-agent / B2B / marketplace orders that reached «مؤكد»; the recipient phone and address appear only on shipments assigned to that courier, only until the shipment closes + **7 days** (configurable; default decided 2026-12-21), after which the app shows «البيانات اتقفلت». Every view of recipient data in the web ops screens is logged (Principles III, VIII).
 - **FR-069**: Payment methods at the door MUST be a list the platform admin manages per market (Principle XVI): add, edit, reorder, turn on or off. Launch list for Egypt: كاش, كارت على الماكينة, فوري, محفظة موبايل, إنستاباي. Each method has:
   - name and icon, on/off, smallest and largest amount;
   - kind: **كاش مع المندوب** (raises custody) or **مش كاش** (does not);
@@ -284,13 +284,13 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - Egypt zone seed data is prepared once by the implementer team and shipped as a template (002 templates).
 - Payroll is out of scope; commissions are exported (005 hook).
 
-**Defaults decided 2026-12-21 (configurable per tenant in W20 «إعدادات التوصيل»; constitution v1.2.0):**
+**Defaults decided 2026-12-21 (all are settings, 010; who may change each one is in the settings catalogue):**
 - «شركة شحن» mode is **P3**, not needed at launch (model supports it from day one).
 - Recipient data locked **7 days** after the shipment closes.
 - Maximum delivery attempts before forced return: **3**.
 - Proof of delivery: code required for COD **≥ 2,000 ج.م** (sample value per market; set or turned off by the platform admin only, 2026-12-22).
 - Courier commission **10 ج.م per delivered parcel, 5 ج.م per pickup** are **sample values** in the Egypt template; each tenant sets its own.
-- Couriers receive only orders whose fee was charged under Principle I (v1.2.0): confirmed, revealed, card-paid, or manual orders (charged at creation).
+- Couriers receive only orders whose fee was charged under Principle I: confirmed, revealed, card-paid, or manual orders (charged at creation).
 
 ## Information Architecture
 

@@ -56,7 +56,7 @@ The tax and charges screen is used at two levels:
 
 **Acceptance Scenarios**:
 1. **Given** the designer, **When** the tenant uploads a logo and picks colors and fonts (brand fonts from the design system), **Then** a live preview shows A4 and 80 mm side by side, in AR and EN.
-2. **Given** the field list, **When** the tenant toggles fields, **Then** the changes appear in the preview. Fields include tax number, commercial registry, branch address, customer address (masked rules apply before confirmation), payment method, agent name, QR, notes, terms, signature and stamp.
+2. **Given** the field list, **When** the tenant toggles fields, **Then** the changes appear in the preview. Fields include tax number, commercial registry, branch address, customer address (follows the company's data mode before confirmation), payment method, agent name, QR, notes, terms, signature and stamp.
 3. **Given** e-invoice (ETA) is enabled, **When** a document is submitted, **Then** the template shows the authority's QR and UUID automatically. Required fields cannot be hidden.
 
 ### User Story 5 - Credit notes, debit notes and corrections (Priority: P2)
@@ -75,7 +75,7 @@ The tax and charges screen is used at two levels:
 - Rounding residue → it goes to the rounding line ("فرق تقريب"), never hidden in a line amount.
 - Quantity-tier pricing (008 US7) → the line unit price is the tier price, with a small tier label ("جملة · 50–199"). Taxes and charges are computed on it. A partial return credits at the invoiced unit price. If the tenant enables «استرجع فرق شريحة الكمية», the repricing of the kept quantity is a separate, labelled credit-note line, never a change to the original line.
 - A template change after issue → issued invoices keep the template version used. Re-printing reproduces the original.
-- An invoice requested before confirmation → it is not allowed (no customer data yet; Principle III).
+- An invoice requested before confirmation → it is not allowed in any data mode, because the order is not final (010 FR-074).
 - Gulf launch → VAT 15% KSA / 5% UAE, plus the KSA e-invoice (ZATCA) as a future connector.
 
 ## Requirements *(mandatory)*

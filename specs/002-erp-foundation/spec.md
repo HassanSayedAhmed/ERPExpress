@@ -210,8 +210,9 @@ The platform admin registers implementation partners, assigns them to tenants, s
 - **FR-061**: Support access to tenant data MUST require a reason and a time limit, be read-only by default, and be audited (Principle VIII).
 - **FR-062**: The platform admin MUST have one screen, «الاختيارات والحدود», that lists every option, limit, method, reason and channel in the product, by group and by market, with search (Principle XVI). *Founder decision 2026-12-22.*
 - **FR-063**: Each option MUST allow: add, edit, reorder, turn on, turn off and archive. A limit MUST also allow «من غير حد». A used option is archived, not deleted. Turning off the last active option of a needed list is blocked with the reason.
-- **FR-064**: Each option MUST store who may change it («الأدمن بس» by default, or «الأدمن والحساب»), its market, its effective date and any company override. Accounts see admin-only options as read-only.
-- **FR-065**: Saving a change MUST show the effect first («هيأثر على كام شركة»), require a reason, and write the old and new value to the audit log. Rules that Principle XVI says cannot be turned off show a lock and a one-line explanation.
+- **FR-064**: Each option MUST store who may change it («الأدمن بس» by default, «الأدمن والمنفّذ» or «الأدمن والحساب»), its levels, its effective date and any company value. Accounts see admin-only options as read-only.
+- **FR-065**: Saving a change MUST show the effect first («هيأثر على كام شركة»), require a reason, and write the old and new value to the audit log. The four fixed rules in Principle XVI show a lock and a one-line explanation.
+- **FR-066**: The full rules for settings, levels, contract profiles and opening or closing features are in feature 010, which is built together with this one.
 
 ### Key Entities
 

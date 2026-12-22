@@ -25,11 +25,11 @@ R9-01  PA-07 «الاختيارات والحدود». One line: "كل اختيا
     طرق شحن المحفظة | كارت · محفظة موبايل · كود فوري | شغال | الأدمن بس
     أسباب «متسلمتش» | 13 سبب | شغال | الأدمن والحساب
   - Button "+ اختيار جديد". Row menu: عدّل · اقفل · انقل للأرشيف · السجل.
-  - Locked rows at the bottom, group title "قواعد ثابتة مش بتتقفل", with a lock icon: "بيانات العميل مخفية قبل التأكيد", "رسوم الطلب مرة واحدة للطلب المؤكد", "القيود متوازنة ومش بتتمسح", "سجل العمليات شغال دايمًا". Tap shows one line saying why.
+  - Locked rows at the bottom, group title "قواعد ثابتة مش بتتقفل", with a lock icon: "رسوم الطلب مرة واحدة للطلب المؤكد", "القيود متوازنة ومش بتتمسح", "سجل العمليات شغال دايمًا", "أي تخصيص لعميل بالإعدادات، مش بكود خاص بيه". Tap shows one line saying why.
 
 R9-02  PA-08 option editor (side panel), two frames: edit an option, and add a new one.
   Fields: الاسم (عربي وإنجليزي) · السوق · شغال · الحد («من غير حد» · «من قيمة») · مين يقدر يغيّره («الأدمن بس» · «الأدمن والحساب») · من يوم · سبب التغيير (مطلوب).
-  Before saving, show the effect: "هيأثر على 64 شركة · الطلبات اللي خرجت قبل كده مش هتتغيّر". "احفظ" is disabled until the reason is written.
+  Before saving, show the effect: "هيأثر على 38 شركة · الطلبات اللي خرجت قبل كده مش هتتغيّر". "احفظ" is disabled until the reason is written.
   Add these states: turning off the last active option ("لازم طريقة واحدة على الأقل تفضل شغالة"), and archiving a used option ("مستخدم في 1,204 شحنة · هيتنقل للأرشيف ومش هيتمسح").
   Company override: "إعداد خاص لشركة" with the company, the value and a required reason.
 

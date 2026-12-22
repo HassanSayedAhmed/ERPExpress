@@ -205,8 +205,8 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 **Confirmation and fees**
 - **FR-010**: The system MUST send every COD order one confirmation message from the shared platform number, using the canonical template, in the checkout language.
 - **FR-011**: The system MUST start the 6-hour no-reply timer at message delivery. It MUST send a reminder after 2 hours and auto-cancel after 3 days without a reply or reveal.
-- **FR-012**: The system MUST charge the order fee exactly once per order: on WhatsApp confirmation, on reveal, or on card payment. The tier is computed on products after discount, excluding shipping.
-- **FR-013**: The system MUST hide the customer's name, phone, district and street from everyone except the shopper until confirmation or reveal. That covers lists, details, exports, notifications, shipments, pixels and the admin.
+- **FR-012**: The system MUST charge the order fee exactly once per order: on WhatsApp confirmation, on reveal, on card payment, or when the merchant confirms by hand while the phone is visible (010 FR-072). The tier is computed on products after discount, excluding shipping.
+- **FR-013**: What the merchant sees before confirmation MUST follow the mode the platform admin sets for the company (010 FR-070): «مخفي» (default), «جزئي» or «ظاهر». In «مخفي» the system MUST hide the customer's name, phone, district and street from everyone except the shopper until confirmation or reveal. That covers lists, details, exports, notifications, shipments, pixels and the admin. In every mode, carriers and pixels get nothing before confirmation. *Founder decision 2026-12-22.*
 - **FR-014**: The system MUST block a reveal that would take the balance below the grace limit, and offer a top-up.
 - **FR-015**: The system MUST allow restoring a cancelled order from WhatsApp within 30 minutes.
 - **FR-016**: The system MUST handle undeliverable messages per C1.
@@ -219,7 +219,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 
 **Orders and shipping**
 - **FR-030**: The system MUST allow shipping only confirmed or revealed orders, and only through connected carriers.
-- **FR-031**: Order detail MUST support these states: waiting, no reply, confirmed, revealed, card-paid, paused, shipped, delivered, partially delivered, returned, cancelled before confirmation, cancelled after confirmation.
+- **FR-031**: Order detail MUST support these states: waiting, no reply, confirmed, confirmed by the merchant (010 FR-072), revealed, card-paid, paused, shipped, delivered, partially delivered, returned, cancelled before confirmation, cancelled after confirmation.
 - **FR-032**: Merchants MUST be able to report a problem on an order (fake, duplicate, refused). The report's outcome is linked to a ledger adjustment.
 - **FR-033**: The system MUST record the carrier return cost, and let the merchant restock returned items.
 
@@ -233,7 +233,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 **Platform admin**
 - **FR-050**: Every admin action affecting a merchant MUST open a confirmation with a required reason, the impact on the merchant and on shoppers, and the notification text, and MUST be written to an immutable audit log.
 - **FR-051**: Adjustments MUST be approved by a different admin than the requester.
-- **FR-052**: Admin access to customer data MUST be tied to a reason, one order and a time limit, and MUST never apply to unconfirmed orders.
+- **FR-052**: Admin access to customer data MUST be tied to a reason, one order and a time limit, and MUST never show a field that is still hidden for that company.
 - **FR-053**: Admins MUST be able to set and lift "قيد المراجعة". It pauses confirmations, keeps the storefront open and accepts card orders.
 - **FR-054**: System health MUST show the shared and dedicated databases against the Express limit (10 GB each, alert at 7 GB), the last backup per database, SSL certificate status, and a failed-webhook queue with retry.
 - **FR-055**: Admins MUST be able to move a store to a dedicated database and back, with progress, success and rolled-back states. The storefront keeps accepting orders during a move.
@@ -250,8 +250,8 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-070**: Reveal is allowed only when balance − fee ≥ −50. Otherwise the reveal button opens «اشحن عشان تكشف» with the exact amount needed and a top-up shortcut that returns to the order.
 - **FR-071**: The top-up screen MUST show the amount, the line «رسوم الدفع» (Paymob fee for the chosen method, paid by the merchant) and «هيتضاف لمحفظتك», before payment. Minimum top-up 200 ج.م (per market); quick amounts start at 200.
 - **FR-072**: ERP modules and active users are charged monthly from the same wallet and appear on the platform invoice. If the balance cannot cover a module charge (after the grace limit), the module becomes «موقوف لعدم الرصيد»: read-only, export allowed, back on top-up. Storefront orders, WhatsApp confirmation and automatic postings are never blocked by a module state.
-- **FR-073**: A merchant MAY block a shopper only from a confirmed or revealed order («احظر الرقم ده»), with a reason. Future orders from the same phone hash are marked «طلب من رقم انت حاظره · مش هيتبعتله تأكيد», get no WhatsApp message and no fee, and show no digits. Unblock is available from «الأرقام المحظورة» in settings (list shows order number and date, never the phone).
-- **FR-074**: Principle III scope: masking applies to storefront orders and any order awaiting WhatsApp confirmation. Manual orders entered by the merchant show the data the merchant typed.
+- **FR-073**: A merchant MAY block a shopper only from an order whose phone it can see («احظر الرقم ده»), with a reason. Future orders from the same phone hash are marked «طلب من رقم انت حاظره · مش هيتبعتله تأكيد», get no WhatsApp message and no fee, and show no digits. Unblock is available from «الأرقام المحظورة» in settings (list shows order number and date, never the phone).
+- **FR-074**: Principle III scope: the company's data mode (010 FR-070) applies to storefront orders and any order awaiting WhatsApp confirmation. Manual orders entered by the merchant show the data the merchant typed.
 - **FR-075**: Cross-store sharing of blocked shoppers [NEEDS CLARIFICATION C6: personal data across tenants, PDPL review].
 
 **Clarifications needed**
@@ -271,6 +271,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **D19 Top-up fee and card-only floor**: merchant pays the Paymob fee (shown first), minimum top-up 200 ج.م, debt floor −250 / −500 as an admin setting per market (on/off; scope card + manual, card only or manual only; per-company override with reason). *Approved, 2026-12-21; scope made configurable the same day.* FR-069, FR-071.
 - **D20 ERP module billing**: monthly from the same wallet; «موقوف لعدم الرصيد» replaces «منتهي الاشتراك». *Approved, 2026-12-21.* FR-072.
 - **D21 The admin controls the options**: the platform admin can add, edit, turn on or turn off any option or limit (constitution XVI, 002 FR-062–FR-065). Applied first to the delivery code (channels and limit, admin only) and to payment methods at the door (009 FR-065, FR-065a, FR-069; 005 FR-013, FR-032). *Approved, 2026-12-22.*
+- **D22 Everything is configured**: every feature, rule, limit, field and number can be opened, closed, added or edited, to fit any contract or business. Customer data before confirmation is a setting per merchant, controlled by the platform admin. Fixed: one fee per confirmed order, balanced entries that are never deleted, the audit log, and customisation by settings only. *Founder, 2026-12-22.* Constitution XVI and III, feature 010.
 - **B-06 / B-14** (from the analysis, adopted with v1.2.0): reveal room rule FR-070; blocklist FR-073.
 - **C4–C6**: see FR-061, FR-062, FR-075.
 
@@ -298,7 +299,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 
 - **SC-001**: A shopper places a COD order from an ad in under 60 seconds on a 390 px phone (one screen, at most 6 fields).
 - **SC-002**: 100% of confirmation messages start their timer from the delivery time, and no order stays waiting for more than 3 days.
-- **SC-003**: 0 cases of customer data (name, phone digits, district) visible to a merchant, staff member or admin before confirmation or reveal (auditable).
+- **SC-003**: 0 cases of a hidden customer field visible to a merchant, staff member or admin before confirmation or reveal, in every data mode (auditable).
 - **SC-004**: Every order is charged at most one fee, and the ledger reconciles to the wallet balance with zero difference.
 - **SC-005**: A paused store resumes sending messages within 1 minute of a successful top-up.
 - **SC-006**: A merchant publishes a store with a first product in under 10 minutes.

@@ -1,47 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: 1.2.2 → 1.3.0 (MINOR: new Principle XVI, no principle removed)
-- 1.3.0 founder decisions (2026-12-22):
-  1. New Principle XVI «الأدمن يتحكم»: the platform admin can add, edit, turn on or turn off any option, limit or method, per market, without code.
-  2. The delivery code is sent by WhatsApp, SMS or email; the admin picks the channels and their order. The data that checks the code downloads with the run sheet, so the courier can check it with no network.
-  3. Payment at the door is a list the admin configures (cash, card on the machine, Fawry, mobile wallet, InstaPay, or any method added later). Non-cash methods are matched to the bank.
-  4. The delivery-code limit is set by the platform admin only: every order, from an amount, or off. Accounts no longer change it. This replaces the account part of 1.2.2.
-- 1.3.0 dependent artifacts: specs/001 ✅ (D21), specs/002 ✅ (FR-062…FR-065), specs/003 ✅ (FR-016), specs/005 ✅ (FR-013, FR-032), specs/009 ✅ (FR-055, FR-057, FR-065, FR-065a, FR-070), specs/analysis-cross-feature.md ✅, specs/ux-information-architecture.md ✅, specs/duet/11-admin-options.md ✅. Designs (Claude Duet) ⚠ pending: message 11.
-- Previous change: 1.2.1 → 1.2.2 (PATCH: clarification in Principle II, no principle added, removed or redefined)
-- 1.2.2 (2026-12-21): founder answer: the debt floor is an admin setting per market (platform admin), default ON: warning at −250, block at −500, applied to «الكارت والطلبات اليدوية» (default), «الكارت بس», «الطلبات اليدوية بس», or turned off; the amounts are editable, and the admin can override it per company with a logged reason. The COD delivery-code threshold (2,000 ج.م) is a platform default per market that the admin can change or turn off, and each account can change it in its delivery settings. Dependent: specs/001 FR-069 ✅, specs/008 ✅, specs/009 FR-065 ✅, specs/analysis-cross-feature.md ✅, specs/duet/08-retest-fixes.md ✅.
-- Previous change: 1.2.0 → 1.2.1 (PATCH: clarification in Principle I, no principle added, removed or redefined)
-- 1.2.1 (2026-12-21): the founder clarified that all fee and quantity numbers are examples of a configurable tier system. Principle I now states that tier tables (count, boundaries, amounts) are admin-configured per market, currency and channel; the 50% channel minimum became an optional admin setting (off by default, warn or block). Dependent: specs/008 FR-047 ✅, specs/duet/00-README.md ✅, specs/duet/06 SL-16 ✅.
-- Previous change: 1.1.1 → 1.2.0 (MINOR: Principles I, II, III and the preamble materially expanded; no principle removed)
-- 1.2.0 founder decisions (2026-12-21):
-  1. ERP modules are billed FROM THE SAME WALLET (monthly, per active user and/or per module), on the one platform invoice. No separate subscription. When the balance cannot cover a module charge the module becomes read-only («موقوف لعدم الرصيد»); data is never deleted. «منتهي الاشتراك» is retired everywhere.
-  2. Manual orders use the storefront tier table (5/15/30) and are charged at creation (resolves 001 C3, analysis B-12). A storefront order cancelled before confirmation and re-entered with the same phone hash within 7 days is auto-flagged.
-  3. Fake-order protection is automatic limits only (velocity limits per phone hash / IP / device, per-store budget of unconfirmed messages, admin KPI «تكلفة واتساب لكل طلب مؤكد» with alerts). No extra fee is ever charged to the merchant for unconfirmed orders.
-  4. The Paymob top-up fee is paid by the merchant and shown as «رسوم الدفع» before paying. Minimum top-up 200 ج.م. Card-only debt floor: warning at −250, new card orders blocked at −500 until top-up (system rule, per market).
-- 1.2.0 adopted analysis recommendations: X-01 (Principle I charge moments per channel), X-03 (Principle III scope), B-06 (reveal needs balance − fee ≥ −50), B-13 (channel arbitrage rules), B-14 (blocklist by phone hash from confirmed/revealed orders only).
-- 1.2.0 dependent artifacts: specs/001 ✅ (C3 resolved, FR-063…FR-075), specs/002 ✅ (wallet billing of modules, status rename), specs/008 ✅ (manual orders, B2B/channel rules), specs/009 ✅ (defaults marked decided-configurable), specs/analysis-cross-feature.md ✅, specs/001-design-baseline/analysis.md ✅. Designs (Claude Duet) ⚠ pending: top-up fee line, card-floor banner, reveal-blocked state, blocklist action, module read-only state.
-- Still open: cross-store sharing of blocked shoppers (PDPL), wallet refund on exit, VAT on fees, KYC, data-retention periods (lawyer).
-- Previous change: 1.1.0 → 1.1.1 (PATCH: clarification in Principle I, no principle added, removed or redefined)
-- 1.1.1 change (2026-12-21): Principle I now states that non-storefront channels (manual, sales agent, B2B portal, marketplace import) use their own configurable fee schedule (founder answer 2026-12-21; see 008 US6, FR-040…FR-045). Storefront tiers unchanged.
-- 1.1.1 dependent artifacts: specs/008 ✅ (already written to this rule), specs/002 ✅ (admin nav lists fee schedules per channel), specs/006 ✅ (platform invoice groups fees by channel), specs/009-delivery-agents-branches ✅ created against v1.1.1
-- Previous change: 1.0.0 → 1.1.0 (MINOR: new principles, no principle removed or redefined)
-- Principles added: XI Configurable ERP Core, XII Accounting Integrity, XIII Self-Explanatory UX, XIV Integration-First, XV Data & Reporting
-- Sections changed: Platform Constraints (multi-tenant ERP scope, tenant model), Design & Review Workflow (module features 002–009), Governance (implementer configuration rule)
-- Founder decisions recorded (2026-12-21):
-  - ERP modules are per tenant, and the platform's own books are one tenant.
-  - "Agents" means delivery agents AND sales agents.
-  - Delivery is done by the tenant's own agents on our app plus external carriers.
-  - Two invoice families (store → customer, platform → merchant), with tax and service charges set by the admin.
-- Dependent artifacts:
-  - specs/001-design-baseline ✅ (still valid; e-commerce is one module)
-  - specs/002–008 created against v1.1.0
-  - delivery-agents/branches module (009) written 2026-12-21 from the Accurate research
-- Templates checked: spec-template.md ✅, plan-template.md ✅ (Constitution Check must now include XI–XV), tasks-template.md ✅
-- Deferred TODOs:
-  - legal items (wallet refund on exit, VAT on fees, merchant KYC, data retention)
-  - Egypt ETA e-invoice/e-receipt onboarding
-  - payroll (hooks only)
--->
-
 # Store Platform Constitution
 
 Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia and the UAE. Merchants pay a fixed fee per confirmed order from a prepaid wallet. ERP modules are billed monthly from the same wallet on the same platform invoice. No separate subscription, no card on file.
@@ -52,7 +8,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 
 - The platform charges a fixed **order fee** ("رسوم الطلب") per order, picked from a cart-value tier table. The table is fully configurable by the platform admin per market, currency and channel: any number of tiers, any boundaries, any amounts, with effective dates. The default example is: under 500 = 5, 500 to 2,000 = 15, over 2,000 = 30 (EGP). Every number in specs and designs is an example of the tier system, never a fixed rule (founder, 2026-12-21). The same applies to product quantity-break prices (e.g. 1–5 pieces, 6–15 pieces …).
 - The tier is computed on **products after discount, excluding shipping**. Every screen that shows a tier MUST show its base ("الشريحة محسوبة على 749 ج.م").
-- The fee is charged at exactly one of three moments: the shopper confirms on WhatsApp, the merchant reveals a no-reply order, or a card payment succeeds.
+- The fee is charged **once per order**, at exactly one moment: the shopper confirms on WhatsApp, the merchant reveals a no-reply order, a card payment succeeds, or the merchant confirms the order by hand in a company where the customer's phone is visible (Principle III).
 - The fee is kept on returned, refused and reveal-then-cancel orders. It is refunded only through an admin adjustment (for example a duplicate message). Cancelling before confirmation is free.
 - **Charge moments by channel:**
   - **Storefront:** the three moments above.
@@ -74,14 +30,22 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 - **Top-up fee:** the Paymob fee is paid by the merchant and shown as a «رسوم الدفع» line with the net amount credited before paying. Minimum top-up 200 ج.م (per market).
 - **ERP module billing:** enabled modules and active users are charged monthly from the same wallet and listed on the platform invoice. If the balance cannot cover a module charge (after the grace limit), that module becomes **«موقوف لعدم الرصيد»**: read-only, all data kept and exportable, back to normal on top-up. Store orders and accounting postings already made are never blocked or lost.
 
-### III. Customer Data Hidden Before Confirmation (NON-NEGOTIABLE)
+### III. Customer Data Visibility Is Set by the Admin
 
-- **Scope:** this principle protects **storefront shoppers and any order awaiting WhatsApp confirmation**, whatever its channel. Known parties (B2B customers, sales agents' customers, marketplace orders confirmed at source, manual orders entered by the merchant) follow role-based visibility (002 FR-024). Implementers and support follow the same rule; sandbox copies mask shopper data.
-- Before confirmation or a paid reveal, everyone outside the shopper sees ONLY: products, total, governorate and city. That means merchant, staff, platform admin, exports, notifications, shipments, ad pixels and APIs.
-- No name, no phone digits (not even masked digits), no district, no street. The phone placeholder is "الرقم يظهر بعد التأكيد".
-- An unconfirmed order is never linked to an existing customer profile, and never gets a "returning customer" badge.
-- **Blocklist without exposure:** a merchant may block a shopper only from a confirmed or revealed order. Future orders from that phone hash are matched by the system without showing any digit («طلب من رقم انت حاظره · مش هيتبعتله تأكيد»): no WhatsApp message, no fee. Sharing blocked shoppers across stores stays NEEDS CLARIFICATION (personal data across tenants, PDPL).
-- Platform admins may view customer data of a confirmed order only with a logged reason, for one order, for a limited time. Never for an unconfirmed order.
+- The platform admin sets, **for each company**, what its team sees before an order is confirmed:
+  - **مخفي** (the default for every new company): only products, total, governorate and city.
+  - **جزئي**: the fields the admin opens, one by one: name, phone, district, street.
+  - **ظاهر**: all customer data from the moment the order arrives.
+- Only the platform admin changes the mode. The company sees it read-only. A change needs a reason and an effective date, is written to the audit log, and applies only to orders created after it.
+- **Scope:** storefront shoppers and any order awaiting WhatsApp confirmation, whatever its channel. Known parties (B2B customers, sales agents' customers, marketplace orders confirmed at source, manual orders) follow role permissions (002 FR-024).
+- **While a field is hidden**, nobody outside the shopper sees it: merchant, staff, platform admin, implementers, support, exports, notifications, shipments, APIs. Not even masked digits. The phone placeholder is "الرقم يظهر بعد التأكيد". The order is not linked to a customer profile and gets no "returning customer" badge while the phone is hidden.
+- **While a field is open**, the team's role permissions still decide who sees it, and every view is logged.
+- **The fee does not leak:** while the customer's phone is visible, the merchant may confirm an order by hand («أكّد الطلب»). This charges the order fee once. Cancelling and re-entering the same customer is still flagged (Principle I).
+- **In every mode:** ad pixels, carriers and outside connectors receive nothing about an unconfirmed order, and no company sees another company's customers.
+- **The shopper is told the truth:** the checkout privacy line follows the company's mode.
+- **Legal gate:** a lawyer reviews «جزئي» and «ظاهر» for each market (Egypt PDPL, Saudi and UAE law) before the first live company uses them.
+- **Blocklist:** a merchant may block a shopper from an order whose phone it can see. Future orders from that phone are matched without showing a hidden digit («طلب من رقم انت حاظره · مش هيتبعتله تأكيد»): no WhatsApp message, no fee. Sharing blocked shoppers across companies stays NEEDS CLARIFICATION.
+- Platform admins view customer data only with a logged reason, for one order, for a limited time, and never a field that is still hidden for that company.
 
 ### IV. WhatsApp Confirmation From the Platform
 
@@ -108,7 +72,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 | المتجر مقفول | ONLY the merchant | closed page | none | none | merchant reopens |
 | قيد المراجعة | admin, required reason | open | NOT sent | accepted | admin lifts it |
 
-The platform never closes a store. The card-only debt floor (Principle II) blocks only new card orders; it is shown as a banner, not as a store status. A module «موقوف لعدم الرصيد» is a module state, not a store status.
+The platform never closes a store through a status. Leaving the store module out of a contract is a setting (Principle XVI): orders already made are finished first. The debt floor (Principle II) blocks only what the admin chose; it is shown as a banner, not as a store status. A module «موقوف لعدم الرصيد» is a module state, not a store status.
 
 ### VII. Arabic-First, Conversion-First Storefront
 
@@ -200,18 +164,31 @@ The platform never closes a store. The card-only debt floor (Principle II) block
 
 - **Every entity is reportable** through governed data sources (sales, orders, fees, wallet, delivery, agents, inventory, purchasing, accounting).
 - **Metrics have one definition each** ("confirmed order", "net sales", "COD outstanding") and are reused by every report, dashboard and API.
-- **Row-level security:** a user sees only their tenant, and within it only the branches, warehouses, agents and records their role scope allows. Customer data is still masked under Principle III.
+- **Row-level security:** a user sees only their tenant, and within it only the branches, warehouses, agents and records their role scope allows. Customer data follows the company's mode in Principle III.
 - Reports and dashboards are configuration (Principle XI) and can be saved, shared, scheduled and exported. Heavy queries run on a reporting replica or snapshot, never blocking operations.
 
-### XVI. The Admin Controls the Options
+### XVI. Everything Is Configured (NON-NEGOTIABLE)
 
-- Every option, limit, method, reason, channel and list the product offers is **data the platform admin manages**, per market, without code. The admin can add, edit, reorder, turn on, turn off or archive it. Examples: payment methods at the door, delivery-code channels and limit, debt floor, top-up methods and fees, failure reasons, attempt limits, fee tiers.
-- A limit can be **removed completely**, not only changed.
-- Each option says **who may change it**: «الأدمن بس» (the default for anything new) or «الأدمن والحساب». An account sees an admin-only option as read-only, with «بيتحكم فيها مدير المنصة».
-- The admin may override an option for one company, with a required reason.
-- Every change shows its effect before saving, needs a reason, has an effective date and is written to the audit log (Principle VIII). Orders and documents already made keep the option they were made with (Principle XI).
-- An option that was used is archived, never deleted. A list that a flow needs always keeps at least one active option.
-- **What cannot be turned off:** the principles marked NON-NEGOTIABLE (one fee per confirmed order, customer data hidden before confirmation, configuration never code, balanced and immutable books, self-explanatory screens) and the audit log. The admin sets the values inside them, not the rule itself.
+The product grows from a store builder into an ERP that fits any contract and any business. So nothing that a client could want differently is written in code.
+
+- **Every feature, screen, step, field, rule, limit, method, reason, channel, message, list and number is a setting.** It can be turned on, turned off, added, edited, reordered or archived without code. A limit can also be removed completely.
+- **Every number, list, provider and option in this constitution, the specs and the designs is a default value**, never a fixed rule. If another principle reads as fixed, this principle and the four fixed rules below decide.
+- **Levels:** platform → market → business type → contract → company → branch. The most specific value wins. A higher level can lock a value so lower levels only read it. «Company» here is the client company (tenant); tax, invoice and numbering settings may also be set per legal entity.
+- **Contract profile** («ملف التعاقد»): a named set of settings for one deal: modules, features, limits, fees, data visibility, dates. Putting a company on a profile sets everything at once, and one company can still have its own values.
+- **Who may change it:** each setting says «الأدمن بس» (the default for anything new), «الأدمن والمنفّذ» or «الأدمن والحساب». A read-only setting shows «بيتحكم فيها مدير المنصة».
+- **Turning something off is clean:** it disappears from menus, search, forms, reports and the API; its data is kept read-only; anything that depends on it is listed before saving.
+- **Every change** shows its effect first, needs a reason, has an effective date, can be undone by restoring the earlier version, and is written to the audit log. Orders and documents already made keep the settings they were made with.
+- A used option is archived, never deleted. A list that a flow needs always keeps at least one active option.
+- **Definition of done:** a feature is not finished until its settings exist with a default, on/off, levels, who may change them, the effect text, and a test with the feature on and off. A number, list or rule fixed in code fails review.
+
+**What is fixed** (the admin sets the values inside them, never the rule):
+
+1. One order fee per confirmed order. Tiers, amounts and dates are editable.
+2. Accounting entries are balanced and never deleted. Accounts and posting rules are editable.
+3. The audit log records every change and cannot be turned off.
+4. A client is customised by settings, never by client-specific code.
+
+Company data isolation and sign-in security are how the platform is built, not options.
 
 ## Platform Constraints
 
@@ -243,8 +220,9 @@ The platform never closes a store. The card-only debt floor (Principle II) block
   - 007 purchasing, inventory & vendors
   - 008 sales channels & sales agents
   - 009 delivery agents & branches (from the Accurate research)
-  
-  Build order: 002 → 005 → 006 → 003 → 004 → 007 → 008 → 009. E-commerce (001) runs on top of 002 from the start.
+  - 010 configuration and feature control (Principle XVI; every other module registers its settings here)
+
+  Build order: 002 with 010 → 005 → 006 → 003 → 004 → 007 → 008 → 009. E-commerce (001) runs on top of 002 from the start.
 
 ## Governance
 
@@ -252,4 +230,19 @@ This constitution overrides designs, specs and plans. A conflict with a MUST is 
 
 Implementer rule: a tenant requirement is met by configuration first. If configuration cannot meet it, the product team decides whether it becomes a generic, configurable product feature for all tenants. It never becomes a one-off code branch.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-22
+**Compliance review:** every spec, plan, design round and code review checks Principle XVI first: is anything new written as fixed? If yes, it goes back.
+
+### Amendment history
+
+| Version | Date | What changed |
+|---|---|---|
+| 1.0.0 | 2026-12-17 | First version |
+| 1.1.0 | 2026-12-21 | Principles XI–XV: configurable ERP core, accounting, UX, integrations, reporting |
+| 1.1.1 | 2026-12-21 | Fee schedule per channel |
+| 1.2.0 | 2026-12-21 | ERP modules billed from the wallet; manual-order fee; automatic limits on fake orders; top-up fee paid by the merchant |
+| 1.2.1 | 2026-12-21 | All fee and quantity numbers are examples of a configurable tier system |
+| 1.2.2 | 2026-12-21 | Debt floor became an admin setting |
+| 1.3.0 | 2026-12-22 | Principle XVI: the admin controls the options; delivery-code channels and offline check; payment methods at the door |
+| 2.0.0 | 2026-12-22 | Principle III redefined: hiding customer data is an admin setting per company. Principle XVI widened to «Everything Is Configured», with contract profiles, levels and four fixed rules |
+
+**Version**: 2.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-22

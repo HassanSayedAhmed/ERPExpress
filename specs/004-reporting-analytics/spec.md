@@ -21,7 +21,7 @@ A merchant opens «التقارير» and sees a library grouped by module. Each
 **Acceptance Scenarios**:
 1. **Given** the KPI library, **When** the owner opens "صافي المبيعات", **Then** the definition is shown ("الطلبات المؤكَّدة بعد الخصم، من غير الشحن، ناقص المرتجعات") with the value, the comparison to the previous period, and a trend chart.
 2. **Given** a branch-scoped user, **When** they open any report, **Then** only their branches' data appears. The scope banner reads "انت شايف فرع المعادي بس".
-3. **Given** a report shows customer names, **When** an order is not confirmed yet, **Then** the name and phone are masked per Principle III.
+3. **Given** a report shows customer names, **When** an order is not confirmed yet, **Then** the fields that are hidden in the company's data mode are masked (Principle III, 010 FR-071).
 
 ### User Story 2 - Build a report without code (Priority: P1)
 
@@ -178,7 +178,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
   - budget vs actual
 
 **Security, performance, RTL**
-- **FR-040**: Row-level security MUST apply tenant, company, branch, warehouse, agent and record scope from the user's role to every report, dashboard, export and schedule. Field visibility rules (002 FR-024) and the customer-data masking from Principle III MUST also apply.
+- **FR-040**: Row-level security MUST apply tenant, company, branch, warehouse, agent and record scope from the user's role to every report, dashboard, export and schedule. Field visibility rules (002 FR-024) and the company's customer-data mode (Principle III, 010 FR-071) MUST also apply.
 - **FR-041**: Interactive reports MUST return within 5 s for up to 1M source rows. Larger queries run in the background with a notification. Heavy queries never slow down operational screens.
 - **FR-042**: Arabic RTL chart rules:
   - the time axis runs right-to-left in Arabic UI;
