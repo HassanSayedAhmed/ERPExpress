@@ -36,3 +36,13 @@ The 16 items are done. R10F-02 is marked Partly: there is no browser on this mac
 - Still 457 screens. 1,391 and 15,080 unchanged.
 - No board overlaps another on any page.
 - Not done: opening every changed board in a browser. Please check the 9 boards in R10F-02 and the PA-07 tables, which got a new column.
+
+## R11-19 · Round 10 leftovers
+
+| ID | Status | Frames changed |
+|---|---|---|
+| R11-19 a | Done | File 3 · R10OrdersModes: the 4 desktop frames have height:1000px in place of min-height:100vh. R10VisibleData desktop frame: height:1300px. |
+| R11-19 b | Done | File 9 · OP-20: the value text now closes before the lock hint in «كود الاستلام», «طرق الدفع عند الباب» and «الموقع», so «اطلب تغيير» sits at the side, as in the other 2 rows. |
+| R11-19 c | Done | File 8 · SH-15: the first result reads «الإعدادات · فيها طرق الدفع عند الباب». |
+| R11-19 d | Done | File 7 · PA-12: 8 counts from 11 up now say «إعداد» (11, 12, 14, 16, 17, 22). |
+| R11-19 e | Done | File 3 · R10VisibleData desktop frame: «فستان سهرة ستان» shows the same dress as the phone frames. |
