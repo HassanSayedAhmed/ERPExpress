@@ -17,8 +17,9 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
    8. [specs/duet/07-erp-foundation-implementer-admin.md](specs/duet/07-erp-foundation-implementer-admin.md): ERP setup, implementer console, platform admin.
 4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
 5. **Round 6 retest and fixes (done):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
-6. **Second retest and remaining fixes (send next):** [specs/duet/retest-round7.md](specs/duet/retest-round7.md) · fix messages [specs/duet/09-retest-fixes.md](specs/duet/09-retest-fixes.md).
-7. **Corrections made directly in the exported files (22 December 2026):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md). They are already in files `1`–`14`; the boxes in item 6 carry them to the Duet project.
+6. **Second retest and remaining fixes (done):** [specs/duet/retest-round7.md](specs/duet/retest-round7.md) · fix messages [specs/duet/09-retest-fixes.md](specs/duet/09-retest-fixes.md).
+7. **Corrections made directly in the exported files (22 December 2026):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md). They are already in files `1`–`14`.
+8. **Round 7 export retest: accepted, and visual polish (send next):** [specs/duet/retest-round8.md](specs/duet/retest-round8.md) · message [specs/duet/10-visual-polish.md](specs/duet/10-visual-polish.md).
 
 ## Specifications (Spec Kit)
 

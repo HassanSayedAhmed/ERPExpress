@@ -21,6 +21,7 @@
 | 8 | [07-erp-foundation-implementer-admin.md](07-erp-foundation-implementer-admin.md) | إعداد الـ ERP: الخدمات اللي بتتدفع من المحفظة، الفروع، الصلاحيات، الحقول، الترقيم، الموافقات، شاشات المنفّذ، وصفحات الإدارة الجديدة (spec 002). | ملف جديد **14** + 7 |
 | 9 | [08-retest-fixes.md](08-retest-fixes.md) | تصليحات الـ retest بتاع راوند 6: 8 بوكسات، بوكس لكل رسالة، ابعتهم بالترتيب. التقرير الكامل في [retest-round6.md](retest-round6.md). | ملفات 1 لـ 14 |
 | 10 | [09-retest-fixes.md](09-retest-fixes.md) | اللي فاضل بعد الـ retest التاني: 3 بوكسات، ابعتهم بالترتيب. التقرير: [retest-round7.md](retest-round7.md) |
+| 11 | [10-visual-polish.md](10-visual-polish.md) | تحسينات شكل بس: بوكس واحد. التقرير: [retest-round8.md](retest-round8.md) | ملفات 1 و3–14 |
 | — | [tasks.md](tasks.md) | ده ليك انت مش لـ Duet: قايمة بكل شاشة (222 مهمة) ومنين جت، علشان تتابع إيه اتعمل. | — |
 
 ## طريقة الإرسال
