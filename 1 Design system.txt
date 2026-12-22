@@ -865,7 +865,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -1292,7 +1292,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -1780,7 +1780,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -2203,7 +2203,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -2656,7 +2656,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -3077,7 +3077,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -3511,7 +3511,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -3945,7 +3945,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -4374,7 +4374,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -4796,7 +4796,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -5220,7 +5220,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -5672,7 +5672,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -6107,7 +6107,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -6692,7 +6692,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -7227,7 +7227,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -7653,7 +7653,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -8081,7 +8081,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -8509,7 +8509,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -8929,7 +8929,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -9351,7 +9351,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -9775,7 +9775,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -10197,7 +10197,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -10616,7 +10616,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -11111,7 +11111,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -11529,7 +11529,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -11945,7 +11945,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -12358,7 +12358,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -12771,7 +12771,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -13185,7 +13185,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -13603,7 +13603,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -14015,7 +14015,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -14431,7 +14431,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -14911,7 +14911,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -15325,7 +15325,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -15738,7 +15738,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -16151,7 +16151,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -16564,7 +16564,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -16977,7 +16977,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -17394,7 +17394,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -17807,7 +17807,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -18221,7 +18221,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -18633,7 +18633,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -19048,7 +19048,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -19462,7 +19462,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -19875,7 +19875,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -20288,7 +20288,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -20705,7 +20705,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -21117,7 +21117,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -21530,7 +21530,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -21944,7 +21944,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -22358,7 +22358,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -22770,7 +22770,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -23184,7 +23184,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -23597,7 +23597,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -24015,7 +24015,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -24431,7 +24431,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -24854,7 +24854,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
@@ -25271,7 +25271,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .off{display:inline-flex;align-items:center;font:700 13px/20px var(--font-ui);padding:0 8px;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--brand-text)}
 
 /* ---------- badges ---------- */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);font:600 13px/20px var(--font-ui);padding:2px 8px 2px 8px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;justify-self:start;width:max-content;height:max-content;max-width:100%}
 .badge .ic{width:14px;height:14px;stroke-width:2.2}
 .badge.ok{background:var(--success-soft);color:var(--success)}
 .badge.warn{background:var(--warning-soft);color:var(--warning)}
