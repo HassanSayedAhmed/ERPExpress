@@ -1,12 +1,12 @@
 # Round 7 corrections · messages for Claude Duet
 
-Send these 4 boxes to Duet in order, one box per message, after it finishes the previous one. Copy only the text inside each box. The reasons are in [Round 7 retest and fixes.md](../../Round%207%20retest%20and%20fixes.md).
+Send these 5 boxes to Duet in order, one box per message, after it finishes the previous one. Copy only the text inside each box. The reasons are in [Round 7 retest and fixes.md](../../Round%207%20retest%20and%20fixes.md).
 
-## Box 1 of 4 · Rules + files 1–4
+## Box 1 of 5 · Rules + files 1–4
 
 ```text
-RULES FOR ALL 4 BOXES (read once, they apply to every box)
-- These corrections come from a retest of your 21 December export. Change ONLY what is listed. Keep every other frame, copy, number and caption as it is. Do not add files or frames.
+RULES FOR ALL BOXES (read once, they apply to every box)
+- These corrections come from a retest of your 21 December export. Change ONLY what is listed. Keep every other frame, copy, number and caption as it is. Do not add files or frames (box 5 is the only exception, and says where).
 - Each line is: ID · screen: «old» → «new». If you do not find the old text, do not guess: report the ID as "Not found".
 - If an older message (round 5, round 6, or the retest fixes) says something different, THIS message wins.
 - Sample time is unchanged: الأربع 16 ديسمبر 2026, 1:20 م.
@@ -18,7 +18,7 @@ RULES FOR ALL 4 BOXES (read once, they apply to every box)
   · لمسة has 24 products: فساتين 7 · عبايات 3 · بلوزات 6 · أحذية 4 · طرح وإكسسوارات 4.
 - Reply after each box with a table: ID | Done / Partly / Not found | what changed. If you run long, stop at a clean ID and write "continue from ID X".
 
-ROUND 7 CORRECTIONS · BOX 1 OF 4 · FILES 1–4
+ROUND 7 CORRECTIONS · BOX 1 OF 5 · FILES 1–4
 
 R7-01 · ALL FILES, frame height: these screens are cut off at the bottom. Make each frame as tall as its content, and check that nothing is clipped:
   File 1: ProductCard, ConfirmDialog, EmptyState, Skeleton, and every ERP component preview except ERPGlossaryTerm.
@@ -56,10 +56,10 @@ R7-16 · Store design sections, product button: «الطلب الآن · 799» �
 R7-17 · English onboarding, wallet step: «Only on orders the customer confirms or that you reveal.» → «Only on orders the customer confirms, that you reveal, or that are paid by card.»
 ```
 
-## Box 2 of 4 · Files 5 and 6
+## Box 2 of 5 · Files 5 and 6
 
 ```text
-ROUND 7 CORRECTIONS · BOX 2 OF 4 · FILES 5 AND 6 (same rules as box 1)
+ROUND 7 CORRECTIONS · BOX 2 OF 5 · FILES 5 AND 6 (same rules as box 1)
 
 FILE 5 · Storefront
 R7-18 · Category listing «فساتين» (phone, desktop, filter sheet): count «23 من 48 منتج» → «6 من 7 منتجات». Remove the cards «بلوزة قطن سادة», «تيشيرت قطن بيزك» and «كوتشي أبيض كلاسيك»: this category shows dresses only. The 5 dress cards stay.
@@ -89,10 +89,10 @@ R7-35 · Blocked number, in Customers states and Store settings: «أحمد فت
 R7-36 · Products list states: تيشيرت قطن بيزك «المخزون 0 · خلص» → «المخزون 46 · ظاهر».
 ```
 
-## Box 3 of 4 · Files 7 and 8
+## Box 3 of 5 · Files 7 and 8
 
 ```text
-ROUND 7 CORRECTIONS · BOX 3 OF 4 · FILES 7 AND 8 (same rules as box 1)
+ROUND 7 CORRECTIONS · BOX 3 OF 5 · FILES 7 AND 8 (same rules as box 1)
 
 FILE 7 · Platform admin
 R7-37 · Dashboard (both frames: Dashboard and «Dashboard · new admin shell», and file 8 SH-15): «9 حالات تلاعب مفتوحة · 4 منهم قيد المراجعة · 2 جديدة من نفس الصاحب أو الجهاز» → «11 حالة تلاعب مفتوحة · 4 منهم قيد المراجعة · 7 جديدة». Side menu badge «مراقبة التلاعب 9» → «11» on every page.
@@ -122,10 +122,10 @@ R7-58 · SH-17 portal: #3142 «42,400» → «20,000».
 R7-59 · SH-18 vouchers: «RC-2026-0311 · سنتر الهدى للإلكترونيات · 22,857» → «RC-2026-1175 · مكتبة النور · 20,000»; «PY-2026-0127 · مؤسسة النيل للموبايلات» → «PV-2026-0408 · الشروق للإكسسوارات» (40,000 stays).
 ```
 
-## Box 4 of 4 · Files 9–14
+## Box 4 of 5 · Files 9–14
 
 ```text
-ROUND 7 CORRECTIONS · BOX 4 OF 4 · FILES 9–14 (same rules as box 1)
+ROUND 7 CORRECTIONS · BOX 4 OF 5 · FILES 9–14 (same rules as box 1)
 
 FILE 9 · Delivery and courier app
 R7-60 · OP-01 and OP-15 table total: «الإجمالي · 15,080» → «إجمالي مناديب التوصيل · 15,080».
@@ -169,5 +169,53 @@ R7-88 · SL-11: كابل نوفا USB-C متر «متاح 640» → «متاح 2
 FILE 14 · ERP setup
 R7-89 · ER-08: the 14 ديسمبر 1:02 م row «مصطفى عادل» → «إسلام ممدوح» (مصطفى works at لمسة).
 
-LAST STEP · update your design spec document: MAD-2026-00042 now goes with «JV-2026-004815», and add a section "Round 7 corrections" listing these IDs. Then export all 14 files and the spec.
+Do not export yet. Box 5 comes next.
+```
+
+## Box 5 of 5 · Two founder decisions
+
+```text
+ROUND 7 · BOX 5 OF 5 · TWO NEW DECISIONS (sample data and reply format as in box 1)
+Unlike boxes 1–4, this box ADDS content. Put every new frame inside the existing figure of its screen, not in a new file. Every frame that is not the live 1:20 م state gets the "سيناريو:" caption.
+
+DECISION A · THE DELIVERY CODE WORKS WITHOUT INTERNET
+Rules:
+- When the courier accepts the run sheet, the app downloads a protected check for each shipment that needs a code. The code itself is never shown to the courier or to anyone in the team, on any screen.
+- Without internet the phone checks the code itself. A correct code completes the delivery; it is sent when the internet is back.
+- The limit is the same with or without internet: 3 tries per shipment. After 3 wrong tries, or if the check was not downloaded, the courier cannot press «أكّد التسليم». They call the branch or record «متسلمتش».
+- When the delivery syncs, the system checks the code again. If it does not match, the dispatcher gets a review task; nothing is changed silently.
+
+R7-90 · AP-03 «كشف جديد» and AP-02 «عادي»: add one quiet line «أكواد التسليم اتحمّلت · هتشتغل من غير نت». Add a scenario frame to AP-02: «سيناريو: أكواد 2 شحنات لسه ما اتحمّلتش · افتح النت قبل ما تتحرك» with the button «حمّلها دلوقتي».
+R7-91 · AP-07: add 3 frames for VLT-5530127, each with the bar «مفيش نت»:
+  · «سيناريو: مفيش نت · الكود صح»: 4 digits filled, green line «الكود صح · اتراجع على الموبايل», «أكّد التسليم» enabled.
+  · «سيناريو: مفيش نت · الكود غلط 3 مرات»: «الكود غلط 3 مرات · كلّم الفرع أو سجّلها متسلمتش», buttons «كلّم الفرع» and «متسلمتش»; «أكّد التسليم» disabled.
+  · «سيناريو: مفيش نت · الكود مش متحمّل»: «الكود مش متحمّل على الموبايل · افتح النت أو كلّم الفرع», same buttons, «أكّد التسليم» disabled.
+  In the existing frame «الكود غلط», when there is no internet «ابعت الكود تاني للعميل» is disabled with the reason «محتاجة نت».
+R7-92 · AP-07 «مفيش نت» and AP-14 «مستني نت»: captions → «سيناريو: مفيش نت» and «سيناريو: مستني نت». In AP-14 the row «تسليم VLT-5530127» gets «الكود صح».
+R7-93 · OP-03: add frame «سيناريو: الكود محتاج مراجعة» for the dispatcher: «الكود اللي اتسجل من غير نت مش مطابق · راجع التسليم مع حسن جمال والعميل», buttons «التسليم سليم · بالسبب» and «كلّم المندوب», note «القرار بيتسجّل باسمك». Timeline line: «الكود اتراجع على الموبايل 12:48 م · وصل السيستم 1:19 م».
+R7-94 · OP-20, under «كود الاستلام على واتساب», read-only hint: «الكود بيشتغل من غير نت: بيتحمّل مع الكشف، وليه 3 محاولات».
+
+DECISION B · CARD PAYMENTS AT THE DOOR ARE MATCHED IN BANK MATCHING (FN-08)
+Rules:
+- A card payment on the courier's machine is never courier cash. From 12:48 م it sits in the account «فلوس كارت لسه ما وصلتش البنك» until the bank receives it.
+- The courier writes the operation number from the machine receipt. FN-08 uses that number, the amount and the date (±3 days) to suggest the match.
+- The bank pays the amount minus the machine fee. The fee posts to «مصاريف ماكينة الكارت». The percentage is a setting; 2% here is an example only.
+- Call it «ماكينة الكارت». Do not write Paymob on these screens.
+
+R7-95 · AP-07 first frame, «كارت على الماكينة» selected: add the required field «رقم العملية من إيصال الماكينة» = 482913. Empty state: «اكتب رقم العملية علشان الحسابات تطابقها».
+R7-96 · OP-03 VLT-5530127: proof row «الدفع» → «كارت على الماكينة · عملية 482913»; milestone «وصلت البنك» → «مستنية مطابقة البنك». OP-09 totals: add «كارت على الماكينة 14,549 ج.م · مش من الكاش».
+R7-97 · FN-01 (owner and accountant): add the tile «كارت لسه ما وصلش البنك» 14,549 ج.م, «فيه: مدفوعات ماكينة الكارت اللي البنك لسه ما حوّلهاش».
+R7-98 · FN-02 and FN-13: add account «1340 فلوس كارت لسه ما وصلتش البنك» 14,549 debit, after 1330. In FN-13: 3100 «1,687,860» → «1,702,409»; both totals «3,237,050» → «3,251,599». These replace the totals in R7-72.
+R7-99 · FN-05: add 2 rules, both «شغالة»:
+  · «لما العميل يدفع بالكارت على الماكينة»: مدين «فلوس كارت لسه ما وصلتش البنك» / دائن «المبيعات» و«ضريبة القيمة المضافة المستحقة».
+  · «لما البنك يحوّل فلوس الماكينة»: مدين «بنك مصر – جاري» و«مصاريف ماكينة الكارت» / دائن «فلوس كارت لسه ما وصلتش البنك».
+R7-100 · FN-08: the live frame «اتطابق 84 من 90» stays as it is. Add 3 frames:
+  · «سيناريو: 17 ديسمبر · تحويل ماكينة الكارت»: bank line «تحويل ماكينة الكارت · 17 ديسمبر · 14,258.02 ج.م» next to «VLT-5530127 · عملية 482913 · 16 ديسمبر · 14,549 ج.م», badge «مقترح», button «طابق».
+    «إزاي اتحسبت»: 14,549 × 2% = 290.98 مصاريف الماكينة · 14,549 − 290.98 = 14,258.02.
+    Entry preview: مدين بنك مصر 14,258.02 · مدين مصاريف ماكينة الكارت 290.98 · دائن فلوس كارت لسه ما وصلتش البنك 14,549 ✓.
+  · «سيناريو: المبلغ مختلف»: the bank received 14,000, so 258.02 is missing after the fee: «فرق 258.02 ج.م · راجع كشف الماكينة». It cannot be matched until the accountant writes a reason and it is approved.
+  · «سيناريو: البنك لسه ما حوّلش»: payment older than 3 days: «عدّى 3 أيام والبنك لسه ما حوّلش · كلّم البنك برقم العملية 482913».
+R7-101 · FN-12, item «مطابقة البنك»: the subtitle becomes «اتطابق 84 من 90 · وكارت لسه ما وصلش البنك 14,549». The checklist stays at 5 steps.
+
+LAST STEP · update your design spec document: MAD-2026-00042 now goes with «JV-2026-004815»; add decisions A and B; and add a section "Round 7 corrections" listing all IDs R7-01 to R7-101. Then export all 14 files and the spec.
 ```

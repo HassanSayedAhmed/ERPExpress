@@ -20,7 +20,7 @@
 | 7 | [06-purchasing-inventory-sales-agents.md](06-purchasing-inventory-sales-agents.md) | المشتريات والموردين والمخزون، القنوات، أسعار الكميات، رسوم الطلب لكل قناة، تطبيق مندوب المبيعات، بوابة الجملة (specs 007 + 008). | ملف جديد **13** + 2 + 3 + 6 + 7 |
 | 8 | [07-erp-foundation-implementer-admin.md](07-erp-foundation-implementer-admin.md) | إعداد الـ ERP: الخدمات اللي بتتدفع من المحفظة، الفروع، الصلاحيات، الحقول، الترقيم، الموافقات، شاشات المنفّذ، وصفحات الإدارة الجديدة (spec 002). | ملف جديد **14** + 7 |
 | 9 | [08-retest-fixes.md](08-retest-fixes.md) | تصليحات الـ retest بتاع راوند 6: 8 بوكسات، بوكس لكل رسالة، ابعتهم بالترتيب. التقرير الكامل في [retest-round6.md](retest-round6.md). | ملفات 1 لـ 14 |
-| 10 | [09-round7-corrections.md](09-round7-corrections.md) | تصليحات راوند 7: 4 بوكسات، بوكس لكل رسالة، ابعتهم بالترتيب **قبل أي export جديد**. التقرير في [Round 7 retest and fixes.md](../../Round%207%20retest%20and%20fixes.md). | ملفات 1 لـ 14 |
+| 10 | [09-round7-corrections.md](09-round7-corrections.md) | تصليحات راوند 7 وقرارين جداد (كود التسليم من غير نت، ومطابقة كارت الماكينة): 5 بوكسات، بوكس لكل رسالة، ابعتهم بالترتيب **قبل أي export جديد**. التقرير في [Round 7 retest and fixes.md](../../Round%207%20retest%20and%20fixes.md). | ملفات 1 لـ 14 |
 | — | [tasks.md](tasks.md) | ده ليك انت مش لـ Duet: قايمة بكل شاشة (222 مهمة) ومنين جت، علشان تتابع إيه اتعمل. | — |
 
 ## طريقة الإرسال

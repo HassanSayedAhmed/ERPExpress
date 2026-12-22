@@ -2,7 +2,7 @@
 
 All 435 screens in files 1–14 were read, rendered and checked against the constitution (v1.2.2) and specs 001–009. The corrections are made directly in the exported files. Sample "now" stays Wednesday 16 December 2026, 1:20 م.
 
-**Important:** the fixes are in the exported files, not in the Claude Duet project. Send the 4 messages in [specs/duet/09-round7-corrections.md](specs/duet/09-round7-corrections.md) to Duet before the next export, otherwise that export brings the old values back.
+**Important:** the fixes are in the exported files, not in the Claude Duet project. Send the 5 messages in [specs/duet/09-round7-corrections.md](specs/duet/09-round7-corrections.md) to Duet before the next export, otherwise that export brings the old values back.
 
 ## Results
 
@@ -81,8 +81,11 @@ The checks compare rendered text and arithmetic. Every screen was read as text; 
 
 Smaller fixes of the same kind are in the commit diff.
 
-## 4. Open decisions for the founder
+## 4. Founder decisions (22 December 2026)
 
-1. **Delivery code with no network.** Orders of 2,000 or more need the customer's code. AP-07 accepts the delivery offline, but no screen says how the code is checked. Suggested: download the code check with the run sheet and verify it on the phone.
-2. **Card on the courier's machine.** The design now shows this for VLT-5530127. There is no screen for matching card-machine payments to the bank; FN-08 is the natural place.
-3. **Spec document.** The `.docx` and `.pdf` still quote JV-2026-004811 for MAD-2026-00042; the screens now say JV-2026-004815. A text search of the document for the main changed values found no other conflict; it was not re-read in full.
+Both are in box 5 of the Duet messages (R7-90 to R7-101). The exported files here do not show them yet.
+
+1. **Delivery code with no network.** The code check is downloaded with the run sheet and verified on the phone, with the same 3 tries. The system checks it again when the delivery syncs.
+2. **Card on the courier's machine.** The payment sits in «فلوس كارت لسه ما وصلتش البنك» until it is matched in FN-08 by operation number, amount and date. The machine fee posts as an expense.
+
+The `.docx` and `.pdf` still quote JV-2026-004811 for MAD-2026-00042; the screens now say JV-2026-004815. Box 5 asks Duet to update it. A text search of the document for the main changed values found no other conflict; it was not re-read in full.
