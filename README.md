@@ -22,7 +22,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 8. **Round 7 export retest: accepted, and visual polish (done, merged):** [specs/duet/retest-round8.md](specs/duet/retest-round8.md) · message [specs/duet/10-visual-polish.md](specs/duet/10-visual-polish.md).
 9. **The admin controls the options (done, merged):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
 10. **Everything is configured (done, merged):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md) · [retest](specs/duet/retest-round10.md) · [fixes retest](specs/duet/retest-round10-fixes.md).
-11. **Fixes from the full review (ready to send):** [specs/duet/13-review-fixes.md](specs/duet/13-review-fixes.md).
+11. **Fixes from the full review (R11-19 done and merged; R11-01 to R11-18 not delivered yet):** [specs/duet/13-review-fixes.md](specs/duet/13-review-fixes.md).
 
 «Done» in a Duet report means delivered. An item is accepted only after an independent retest.
 

@@ -284,7 +284,7 @@ The IDs of these rounds are tracked in their own message and report. This table 
 | 8 | R8-01…R8-04 | [10-visual-polish.md](10-visual-polish.md) | yes, merged into `main` | accepted after 16 fixes, [retest-round10-fixes.md](retest-round10-fixes.md) |
 | 9 | R9-01…R9-15 | [11-admin-options.md](11-admin-options.md) | yes, merged into `main` | accepted after 16 fixes, [retest-round10-fixes.md](retest-round10-fixes.md) |
 | 10 | R10-01…R10-29 | [12-everything-configured.md](12-everything-configured.md) | yes, merged into `main`; R10-27 Partly (settings screens of files 4, 10, 11, 12, 13 not reviewed) | accepted after 16 fixes, [retest-round10-fixes.md](retest-round10-fixes.md). R10-27 and the small leftovers moved to R11-12 and R11-19 |
-| 11 | R11-01…R11-19 | [13-review-fixes.md](13-review-fixes.md) | not sent | — |
+| 11 | R11-01…R11-19 | [13-review-fixes.md](13-review-fixes.md) | only R11-19, merged into `main`; R11-01…R11-18 not delivered | R11-19 accepted: 5 screens measured and compared, nothing else changed |
 
 Checks T005, T008, T014, T084 and T222 were rewritten on 2026-12-22 to match constitution 2.0.0.
 
