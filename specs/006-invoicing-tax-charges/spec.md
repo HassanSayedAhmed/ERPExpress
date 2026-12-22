@@ -101,7 +101,15 @@ The tax and charges screen is used at two levels:
   - payment receipt
   - wallet top-up receipt (platform)
   - platform fee invoice (platform)
-- **FR-011**: Issue triggers MUST be configurable per channel: on confirmation, on delivery, on payment, or manual. POS issues at payment.
+- **FR-011**: Issue triggers MUST be configurable per channel: on confirmation, on delivery, on payment, or manual (ST-109). Defaults, as drawn in IV-03:
+  - storefront, cash on delivery: when the shipment is delivered, so a refusal at the door needs no credit note;
+  - storefront, card: at payment;
+  - B2B portal and sales agents: when the order is confirmed;
+  - manual orders: the same as the storefront, by payment method;
+  - marketplace import: on delivery, unless the source platform already issued the invoice;
+  - POS: at payment.
+
+  Before that moment only «ملخص الطلب» is available, and it is not a tax document. An accountant reviews these defaults for each market before launch. *Resolves X-10.*
 - **FR-012**: Numbering MUST use the series from 002 per document type, company and branch, with no reuse and gaps logged.
 - **FR-013**: Issued documents MUST be immutable. Corrections MUST be made through credit/debit notes, and every document posts to accounting (005).
 - **FR-014**: Customer data on documents MUST respect Principle III. No invoice with customer details exists before confirmation.

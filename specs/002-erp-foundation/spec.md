@@ -33,7 +33,7 @@ A platform admin creates a client company ("tenant"), picks its country and curr
 **Independent Test**: Create the tenant "لمسة للتجارة" with Store, Orders, Accounting and Invoicing. The owner signs in and sees only those 4 modules on their home page.
 
 **Acceptance Scenarios**:
-1. **Given** the platform admin is on «العملاء (Tenants)», **When** they create a tenant with country مصر, currency EGP and the modules Store, Orders, Accounting and Invoicing, **Then** the tenant is created with status «لسه بيجهّز», a sandbox copy is created, and the owner gets a WhatsApp + email invitation.
+1. **Given** the platform admin is on «الشركات», **When** they create a tenant with country مصر, currency EGP and the modules Store, Orders, Accounting and Invoicing, **Then** the tenant is created with status «لسه بيجهّز», a sandbox copy is created, and the owner gets a WhatsApp + email invitation.
 2. **Given** a tenant without Purchasing, **When** its users search "أمر شراء", **Then** the search offers "الموديول ده مش متفعّل · اطلب تفعيله" instead of an empty result.
 3. **Given** a module is disabled after use, **When** the admin disables it, **Then** its data stays read-only, no posting rule fires, and a confirmation lists what stops working.
 
@@ -89,14 +89,14 @@ An implementer opens the Implementer Console for an assigned tenant and:
 ### User Story 6 - Platform admin oversees vendors, sales, stores and agents across tenants (Priority: P2)
 
 **Acceptance Scenarios**:
-1. **Given** the platform admin opens «نظرة على العملاء», **When** they filter by module, **Then** they see per tenant:
+1. **Given** the platform admin opens «التشغيل», **When** they filter by module, **Then** they see per tenant:
    - number of stores and branches;
    - active delivery agents and sales agents;
    - vendors;
    - this month's orders and sales;
    - outstanding COD;
    - open alerts.
-2. **Given** a tenant's agent has had COD outstanding for over 3 days, **When** the admin opens the tenant, **Then** the alert links to the tenant's agent settlement screen in read-only support mode (the access is logged with a reason).
+2. **Given** a tenant's agent has had COD outstanding for longer than the admin alert limit (default 3 days, ST-145), **When** the admin opens the tenant, **Then** the alert links to the tenant's agent settlement screen in read-only support mode (the access is logged with a reason).
 
 ### User Story 7 - Implementer and partner management (Priority: P3)
 
@@ -120,14 +120,14 @@ The platform admin registers implementation partners, assigns them to tenants, s
 **Tenancy and structure**
 - **FR-001**: The system MUST support Platform → Tenant → Company (legal entity) → Branch → Warehouse / sales point. Every record carries the tenant, company and branch scope.
 - **FR-002**: Each tenant MUST have a country, base currency, additional currencies, time zone, language default (AR/EN), fiscal calendar and tax region.
-- **FR-003**: Tenant status MUST follow: لسه بيجهّز → شغال → (متوقف مؤقتًا by the tenant | قيد المراجعة by the platform with a reason). A module whose monthly charge cannot be paid shows the **module state** «موقوف لعدم الرصيد» (read-only); this is not a tenant status. «منتهي الاشتراك» is retired (founder decision 2026-12-21).
+- **FR-003**: Tenant status MUST follow: لسه بيجهّز → شغال → (متوقف مؤقتًا by the tenant | قيد المراجعة by the platform with a reason) → مقفولة بطلب الشركة. The last one is the end state when a company leaves: its data is read-only and can still be exported, its storefronts show the closed page, and what happens to the wallet balance waits for 001 C4. This is the **account status**. It is separate from the **storefront status** (Principle VI): an account in «قيد المراجعة» puts all its storefronts in «قيد المراجعة». A module whose monthly charge cannot be paid shows the **module state** «موقوف لعدم الرصيد» (read-only); this is not a tenant status. «منتهي الاشتراك» is retired (founder decision 2026-12-21).
 - **FR-004**: The platform's own operations (fees, wallet, platform invoices) MUST run as a tenant using the same Accounting and Invoicing modules.
 
 **Modules and pricing (billed from the wallet)**
 - **FR-010**: A module catalog MUST define each module, its dependencies, its settings and its default roles. Examples of dependencies: Invoicing needs Accounting; Delivery needs Orders.
 - **FR-011**: Module pricing MUST be configured by the platform admin per market and currency with effective dates: a monthly price per enabled module and/or per active user (a user who signed in during the month), optional bundles («باقة» = a named set of modules with a combined monthly price, no contract), and limits per module (branches, agents, warehouses). There is **no separate subscription and no card on file**: charges are taken monthly **from the same prepaid wallet** and listed on the one platform invoice (006). *Founder decision 2026-12-21.*
 - **FR-011a**: Before enabling a module, the tenant owner and the implementer MUST see its monthly price, the expected charge this month (pro-rated by day) and the current wallet balance; the charge date is the 1st of each month.
-- **FR-011b**: 7 days and 1 day before the monthly charge, if the balance will not cover it, the owner MUST get «رصيدك مش هيكفي رسوم الموديولات يوم 1» with the exact amount. If unpaid after the grace limit, each unpaid module enters «موقوف لعدم الرصيد» (read-only, export allowed) until a top-up; the charge is retried automatically on top-up. Order fees always have priority over module charges.
+- **FR-011b**: 7 days and 1 day (defaults, ST-143) before the monthly charge, if the balance will not cover it, the owner MUST get «رصيدك مش هيكفي رسوم الموديولات يوم 1» with the exact amount. If unpaid after the grace limit, each unpaid module enters «موقوف لعدم الرصيد» (read-only, export allowed) until a top-up; the charge is retried automatically on top-up. Order fees always have priority over module charges.
 - **FR-012**: Enabling a module MUST start its guided setup checklist. Disabling it MUST keep its data read-only and stop its posting rules.
 
 **Configuration (metadata)**
@@ -278,8 +278,8 @@ Rules:
 
 **Platform admin:**
 1. الرئيسية
-2. العملاء (tenants)
-3. الموديولات وأسعارها
+2. الشركات (tenants)
+3. الخدمات والأسعار
 4. الشركاء والمنفّذين
 5. التشغيل: the cross-tenant overview of stores, vendors, sales, agents and COD, plus abuse and health.
 6. فلوس المنصة: the platform tenant's accounting, fees, wallet and invoices.
@@ -311,6 +311,7 @@ Rules:
 ## Assumptions
 
 - Payroll and HR are out of scope (hooks only). Fixed assets come later (005).
+- The implementer console and platform admin are desktop only. On a phone they show «افتحها من الكمبيوتر» with a link to copy.
 - One sandbox per tenant (data reset on demand). Implementers work in the sandbox only, unless the owner grants production access.
 - The Gulf launch adds market packs (VAT 15% KSA / 5% UAE, address model). The structure doesn't change.
 
@@ -336,7 +337,7 @@ Rules:
 | 16 | Industry templates | Start fast | template cards with what's included | applied, conflicts | "هيتضاف إيه" list before applying |
 | 17 | Sandbox diff and promote | Move config to production | change list with diff, comment, request approval, owner approval view, result | conflict, failed (rolled back), promoted | colour + icon per change type |
 | 18 | Platform admin › Tenants | Manage clients | list (status, modules with module state, wallet balance, implementer, go-live), tenant create wizard, tenant detail tabs | under review, module «موقوف لعدم الرصيد» | status legend |
-| 19 | Platform admin › Modules and pricing | Catalog and wallet pricing | modules, dependencies, monthly price per module / per active user per market, bundles, limits, effective dates, simulation «هيأثر على كام عميل» | price change scheduled | dependency graph; «الرسوم بتتخصم من المحفظة يوم 1 في الشهر» |
+| 19 | Platform admin › Modules and pricing | Catalog and wallet pricing | modules, dependencies, monthly price per module / per active user per market, bundles, limits, effective dates, simulation «هيأثر على كام شركة» | price change scheduled | dependency graph; «الرسوم بتتخصم من المحفظة يوم 1 في الشهر» |
 | 20 | Platform admin › Partners and implementers | Partner network | partner list, people, assigned tenants, access windows, performance | access expiring | — |
 | 21 | Platform admin › Operations overview | Vendors, sales, stores and agents across tenants | KPI tiles + table per tenant, drill to tenant (support mode with reason) | no data, support mode banner | definitions of each metric (Principle XV) |
 | 22 | Branch switcher + record scope banner | Context clarity | header switcher, "انت شايف فرع المعادي بس" | single branch (hidden) | — |

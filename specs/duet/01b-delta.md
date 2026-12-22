@@ -1,5 +1,7 @@
 # Message 01b: delta to the master change request (send right after the master message)
 
+> **Already sent. Kept as a record.** Later messages changed two of its rules: the debt floor is an admin setting that can also cover manual orders (DL-16 in [08-retest-fixes.md](08-retest-fixes.md)), and hiding customer data is a mode the admin sets for each company ([12-everything-configured.md](12-everything-configured.md)). Decisions 5, 7 and 9 and DL-04 below show the older wording.
+
 Send this only after Claude Duet has replied to the master message ([duet-master-message.md](../001-design-baseline/duet-master-message.md)) with its full reply table. Copy only the text inside the box. If Duet stops part-way, send «كمّل من ID ...» with the next ID.
 
 ```text

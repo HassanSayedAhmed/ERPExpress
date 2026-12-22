@@ -164,6 +164,7 @@ A tenant that already sells on one of these platforms can do three things:
 - **FR-014**: Credentials MAY be set per branch for connectors that support it.
 - **FR-015**: In every customer-data mode (010 FR-070), customer personal data MUST NOT be sent to any connector before confirmation, except the WhatsApp confirmation itself and the carrier/agent after the order is confirmed (Principle III).
 - **FR-016**: The platform WhatsApp, SMS and email connectors MUST return a delivery status for each delivery code, so the next channel is tried when one fails (009 FR-065). The code is masked in logs.
+- **FR-017**: Our public API MUST carry its version in the address (`/v1`), as Principle XIV asks. A new version never breaks the old one, and the end date of an old version is announced on the keys screen. Every key has a request limit (default 60 per minute, ST-156). Over the limit, the answer is 429 with the time to wait, and the keys screen shows it in plain words. *From the review of 2026-12-22 (D11-01).*
 
 **Marketplace and store-platform connectors (US5)**
 - **FR-020**: The catalog MUST include 5 launch connectors in the category «متاجر وماركت بليس», each with the capabilities below. "→ هنا" means into our system; "هنا →" means out to the platform.

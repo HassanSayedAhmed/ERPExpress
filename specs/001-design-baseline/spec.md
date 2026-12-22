@@ -204,22 +204,22 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 
 **Confirmation and fees**
 - **FR-010**: The system MUST send every COD order one confirmation message from the shared platform number, using the canonical template, in the checkout language.
-- **FR-011**: The system MUST start the 6-hour no-reply timer at message delivery. It MUST send a reminder after 2 hours and auto-cancel after 3 days without a reply or reveal.
+- **FR-011**: The system MUST start the 6-hour no-reply timer at message delivery. It MUST send a reminder after 2 hours and auto-cancel after 3 days without a reply or reveal. These are defaults (ST-017 to ST-019).
 - **FR-012**: The system MUST charge the order fee exactly once per order: on WhatsApp confirmation, on reveal, on card payment, or when the merchant confirms by hand while the phone is visible (010 FR-072). The tier is computed on products after discount, excluding shipping.
 - **FR-013**: What the merchant sees before confirmation MUST follow the mode the platform admin sets for the company (010 FR-070): «مخفي» (default), «جزئي» or «ظاهر». In «مخفي» the system MUST hide the customer's name, phone, district and street from everyone except the shopper until confirmation or reveal. That covers lists, details, exports, notifications, shipments, pixels and the admin. In every mode, carriers and pixels get nothing before confirmation. *Founder decision 2026-12-22.*
-- **FR-014**: The system MUST block a reveal that would take the balance below the grace limit, and offer a top-up.
+- **FR-014**: The system MUST block a reveal that would take the balance below the grace limit (ST-043), and offer a top-up.
 - **FR-015**: The system MUST allow restoring a cancelled order from WhatsApp within 30 minutes.
 - **FR-016**: The system MUST handle undeliverable messages per C1.
 
 **Wallet**
 - **FR-020**: The system MUST accept top-ups only through Paymob (card, mobile wallet, Fawry code), with pending, processing, paid, failed and expired states.
-- **FR-021**: The system MUST pause sending confirmations when the balance is below −50, keep receiving orders, and resume sending automatically after a top-up.
+- **FR-021**: The system MUST pause sending confirmations when the balance is below the grace limit (default −50, ST-043), keep receiving orders, and resume sending automatically after a top-up.
 - **FR-022**: The wallet ledger MUST show, for each row: date, type, order or reference, method, fee base, actor ("بواسطة" or "تلقائي"), amount and running balance.
 - **FR-023**: The wallet MUST show the fees still on the way ("مستني تأكيد: N طلب ≈ X ج.م") as the real sum of the tier fees of the waiting orders.
 
 **Orders and shipping**
 - **FR-030**: The system MUST allow shipping only confirmed or revealed orders, and only through connected carriers.
-- **FR-031**: Order detail MUST support these states: waiting, no reply, confirmed, confirmed by the merchant (010 FR-072), revealed, card-paid, paused, shipped, delivered, partially delivered, returned, cancelled before confirmation, cancelled after confirmation.
+- **FR-031**: Order detail MUST support these states: waiting, no reply, confirmed, confirmed by the merchant (010 FR-072), revealed, card-paid, paused, shipped, delivered, partially delivered, returned, money returned to the customer in full or in part (FR-076), cancelled before confirmation, cancelled after confirmation.
 - **FR-032**: Merchants MUST be able to report a problem on an order (fake, duplicate, refused). The report's outcome is linked to a ledger adjustment.
 - **FR-033**: The system MUST record the carrier return cost, and let the merchant restock returned items.
 
@@ -235,11 +235,12 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-051**: Adjustments MUST be approved by a different admin than the requester.
 - **FR-052**: Admin access to customer data MUST be tied to a reason, one order and a time limit, and MUST never show a field that is still hidden for that company.
 - **FR-053**: Admins MUST be able to set and lift "قيد المراجعة". It pauses confirmations, keeps the storefront open and accepts card orders.
-- **FR-054**: System health MUST show the shared and dedicated databases against the Express limit (10 GB each, alert at 7 GB), the last backup per database, SSL certificate status, and a failed-webhook queue with retry.
+- **FR-054**: System health MUST show the shared and dedicated databases against the size limit of the database edition (10 GB each on Express) with an alert the admin sets (default 7 GB, ST-152), the last backup per database, SSL certificate status, and a failed-webhook queue with retry.
 - **FR-055**: Admins MUST be able to move a store to a dedicated database and back, with progress, success and rolled-back states. The storefront keeps accepting orders during a move.
 - **FR-056**: Fee changes MUST show the old and new tiers, an effective date, the merchant notification and a simulation, and MUST require a reason.
 
 **Founder decisions 2026-12-21 (constitution v1.2.0)**
+- **FR-060**: Manual orders (for example from Instagram DMs) use the **storefront tier table** (5/15/30, same base rule) and are **charged at creation**. No WhatsApp confirmation by default; if the merchant ticks «ابعت تأكيد واتساب», the storefront charge moments apply instead (charged on confirmation or reveal). *Resolved C3, founder 2026-12-21.*
 - **FR-063**: The manual-order form MUST show the fee and its tier base before saving («رسوم الطلب 15 ج.م · الشريحة محسوبة على 749 ج.م»), and MUST follow the wallet rules: like a card order, a manual order is charged even in «التأكيد متوقف», and it counts toward the same debt floor (FR-069): at −500 new manual orders are blocked until top-up, so manual entry can never grow the debt without limit.
 - **FR-064**: A storefront order cancelled before confirmation and re-entered (manual or any channel) with the same phone hash within 7 days MUST be auto-flagged «اتلغى واتدخّل تاني» on the order and in the admin abuse report. The flag never shows phone digits.
 - **FR-065**: Unconfirmed orders MUST never cost the merchant anything beyond the existing rules. No "cost-recovery" fee exists.
@@ -254,8 +255,11 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-074**: Principle III scope: the company's data mode (010 FR-070) applies to storefront orders and any order awaiting WhatsApp confirmation. Manual orders entered by the merchant show the data the merchant typed.
 - **FR-075**: Cross-store sharing of blocked shoppers [NEEDS CLARIFICATION C6: personal data across tenants, PDPL review].
 
-**Clarifications needed**
-- **FR-060**: Manual orders (for example from Instagram DMs) use the **storefront tier table** (5/15/30, same base rule) and are **charged at creation**. No WhatsApp confirmation by default; if the merchant ticks «ابعت تأكيد واتساب», the storefront charge moments apply instead (charged on confirmation or reveal). *Resolved C3, founder 2026-12-21.*
+**Added from the review of 2026-12-22**
+- **FR-076**: Card refunds. The refund itself happens in the merchant's own gateway (Principle V). When the gateway reports it, the order MUST show «الفلوس رجعت للعميل» or «جزء من الفلوس رجع للعميل», with the amount, the date and the gateway reference. A repeated gateway message changes nothing. If Invoicing is on, a credit note is created (006). Stock goes back only after the goods are received back, or at once if they never left. The order fee is kept (Principle I). *From finding B-19.*
+- **FR-077**: Every screen MUST open in the light theme. A dark phone or computer MUST NOT turn a screen dark by itself. Dark mode is a setting (ST-144), closed by default, and is opened only after the main screens are drawn and checked in dark.
+
+**Clarifications needed** (all open items: [open-items.md](../open-items.md))
 - **FR-061**: Wallet balance when a merchant leaves [NEEDS CLARIFICATION C4: legal review].
 - **FR-062**: VAT on platform fees, merchant KYC, and retention of cancelled-order data [NEEDS CLARIFICATION C5: legal/accounting review].
 
@@ -264,7 +268,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **C1 (D16) Undeliverable WhatsApp message**: no timer; the merchant may reveal immediately for the normal fee; the shopper is asked to fix the number. *Approved by the founder, 2026-12-17.*
 - **C2 (D17) Refusal at the door**: a merchant setting, "مش بيدفع حاجة" (the default) or "بيدفع الشحن بس", with one sentence used on every page. *Approved, 2026-12-17.*
 - **A1**: the fee never changes after confirmation, even if an edit moves the order to another tier. *Approved, 2026-12-17.*
-- **A2**: an unpaid card order expires after 30 minutes and is offered as COD. *Approved, 2026-12-17.*
+- **A2**: an unpaid card order expires after 30 minutes and is offered as COD (default, ST-142). *Approved, 2026-12-17.*
 - **A3**: WhatsApp messages follow the store's voice setting (محايد/مؤنث/مذكر). *Approved, 2026-12-17.*
 - **C3 Manual orders**: storefront tiers, charged at creation; optional WhatsApp confirmation switches to storefront moments; re-entry within 7 days is flagged. *Approved by the founder, 2026-12-21.* See FR-060, FR-063, FR-064.
 - **D18 Fake-order protection**: automatic limits only, no extra merchant fee. *Approved, 2026-12-21.* FR-065–FR-068.
@@ -298,7 +302,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 ### Measurable Outcomes
 
 - **SC-001**: A shopper places a COD order from an ad in under 60 seconds on a 390 px phone (one screen, at most 6 fields).
-- **SC-002**: 100% of confirmation messages start their timer from the delivery time, and no order stays waiting for more than 3 days.
+- **SC-002**: 100% of confirmation messages start their timer from the delivery time, and no order stays waiting longer than the auto-cancel limit set for its company (default 3 days, ST-019).
 - **SC-003**: 0 cases of a hidden customer field visible to a merchant, staff member or admin before confirmation or reveal, in every data mode (auditable).
 - **SC-004**: Every order is charged at most one fee, and the ledger reconciles to the wallet balance with zero difference.
 - **SC-005**: A paused store resumes sending messages within 1 minute of a successful top-up.

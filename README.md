@@ -19,9 +19,12 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 5. **Round 6 retest and fixes (done):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
 6. **Second retest and remaining fixes (done):** [specs/duet/retest-round7.md](specs/duet/retest-round7.md) · fix messages [specs/duet/09-retest-fixes.md](specs/duet/09-retest-fixes.md).
 7. **Corrections made directly in the exported files (22 December 2026):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md). They are already in files `1`–`14`.
-8. **Round 7 export retest: accepted, and visual polish (send next):** [specs/duet/retest-round8.md](specs/duet/retest-round8.md) · message [specs/duet/10-visual-polish.md](specs/duet/10-visual-polish.md).
-9. **The admin controls the options (send after item 8):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
-10. **Everything is configured (send after item 9):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md).
+8. **Round 7 export retest: accepted, and visual polish (on branch `duet/round-10`, retested, fixes needed before merging):** [specs/duet/retest-round8.md](specs/duet/retest-round8.md) · message [specs/duet/10-visual-polish.md](specs/duet/10-visual-polish.md).
+9. **The admin controls the options (same branch, fixes needed):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
+10. **Everything is configured (same branch, fixes needed):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md).
+11. **Fixes from the full review (send after the round 10 fixes are merged):** [specs/duet/13-review-fixes.md](specs/duet/13-review-fixes.md).
+
+«Done» in a Duet report means delivered. An item is accepted only after an independent retest.
 
 ## Specifications (Spec Kit)
 
@@ -38,7 +41,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 | 009 | Delivery agents, branches, courier app | [spec](specs/009-delivery-agents-branches/spec.md) |
 | 010 | Everything is configured: settings, contract profiles, opening and closing features | [spec](specs/010-configuration-engine/spec.md) · [settings catalogue](specs/010-configuration-engine/settings-catalog.md) |
 
-Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
+Across features: [open decisions](specs/open-items.md) · [answer to the GLM review](specs/review-glm-2026-12-22.md) · [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
 
 ## Design exports
 

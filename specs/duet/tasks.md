@@ -20,16 +20,16 @@
 | T002 |  | 01b · DL-01 | F3 Wallet phone + desktop · fee explainer popover | P1 | T001 | 001 FR fees · X-01 | 5 channels listed; channel column only when >1 channel |
 | T003 |  | 01b · DL-02 | F3 Possible duplicate · «سيناريو: طلب يدوي بعد إلغاء» #10491 | P1 | T001 | 001 C3 · B-12 | fee 5 at save; re-entry badge; no digits |
 | T004 |  | 01b · DL-03 | F3 Top up frames · payment-fee breakdown + min 200 | P1 | T001 | B-03 | «رسوم الدفع» + «هتدفع»; ledger stays +1,000 |
-| T005 |  | 01b · DL-04 | F3 Wallet balance states · −250 / −500 | P1 | T001 | B-05 · X-13 | no new status; footnote under B-10 |
+| T005 |  | 01b · DL-04 | F3 Wallet balance states · −250 / −500 | P1 | T001 | B-05 · X-13 · DL-16 | no new status; amounts and scope come from the admin setting (card, manual orders, both or off) |
 | T006 |  | 01b · DL-05 | F2 Checkout · «سيناريو: متجر رصيده −500» | P2 | T001 | B-05 | card option absent; no balance text |
 | T007 |  | 01b · DL-06 | F3 Reveal dialog · «سيناريو: الرصيد −40» | P1 | T001 | B-06 | button disabled; −55 shown |
-| T008 |  | 01b · DL-07 | F3/F6 Block from confirmed order · blocked list · #10492 | P1 | T001 | B-14 | never on unconfirmed; no digits on #10492 |
+| T008 |  | 01b · DL-07 | F3/F6 Block from confirmed order · blocked list · #10492 | P1 | T001 | B-14 | only on an order whose phone is visible (never in «مخفي» before confirmation); no digits on #10492 |
 | T009 |  | 01b · DL-08 | F2 Checkout errors · 3-orders limit AR + EN | P1 | T001 | B-10 (001) | neutral voice |
 | T010 |  | 01b · DL-09 | F7 Dashboard KPI · abuse signals · «حدود الحماية» | P1 | T001 | B-01 · B-13 | reason required on save |
 | T011 |  | 01b · DL-10 | F7 Fee settings · «رسوم شحن المحفظة» | P2 | T001 | B-03 | per method + history |
 | T012 |  | 01b · DL-11 | F7 Merchants · chip «الكارت متوقف (−500)» | P2 | T001 | B-05 | not a status tab |
 | T013 |  | 01b · DL-12 | All files · vocabulary sweep | P1 | T001 | X-02 · X-05 · X-26 | 0 × «اشتراك», «رسوم المنصة» |
-| T014 |  | 01b · DL-13 | F1 MaskedCustomer · scope text | P1 | T001 | X-03 | AR + EN text present |
+| T014 |  | 01b · DL-13 | F1 MaskedCustomer · scope text | P1 | T001 | X-03 · Constitution III v2.0.0 | text follows the company mode: مخفي (default), جزئي, ظاهر; AR + EN |
 | T015 |  | 01b · DL-14 | F3/F6 · freeze old sidebar polish | P1 | T001 | E-01 | no new work on old shell |
 | T016 |  | 01b · DL-15 | Spec · «قرارات 21 ديسمبر 2026» | P1 | T001 | all decisions | 9 decisions + frames listed |
 
@@ -109,7 +109,7 @@
 | T081 | [P] | 03 · OP-17 | F9 Routes & zones | P2 | T045–T064 | 009 W17 · FR-002/003 | overlap warning |
 | T082 | [P] | 03 · OP-18 | F9 Delivery price lists | P2 | T045–T064 | 009 W18 · FR-010 | 90 ج.م example; R9 note |
 | T083 | [P] | 03 · OP-19 | F9 Commission lists | P2 | T045–T064 | 009 W19 · FR-073 | preview on last month |
-| T084 | [P] | 03 · OP-20 | F9 Delivery settings | P1 | T045–T064 | 009 W20 · FR-044/065/067 | OTP ≥ 2,000; 3 attempts; 7-day lock |
+| T084 | [P] | 03 · OP-20 | F9 Delivery settings | P1 | T045–T064 | 009 W20 · FR-044/065/067 | delivery code and payment methods read-only, set by the platform admin; 3 attempts; 7-day lock |
 | T085 | [P] | 03 · OP-21 | F9 Notification matrix (account-wide) | P1 | T045–T064 | 009 W21 · 002 #11 · X-14 | only matrix; WA templates locked |
 | T086 | [P] | 03 · OP-22 | F9 (P3) Shipper statements & payouts | P3 | T045–T064 | 009 W22 · FR-076 | P3 caption |
 | T087 | [P] | 03 · OP-23 | F9 (P3) Shipper portal | P3 | T045–T064 | 009 W23 · FR-090 | P3 caption |
@@ -272,7 +272,21 @@
 | T219 | | — · RE-TEST-01 | Export all files after each message and send them back for a re-test | P1 | each phase | — | the message's Q-checks re-checked on the export |
 | T220 | | — · RE-TEST-02 | Re-run the 100 scenarios of 001 (scenarios.md) on files 1–7 | P1 | T001–T016 | 001 SC-001…SC-100 | all 100 executable |
 | T221 | | — · RE-TEST-03 | 3-click table (40 tasks) on the final designs | P1 | T002–T218 | IA §10 | every row ≤ 3 clicks |
-| T222 | | — · RE-TEST-04 | Glossary and masking sweep across files 1–14 | P1 | T218 | analysis-cross-feature §4 · Principle III | 0 forbidden words; 0 unconfirmed data leaks |
+| T222 | | — · RE-TEST-04 | Glossary and masking sweep across files 1–14 | P1 | T218 | analysis-cross-feature §4 · Principle III | 0 forbidden words; before confirmation only the fields open in the company's mode are visible, and all لمسة frames stay «مخفي» |
+
+## Phase 9 · Later rounds
+
+The IDs of these rounds are tracked in their own message and report. This table is the index. «Delivered» is what Duet reports. A round counts as done only after an independent retest.
+
+| Round | IDs | Message | Delivered | Retest |
+|---|---|---|---|---|
+| 7 | R7-01…R7-37 | [09-retest-fixes.md](09-retest-fixes.md) | yes, merged into `main` | accepted, [retest-round8.md](retest-round8.md) |
+| 8 | R8-01…R8-04 | [10-visual-polish.md](10-visual-polish.md) | branch `duet/round-10`, all Done | 3 pass, 1 partial; fixes R10F-01…R10F-16 not sent |
+| 9 | R9-01…R9-15 | [11-admin-options.md](11-admin-options.md) | branch `duet/round-10`, all Done | 8 pass, 7 partial; fixes R10F-01…R10F-16 not sent |
+| 10 | R10-01…R10-29 | [12-everything-configured.md](12-everything-configured.md) | branch `duet/round-10`; R10-27 Partly (settings screens of files 4, 10, 11, 12, 13 not reviewed) | 15 pass, 14 partial; fixes R10F-01…R10F-16 not sent |
+| 11 | R11-01…R11-18 | [13-review-fixes.md](13-review-fixes.md) | not sent | — |
+
+Checks T005, T008, T014, T084 and T222 were rewritten on 2026-12-22 to match constitution 2.0.0.
 
 ## Coverage summary
 

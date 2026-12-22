@@ -45,7 +45,7 @@
 | Implementer console | implementers and partners | desktop | workspace chrome + yellow «بيئة تجربة» badge |
 | Platform admin | platform team | desktop | distinct navy chrome (#102a43 / #f0f4f8), so it never looks like a tenant |
 
-**Decision proposed (X-08):** one agent app with role-based tabs instead of two apps. In Egyptian SMEs one person often sells and delivers, and one app halves training and releases.
+**In use since round 6 (X-08):** one agent app with role-based tabs instead of two apps. In Egyptian SMEs one person often sells and delivers, and one app halves training and releases. All accepted designs are drawn this way (OP-16 has the type «الاتنين»).
 
 ## 3. Global shell (workspace)
 

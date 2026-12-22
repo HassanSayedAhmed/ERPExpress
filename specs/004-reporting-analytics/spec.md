@@ -122,7 +122,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 - **FR-030**: Sales & orders:
   - orders
   - confirmed orders
-  - confirmation rate
+  - confirmation rate = confirmed ÷ (orders whose confirmation message was delivered + orders paid by card), as drawn in RP-08
   - cancellation rate (by reason)
   - net sales
   - AOV
@@ -143,7 +143,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 - **FR-033**: Delivery:
   - shipments by status
   - first-attempt delivery rate
-  - return rate
+  - return rate = returned ÷ shipped
   - average delivery time
   - COD collected vs settled
   - COD outstanding per agent and carrier with aging
@@ -176,6 +176,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
   - VAT return summary
   - withholding tax summary
   - budget vs actual
+- **FR-038**: Merchant lifecycle (platform admin only): time from sign-up to first confirmed order, stores with no top-up for a chosen time (default 30 days, ST-151), stores with a falling confirmation rate, and stores that stopped, by sign-up month. *From finding B-25.*
 
 **Security, performance, RTL**
 - **FR-040**: Row-level security MUST apply tenant, company, branch, warehouse, agent and record scope from the user's role to every report, dashboard, export and schedule. Field visibility rules (002 FR-024) and the company's customer-data mode (Principle III, 010 FR-071) MUST also apply.
@@ -210,6 +211,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 ## Assumptions
 
 - Real-time is not required. Data freshness of ≤ 5 minutes is acceptable for analytics, while accounting statements are real-time from the ledger.
+- **Open decision (X-12):** the launch database is SQL Server Express, which has no readable replica. The 5-second target on 1M rows (FR-041, SC-005) and the 5-minute freshness are accepted only after a load test on the chosen setup. Options and recommendation: A-01 in [open-items.md](../open-items.md).
 - Advanced data science and forecasting are out of scope. Simple period comparison and targets are in scope.
 
 ## Screens to design

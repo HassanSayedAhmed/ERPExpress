@@ -64,11 +64,11 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
 ### User Story 2 - Accountant runs daily cash, bank and reconciliation (Priority: P1)
 
 **Acceptance Scenarios**:
-1. **Given** a bank statement upload (Excel/CSV) or a bank feed, **When** auto-match runs on amount, date ±3 days and reference, **Then**:
+1. **Given** a bank statement upload (Excel/CSV) or a bank feed, **When** auto-match runs on amount, date (default ±3 days, ST-148) and reference, **Then**:
    - matched lines are suggested with a confidence;
    - unmatched lines can be matched manually or turned into an entry (bank fees, interest);
    - reconciliation is finished when the difference is 0.
-2. **Given** the agent settlement screen (with 009), **When** the accountant filters "عهد مفتوحة > يومين", **Then** each agent's custody balance, aging and last hand-over are listed, with «اطلب تسليم» via WhatsApp.
+2. **Given** the agent settlement screen (with 009), **When** the accountant filters «فلوس متأخرة مع المناديب» (limit in ST-145), **Then** each agent's custody balance, aging and last hand-over are listed, with «اطلب تسليم» via WhatsApp.
 
 ### User Story 3 - AR/AP, statements, receipts and payments (Priority: P1)
 
@@ -104,7 +104,7 @@ The ledger shows the expected entries, AR and agent custody are zero after the h
 **Acceptance Scenarios**:
 1. **Given** a USD vendor bill at 48.50 and a payment at 49.20, **When** paid, **Then** a realized FX loss posts automatically. Month-end revaluation of open USD balances posts unrealized gains/losses, reversed the next day.
 2. **Given** cost centers (branches, channels, projects), **When** entries carry them, **Then** the P&L by cost center is available, and dimension rules can make a cost center mandatory for expense accounts.
-3. **Given** an annual budget per account and cost center, **When** budget vs actual is opened, **Then** the variance and % are shown, with alerts at 90% consumed.
+3. **Given** an annual budget per account and cost center, **When** budget vs actual is opened, **Then** the variance and % are shown, with alerts at 90% consumed (default, ST-115).
 
 ### User Story 7 - Egypt e-invoice / e-receipt readiness (Priority: P3)
 
@@ -149,19 +149,19 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
   - shipping income
   - COD shortage/overage
   - stock transfers between branches (in transit)
-- **FR-013**: Each payment method at the door (009 FR-069) MUST have its own posting rule. A «كاش مع المندوب» method debits the courier's custody. A «مش كاش» method debits a clearing account («1340 مدفوعات لسه ما وصلتش البنك»), by method. Adding a method without a posting rule is blocked with the reason.
 - **FR-012**: Unposted or failed events MUST be visible in a queue with the cause and a "retry after fixing the rule" action.
+- **FR-013**: Each payment method at the door (009 FR-069) MUST have its own posting rule. A «كاش مع المندوب» method debits the courier's custody. A «مش كاش» method debits a clearing account («1340 مدفوعات لسه ما وصلتش البنك»), by method. Adding a method without a posting rule is blocked with the reason.
 
 **Sub-ledgers and parties**
-- **FR-020**: AR and AP MUST be kept per customer/vendor with invoices, credit notes, receipts/payments, allocations, aging (0–30/31–60/61–90/90+) and statements (PDF/WhatsApp/email).
+- **FR-020**: AR and AP MUST be kept per customer/vendor with invoices, credit notes, receipts/payments, allocations, aging (default buckets 0–30/31–60/61–90/90+, editable, ST-147) and statements (PDF/WhatsApp/email).
 - **FR-021**: Agent custody (delivery agents and sales agents with collections) MUST be a sub-ledger with a balance, aging and hand-over history, reconciled to its control account.
 - **FR-022**: Carrier accounts MUST track COD receivable, shipping payable, settlements and differences per carrier.
 - **FR-023**: Wallet sub-ledgers MUST reconcile the platform's liability to the sum of merchant wallet balances, with zero difference as a daily check.
 
 **Cash and bank**
 - **FR-030**: Cash boxes (per branch) and bank accounts MUST support receipts, payments, transfers and cash counts.
-- **FR-032**: Bank matching MUST include non-cash payments at the door. One bank line can match many payments of one method (a settlement batch). The provider's fee is posted as an expense, so: total of the payments − fee = the bank line. Payments past the method's expected days show as «اتأخرت» with the courier, the shipment and the reference. *Founder decision 2026-12-22.*
 - **FR-031**: Bank reconciliation MUST support statement import (Excel/CSV, bank feed via 003), auto-match rules, manual match, create-from-line and reconciliation reports.
+- **FR-032**: Bank matching MUST include non-cash payments at the door. One bank line can match many payments of one method (a settlement batch). The provider's fee is posted as an expense, so: total of the payments − fee = the bank line. Payments past the method's expected days show as «اتأخرت» with the courier, the shipment and the reference. *Founder decision 2026-12-22.*
 
 **Periods, closing, approvals**
 - **FR-040**: Fiscal years and periods MUST be configurable (calendar or custom). Periods can be open, soft-closed (only accountants post) or closed.
@@ -218,6 +218,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 
 - Egyptian VAT 14% standard; WHT rates per current law are configured as data and reviewed by an accountant before launch.
 - Payroll calculation is out of scope (import hook only). Fixed assets come in phase 2.
+- Money paid before the invoice (customer deposits, vendor advances) and early-payment discounts have no rules yet: G-09 in [open-items.md](../open-items.md).
 - ETA integration requires the tenant's own ETA registration. The platform provides the connector.
 
 ## Screens to design

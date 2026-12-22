@@ -59,7 +59,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 2. **Given** the cashier scans the 4 parcels and counts 14,300 cash, **When** they press «اقفل التسوية», **Then**: Dr «خزينة فرع المعادي» 14,300 / Cr «عهدة المندوب أحمد» 14,300; the parcels move to «رجعت المخزن»; the commission accrues (Dr «مصروف عمولات التوصيل» 130 / Cr «مستحقات المندوب أحمد» 130) per 005 posting rules.
 3. **Given** the counted cash is 14,100 (shortage 200), **When** the cashier closes, **Then** the shortage needs a supervisor approval with a reason and posts Dr «مديونية مندوب – أحمد» 200 / Cr «عهدة المندوب أحمد» 200 (005 edge case), visible in أحمد's app statement as "عليك 200 ج.م عجز".
 4. **Given** a parcel is expected back but missing, **When** the cashier closes, **Then** clearance cannot close until the parcel is marked «مع المندوب لبكرة» (carried over, counted as custody of goods) or «مفقودة» (incident workflow, approval).
-5. **Given** a courier with open custody older than 24 hours, **When** the branch manager opens the dashboard, **Then** he appears in «فلوس متأخرة مع المناديب» with an «اطلب تسليم» WhatsApp action.
+5. **Given** a courier with open custody older than the alert limit (default 24 hours, ST-145), **When** the branch manager opens the dashboard, **Then** he appears in «فلوس متأخرة مع المناديب» with an «اطلب تسليم» WhatsApp action.
 
 ### User Story 4 - Statuses everyone understands (Priority: P1)
 
@@ -143,6 +143,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **FR-020**: Pickup requests MUST have shipper, address, time window, expected count, vehicle, courier, and optional courier acceptance. Shippers can request pickups from their portal (P3).
 - **FR-021**: Shipments MUST be creatable from: confirmed orders (automatic, 001/008), manual entry (simple and advanced form), Excel import with row-level validation report, and integration entries (003).
 - **FR-022**: Request types MUST include full delivery, partial delivery, exchange (طرد مقابل طرد) and reverse pickup (استرجاع طرد).
+  - **Exchange with a price difference:** the courier sees both parcels and one line: «العميل هيدفع فرق 150 ج.م» or «المتجر هيرجّع للعميل 100 ج.م». A difference the customer owes is collected with the door payment methods (FR-069). A difference owed to the customer is returned by the store after the old item is received, and the courier pays no cash (default, ST-154). The new parcel is handed over only when the old one is received. An exchange belongs to the original order, so there is no second order fee (Principle I). *From the review of 2026-12-22 (FL-05).*
 - **FR-023**: Barcode batches MUST let the tenant pre-print waybill labels per shipper; scanning a pre-printed label at pickup links it to the shipment.
 - **FR-024**: Waybill printing MUST support A6/A4 and thermal templates from the 006 designer, with QR/barcode, and bulk «استلم واطبع».
 - **FR-025**: The receiver-phone duplicate window (configurable hours) MUST flag possible duplicates.
@@ -162,9 +163,9 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 |---|---|---|---|---|
 | 1 | اتطلب شحنها | PKR | عند التاجر | هيتحدد مندوب يستلمها |
 | 2 | مستنية استلام تاني | PKH | عند التاجر | المندوب هيرجع يستلمها في الميعاد الجديد |
-| 3 | المندوب رايح يستلمها | PKM | عند التاجر | هتتسلم من التاجر النهارده |
+| 3 | المندوب رايح يستلمها | PKM | عند التاجر | هتتسلم النهارده |
 | 4 | اتسلمت من التاجر | PKD | في الطريق للفرع | هتوصل الفرع وتتسجل في المخزن |
-| 5 | اترفضت عند الاستلام | RJCT | عند التاجر | التاجر يصلّح السبب ويطلب استلام تاني |
+| 5 | اترفضت عند الاستلام | RJCT | عند التاجر | يتصلّح السبب ويتطلب استلام تاني |
 | 6 | بتتجهّز | PRP | في المخزن | هتتغلف وتبقى جاهزة للتوزيع |
 | 7 | اتجهزت | PRPD | في المخزن | هتتوزع على مندوب |
 | 8 | في المخزن | RITS | في المخزن | هتخرج مع أول مندوب على خطها |
@@ -176,13 +177,13 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 | 14 | رجعت المخزن | RCV | في المخزن | هنقرر: محاولة تانية ولا ترجع للتاجر |
 | 15 | هترجع للتاجر | RTS | مرتجع | هتتجمع مع مرتجعات نفس التاجر |
 | 16 | في الطريق للتاجر | OTR | مرتجع | المندوب هيسلّمها للتاجر ويمضّيه |
-| 17 | رجعت للتاجر | RTRN | مرتجع | خلصت. رسوم الإرجاع (لو فيه) في كشف الحساب |
+| 17 | رجعت للتاجر | RTRN | مرتجع | خلصت · رسوم الإرجاع (لو فيه) في كشف الحساب |
 | 18 | خارجة لفرع تاني | BMT | في الطريق للفرع | هتتسجل لما الفرع التاني يمسحها |
 | 19 | وصلت الفرع | BMR | في المخزن | هتدخل مخزن الفرع الجديد |
 
 - **FR-041**: Allowed transitions MUST be enforced by a state machine; manual status edits are a permission with a reason, logged (Principle VIII). «حذف آخر حركة» is a separate permission.
 - **FR-042**: Tenants MAY add **secondary statuses** under a main status (CA-18); reports and accounting always use the main status.
-- **FR-043**: Reasons MUST be typed lists: «أسباب عدم التسليم» (seeded with the 16 Accurate reasons, cleaned) and «أسباب رفض الاستلام» (5 seeded), plus «إلغاء من التاجر». Reasons are soft-deleted (history keeps them). Each reason maps to a next step (retry / return / cancel).
+- **FR-043**: Reasons MUST be typed lists: «أسباب عدم التسليم» (13 default reasons, cleaned from the 16 in Accurate; they include «التاجر طلب إلغاء») and «أسباب رفض الاستلام» (4 default reasons). The default lists are the ones drawn in OP-20, and both are editable (ST-064, ST-065). Reasons are soft-deleted (history keeps them). Each reason maps to a next step (retry / return / cancel).
 - **FR-044**: A maximum attempts setting (default 3) MUST force the return path after the last failed attempt.
 
 **Courier app (Android) – folds in CA-01…CA-20**
@@ -205,7 +206,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
   - **Channels:** WhatsApp (from the platform number), SMS and email. The admin turns each one on or off per market and sets the order. If a message is not delivered, the next channel is tried. Email is used only when the order has an email address. At least one channel stays on while the code is on.
   - **Sending:** the code is created when the shipment is put on a run sheet, and sent when the run starts. The courier never sees the code.
 - **FR-065a**: The delivery code MUST be checkable with no network. The data that checks it downloads with the run sheet, as a salted hash per shipment, never the code itself. The app allows 3 wrong attempts per shipment, counted on the phone; it then asks for a signature and a photo, and the delivery is marked «محتاج مراجعة» for the dispatcher. The server checks the result again on sync. A shipment added to the run while the phone is offline has no check data and follows the same signature-and-photo path. Check data is kept in the phone's encrypted storage and erased when the run closes. A 4-digit code can still be guessed on a tampered phone, so the dispatcher report lists couriers with unusual offline code results. *Founder decision 2026-12-22.*
-- **FR-066**: GPS MUST be recorded only (a) at proof/outcome events and (b) while a run is active, with a visible foreground notification; never outside a shift (CA-10, ACC-32). The dispatcher map shows live positions during runs only; trails are kept for a configurable retention period.
+- **FR-066**: GPS MUST be recorded only (a) at proof/outcome events and (b) while a run is active, with a visible foreground notification; never outside a shift (CA-10, ACC-32). The dispatcher map shows live positions during runs only; trails are kept for a set time (default 30 days, ST-146).
 - **FR-067**: Couriers MUST only ever receive orders past their charge moment (Principle I): confirmed on WhatsApp or by the merchant, revealed, card-paid, manual (charged at creation), or sales-agent / B2B / marketplace orders that reached «مؤكد»; the recipient phone and address appear only on shipments assigned to that courier, only until the shipment closes + **7 days** (configurable; default decided 2026-12-21), after which the app shows «البيانات اتقفلت». Every view of recipient data in the web ops screens is logged (Principles III, VIII).
 - **FR-069**: Payment methods at the door MUST be a list the platform admin manages per market (Principle XVI): add, edit, reorder, turn on or off. Launch list for Egypt: كاش, كارت على الماكينة, فوري, محفظة موبايل, إنستاباي. Each method has:
   - name and icon, on/off, smallest and largest amount;
@@ -225,6 +226,8 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 - **FR-075**: Every shipment MUST show 4 money milestones with dates and document links: «اتطلبت» → «اتحصّلت من المندوب» → «اتدفعت للتاجر» (in «بوصّل طلباتي» mode: «دخلت الخزنة») → «عمولة المندوب اتصرفت».
 - **FR-076** (P3): Shipper payouts MUST compute net due (COD collected − delivery − COD − return fees ± adjustments), support methods bank / Vodafone Cash / InstaPay / cash at office and schedules weekly / bi-weekly / monthly, and draft payout vouchers for approval; the shipper statement is printable and shareable on WhatsApp.
 - **FR-077** (P3): Credit shippers (payment type آجل) MUST get periodic invoices from 006; card-paid shipments link to the e-payment log (003/005).
+- **FR-078**: Change money before the run («صرف فكة للمندوب») MUST be a setting, closed by default (ST-153). When it is open, the cashier gives the courier an amount up to the limit, and the courier accepts it in the app. It is added to the courier's custody (Dr «عهدة المندوب» / Cr «الخزنة») and to the expected cash in FR-071, so the clearance shows «تحصيل + فكة = المتوقع». Reports show it separately from collected cash. *From the review of 2026-12-22 (FL-03).*
+- **FR-079**: Changing a run after it started: the dispatcher MAY add a shipment, or move the undelivered ones to another courier, with a reason (switch, ST-155). A parcel stays with the first courier until the second one scans it. Money already collected stays in the first courier's custody. Both couriers get a message, and both runs keep the history. *From the review of 2026-12-22 (FL-04).*
 
 **External carriers**
 - **FR-080**: A shipment's carrier MUST be either «مندوبينا» or a connected carrier (003). Both use the same status contract (FR-040) via a mapping table per carrier; the merchant sees one timeline.
@@ -366,7 +369,7 @@ The dispatcher at «فرع المعادي» assigns today's confirmed orders to 
 
 | ACC | Where | ACC | Where | ACC | Where |
 |---|---|---|---|---|---|
-| 01 | FR-001 | 21 | FR-077, 003, 005 | 41 | 005 (custody FR-070) |
+| 01 | FR-001 | 21 | FR-077, 003, 005 | 41 | FR-070, 005 FR-021 |
 | 02 | FR-040, FR-042 | 22 | FR-075 | 42 | 005 |
 | 03 | FR-043 | 23 | FR-096 | 43 | 005 |
 | 04 | FR-030, FR-031 | 24 | FR-096, FR-098 (004) | 44 | FR-072, 005 |

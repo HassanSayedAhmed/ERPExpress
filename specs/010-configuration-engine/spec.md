@@ -178,14 +178,14 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 
 ### Edge Cases
 
-- **A feature is closed while someone is using it**: their open form can be saved for 15 minutes (default), then it becomes read-only with a clear message.
+- **A feature is closed while someone is using it**: their open form can be saved for 15 minutes (default, ST-140), then it becomes read-only with a clear message.
 - **A courier is offline when a setting changes**: the run finishes with the settings it left with, and the new ones arrive at the next sync.
 - **Two admins edit the same setting**: the second one sees that the value changed, with the name and time, and must look again before saving.
 - **A setting has no value at any level**: the default from the catalogue applies. A setting without a default cannot be published.
 - **A company value falls outside a new range set above it**: the admin sees the list of affected companies and chooses to fix them or keep them as exceptions.
 - **Closing a module that has open work** (open purchase orders, custody with couriers, unposted entries): the dialog lists the open items, and money items must be settled first.
 - **Closing accounting for a company**: the screens close, and the entries still post in the background, so the books are complete if it opens again.
-- **The store module is left out of a company's contract**: the storefront shows the closed page, waiting orders are finished or cancelled free, and the merchant is told 7 days before (default). This is not a store status.
+- **The store module is left out of a company's contract**: the storefront shows the closed page, waiting orders are finished or cancelled free, and the merchant is told 7 days before (default, ST-141). This is not a store status.
 - **A contract gives free orders**: the tier amount is 0, and the wallet line still appears with 0, so every confirmed order has one fee line.
 - **The data mode changes while orders wait**: waiting orders keep the mode they were created with, including the hidden parts.
 - **A company moves to a profile that closes something it uses**: the summary lists it in red, and saving needs a tick on each item.
@@ -336,6 +336,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 - All numbers here (30 days, 15 minutes, 20 points, 5 minutes) are defaults in the catalogue.
 - **Out of scope:** personal preferences of one user (language, table columns), and settings for a single order. Both stay in their own features.
 - Expected size at launch: about 1,400 companies, 150 settings and 20 contract profiles. The screens must stay easy to use with 10 times as many.
+- A business type combines services that exist. It changes modules, fields, words and lists, not the data model. Businesses that sell a date or a seat (trips, hotels, clinic appointments) need a bookings service that is not specified yet, so they must not be promised to clients before that ([open-items.md](../open-items.md), G-01).
 - The six existing business templates (002 FR-032) become the first business types.
 - The settings screens are part of the platform and cannot be turned off for the platform admin.
 - **Legal, open:** a lawyer must confirm for each market that «جزئي» and «ظاهر» are allowed, and what the shopper must be told. Until then they stay off (FR-078).

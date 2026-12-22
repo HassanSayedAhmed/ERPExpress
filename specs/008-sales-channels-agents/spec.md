@@ -199,7 +199,7 @@ Tiers can be set:
   - percentage with a minimum and maximum;
   - free.
 
-  The storefront schedule MUST equal constitution Principle I and cannot be edited into another type from this screen.
+  The storefront schedule MUST follow constitution Principle I: it stays a tiered fixed fee, and its type cannot be changed. The number of tiers, their limits, amounts and dates are all editable by the platform admin (ST-033).
 - **FR-041**: The fee base for every channel MUST be products after all discounts (tier prices included), excluding shipping and taxes. This is the same base rule as Principle I. Each channel's own schedule supplies the bands. Every screen that shows the fee shows its schedule name and base.
 - **FR-042**: The charge moment MUST be:
   - storefront: the three moments of Principle I;

@@ -15,7 +15,7 @@
 
 ## 1. Verdict
 
-> **Update 2026-12-21 (after founder decisions):** constitution **v1.2.0** applied. X-01, X-02, X-03 (all 3 CRITICAL), X-04, X-13 and X-26 are resolved; see §3a. Remaining blockers for `/speckit-plan` are the HIGH shared-concept findings (X-05…X-12) and 009 re-analysis. Current count: **0 CRITICAL**, 8 HIGH open, 10 MEDIUM, 2 LOW.
+> **Update 2026-12-21 (after founder decisions):** constitution **v1.2.0** applied. X-01, X-02, X-03 (all 3 CRITICAL), X-04, X-13 and X-26 are resolved; see §3a. Remaining blockers for `/speckit-plan` are the HIGH shared-concept findings (X-05…X-12) and 009 re-analysis. Count on 2026-12-22: **0 CRITICAL**, 5 HIGH open (X-07, X-08, X-09, X-11, X-12), 9 MEDIUM, 1 LOW (X-25).
 
 The module set is complete and coherent in intent. **It is not ready for `/speckit-plan`.**
 
@@ -30,30 +30,33 @@ The module set is complete and coherent in intent. **It is not ready for `/speck
 
 | Feature | User stories | FRs | Success criteria | Screens listed | Open clarifications |
 |---|---|---|---|---|---|
-| 001 design baseline | 11 | 38 | 9 | 187 drawn | 3 (C3 manual orders, C4 wallet exit, C5 legal) |
-| 002 ERP foundation | 7 | 30 | 6 | 22 | 0 |
-| 003 integrations hub | 6 | 26 | 7 | 18 | 0 |
-| 004 reporting & analytics | 5 | 24 | 5 | 11 | 0 |
-| 005 accounting | 7 | 25 | 5 | 18 | 0 |
-| 006 invoicing, tax & charges | 5 | 17 | 4 | 12 | 0 (VAT on fees deferred as legal) |
+| 001 design baseline | 11 | 53 | 9 | 435 drawn (all files, on `main`) | 3 (C4, C5, C6) |
+| 002 ERP foundation | 7 | 37 | 6 | 22 | 0 |
+| 003 integrations hub | 6 | 28 | 7 | 18 | 0 |
+| 004 reporting & analytics | 5 | 25 | 5 | 11 | 0 |
+| 005 accounting | 7 | 27 | 5 | 18 | 0 |
+| 006 invoicing, tax & charges | 5 | 17 | 4 | 12 | 0 (VAT on fees is C5) |
 | 007 purchasing, inventory & vendors | 6 | 17 | 4 | 15 | 0 |
-| 008 sales channels & agents | 7 | 26 | 7 | 22 | 1 (manual = 001 C3) |
-| 009 delivery agents & branches | in progress | — | — | — | — |
-| **Total (002–008)** | **43** | **165** | **38** | **118 new screens** | |
+| 008 sales channels & agents | 7 | 30 | 7 | 22 | 0 |
+| 009 delivery agents & branches | 8 | 67 | 8 | 38 | 0 |
+| 010 configuration engine | 8 | 53 | 9 | 9 | 0 (2 legal checks) |
+| **Total** | **70** | **354** | **64** | | |
+
+*Counted again on 2026-12-22. Findings in §3 were written before 009 and 010 were finished; run `/speckit-analyze` again on all ten features before `/speckit-plan`.*
 
 **Coverage:**
 - Accurate must-haves ACC-01…ACC-60: 59 are mapped to a spec (34 of them to 009), and 1 is NEW (ACC-37, support desk).
 - Courier app requirements CA-01…CA-20 all go to 009.
 - Constitution principles: every principle has at least one owning feature (§6).
-- **Gaps with no owner:**
-  - support desk and tickets (ACC-37);
-  - help centre content and tours (U-12);
-  - returns centre as one place (X-16);
-  - data-retention jobs (B-24);
-  - abuse and risk engine across modules (B-10 to B-18);
-  - the merchant lifecycle and churn KPIs (B-25).
-  
-  Proposal: put the support desk, help centre and risk engine into 002 as sub-modules, and returns into 009.
+- **Gaps that had no owner** (owners set 2026-12-22):
+  - support desk and tickets (ACC-37): 009 FR-091, as the «الدعم والشكاوى» service in the 002 catalogue;
+  - returns in one place (X-16): 009 owns the screen (OP-11 «متسلمتش ومرتجعات»), 006 the documents, 007 the stock, 001 FR-076 card refunds;
+  - the merchant lifecycle and churn KPIs (B-25): 004 FR-038;
+  - help centre content and tours (U-12): 002, by the rules in [ux-information-architecture.md](ux-information-architecture.md) §8; the content is not written;
+  - abuse and risk rules (B-10 to B-18): limits in 001 FR-064 to FR-068, the rest open;
+  - data-retention jobs (B-24): 002, waiting for the lawyer.
+
+  What is still open is in [open-items.md](open-items.md).
 
 ## 3. Findings (severity-ranked)
 
@@ -63,19 +66,19 @@ The module set is complete and coherent in intent. **It is not ready for `/speck
 | X-02 | CRITICAL ✅ RESOLVED 2026-12-21 | Business model | Constitution preamble ("No subscription"); 002 FR-003 «منتهي الاشتراك»; 002 FR-011 plans/limits | ERP modules imply subscriptions, which the constitution forbids. | Founder decision (B-26). Recommended: ERP modules are billed from the same wallet (per active user and module per month), with one platform invoice. Amend the preamble. Replace «منتهي الاشتراك» with «موقوف لعدم الرصيد» (read-only). |
 | X-03 | CRITICAL ✅ RESOLVED 2026-12-21 | Constitution scope | Constitution III; 003 FR-024 (imports arrive with customer data); 008 US3/US4 (B2B customers, agents' customers); 002 FR-030 (implementers) | Principle III is written for "everyone outside the shopper… before confirmation". Taken literally, it forbids B2B and agent channels from showing the customer's details. It also leaves undefined how imported orders that come "already confirmed at source" are treated. | Amend Principle III: it applies to **storefront shoppers and to any order waiting for WhatsApp confirmation**. Known parties (B2B customers, agents' customers, imported orders confirmed at source) follow role-based visibility (002 FR-024). Implementers and support follow the same rule. Sandbox copies mask shopper data (X-22). |
 | X-04 | HIGH ✅ RESOLVED 2026-12-21 | Revenue leakage | 008 FR-040; 003 FR-020/024 | Channel arbitrage: storefront demand can be routed into a cheaper channel (B-13). | B2B requires a registered business customer. A marketplace connection must not point at the tenant's own storefront domain. Admin detection report. Floor rule. |
-| X-05 | HIGH | Terminology | Constitution IX («العميل» = shopper); 002 IA platform admin «العملاء (Tenants)»; 008 customers (B2B); Accurate «العملاء» = merchants | One word for 3 concepts. | Glossary §4: tenant = «شركة» in the admin, shopper/customer = «العميل», B2B = «عميل جملة», merchant user = «التاجر». Edit 002 IA. |
-| X-06 | HIGH | Status models | Constitution VI (store statuses); 002 FR-003 (tenant statuses) | Two overlapping status machines. Wording differs: «لسه بيجهّز» vs «لسه بيتجهّز», «المتجر مقفول» vs «متوقف مؤقتًا». No rule says which one wins. | Keep both, named clearly: **storefront status** (Principle VI, per storefront) and **account status** (002, per tenant: لسه بيجهّز / شغال / قيد المراجعة / موقوف لعدم الرصيد / مقفول بطلب العميل). Account «قيد المراجعة» forces every storefront to «قيد المراجعة». Fix the spelling to «لسه بيجهّز». |
+| X-05 | HIGH ✅ RESOLVED 2026-12-22 (002 uses «الشركات») | Terminology | Constitution IX («العميل» = shopper); 002 IA platform admin «العملاء (Tenants)»; 008 customers (B2B); Accurate «العملاء» = merchants | One word for 3 concepts. | Glossary §4: tenant = «شركة» in the admin, shopper/customer = «العميل», B2B = «عميل جملة», merchant user = «التاجر». Edit 002 IA. |
+| X-06 | HIGH ✅ RESOLVED 2026-12-22 (002 FR-003) | Status models | Constitution VI (store statuses); 002 FR-003 (tenant statuses) | Two overlapping status machines. Wording differs: «لسه بيجهّز» vs «لسه بيتجهّز», «المتجر مقفول» vs «متوقف مؤقتًا». No rule says which one wins. | Keep both, named clearly: **storefront status** (Principle VI, per storefront) and **account status** (002, per tenant: لسه بيجهّز / شغال / قيد المراجعة / موقوف لعدم الرصيد / مقفول بطلب العميل). Account «قيد المراجعة» forces every storefront to «قيد المراجعة». Fix the spelling to «لسه بيجهّز». |
 | X-07 | HIGH | Entity model | 001 (merchant = store); 002 FR-001 (branch / sales point); 008 FR-030 (branch as sales point); wallet | "Store" is not an entity in 002. It is undefined whether a storefront is a channel, a branch or a tenant, and who owns the wallet (B-08, B-22). | Add the **Storefront** entity to 002: tenant 1→n storefronts, each linked to a company, a selling branch and a stock source. Wallet = tenant × currency. Store status per storefront. |
-| X-08 | HIGH | Party model | 008 sales agents (custody, FR-024); 009 delivery agents; 005 FR-021 (agent custody for both); 002 IA (two apps) | Agent is defined twice; two apps. In Egyptian SMEs the same person often sells and delivers. | One **Agent** party with roles (delivery, sales, both). One custody sub-ledger, and one hand-over document (owned by 009, reused by 008 FR-024). **One agent app** with role-based tabs (decision; see UX IA §8). |
+| X-08 | HIGH (one app is drawn; one Agent party in 002 still to write) | Party model | 008 sales agents (custody, FR-024); 009 delivery agents; 005 FR-021 (agent custody for both); 002 IA (two apps) | Agent is defined twice; two apps. In Egyptian SMEs the same person often sells and delivers. | One **Agent** party with roles (delivery, sales, both). One custody sub-ledger, and one hand-over document (owned by 009, reused by 008 FR-024). **One agent app** with role-based tabs (decision; see UX IA §8). |
 | X-09 | HIGH | Inventory vs delivery | 007 FR-002 (agent vehicle location); 009 (manifests); 005 (COGS) | Undefined: when tenant-owned goods leave stock, how a third-party parcel (when the tenant is itself a courier company) differs from stock, and how failed deliveries move back. | Rule set for 009 and 007: own goods move warehouse → agent location when the dispatch manifest is approved; COGS and revenue post at delivery; a return manifest moves them back. Third-party parcels are shipments, never stock. One "scan station" serves both. |
-| X-10 | HIGH | Invoice timing | 006 FR-011 (trigger per channel); 001 refusal flow (D17); 005 US1 refund | For storefront COD, issuing the invoice at confirmation means a credit note for every refusal at the door (8% return rate in the sample), and ETA submissions and cancellations for each. | Defaults: storefront COD → e-receipt at delivery; card → at payment; B2B → invoice at confirmation or delivery per tenant. A pro-forma «ملخص الطلب» before delivery is not a tax document. |
+| X-10 | HIGH ✅ RESOLVED 2026-12-22 (006 FR-011) | Invoice timing | 006 FR-011 (trigger per channel); 001 refusal flow (D17); 005 US1 refund | For storefront COD, issuing the invoice at confirmation means a credit note for every refusal at the door (8% return rate in the sample), and ETA submissions and cancellations for each. | Defaults: storefront COD → e-receipt at delivery; card → at payment; B2B → invoice at confirmation or delivery per tenant. A pro-forma «ملخص الطلب» before delivery is not a tax document. |
 | X-11 | HIGH | Tax | 006 Assumptions; Constitution I/II; 005 wallet postings | VAT on platform fees is undefined: are the fees VAT-inclusive, and is the tax point at wallet top-up (prepayment) or at fee charge? This changes the wallet deduction and the platform invoice cycle (006 US3 "monthly or per top-up"). | Lawyer/accountant decision (001 C5). The engine supports both. The design must show the fee "شامل الضريبة" or "+ ضريبة". Monthly platform invoice is recommended. |
 | X-12 | HIGH | Platform constraint | Constitution XV ("reporting replica or snapshot"); 004 FR-041 (5 s on 1M rows); Platform Constraints (SQL Server Express) | Express has no readable replicas or Always On, a ~1.4 GB buffer pool and a 4-core cap. The reporting promise cannot be met on Express alone. | Plan-time options: a nightly or hourly snapshot into a separate reporting database (an ETL job, still Express-compatible within 10 GB per database), or Standard edition for the reporting node. Record it as a known limit in 004. |
 | X-13 | HIGH ✅ RESOLVED 2026-12-21 | Wallet | Constitution II; 005 FR-023 | There is no floor for card-only stores (B-05), and reveal while paused is undefined (B-06). | Constitution PATCH plus 001 spec edits. |
 | X-14 | MEDIUM | Duplication | 002 FR-025; 001 WhatsApp messages screen; 003 channels; Accurate ACC-39 | Notification rules are defined in 3 places. | 002 owns the matrix. The 001 confirmation templates are locked system rules shown read-only in it. 003 only provides channels. |
 | X-15 | MEDIUM | Duplication | 007 FR-015 (vendor quantity breaks); 008 FR-013 (sales quantity tiers) | Two tier models. | One QuantityTier value object and one editor component, used by both. |
 | X-16 | MEDIUM | Returns scattered | D17 (refusal setting); Accurate return types (ACC-07, 6 options); 008 FR-018; 006 credit notes; 005 refunds; 007 restock | No single returns flow. | 009 owns the physical return (reasons, who pays, manifest); 006 owns the documents; 007 owns restock and inspection. A «المرتجعات» hub screen in the delivery module. |
-| X-17 | MEDIUM | Metrics | 001 Reports («نسبة التأكيد 78% = 322 من 412»); 004 FR-002 metric catalog | Confirmation rate is computed differently in different places (over registered, delivered-message or eligible orders). | Define it in the 004 catalog: confirmed ÷ (orders whose confirmation message was delivered + card-paid). The same goes for «نسبة المرتجع» and «فلوس عند المناديب». |
+| X-17 | MEDIUM ✅ RESOLVED 2026-12-22 (004 FR-030, FR-033) | Metrics | 001 Reports («نسبة التأكيد 78% = 322 من 412»); 004 FR-002 metric catalog | Confirmation rate is computed differently in different places (over registered, delivered-message or eligible orders). | Define it in the 004 catalog: confirmed ÷ (orders whose confirmation message was delivered + card-paid). The same goes for «نسبة المرتجع» and «فلوس عند المناديب». |
 | X-18 | MEDIUM | Privacy | 002 FR-027 audit (before/after values); 003 FR-005 logs; 004 exports | Audit "before → after" can store shopper personal data in clear text. | Principle III fields are masked in audit diffs and logs, and the audit stores a reference instead. |
 | X-19 | MEDIUM | Offline sync | 008 FR-022 (agent app offline); 009 CA (offline queue) | Conflict rules are undefined: a status changed offline after the order was cancelled online, or a price tier changed while offline. | Server wins on cancellation. Offline actions carry idempotency ids and device time. Prices are locked at quote or order time. A «حصل تعارض» inbox for the dispatcher. |
 | X-20 | MEDIUM | Disambiguation | 003 FR-013 (platform Paymob for wallet); Constitution V (merchant's own Paymob/Kashier for card orders) | The same brand name appears in two roles, which will confuse merchants. | UI labels: «شحن المحفظة» (platform) vs «استلام فلوس عملائك بالكارت» (your account). Different screens and icons. |
@@ -84,7 +87,7 @@ The module set is complete and coherent in intent. **It is not ready for `/speck
 | X-23 | MEDIUM | Numbering | 002 FR-022 (yearly reset); 006 FR-012; 005 FR-004; 001 order numbers (#10489, no prefix) | Order numbers shown to shoppers are short store-level sequences, while ERP documents use series. | Keep the shopper-facing order number per storefront (short). Documents (invoice, receipt, journal) use 002 series with branch code and year (ETA-compatible). An order shows both: «طلب 10489 · فاتورة MAD-2026-00042». |
 | X-25 | LOW | Document rendering | 006 templates; Accurate ACC-45 | Amount in words in Arabic (with dual/plural and gender agreement) is missing from 006. | Add AmountInWords to 006 FR-020 and the design system. |
 | X-26 | LOW ✅ RESOLVED 2026-12-21 | Spelling | 002 FR-003 | «لسه بيتجهّز» | «لسه بيجهّز» (constitution). |
-| X-27 | LOW | Missing owner | ACC-37 support desk | Ticketing is NEW and has no feature. | Add it to 002 as the «الدعم» sub-module, or as feature 010. |
+| X-27 | LOW ✅ RESOLVED (009 FR-091) | Missing owner | ACC-37 support desk | Ticketing is NEW and has no feature. | Add it to 002 as the «الدعم» sub-module, or as feature 010. |
 
 **Totals:** CRITICAL 3 · HIGH 10 · MEDIUM 10 · LOW 3. There is no X-24: it was merged into X-03 and X-22.
 
@@ -222,10 +225,10 @@ Plain Egyptian Arabic in the UI, with neutral Gulf variants in the Gulf market p
 
 1. ~~Founder decides X-01, X-02, X-03 (and B-12, B-26). Then run `/speckit-constitution` → v1.2.0.~~ Done 2026-12-21.
 2. Targeted spec edits:
-   - 002: Storefront entity, Agent party, glossary, account statuses, support/help/risk sub-modules;
-   - 006: invoice defaults per channel, AmountInWords;
+   - 002: Storefront entity, Agent party, ~~glossary, account statuses~~ (done), help and risk sub-modules;
+   - 006: ~~invoice defaults per channel~~ (done), AmountInWords;
    - 007 and 009: stock-with-agent rules;
    - 004: metric definitions and the reporting database;
    - ~~008: arbitrage rules.~~ Done 2026-12-21 (FR-046–FR-049).
-3. Finish 009. Re-run this analysis with 009 included.
+3. ~~Finish 009.~~ Done. Re-run this analysis with 009 and 010 included.
 4. `/speckit-clarify` per feature, then `/speckit-plan` starting with 002.
