@@ -157,9 +157,9 @@ Inside a tenant, the implementer works in the same workspace shell with the yell
 
 | Role | Tabs (bottom bar) |
 |---|---|
-| Delivery agent | النهارده · امسح · فلوسي · حسابي |
+| Delivery agent | النهارده · استلامات · توصيلات · فلوسي · حسابي (scanning is a big button inside each tab) |
 | Sales agent | عملائي · طلب جديد · زياراتي · تحصيلاتي · هدفي |
-| Both | النهارده · عملائي · امسح · فلوسي · حسابي (طلب جديد from «+») |
+| Both | النهارده · توصيلات · عملائي · فلوسي · حسابي (طلب جديد from «+»; استلامات from a card on النهارده) |
 
 Every shipment card shows the state, the next action as a big button, and a one-line hint («الخطوة الجاية: كلّم العميل قبل ما توصل»).
 
