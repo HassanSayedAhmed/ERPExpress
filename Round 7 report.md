@@ -23,6 +23,7 @@ Base: `main` at f5addcc. Every screen that main changed (181 screens and frame h
 | R7-07 | Done | Spec: JV-2026-004811 → JV-2026-004815 (the only place it appeared) |
 | R7-18 | Done | Spec: banner «الرقم ده محظور · من طلب #10449 · حظرها مصطفى عادل 15 ديسمبر 5:10 م · رفض الشحنة على الباب» |
 | R7-19 | Done | Spec: "Card floor" decision, the B-10 footnote and the line «تحت −500 ج.م» now say the floor stops «الدفع بالكارت والطلبات اليدوية» by default, and the platform admin can change what it stops, change the amounts or turn it off |
+| R7-19 (page 1) | Done | File 1 «States» page, B-10 line under the store-status table: «تحت −500 ج.م: الدفع بالكارت والطلبات اليدوية بيتقفلوا في المتجر لحد ما التاجر يشحن (تنبيه عند −250). ده الافتراضي: مدير المنصة يقدر يغيّر الحد بيوقف إيه، ويغيّر المبالغ، أو يقفله خالص. …». Added on Hassan's request so page 1 matches the spec |
 | R7-37 | Done | Frame heights: file 1 ERPDataList 5106 → 5128, ERPFormBuilderFields 2004 → 2018, ERPPermissionMatrix 1288 → 1310; file 7 Merchants 1198 → 1250, Wallets and adjustments 1411 → 1447; file 9 OP-21 1518 → 1525 |
 
 Frames changed in this message, measured again: OP-16 gained one table row of about 49 px; by my estimate the list (header, filters, 6 rows, pages) still fits inside its 900 px frame, so the board height stays 1,400. OP-20 only got a shorter label. These two were checked by layout, not in a browser, because this workspace has no browser to render pages.
@@ -31,9 +32,5 @@ Frames changed in this message, measured again: OP-16 gained one table row of ab
 
 - Files 1–14 exported with the same names; `.bin` and `.txt` copies of files 5 and 6 are identical.
 - Spec exported as `.docx` and `.pdf` from the same document.
-- A screen-by-screen comparison with main shows only the 7 fixes above, plus one difference:
+- A screen-by-screen comparison with main shows only the 7 fixes above and the page 1 B-10 line, plus one difference:
   - **File 2 «Main» (product pages):** on main, this one screen's built-in stylesheet has the dark-mode muted text colour `--ink-3` as `#9b9988`; every other screen and the design system use `#9b9488`. It looks like a find-and-replace of "9488" on main reached the colour code. The project keeps `#9b9488`, so this screen's dark-mode muted text differs very slightly from main. Text and numbers are the same.
-
-## Open point
-
-- File 1 `states.md` (B-10) still says the −500 floor stops card payment only. Round 7 asked to correct this in the spec alone, so the design system page was left as main has it. One line there would make file 1 match the spec.
