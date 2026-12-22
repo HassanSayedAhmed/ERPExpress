@@ -47,7 +47,7 @@ The technical approach in six lines:
 
 **Scale/Scope**: about 1,400 companies at launch (010 Assumptions), 10 times more later; 22 screens in 002 and 9 in 010
 
-**NEEDS CLARIFICATION**: none that blocks. Seven questions with a safe reading are in [research.md](research.md#questions-and-gaps-found-in-the-specs)
+**NEEDS CLARIFICATION**: none that blocks. The owner answered S-01 to S-08 on 2026-12-22. S-02 returns after the first-week test ([research.md](research.md#questions-and-gaps-found-in-the-specs))
 
 ## Constitution Check
 
@@ -69,9 +69,9 @@ The technical approach in six lines:
 | XIII Self-explanatory | ✅ | Role homes, Ctrl+K, checklists, one pattern for list, form, document and approval |
 | XIV Integration first | ✅ | Events have names and versions from day one. 003 adds the public API and webhooks |
 | XV Data and reporting | ✅ | Record scope and company rules sit below every query. Report storage is A-01, before 004 |
-| XVI Everything is configured | ✅ | Numbers come from the catalogue; five new rows are proposed ([010 data-model](../010-configuration-engine/data-model.md#proposed-catalogue-rows)) |
+| XVI Everything is configured | ✅ | Numbers come from the catalogue; six rows were added, ST-171 to ST-176 ([catalogue](../010-configuration-engine/settings-catalog.md)) |
 | Four fixed rules | ✅ | Charge key · permanent money events · audit in the same transaction · config items instead of client code |
-| Platform constraints | ✅ | Same architecture and database model. The size limit of Express is read from the server; its text needs an update (S-02) |
+| Platform constraints | ✅ | Same architecture and database model. The size limit of Express is read from the server and tested in the first week; the texts stay until then (S-02) |
 
 **After the design**: passes, with no violation to justify.
 
@@ -82,7 +82,7 @@ The technical approach in six lines:
 ```text
 specs/002-erp-foundation/
 ├── plan.md
-├── research.md                   # T-01 to T-29, and questions S-01 to S-07
+├── research.md                   # T-01 to T-29, and questions S-01 to S-08
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/
@@ -145,9 +145,8 @@ One order for 002 and 010. Each stage ends with something that can be shown.
 
 - The owner's order is 002 and 010 first, then the first slice. This plan keeps it.
 - For information: the slice uses stages 1 to 4 only. If the owner wants it earlier, it could start after stage 4, beside stages 5 and 6.
-- S-05 needs an answer before stage 6.
 
-**First week, four small trials** that could change a recommendation: the size limit of Express on Linux (T-03); the cost of row-level security on 5 million rows (T-05); the JSON type with EF Core 10 (T-16); Arabic word search (T-19).
+**First week, four small trials** that could change a recommendation: the size limit of Express on the chosen server (T-03), with the result sent to the owner (S-02); the cost of row-level security on 5 million rows (T-05); the JSON type with EF Core 10 (T-16); Arabic word search (T-19).
 
 ## Requirement coverage
 
@@ -194,7 +193,7 @@ It must add: product, stock, order, customer, top-up, order fees, WhatsApp sendi
 ## Technical choices and open questions
 
 - **29 shared choices** (T-01 to T-29) with a recommendation each: [research.md](research.md#summary-of-technical-choices). **16 choices for settings** (C-01 to C-16): [010 research.md](../010-configuration-engine/research.md#summary).
-- **7 questions** (S-01 to S-07), none blocking: [research.md](research.md#questions-and-gaps-found-in-the-specs).
+- **Questions**: S-01 and S-03 to S-08 are decided and written in the specs. S-02 waits for the first-week test: [research.md](research.md#questions-and-gaps-found-in-the-specs).
 - **Not decided here**, and safe with any answer:
 
 | Decision | How the design stays open |
@@ -214,6 +213,7 @@ It must add: product, stock, order, customer, top-up, order fees, WhatsApp sendi
 | Memory of Express (1,410 MB for each instance) runs out before disk | Small ids, few indexes, archive, load test in stage 1. Next step: a second instance for dedicated databases, then a paid edition |
 | The audit log grows fast (T-13) | Archive by month from the start; size on the health screen |
 | The base takes long before anything can be sold | Six stages, each shown at its end; the slice can move earlier if the owner wants |
+| Service charges come after the month ends (S-05, founder decision). If a company leaves, or its balance runs out, **up to one month of service fees can be lost**. If the admin sets ST-176 to «تتحسب», the days a service is stopped are charged too, so an unpaid amount can grow each month and may not be collected | Accepted by the owner. The reminders of ST-143 come before the charge, an unpaid service becomes read only at once, and the charge is tried again on every top-up. The platform admin sees the unpaid months of each company |
 | One missing filter shows another company's data | Two walls, a test on every table, a separate user for cross-company reading |
 | Generic parts (config items, custom fields) become hard to understand | Fixed list of types, each with a typed shape and five operations. No scripts |
 | One server: if it stops, everything stops | Backup every 15 minutes in another place, weekly test restore, written recovery steps |

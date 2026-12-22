@@ -71,8 +71,8 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 | online index rebuild | maintenance at night |
 
 - The limit and the alert are read from the server and from ST-152. No code says "10".
-- **For the owner**: the constitution, 001 FR-054 and ST-152 say 10 GB. See S-02.
-- **Check in the first week**: Microsoft's page for Linux still lists 10 GB for Express in our search results. Test the real limit on the chosen system before buying the server.
+- The constitution, 001 FR-054 and ST-152 say 10 GB. They stay as they are until the test below (S-02).
+- **Test in the first week, then report to the owner**: Microsoft's page for Linux still lists 10 GB for Express in our search results. Test the real limit on the chosen system before buying the server.
 
 ### T-04 Two stores
 
@@ -222,6 +222,9 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 - Every line has a unique key, for example `module:accounting:2027-01`, so nothing is charged twice, even after a retry.
 - The balance is changed under a lock on the wallet row, and each line keeps the balance after it.
 - A service charge never takes the balance below the grace limit (ST-043), so order fees come first (FR-011b). When the balance covers only some services, they are paid in catalogue order.
+- The charge on the 1st is for the month that ended: the days each service was on, and the users who signed in during that month (S-05). The days in «موقوف لعدم الرصيد» follow ST-176: not counted by default, or counted (S-08).
+- Unpaid months add up, one line for each. A top-up pays the oldest month first, and the service opens again when none of its months is unpaid.
+- The reminders of ST-143 come before the month ends, so they use the amount expected at that moment. A user who signs in later can raise it a little.
 - 002 builds the record and the monthly charge. Top-up and order fees are in the first slice (001).
 
 ### T-29 Customer, vendor, agent, carrier
@@ -232,17 +235,18 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 
 ## Questions and gaps found in the specs
 
-Found while planning. None blocks this plan. The spec files were **not** changed. "Plan uses" is a safe reading until the owner answers.
+Found while planning. The owner answered them on 22 December 2026, and the specs were updated. S-02 is answered for now and returns after a test.
 
-| ID | What we found | Plan uses | Who |
+| ID | What we found | Decided rule | State |
 |---|---|---|---|
-| S-01 | 002 US1 scenario 3 still says "no posting rule fires" when a service closes. 002 FR-012 and 010 Edge Cases say the accounting entries continue | FR-012. The line in US1.3 needs a correction | spec fix |
-| S-02 | The constitution, 001 FR-054 and ST-152 say Express has 10 GB per database. SQL Server 2025 Express has 50 GB (T-03) | The limit is read from the server. The alert stays 7 GB until the owner changes ST-152 | owner |
-| S-03 | «الأدمن والحساب» does not say if the implementer is included. ST-117 (roles) has this value, but 002 US2 asks the implementer to set up roles | The implementer may prepare these settings in the sandbox. The owner's approval makes them the company's change | owner |
-| S-04 | A closed service disappears from every screen (010 FR-011), but its data is «للقراية بس» (FR-012). The specs do not say where it can be read | Read only where an open screen links to it, and in the owner's data export | owner |
-| S-05 | The monthly charge on the 1st: for the month that ended, or the one that starts? "Users who signed in during the month" are known only at the end (FR-011) | The month that ended. Services and users are then both exact, by day | owner, before stage 6 |
-| S-06 | Business types: 010 says six templates; ST-135 and 002 FR-032 list seven | Six at launch. The seventh, «شركة شحن», comes with 009 (P3) | spec fix |
-| S-07 | 010 FR-020 names four records that can hold a value: product, warehouse, storefront, connection. ST-084 also uses the customer, and ST-166 the channel | All six | spec fix |
+| S-01 | 002 US1 scenario 3 said "no posting rule fires" when a service closes. FR-012 and 010 Edge Cases say the accounting entries continue | The entries continue in the background | fixed in 002 US1.3 |
+| S-02 | The constitution, 001 FR-054 and ST-152 say Express has 10 GB per database. SQL Server 2025 Express has 50 GB (T-03) | No text changes now. The limit is read from the server. It is tested on the chosen server in the first week, and the result goes back to the owner | waits for the test |
+| S-03 | «الأدمن والحساب» did not say if the implementer is included | The implementer may prepare these settings in the **sandbox only**. They reach production only with the company owner's approval, also when the implementer has production access | *Founder decision 2026-12-22*, in 010 FR-040 and 002 FR-033 |
+| S-04 | The specs did not say where the read-only data of a closed service can be read | Where an open screen links to it, and in the company's data export | *Founder decision 2026-12-22*, in 010 FR-012 |
+| S-05 | The monthly charge on the 1st: for the month that ended, or the one that starts? | The month that ended, by day. The known downside is in the [plan risks](plan.md#risks) | *Founder decision 2026-12-22*, in 002 FR-011 and FR-011a |
+| S-06 | Six or seven business types | Six at launch. The seventh, «شركة شحن», comes with 009 | fixed in 002 FR-032, 010 Assumptions, ST-135 |
+| S-07 | 010 FR-020 named four records that can hold a value. ST-084 also uses the customer, and ST-166 the channel | Six records: product, warehouse, storefront, connection, customer, channel | fixed in 010 FR-020 |
+| S-08 | From S-05: a service is read only because its charge was not paid. Are the read-only days charged too? | The platform admin chooses, with a new setting, ST-176. The default «متتحسبش» charges only the days the service was open. «تتحسب» charges them like any other day | *Founder decision 2026-12-22*: it is a setting, in 002 FR-011b. The default is our suggestion |
 
 ## Sources
 

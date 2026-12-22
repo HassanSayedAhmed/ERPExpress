@@ -80,7 +80,7 @@ It is in the platform store because a visit starts with only a host name, and th
 
 - **Partner**: name, contacts, state. **Implementer**: UserId, PartnerId?, certificates, state.
 - **AccessGrant**: Id, UserId, TenantId, Kind (implementer · support), Area (sandbox · production), ReadOnly, Modules?, StartsAt, EndsAt (needed), Reason, GrantedBy, EndedAt?, EndedBy?.
-  - Implementer grants on production need the owner's approval (Assumptions).
+  - Implementer grants on production need the owner's approval (Assumptions). They do not cover settings marked «الأدمن والحساب» (S-03).
   - A grant that ends closes its sessions.
 
 ### ModuleDefinition
@@ -91,7 +91,7 @@ Code, names, purpose, modules inside, needs, checklist, sort order. Loaded from 
 
 ### TenantOverview
 
-A read copy for the admin screens (FR-060, US6), filled from events: company, status, services with state, storefronts, branches, active agents by role, vendors, orders and sales this month, cash outstanding, wallet balance, open alerts, setup progress, last update. The screen shows the time of the last update.
+A read copy for the admin screens (FR-060, US6), filled from events: company, status, services with state, storefronts, branches, active agents by role, vendors, orders and sales this month, cash outstanding, wallet balance, unpaid service months and their amount, open alerts, setup progress, last update. The screen shows the time of the last update.
 
 ### AuditEntry (platform)
 
@@ -104,8 +104,8 @@ Same columns as below, for actions that belong to no single company.
 | Table | Main fields | Rules |
 |---|---|---|
 | **LegalEntity** | names AR/EN, tax number, commercial registry, logo, address, currency, fiscal calendar, `Custom` | at least one; hidden in the UI when there is only one |
-| **Branch** | LegalEntityId, code, names, type, address, governorate, map point, manager, `Custom` | code unique in the company |
-| **Warehouse** | BranchId, code, names, Kind (warehouse · sales_point), address, manager | 007 adds bins and other places |
+| **Branch** | LegalEntityId, code, names, type, **IsSalesPoint**, address, governorate, map point, manager, `Custom` | code unique in the company. A sales point is a branch that sells in person (008 FR-030), not a separate record. 008 adds its cash box and other settings |
+| **Warehouse** | BranchId, code, names, address, manager | stock only. 007 adds bins and other places |
 | **ExchangeRate** | from, to, date, rate, source (manual · connection) | one for each pair, date and source |
 | **Storefront** | LegalEntityId, BranchId, StockWarehouseId? (empty = the rule in ST-166), names, Slug, voice, languages, look, Status, StatusReason | FR-005. The branch must belong to the legal entity. The number allowed is ST-004 |
 | **StorefrontCounter** | StorefrontId, next order number | separate, so taking a number does not lock the storefront |
@@ -213,8 +213,8 @@ Events with `IsMoney` are kept for good. `Data` never holds 🔒 values.
 |---|---|---|
 | **Wallet** | Id, TenantId, **Currency**, Balance, State | unique: company + currency (T-28, F-01) |
 | **WalletEntry** | WalletId, Type (top_up · order_fee · module_charge · adjustment · refund), Amount, BalanceAfter, **ChargeKey**, RefKind, RefId, StorefrontId?, Base?, Method?, ActorId?, IsAutomatic, At | never changed or deleted. `ChargeKey` unique in the wallet. Each line writes one money event |
-| **ModuleState** | Module, State (ok · unpaid), Since | unpaid = «موقوف لعدم الرصيد» |
-| **ModuleCharge** | Module, Period, Days, UsersCounted, UnitPrices, Amount, Currency, WalletEntryId?, State (unpaid · paid), InvoiceLineRef? | unique: company + module + period. The price used is copied here |
+| **ModuleState** | Module, State (ok · unpaid), Since | unpaid = «موقوف لعدم الرصيد», while any `ModuleCharge` of the module is unpaid |
+| **ModuleCharge** | Module, Period (the month that ended), Days, UsersCounted, UnitPrices, Amount, Currency, WalletEntryId?, State (unpaid · paid), InvoiceLineRef? | unique: company + module + period. The price used is copied here. `Days` counts the days in `unpaid` only if ST-176 was «تتحسب» on that day. With no days there is no line |
 
 The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and rules, not columns. A gift balance (F-02) would be a new entry type or a second balance. It is not decided here.
 
@@ -231,7 +231,7 @@ The timeline of a document (FR-043) is read from the audit log, approvals and ev
 
 | Spec entity | Here |
 |---|---|
-| Tenant · Company · Storefront · Agent · Branch / Warehouse / Sales point | `Tenant` · `LegalEntity` · `Storefront` · `Agent` · `Branch`, `Warehouse` |
+| Tenant · Company · Storefront · Agent · Branch / Warehouse / Sales point | `Tenant` · `LegalEntity` · `Storefront` · `Agent` · `Branch`, `Warehouse`; a sales point is `Branch.IsSalesPoint` |
 | Module / ModulePrice / ModuleCharge | `ModuleDefinition`, `ModuleState` / ST-037 / `ModuleCharge` |
 | Role / Permission / Scope | config item `role`, `RoleAssignment` |
 | Custom field · Numbering series · Workflow · Notification rule | config items, with `CustomFieldIndex`, `NumberCounter`, `ApprovalRequest`, `NotificationDelivery` |

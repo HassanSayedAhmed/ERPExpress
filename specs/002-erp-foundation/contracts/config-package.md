@@ -64,7 +64,7 @@ Apply order: structure → lists and settings → fields → layouts → roles �
 |---|---|---|
 | «الأدمن بس» | left out | listed as «محتاجة الأدمن»; the admin changes it by the rules of 010 |
 | «الأدمن والمنفّذ» | yes | the implementer's grant must be valid |
-| «الأدمن والحساب» | yes | the owner's approval makes it the company's change (S-03) |
+| «الأدمن والحساب» | yes | this is the implementer's **only** way to change it: prepared in the sandbox, and moved with the owner's approval (S-03, founder decision) |
 
 The check runs twice: when the package is sent, and again when it is applied.
 

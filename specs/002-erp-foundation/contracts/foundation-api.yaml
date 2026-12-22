@@ -136,7 +136,7 @@ paths:
   /api/app/modules/{code}/estimate:
     get:
       tags: [structure]
-      summary: Monthly price, expected charge this month, balance and charge date (FR-011a)
+      summary: Monthly price, expected charge for the current month, balance, and the date it is taken (FR-011a)
       parameters: [ { $ref: '#/components/parameters/Tenant' }, { name: code, in: path, required: true, schema: { type: string } } ]
       responses: { '200': { description: Estimate, content: { application/json: { schema: { $ref: '#/components/schemas/ModuleEstimate' } } } } }
   /api/app/structure/{kind}:
@@ -208,13 +208,15 @@ paths:
   /api/app/config-items/{type}/{key}/publish:
     post:
       tags: [configuration]
-      summary: Publish the draft here. In production this needs the right to change production
+      summary: >
+        Publish the draft here. In production this needs the right to change production. An implementer cannot publish
+        there an item whose owner is admin_account, such as a role (S-03): 403 `needs_sandbox`
       parameters:
         - $ref: '#/components/parameters/Tenant'
         - $ref: '#/components/parameters/ItemType'
         - { name: key, in: path, required: true, schema: { type: string } }
       requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 }, restoresVersionNo: { type: integer } } } } } }
-      responses: { '200': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } }, '422': { $ref: '#/components/responses/Problem' } }
+      responses: { '200': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } }, '403': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
   /api/app/sandbox/compare:
     get:
       tags: [configuration]
@@ -456,6 +458,8 @@ components:
             salesThisMonth: { $ref: '#/components/schemas/Money' }
             cashWithAgents: { $ref: '#/components/schemas/Money' }
             walletBalances: { type: array, items: { $ref: '#/components/schemas/Money' } }
+            unpaidServiceMonths: { type: integer }
+            unpaidServiceFees: { $ref: '#/components/schemas/Money' }
             alerts: { type: integer }
             updatedAt: { type: string, format: date-time }
     TenantPage: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Tenant' } }, nextCursor: { type: [string, 'null'] } } }
@@ -475,9 +479,9 @@ components:
         monthly: { $ref: '#/components/schemas/Money' }
         perUser: { $ref: '#/components/schemas/Money' }
         thisMonth: { $ref: '#/components/schemas/Money' }
-        days: { type: integer }
+        days: { type: integer, description: Days left in this month from the day it is enabled }
         balance: { $ref: '#/components/schemas/Money' }
-        chargeOn: { type: string, format: date }
+        chargeOn: { type: string, format: date, description: The 1st of the next month by default (ST-038) }
         missing: { oneOf: [ { $ref: '#/components/schemas/Money' }, { type: 'null' } ] }
     Partner: { type: object, required: [name], properties: { id: { type: string }, name: { type: string }, state: { type: string, enum: [active, stopped] }, people: { type: array, items: { type: object, properties: { userId: { type: string }, name: { type: string }, certificates: { type: array, items: { type: string } } } } } } }
     AccessGrantInput:
@@ -498,7 +502,7 @@ components:
         - { type: object, required: [id, state], properties: { id: { type: string }, state: { type: string, enum: [waiting_owner, active, ended] }, personName: { type: string } } }
     StructureRecord:
       type: object
-      description: The fields for each kind are in data-model.md, "Structure" and "Agent"
+      description: The fields for each kind are in data-model.md, "Structure" and "Agent". A sales point is a branch with fields.isSalesPoint = true
       required: [name]
       properties:
         id: { type: string }

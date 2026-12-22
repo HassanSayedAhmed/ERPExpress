@@ -41,7 +41,7 @@ One key in the catalogue. Loaded from module manifests (C-01), or added by the a
 | MostGeneralLevel, MostSpecificLevel | the levels between them are allowed too |
 | RecordTypes | record kinds that can replace the company value: product, warehouse, storefront, connection, customer, channel |
 | ChangeRule | none · increase_only (ST-121) |
-| ChangeableBy | admin (default) · admin_implementer · admin_account |
+| ChangeableBy | admin (default) · admin_implementer · admin_account. With admin_account, the implementer can change it in the sandbox only (S-03) |
 | ClosedStyle | for a feature switch: hidden (default) or shown_locked. Its value comes from ST-002 |
 | NeedsApproval | not stored. It comes from ST-119 by group |
 | DependsOn | keys this one needs |
@@ -169,16 +169,8 @@ One row for the platform and one for each company: Scope, Version, ChangedAt. Ra
 
 - **SettingsSnapshot**: every value for one company, its legal entities and branches, with the source level of each, the option lists, labels and open features. It has `PlatformVersion`, `TenantVersion`, `AsOf` (the time it is right for) and `ValidUntil` (the next planned change). It is never edited. A new one replaces it.
 
-## Proposed catalogue rows
+## Catalogue rows added by these plans
 
-These two plans create five numbers or lists that a client could want differently. FR-090 needs a row for each. The numbers are provisional. They are **not** added to [settings-catalog.md](settings-catalog.md) yet.
-
-| ID | Setting | Kind | Default | Levels | Who | Source |
-|---|---|---|---|---|---|---|
-| ST-171 | مدة صلاحية الدعوة | limit | 7 days | platform → market | الأدمن بس | 002 US1 |
-| ST-172 | أقصى عدد صفوف في ملف الاستيراد | limit | 50,000 | platform → company | الأدمن بس | 002 FR-034 |
-| ST-173 | أنواع الملفات المسموحة في المرفقات | list | صور، PDF | platform → company | الأدمن بس | 002 FR-026 |
-| ST-174 | تنبيه قرب نهاية دخول المنفّذ | limit | 7 days before | platform | الأدمن بس | 002 screen 20 |
-| ST-175 | نقل سجل العمليات القديم للأرشيف | limit | after 3 months (still readable) | platform | الأدمن بس | 002 FR-027 |
+FR-090 needs a row for each number that a client could want differently. The owner approved six on 22 December 2026, and they are in [settings-catalog.md](settings-catalog.md): ST-171 to ST-175 in the group «الفريق والموافقات», and ST-176 in «الرسوم والمحفظة».
 
 Sign-in limits (tries, session length) are not in the list. FR-081 says sign-in security is not a setting. Technical numbers such as the 10-second check are server configuration.

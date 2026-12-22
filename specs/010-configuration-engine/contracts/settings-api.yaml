@@ -235,7 +235,9 @@ paths:
   /api/app/setting-changes:
     post:
       tags: [company]
-      summary: Same rules as the admin, only at company level or lower
+      summary: >
+        Same rules as the admin, only at company level or lower. In production, an implementer who changes an
+        admin_account setting gets 403 `needs_sandbox` (S-03)
       parameters:
         - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeSave' } } } }
@@ -282,7 +284,7 @@ components:
           type: string
           description: >
             value_out_of_range, level_not_allowed, level_locked, not_allowed_to_change, rule_broken, item_incomplete,
-            last_active_item, needs_other_feature, open_money_work, stale_preview, legal_review_missing, already_started
+            last_active_item, needs_other_feature, open_money_work, stale_preview, legal_review_missing, already_started, needs_sandbox
         title: { type: string }
         detail: { type: string }
         status: { type: integer }

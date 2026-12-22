@@ -44,7 +44,7 @@ The technical approach in five lines:
 
 **Constraints**: a promotion or a closing is all or nothing inside one company; no number typed in a business rule; the engine must answer from memory when the platform store is slow
 
-**Scale/Scope**: 1,400 companies, 170 settings, 20 profiles at launch, and 10 times as many later. 9 admin screens and the company settings hub
+**Scale/Scope**: 1,400 companies, 176 settings, 20 profiles at launch, and 10 times as many later. 9 admin screens and the company settings hub
 
 **NEEDS CLARIFICATION**: none. Open legal points stay in their safe state (L-06: «جزئي» and «ظاهر» off; L-07: nothing is deleted)
 
@@ -68,7 +68,7 @@ The technical approach in five lines:
 | XIII Self-explanatory | ✅ | Effect text on every setting; source of each value; one approval pattern |
 | XIV Integration | ✅ | API routes and connections use the same access check and gate |
 | XV Data and reporting | ✅ | Reports and data sources are tied to features and pass the gate |
-| **XVI Everything is configured** | ✅ | This feature is the principle. Five new numbers from these plans have proposed rows ([data-model.md](data-model.md)) |
+| **XVI Everything is configured** | ✅ | This feature is the principle. Six new settings from these plans are in the catalogue, ST-171 to ST-176 ([data-model.md](data-model.md#catalogue-rows-added-by-these-plans)) |
 | Four fixed rules | ✅ | Shown with a lock, protected in `FeatureDefinition`, no API to change them |
 
 **After the design**: passes, with no violation to justify.
@@ -81,7 +81,7 @@ The technical approach in five lines:
 specs/010-configuration-engine/
 ├── plan.md
 ├── research.md                      # C-01 to C-16
-├── data-model.md                    # tables, states, proposed catalogue rows
+├── data-model.md                    # tables, states, catalogue rows added
 ├── quickstart.md                    # how to prove it works
 ├── contracts/
 │   ├── settings-resolution.md       # levels, algorithm, access, customer data gate
@@ -115,7 +115,7 @@ web/projects/shared/config/                  # settings client, feature check, l
 
 ## What works with this build
 
-170 rows are in the catalogue. 33 have 002 or 010 as their source. 28 of them work at the end of this build. The other five need a later feature: ST-012, ST-022 and ST-141 (the first slice), ST-108 (006), ST-145 (009). The rows of the other modules load when each module ships (C-01).
+176 rows are in the catalogue. 39 have 002 or 010 as their source. 34 of them work at the end of this build. The other five need a later feature: ST-012, ST-022 and ST-141 (the first slice), ST-108 (006), ST-145 (009). The rows of the other modules load when each module ships (C-01).
 
 ## Requirement coverage
 
@@ -124,7 +124,7 @@ web/projects/shared/config/                  # settings client, feature check, l
 | FR-001 to FR-003 | C-01, C-02; `SettingDefinition`; [module-manifest.md](contracts/module-manifest.md) |
 | FR-004 | `GET /api/admin/settings`; settings are items in Ctrl+K (002 T-19) |
 | FR-010, FR-011, FR-013 | C-10; [settings-resolution.md](contracts/settings-resolution.md) §4 |
-| FR-012 | ST-003; the same section; S-04 |
+| FR-012 | ST-003; the same section |
 | FR-014 | closing check; "open work" question in the manifest; R-03 |
 | FR-015 | C-09; ST-140 |
 | FR-020, FR-021, FR-022, FR-023 | C-04; settings-resolution §1 and §2 |

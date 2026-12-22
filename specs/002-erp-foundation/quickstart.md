@@ -45,7 +45,7 @@ Expected: all pass, also in English and left to right.
 | 2 | Stop the server in the middle of step 1, start it, send the same request | One company, complete | T-04 |
 | 3 | As فولت, ask for a ستايل كورنر record by id, in the API and in the database with the app's user | Not found, and no rows | T-05 |
 | 4 | Search «أمر شراء» in a company without purchasing, then set it to «تبان ومقفولة» | First the empty result, then the lock with «اطلبها» | US1.2 |
-| 5 | Add «فرع المعادي» and «مخزن المعادي» | Both show in every picker and filter | US3.1 |
+| 5 | Add «فرع المعادي» and «مخزن المعادي», then mark the branch as a sales point | Both show in every picker and filter. There is still one branch and one warehouse | US3.1, 008 FR-030 |
 | 6 | Sign in as «محاسب الفرع» of that branch | Only that branch's records. Saving to another branch is refused | US3.2 |
 | 7 | Hide a field from a role | It is gone from form, list, export and API | US3.3 |
 | 8 | Add a second storefront linked to «فرع الإسكندرية» | Its own link, status and order numbers. Same wallet. The picker appears | US3.4 |
@@ -54,6 +54,7 @@ Expected: all pass, also in English and left to right.
 | 11 | The same, with one item made to fail | Nothing changed. The report names the item | SC-005 |
 | 12 | Change the same item in production and in the sandbox | A conflict that a person must choose | config-package §4 |
 | 13 | Put an admin-only setting in the package | Left out: «محتاجة الأدمن» | FR-033 |
+| 13a | As the implementer, change a role in the sandbox, then try the same directly in production with production access | The sandbox saves it, and it moves with the owner's approval. Production refuses it | S-03 |
 | 14 | Send a stand-in document of 72,000 for approval, then publish a new workflow | The document waits, is locked, and keeps the old workflow | US5.1, US2.4 |
 | 15 | Reject without a reason, then with one | Refused, then the requester sees the reason and can send again | US5.2 |
 | 16 | Set a delegation for 5 days | The request goes to the other person: «بالنيابة عن» | US5.3 |
@@ -64,8 +65,10 @@ Expected: all pass, also in English and left to right.
 | 21 | Two people save the same record | The second sees «اتعدّل من … · اعرض الفرق» | Edge Cases |
 | 22 | Two saves take a number at the same moment; one fails | No repeat, and no number lost | FR-022 |
 | 23 | Import 1,000 agents with 12 wrong rows, dry run first | 12 clear errors, nothing saved, then 988 saved | FR-034 |
-| 24 | Run the monthly charge twice for the same month | One line for each service | FR-011 |
+| 24 | Enable a service on the 16th of a 30-day month. On the 1st, run the monthly charge twice | One line for each service, for the month that ended. The new one has 15 days, as its estimate said | FR-011, FR-011a |
 | 25 | Run it with a balance that covers one service of two | One paid, the other «موقوف لعدم الرصيد» and read only. A top-up opens it | FR-011b |
+| 25a | Leave a service unpaid for a whole month, then run the next charge (ST-176 at its default) | No line for the stopped month. The old line stays unpaid. A top-up pays it and opens the service | FR-011b, ST-176 |
+| 25b | The same with ST-176 = «تتحسب», then top up for one month only, then for the rest | Two unpaid lines, the second for the full month. The first top-up pays the oldest and the service stays read only. The second opens it | FR-011b, ST-176 |
 | 26 | Restore last night's backup on another machine | It opens, and the last log copy is 15 minutes old or less | T-26 |
 
 Settings scenarios are in the [010 quickstart](../010-configuration-engine/quickstart.md).

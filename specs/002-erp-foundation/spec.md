@@ -17,6 +17,9 @@
 - An agent is one record with roles: delivery, sales or both, with one custody account (FR-006).
 - The audit log never stores a customer's personal data, only a reference to it (FR-027).
 - After 002 and 010, the first slice to build is the storefront, product, order and wallet (001, "First build slice").
+- The monthly service charge on the 1st is for the month that ended (FR-011, S-05).
+- The platform admin chooses if the days when a module is «موقوف لعدم الرصيد» are charged (ST-176, FR-011b, S-08).
+- The implementer may prepare settings marked «الأدمن والحساب» in the sandbox only, and the owner approves them (FR-033, S-03).
 
 ---
 
@@ -41,7 +44,7 @@ A platform admin creates a client company ("tenant"), picks its country and curr
 **Acceptance Scenarios**:
 1. **Given** the platform admin is on «الشركات», **When** they create a tenant with country مصر, currency EGP, a business type, a contract profile (the market's default is already chosen, ST-138) and the services «المتجر الإلكتروني» and «الحسابات», **Then** the tenant is created with status «لسه بيجهّز», a sandbox copy is created, and the owner gets a WhatsApp + email invitation.
 2. **Given** a tenant without Purchasing, **When** its users search "أمر شراء", **Then** the normal empty result shows, because a closed service disappears from search (010 FR-011). If the admin set Purchasing to «تبان ومقفولة» (ST-002), the search shows «الخدمة دي مش شغالة عندك · اطلبها».
-3. **Given** a module is disabled after use, **When** the admin disables it, **Then** its data stays read-only, no posting rule fires, and a confirmation lists what stops working.
+3. **Given** a module is disabled after use, **When** the admin disables it, **Then** its data stays read-only, its screens close, accounting entries continue in the background (FR-012), and a confirmation lists what stops working.
 
 ### User Story 2 - Implementer configures a tenant without code (Priority: P1)
 
@@ -157,9 +160,9 @@ The platform admin registers implementation partners, assigns them to tenants, s
   | الدعم والشكاوى (P3) | support desk (009 FR-091) | المتجر الإلكتروني |
 
   The order pipeline (008 FR-002) is shared: it works when the store, sales or delivery service is on. Accounting works in one of two modes: our books, or outside books in a connected system (003 US5). With outside books, the money events are exported to that system and are not posted here.
-- **FR-011**: Module pricing MUST be configured by the platform admin per market and currency with effective dates: a monthly price per enabled module and/or per active user (a user who signed in during the month), optional bundles («باقة» = a named set of modules with a combined monthly price, no contract), and limits per module (branches, agents, warehouses). There is **no separate subscription and no card on file**: charges are taken monthly **from the same prepaid wallet** and listed on the one platform invoice (006). *Founder decision 2026-12-21.*
-- **FR-011a**: Before enabling a module, the tenant owner and the implementer MUST see its monthly price, the expected charge this month (pro-rated by day) and the current wallet balance; the charge date is the 1st of each month (default, ST-038).
-- **FR-011b**: 7 days and 1 day (defaults, ST-143) before the monthly charge, if the balance will not cover it, the owner MUST get «رصيدك مش هيكفي رسوم الموديولات يوم 1» with the exact amount. If unpaid after the grace limit, each unpaid module enters «موقوف لعدم الرصيد» (read-only, export allowed) until a top-up; the charge is retried automatically on top-up. Order fees always have priority over module charges.
+- **FR-011**: Module pricing MUST be configured by the platform admin per market and currency with effective dates: a monthly price per enabled module and/or per active user (a user who signed in during the month), optional bundles («باقة» = a named set of modules with a combined monthly price, no contract), and limits per module (branches, agents, warehouses). There is **no separate subscription and no card on file**: charges are taken monthly **from the same prepaid wallet** and listed on the one platform invoice (006). *Founder decision 2026-12-21.* The charge is for the month that ended: the days each module was on, and the users who signed in during that month. *Founder decision 2026-12-22.*
+- **FR-011a**: Before enabling a module, the tenant owner and the implementer MUST see its monthly price, the expected charge for the current month (pro-rated by day, from the day it is enabled) and the current wallet balance. The charge for a month is taken on the 1st of the next month (default, ST-038), and the screen shows that date.
+- **FR-011b**: 7 days and 1 day (defaults, ST-143) before the monthly charge, if the balance will not cover it, the owner MUST get «رصيدك مش هيكفي رسوم الموديولات يوم 1» with the exact amount. If unpaid after the grace limit, each unpaid module enters «موقوف لعدم الرصيد» (read-only, export allowed) until a top-up; the charge is retried automatically on top-up. Order fees always have priority over module charges. The platform admin chooses if the days a module is «موقوف لعدم الرصيد» are charged (ST-176): «متتحسبش» (default) charges only the days it was open, and «تتحسب» charges them like any other day. Each day uses the value that was in force on that day. *Founder decision 2026-12-22.* A module that the admin turned off is different: its days off are never charged (FR-011).
 - **FR-012**: Enabling a module MUST start its guided setup checklist. Disabling it MUST keep its data (read-only by default, ST-003) and close its screens. Accounting entries continue in the background, so the books stay complete (010 Edge Cases).
 
 **Configuration (metadata)**
@@ -195,15 +198,15 @@ The platform admin registers implementation partners, assigns them to tenants, s
   - opening balances (import)
   - integrations
   - go-live checklist
-- **FR-032**: Industry templates MUST pre-configure the tenant. Initial templates:
+- **FR-032**: Industry templates MUST pre-configure the tenant. There are six at launch, and a seventh comes with 009:
   - تجارة ملابس أونلاين
   - إلكترونيات
   - أغذية وتجميل
   - متجر عام
   - توزيع وجملة (sales agents)
   - شركة توصيل داخلي (own delivery agents)
-  - شركة شحن (P3, delivers for other shippers, 009)
-- **FR-033**: Every tenant MUST have a sandbox by default (ST-007). It holds the configuration and masked sample data. A full copy of the company's data is made only on request, and is masked too. Configuration packages can be exported (file), imported, diffed against production, and promoted atomically after the tenant owner's approval. A package holds only settings its author may change. Admin-only settings are left out and listed as «محتاجة الأدمن», and the admin changes them by the rules in 010 (FR-050 to FR-054).
+  - With 009 (P3), not at launch: شركة شحن (delivers for other shippers)
+- **FR-033**: Every tenant MUST have a sandbox by default (ST-007). It holds the configuration and masked sample data. A full copy of the company's data is made only on request, and is masked too. Configuration packages can be exported (file), imported, diffed against production, and promoted atomically after the tenant owner's approval. A package holds only settings its author may change. The implementer may prepare settings marked «الأدمن والحساب» (010 FR-040) in the sandbox only, and they reach production only with the owner's approval. *Founder decision 2026-12-22.* If the sandbox is off for a company (ST-007), the implementer cannot prepare these settings, and the company owner changes them. Admin-only settings are left out and listed as «محتاجة الأدمن», and the admin changes them by the rules in 010 (FR-050 to FR-054).
 - **FR-034**: Data import MUST support Excel/CSV templates for these entities, with column mapping, validation per row, a dry run and a result report:
   - products
   - customers
@@ -347,7 +350,7 @@ Rules:
 
 - Payroll and HR are out of scope (hooks only). Fixed assets come later (005).
 - The implementer console and platform admin are desktop only. On a phone they show «افتحها من الكمبيوتر» with a link to copy.
-- One sandbox per tenant (data reset on demand). Implementers work in the sandbox only, unless the owner grants production access.
+- One sandbox per tenant (data reset on demand). Implementers work in the sandbox only, unless the owner grants production access. That access does not cover settings marked «الأدمن والحساب»: they always go through the sandbox and the owner's approval (FR-033).
 - The Gulf launch adds market packs (VAT 15% KSA / 5% UAE, address model). The structure doesn't change.
 
 ## Screens to design

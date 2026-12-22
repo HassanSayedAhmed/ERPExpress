@@ -208,14 +208,14 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 
 - **FR-010**: The admin MUST be able to turn on or off each module, feature, screen, step and optional field, for any level.
 - **FR-011**: Something turned off MUST disappear from menus, search, forms, reports, dashboards, notifications, the courier and agent apps, and outside connections. Old links MUST show a clear message.
-- **FR-012**: Its data MUST be kept. The admin chooses «للقراية بس» (default) or «مخفية».
+- **FR-012**: Its data MUST be kept. The admin chooses «للقراية بس» (default) or «مخفية». Read-only data is seen in two places: where an open screen links to it, and in the company's data export. *Founder decision 2026-12-22.* «مخفية» removes it from both.
 - **FR-013**: Each feature MUST have a closed style: «تختفي» (default) or «تبان ومقفولة» with «اطلبها».
 - **FR-014**: Before closing, the system MUST list what depends on the feature and any open work. Open money items MUST be settled first.
 - **FR-015**: Work already started MUST finish with the settings it started with.
 
 **Levels**
 
-- **FR-020**: A setting MAY have a value at these levels, from general to specific: المنصة → السوق → نوع النشاط → التعاقد → الشركة → الفرع. «الشركة» is the client company (002 tenant). Settings that follow the law or the books (tax, invoices, numbering) MAY also be set per legal entity, between the company and the branch. Some settings have a company value that one record can replace: a product, a warehouse, a storefront (the «المتجر» group) or a connection. The catalogue names that record in the levels column.
+- **FR-020**: A setting MAY have a value at these levels, from general to specific: المنصة → السوق → نوع النشاط → التعاقد → الشركة → الفرع. «الشركة» is the client company (002 tenant). Settings that follow the law or the books (tax, invoices, numbering) MAY also be set per legal entity, between the company and the branch. Some settings have a company value that one record can replace: a product, a warehouse, a storefront (the «المتجر» group), a connection, a customer or a channel. The catalogue names that record in the levels column.
 - **FR-021**: The most specific value MUST win, unless a higher level is locked. If two levels are locked, the higher one wins.
 - **FR-022**: Every setting MUST show the value in force, the level it comes from, and the value at each other level.
 - **FR-023**: A lower value MUST be removable with «ارجع للموروث».
@@ -232,7 +232,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 
 **Who may change it**
 
-- **FR-040**: Each setting MUST be «الأدمن بس» (default for anything new), «الأدمن والمنفّذ» or «الأدمن والحساب». The admin can change this for the platform, a profile or one company.
+- **FR-040**: Each setting MUST be «الأدمن بس» (default for anything new), «الأدمن والمنفّذ» or «الأدمن والحساب». The admin can change this for the platform, a profile or one company. For «الأدمن والحساب», the implementer may prepare the value in the sandbox only, and the company owner's approval is needed before it moves to production (002 FR-033). *Founder decision 2026-12-22.*
 - **FR-041**: Read-only settings MUST show the value, a lock and «بيتحكم فيها مدير المنصة». The admin MAY hide a setting from companies instead.
 - **FR-042**: The owner MUST be able to ask for a change with «اطلب تغيير». The request appears in the admin's inbox and is answered with accept or refuse, and a note.
 - **FR-043**: Inside the admin team, a permission MUST control which groups of settings each admin may change.
@@ -338,7 +338,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 - **Out of scope:** personal preferences of one user (language, table columns), and settings for a single order. Both stay in their own features.
 - Expected size at launch: about 1,400 companies, 150 settings and 20 contract profiles. The screens must stay easy to use with 10 times as many.
 - A business type combines services that exist. It changes modules, fields, words and lists, not the data model. Businesses that sell a date or a seat (trips, hotels, clinic appointments) need a bookings service that is not specified yet, so they must not be promised to clients before that ([open-items.md](../open-items.md), G-01).
-- The six existing business templates (002 FR-032) become the first business types.
+- The six launch templates (002 FR-032) become the first business types. The seventh, «شركة شحن», comes with 009.
 - The settings screens are part of the platform and cannot be turned off for the platform admin.
 - **Legal, open:** a lawyer must confirm for each market that «جزئي» and «ظاهر» are allowed, and what the shopper must be told. Until then they stay off (FR-078).
 - **Legal, open:** the shortest time the audit log and accounting records must be kept in each market. Until then the period can only be made longer.

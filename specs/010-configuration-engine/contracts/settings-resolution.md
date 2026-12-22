@@ -80,7 +80,7 @@ The first line that applies decides. A role can only narrow the result (FR-024).
 - Line 4 never stops storefront orders, WhatsApp confirmation or automatic accounting entries (001 FR-072).
 - Closing Accounting closes its screens. The entries go on in the background (010 Edge Cases).
 - **A form that was already open** when the feature closed can be saved until ST-140 ends (default 15 minutes). The server gives each form a signed opening time to check this.
-- **Data of a closed feature** (ST-003): «للقراية بس» keeps it visible, without editing, where an open screen links to it, and in the owner's data export. «مخفية» removes it there too. *This reading fills a gap, S-04 in the [002 research](../../002-erp-foundation/research.md).*
+- **Data of a closed feature** (ST-003): «للقراية بس» keeps it visible, without editing, where an open screen links to it, and in the company's data export (founder decision 2026-12-22, FR-012). «مخفية» removes it there too.
 
 API answers:
 
