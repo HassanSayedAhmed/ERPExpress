@@ -17,7 +17,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
    8. [specs/duet/07-erp-foundation-implementer-admin.md](specs/duet/07-erp-foundation-implementer-admin.md): ERP setup, implementer console, platform admin.
 4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
 5. **Round 6 retest and fixes (send next):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
-6. **Round 7 retest (send its tables to Duet before the next export):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md).
+6. **Round 7 corrections (send to Duet before the next export):** [specs/duet/09-round7-corrections.md](specs/duet/09-round7-corrections.md) · report [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md).
 
 ## Specifications (Spec Kit)
 

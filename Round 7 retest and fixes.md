@@ -2,7 +2,7 @@
 
 All 435 screens in files 1–14 were read, rendered and checked against the constitution (v1.2.2) and specs 001–009. The corrections are made directly in the exported files. Sample "now" stays Wednesday 16 December 2026, 1:20 م.
 
-**Important:** the fixes are in the exported files, not in the Claude Duet project. Send the tables below to Duet before the next export, otherwise that export brings the old values back.
+**Important:** the fixes are in the exported files, not in the Claude Duet project. Send the 4 messages in [specs/duet/09-round7-corrections.md](specs/duet/09-round7-corrections.md) to Duet before the next export, otherwise that export brings the old values back.
 
 ## Results
 
