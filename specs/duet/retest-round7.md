@@ -68,7 +68,7 @@ Another Claude session pushed `b94bdf5` to the branch `claude/fervent-sagan-2ux7
 
 - Its own report says 0 screens are cut off; the measurement found 6.
 - Its December fees figure, 3.6 million, is an estimate by that session, not a value from the specs.
-- It merges into `main` without conflicts. **It is not merged:** that is the founder's choice.
+- **Merged into `main` on 22 December 2026**, approved by the founder. Files `1`–`14` on `main` now hold the corrected version.
 - Its corrections are not in Duet's project, so the next Duet export would bring the old values back. The 3 boxes carry them over.
 
 ## 5. Open for the founder

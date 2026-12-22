@@ -18,6 +18,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
 5. **Round 6 retest and fixes (done):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
 6. **Second retest and remaining fixes (send next):** [specs/duet/retest-round7.md](specs/duet/retest-round7.md) · fix messages [specs/duet/09-retest-fixes.md](specs/duet/09-retest-fixes.md).
+7. **Corrections made directly in the exported files (22 December 2026):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md). They are already in files `1`–`14`; the boxes in item 6 carry them to the Duet project.
 
 ## Specifications (Spec Kit)
 
@@ -37,4 +38,4 @@ Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [U
 
 ## Design exports
 
-Files `1`–`14` in the root are the Claude Duet HTML exports (round 6 with retest fixes, 21 December 2026; 435 screens), saved as `.txt`; rename to `.html` to open in a browser. Files `8`–`14` are new in round 6: 8 App shell and navigation, 9 Delivery ops and courier app, 10 Accounting, invoices and tax, 11 Integrations and marketplaces, 12 Reports and dashboards, 13 Purchasing, inventory, sales and agents, 14 ERP setup and implementer console. For files 5 and 6 the `.bin` and `.txt` copies are identical. What each round changed is in [Round 5 report.md](Round%205%20report.md) [Round 6 report.md](Round%206%20report.md) and [Round 6 retest fixes.md](Round%206%20retest%20fixes.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
+Files `1`–`14` in the root are the Claude Duet HTML exports (round 6 with retest fixes, 21 December 2026, corrected in the round 7 retest of 22 December 2026; 435 screens), saved as `.txt`; rename to `.html` to open in a browser. Files `8`–`14` are new in round 6: 8 App shell and navigation, 9 Delivery ops and courier app, 10 Accounting, invoices and tax, 11 Integrations and marketplaces, 12 Reports and dashboards, 13 Purchasing, inventory, sales and agents, 14 ERP setup and implementer console. For files 5 and 6 the `.bin` and `.txt` copies are identical. What each round changed is in [Round 5 report.md](Round%205%20report.md), [Round 6 report.md](Round%206%20report.md), [Round 6 retest fixes.md](Round%206%20retest%20fixes.md) and [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
