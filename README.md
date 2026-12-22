@@ -4,7 +4,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 
 ## For Claude Duet: what to read, in order
 
-1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.2.0). Every design must follow it.
+1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v1.2.2). Every design must follow it.
 2. **Send order and how to check replies:** [specs/duet/00-README.md](specs/duet/00-README.md).
 3. **Design messages, one at a time:**
    1. [specs/001-design-baseline/duet-master-message.md](specs/001-design-baseline/duet-master-message.md): round 5 fixes to the existing 187 screens.
@@ -17,6 +17,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
    8. [specs/duet/07-erp-foundation-implementer-admin.md](specs/duet/07-erp-foundation-implementer-admin.md): ERP setup, implementer console, platform admin.
 4. **Design task list (222 tasks, every screen traced to a spec):** [specs/duet/tasks.md](specs/duet/tasks.md).
 5. **Round 6 retest and fixes (send next):** [specs/duet/retest-round6.md](specs/duet/retest-round6.md) · fix messages [specs/duet/08-retest-fixes.md](specs/duet/08-retest-fixes.md).
+6. **Round 7 retest (send its tables to Duet before the next export):** [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md).
 
 ## Specifications (Spec Kit)
 
@@ -36,4 +37,4 @@ Across features: [cross-feature analysis](specs/analysis-cross-feature.md) · [U
 
 ## Design exports
 
-Files `1`–`14` in the root are the Claude Duet HTML exports (round 6 with retest fixes, 21 December 2026; 435 screens), saved as `.txt`; rename to `.html` to open in a browser. Files `8`–`14` are new in round 6: 8 App shell and navigation, 9 Delivery ops and courier app, 10 Accounting, invoices and tax, 11 Integrations and marketplaces, 12 Reports and dashboards, 13 Purchasing, inventory, sales and agents, 14 ERP setup and implementer console. For files 5 and 6 the `.bin` and `.txt` copies are identical. What each round changed is in [Round 5 report.md](Round%205%20report.md) [Round 6 report.md](Round%206%20report.md) and [Round 6 retest fixes.md](Round%206%20retest%20fixes.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
+Files `1`–`14` in the root are the Claude Duet HTML exports (round 6 with retest fixes, 21 December 2026, corrected in the round 7 retest of 22 December 2026; 435 screens), saved as `.txt`; rename to `.html` to open in a browser. Files `8`–`14` are new in round 6: 8 App shell and navigation, 9 Delivery ops and courier app, 10 Accounting, invoices and tax, 11 Integrations and marketplaces, 12 Reports and dashboards, 13 Purchasing, inventory, sales and agents, 14 ERP setup and implementer console. For files 5 and 6 the `.bin` and `.txt` copies are identical. What each round changed is in [Round 5 report.md](Round%205%20report.md), [Round 6 report.md](Round%206%20report.md), [Round 6 retest fixes.md](Round%206%20retest%20fixes.md) and [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
