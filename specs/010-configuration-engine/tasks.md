@@ -182,7 +182,7 @@
 
 - [ ] T250 [US1] Build the closing check in `src/Modules/Configuration/Configuration/Access/ClosingCheck.cs` for a service (ST-001) or a feature: ask each module for impact and open work, within 2 seconds, and block on money (FR-014), with `GET /api/admin/features/{key}/closing-check`
 - [ ] T251 [US1] Show the data of a closed feature by ST-003 in `src/Modules/Configuration/Configuration/Access/ClosedData.cs`: read only from an open screen that links to it and in the company's data export, or hidden in both (FR-012), after T250
-- [ ] T252 [P] [US1] Build «اتفرّج كأنك الشركة» in `src/Modules/Configuration/Configuration/Access/PreviewSession.cs`: read only, no customer data (FR-057)
+- [ ] T252 [P] [US1] Build «اتفرّج كأنك الشركة» in `src/Modules/Configuration/Configuration/Access/PreviewSession.cs`: read only, no customer data (FR-057), with `POST /api/admin/tenants/{id}/preview-session`
 - [ ] T253 [P] [US1] Build screen 5 in `web/projects/admin/src/app/settings/company/`: profile, own values «خاص بالشركة دي», data mode, preview, and compare (PA-12), after T251
 - [ ] T254 [P] [US1] Build screen 6 in `web/projects/admin/src/app/settings/close/`: what stops, «اقفل الاتنين», open work, reason and date (PA-13), after T250
 - [ ] T255 [P] [US1] Build the page «الخدمة دي مش متاحة في حسابك» with a way back in `web/projects/shared/ui/unavailable/` (US1.3)
