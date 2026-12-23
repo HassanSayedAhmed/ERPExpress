@@ -67,6 +67,8 @@ The module does not know who approves.
 | Notifications | none to call. An event starts them through the matrix |
 | Search | give the search text of a record; the base updates it in the transaction |
 | Import | register a kind: template columns, check one row, save one row |
+| Company data export | register a kind: its columns and how to read its rows (002 FR-007). A record kind without it fails the build |
+| Email | none to call, except the invitation and the password code of 002. Everything else goes through the matrix |
 | Lists | filters, saved views, columns, export, all through the access check and the gate |
 | Files out | every export goes through one service: permission, gate, audit line |
 

@@ -126,7 +126,7 @@ pending_approval ──> scheduled ──> applied
 
 `applied` is reached at once when the change starts now. `scheduled → applied` only marks the record and sends notices. The value itself starts by its time (C-04).
 
-**ChangeBatch**: one setting for many companies (FR-055), or a new profile version for many. It has one line for each company: waiting, done, or failed with the reason. It can continue after a stop, and a line runs only once.
+**ChangeBatch**: one setting for many companies (FR-055), or a new profile version for many. It has one line for each company, with State (waiting · done · failed, with the reason). It can continue after a stop, and a line runs only once.
 
 ### ChangeRequest
 
@@ -171,6 +171,6 @@ One row for the platform and one for each company: Scope, Version, ChangedAt. Ra
 
 ## Catalogue rows added by these plans
 
-FR-090 needs a row for each number that a client could want differently. The owner approved six on 22 December 2026, and they are in [settings-catalog.md](settings-catalog.md): ST-171 to ST-175 in the group «الفريق والموافقات», and ST-176 in «الرسوم والمحفظة».
+FR-090 needs a row for each number that a client could want differently. The owner approved six on 22 December 2026, and they are in [settings-catalog.md](settings-catalog.md): ST-171 to ST-175 in the group «الفريق والموافقات», and ST-176 in «الرسوم والمحفظة». On 23 December 2026 the data export (002 FR-007) added ST-177.
 
 Sign-in limits (tries, session length) are not in the list. FR-081 says sign-in security is not a setting. Technical numbers such as the 10-second check are server configuration.

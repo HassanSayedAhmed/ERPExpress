@@ -33,16 +33,37 @@ paths:
         required: true
         content: { application/json: { schema: { type: object, required: [login, password], properties: { login: { type: string }, password: { type: string }, companyCode: { type: string, description: Agent app only } } } } }
       responses:
-        '200': { description: Signed in, or a second factor is needed, content: { application/json: { schema: { type: object, required: [next], properties: { next: { type: string, enum: [done, second_factor] } } } } } }
+        '200': { description: 'Signed in, or a second factor is needed', content: { application/json: { schema: { $ref: '#/components/schemas/SignInAnswer' } } } }
         '401': { $ref: '#/components/responses/Problem' }
         '429': { $ref: '#/components/responses/Problem' }
+  /api/auth/second-factor/setup:
+    post:
+      tags: [session]
+      summary: >
+        A new secret for a person who needs a second factor and has none (T-10). It counts after the first right code is
+        sent to /api/auth/second-factor. 403 when the person has one already
+      responses: { '200': { description: Secret, content: { application/json: { schema: { type: object, required: [secret, uri], properties: { secret: { type: string, description: To type by hand }, uri: { type: string, description: To show as a QR picture } } } } } }, '403': { $ref: '#/components/responses/Problem' } }
   /api/auth/second-factor:
     post:
       tags: [session]
       requestBody: { required: true, content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string } } } } } }
-      responses: { '204': { description: Signed in }, '401': { $ref: '#/components/responses/Problem' } }
+      responses: { '200': { description: Signed in. The session key changes, content: { application/json: { schema: { $ref: '#/components/schemas/SignInAnswer' } } } }, '401': { $ref: '#/components/responses/Problem' } }
   /api/auth/sign-out:
     post: { tags: [session], responses: { '204': { description: Session ended } } }
+  /api/auth/forgot-password:
+    post:
+      tags: [session]
+      security: []
+      summary: Send a code to set a new password (FR-008). The answer is the same whether the account exists or not
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [login], properties: { login: { type: string } } } } } }
+      responses: { '202': { description: A code was sent if the account exists }, '429': { $ref: '#/components/responses/Problem' } }
+  /api/auth/reset-password:
+    post:
+      tags: [session]
+      security: []
+      summary: Set a new password with the code. Ends all open sessions. The second factor is still asked at the next sign-in
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [login, code, password], properties: { login: { type: string }, code: { type: string }, password: { type: string } } } } } }
+      responses: { '204': { description: Changed }, '410': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' }, '429': { $ref: '#/components/responses/Problem' } }
   /api/invitations/{code}/accept:
     post:
       tags: [session]
@@ -352,6 +373,24 @@ paths:
       parameters: [ { $ref: '#/components/parameters/Tenant' } ]
       requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, required: [recordKind, recordId, file], properties: { recordKind: { type: string }, recordId: { type: string }, file: { type: string, format: binary } } } } } }
       responses: { '201': { description: Added, content: { application/json: { schema: { type: object, properties: { id: { type: string } } } } } }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/data-exports:
+    get:
+      tags: [work]
+      summary: Exports of all the company's data (FR-007)
+      parameters: [ { $ref: '#/components/parameters/Tenant' } ]
+      responses: { '200': { description: Exports, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/DataExport' } } } } } }
+    post:
+      tags: [work]
+      summary: Ask for an export. Company owner only. Allowed in every account status
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { kinds: { type: array, items: { type: string }, description: Empty = everything } } } } } }
+      responses: { '202': { description: Started, content: { application/json: { schema: { $ref: '#/components/schemas/DataExport' } } } }, '403': { $ref: '#/components/responses/Problem' } }
+  /api/app/data-exports/{id}/file:
+    get:
+      tags: [work]
+      summary: Download. Each download is in the audit log
+      parameters: [ { $ref: '#/components/parameters/Tenant' }, { $ref: '#/components/parameters/Id' } ]
+      responses: { '200': { description: One zip with a file for each kind, content: { application/zip: { schema: { type: string, format: binary } } } }, '410': { $ref: '#/components/responses/Problem' } }
   /api/app/wallets:
     get:
       tags: [work]
@@ -392,6 +431,12 @@ components:
     Money: { type: object, required: [amount, currency], properties: { amount: { type: string, examples: ['749.00'] }, currency: { type: string, examples: [EGP] } } }
     Text2: { type: object, required: [ar, en], properties: { ar: { type: string }, en: { type: string } } }
     TenantStatus: { type: string, enum: [preparing, active, paused_by_tenant, under_review, closed] }
+    SignInAnswer:
+      type: object
+      required: [next]
+      properties:
+        next: { type: string, enum: [done, second_factor, set_second_factor] }
+        key: { type: [string, 'null'], description: The session key. For the agent app only. A browser gets it in the cookie }
     CompanyAccess:
       type: object
       required: [code, name, way]
@@ -500,6 +545,17 @@ components:
       allOf:
         - $ref: '#/components/schemas/AccessGrantInput'
         - { type: object, required: [id, state], properties: { id: { type: string }, state: { type: string, enum: [waiting_owner, active, ended] }, personName: { type: string } } }
+    DataExport:
+      type: object
+      required: [id, state]
+      properties:
+        id: { type: string }
+        state: { type: string, enum: [waiting, running, ready, failed, expired] }
+        kinds: { type: array, items: { type: string } }
+        requestedBy: { type: string }
+        readyAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        failReason: { type: string }
     StructureRecord:
       type: object
       description: The fields for each kind are in data-model.md, "Structure" and "Agent". A sales point is a branch with fields.isSalesPoint = true

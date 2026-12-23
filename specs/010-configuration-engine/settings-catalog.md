@@ -6,7 +6,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 176 is the last one) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 177 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -208,6 +208,7 @@ A company with more than one storefront can give each one its own value in this 
 | ST-173 | أنواع الملفات المسموحة في المرفقات | list | صور، PDF | platform → company | الأدمن بس | 002 FR-026 |
 | ST-174 | تنبيه قرب نهاية دخول المنفّذ | limit | 7 days before | platform | الأدمن بس | 002 screen 20 |
 | ST-175 | نقل سجل العمليات القديم للأرشيف | limit | after 3 months (still readable) | platform | الأدمن بس | 002 FR-027 |
+| ST-177 | مدة بقاء ملف تصدير بيانات الشركة | limit | 7 days | platform → company | الأدمن بس | 002 FR-007 |
 
 ## الرسايل والتقارير والربط · Messages, reports and connections
 
