@@ -41,10 +41,10 @@ catch (Exception e) when (e is InvalidOperationException or ArgumentException or
 async Task ResetAsync()
 {
     var root = LocalSettings.FindRoot() ?? throw new InvalidOperationException("--reset runs only inside the repository.");
-    var local = Path.Combine(root, ".local");
+    var local = LocalSettings.Folder(root);
     Directory.CreateDirectory(local);
     var server = Environment.GetEnvironmentVariable("ERP_SQL") ?? @"Server=(localdb)\ErpExpress;Integrated Security=true";
-    var databases = new DatabaseSet(server, "ErpDev");
+    var databases = new DatabaseSet(server, LocalSettings.Set is { } set ? $"ErpDev_{set}" : "ErpDev");
     await databases.RecreateAsync();
 
     var settings = new Dictionary<string, string?>(databases.Settings())
@@ -52,7 +52,7 @@ async Task ResetAsync()
         [SecretKeys.Folder] = Path.Combine(local, "keys"),
         ["AuditSeal:CopyFolder"] = Path.Combine(local, "seals"),
     };
-    await File.WriteAllTextAsync(Path.Combine(root, LocalSettings.File), JsonSerializer.Serialize(settings, json));
+    await File.WriteAllTextAsync(Path.Combine(local, LocalSettings.FileName), JsonSerializer.Serialize(settings, json));
     var (services, configuration) = Services(settings);
     await new DatabaseUpdater(services, configuration, Console.Out).UpdateAllAsync();
     if (options["seed"] is not { } seed)

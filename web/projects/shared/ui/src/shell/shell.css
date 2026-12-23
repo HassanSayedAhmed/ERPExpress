@@ -1,0 +1,143 @@
+:host {
+  --side: var(--chrome-merchant);
+  --side-ink: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+:host(.admin) {
+  --side: var(--chrome-admin);
+  --side-ink: var(--chrome-admin-ink);
+}
+.skip {
+  position: absolute;
+  inset-inline-start: 16px;
+  z-index: 2;
+  padding: 8px 16px;
+  background: var(--bg);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 0 16px;
+  border-block-end: 1px solid var(--line);
+  background: var(--bg);
+}
+:host(.admin) .head {
+  border-block-end: 0;
+  background: var(--side);
+  color: var(--side-ink);
+}
+.space {
+  flex: 1;
+}
+.body {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+}
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 24px;
+  width: 248px;
+  padding: 16px 12px;
+  background: var(--side);
+  color: var(--side-ink);
+}
+.side nav,
+.pages {
+  display: grid;
+  gap: 2px;
+}
+.foot {
+  margin-block-start: auto;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--inverse-line);
+}
+.link,
+.page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-min);
+  padding: 0 8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  font: 500 15px/24px var(--font-ui);
+}
+.pages {
+  padding-inline-start: 28px;
+}
+.page {
+  font: 400 14px/22px var(--font-ui);
+}
+.link:hover,
+.page:hover,
+.link.on,
+.page.on {
+  background: var(--inverse-tint);
+}
+.link.on,
+.page.on {
+  font-weight: 700;
+}
+.content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  padding: 24px;
+}
+.content:focus {
+  outline: none;
+  box-shadow: none;
+}
+.bar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .side {
+    display: none;
+  }
+  .head {
+    min-height: var(--header-h);
+    padding: 0 8px;
+  }
+  .content {
+    padding: 16px;
+  }
+  .bar {
+    position: sticky;
+    inset-block-end: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 4px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    color: var(--ink-2);
+    font: 500 13px/20px var(--font-ui);
+    text-decoration: none;
+  }
+  .bar a.on {
+    color: var(--ink);
+    font-weight: 700;
+  }
+}

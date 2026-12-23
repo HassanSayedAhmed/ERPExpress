@@ -1,0 +1,20 @@
+import { Routes } from '@angular/router';
+import { Invitation, NotBuilt, SignIn, signedIn } from '@erp/ui';
+import { AdminShell } from './shell/shell';
+
+const data = { app: 'admin' };
+
+export const routes: Routes = [
+  { path: 'sign-in', component: SignIn, data },
+  { path: 'invitations/:code', component: Invitation, data },
+  {
+    path: '',
+    component: AdminShell,
+    canActivate: [signedIn],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'home' },
+      { path: ':group', component: NotBuilt },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

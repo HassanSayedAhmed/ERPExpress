@@ -1,0 +1,17 @@
+@if (isPhone()) {
+  <main class="phone">
+    <h1 class="t-h2">{{ 'desktop_only.title' | transloco }}</h1>
+    <p class="muted">{{ 'desktop_only.text' | transloco }}</p>
+    <button type="button" class="btn btn-primary" (click)="copy()">
+      {{ (copied() ? 'desktop_only.copied' : 'desktop_only.copy') | transloco }}
+    </button>
+  </main>
+} @else {
+  <erp-shell tone="admin" [groups]="groups" [foot]="foot">
+    <div shellNote class="note" role="note">
+      <erp-icon name="shield" class="small" />{{ 'shell.admin_note' | transloco }}
+    </div>
+    <b shellStart>{{ 'app.admin' | transloco }}</b>
+    <erp-account-menu shellEnd />
+  </erp-shell>
+}

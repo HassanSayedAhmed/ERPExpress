@@ -1,0 +1,44 @@
+{
+  "name": "erp-web",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start:admin": "ng serve admin",
+    "start:dashboard": "ng serve dashboard",
+    "start:all": "concurrently -k -n admin,dashboard \"npm:start:admin\" \"npm:start:dashboard\"",
+    "build": "ng build admin && ng build dashboard",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "api": "npx -y -p typescript@5.9.3 -p openapi-typescript@7.13.0 openapi-typescript ../specs/002-erp-foundation/contracts/foundation-api.yaml -o projects/shared/api/src/foundation.ts"
+  },
+  "private": true,
+  "packageManager": "npm@11.13.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "@angular/cdk": "^22.3.4",
+    "@jsverse/transloco": "^8.4.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "@angular/build": "^22.3.2",
+    "@types/qrcode": "^1.5.5",
+    "angular-eslint": "^22.9.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "typescript-eslint": "^8.77.0"
+  }
+}
