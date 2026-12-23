@@ -23,6 +23,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 9. **The admin controls the options (done, merged):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
 10. **Everything is configured (done, merged):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md) · [retest](specs/duet/retest-round10.md) · [fixes retest](specs/duet/retest-round10-fixes.md).
 11. **Fixes from the full review (done, merged):** [specs/duet/13-review-fixes.md](specs/duet/13-review-fixes.md) · [retest and our fixes](specs/duet/retest-round11.md).
+12. **Fixes from the completeness review (written, not sent yet):** [specs/duet/14-completeness-fixes.md](specs/duet/14-completeness-fixes.md). Until it is done, ER-01, IV-10 and IV-11 show the old monthly service charge. The rule is in 002 FR-011a.
 
 «Done» in a Duet report means delivered. An item is accepted only after an independent retest.
 
@@ -40,6 +41,8 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 | 008 | Sales channels, sales agents, quantity pricing | [spec](specs/008-sales-channels-agents/spec.md) |
 | 009 | Delivery agents, branches, courier app | [spec](specs/009-delivery-agents-branches/spec.md) |
 | 010 | Everything is configured: settings, contract profiles, opening and closing features | [spec](specs/010-configuration-engine/spec.md) · [settings catalogue](specs/010-configuration-engine/settings-catalog.md) |
+
+**Status on 23 December 2026:** 002 and 010 have a plan and tasks. 003–009 and the first build slice have a spec only. What is complete and what is missing: [completeness review](specs/analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23).
 
 Across features: [open decisions](specs/open-items.md) · [answer to the GLM review](specs/review-glm-2026-12-22.md) · [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
 

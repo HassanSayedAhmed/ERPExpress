@@ -6,6 +6,8 @@
 
 **Status**: Draft (analysis of Claude Duet design round 4)
 
+**Note (2026-12-23)**: the requirements below are up to date with the decisions of 2026-12-22 and constitution v2.0.0. The list of design files is from round 4. Today there are 14 files and 468 screens ([README](../../README.md)).
+
 **Input**: User description: "Analyze all Claude Duet design files and the design spec, check that every business decision and flow is correct and executable on the drawn screens, and prepare the baseline for the BRD and per-module Spec Kit features."
 
 **Sources analyzed**:

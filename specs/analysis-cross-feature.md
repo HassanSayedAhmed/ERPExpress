@@ -1,5 +1,7 @@
 # Cross-Feature Analysis: Features 001–010
 
+> **Updated 2026-12-23: full review of specs and drawings against each other, in [§17](#17-completeness-review-of-specs-and-designs-2026-12-23).** The answer to "is everything complete?" is no. 6 drawings contradict the rules, 6 states are not drawn, and 9 rules, contents or choices are missing. All are now in [open-items.md](open-items.md) or in [Duet message 14](duet/14-completeness-fixes.md).
+
 > **Updated 2026-12-22: all ten specs were analysed again, and the fixes were applied the same day.** 30 new findings: 27 fixed in the specs, 3 waiting for the owner or the accountant. **0 CRITICAL open.** The owner also decided A-02, A-03, A-05 and G-08, so **002 with 010 is ready for `/speckit-plan`.** Start with the verdict in [§16](#16-verdict).
 >
 > §§1–9 are the first analysis of 2026-12-21, kept as history. Current status of its findings: [§10a](#10a-status-of-the-previous-findings).
@@ -17,7 +19,7 @@
 - [001-design-baseline/analysis.md § Round 5](001-design-baseline/analysis.md): business findings B-xx, ERP-readiness E-xx, UX U-xx.
 - [ux-information-architecture.md](ux-information-architecture.md)
 
-## 1. Verdict of 2026-12-21 (history; the current one is §16)
+## 1. Verdict of 2026-12-21 (history; the current one is §16, with the additions of §17)
 
 > **Update 2026-12-21 (after founder decisions):** constitution **v1.2.0** applied. X-01, X-02, X-03 (all 3 CRITICAL), X-04, X-13 and X-26 are resolved; see §3a. Remaining blockers for `/speckit-plan` are the HIGH shared-concept findings (X-05…X-12) and 009 re-analysis. Count on 2026-12-22: **0 CRITICAL**, 5 HIGH open (X-07, X-08, X-09, X-11, X-12), 9 MEDIUM, 1 LOW (X-25).
 
@@ -446,3 +448,91 @@ The first slice needs no more decisions. Its order table uses the store and manu
 - SH-07: the state «الخدمة دي مش شغالة عندك» shows only for a service set to «تبان ومقفولة».
 - New states to draw: an order confirmed with no stock, «حصل تعارض» for a late offline delivery, and the blocked save for ST-016.
 - The storefront list and picker for a company with more than one store (002 FR-005), and the line «بيانات عميل · اتغيّرت» in the audit trail (002 FR-027). Check first if either is already drawn.
+
+## 17. Completeness review of specs and designs (2026-12-23)
+
+**Question from the owner:** is everything in business and design complete, checked and reviewed?
+
+**Answer: no.** The screen set is almost complete, and 002 with 010 is ready to build. The gaps below remain. None of them changes a constitution rule.
+
+**Base:** commit `dac31fd`. Two branches of 2026-12-23 were not merged at that time (§17e).
+
+### 17a. What was checked, and how
+
+| Check | Result | How |
+|---|---|---|
+| Requirement and setting IDs | 358 requirements, 176 settings. No duplicate, no broken reference | Script |
+| Tasks of 002 and 010 | Every requirement has a task. No task mentions these success criteria: 002 SC-002 and SC-006, 010 SC-003, SC-005, SC-006 and SC-007 | Script |
+| Screens listed in specs 002–009 | 156 of 156 have a drawing | Script and reading |
+| All 468 screens | No «اشتراك», no text under 13 px set inline, no image without alt text, no automatic dark theme | Script on the text and HTML |
+| The 9 blocked scenarios of round 4 | All 9 are drawn now: SC-044, 061, 072, 079, 086, 089, 094, 095, 096 | Text evidence |
+| Drawings against the current rules | 6 contradictions (§17b) | Reading |
+
+**Not checked:**
+
+- About 6 screens were viewed by eye in this review. The other screens were checked by their text and HTML only. The browser measurement of all 468 is the one in [retest-round11.md](duet/retest-round11.md) and was not repeated.
+- The 72 partial scenarios in [scenarios.md](001-design-baseline/scenarios.md) were not scored again.
+- The stage 1 code on `claude/angry-golick-95c318` was not reviewed or run.
+
+### 17b. Drawings that contradict the rules
+
+The specs are right in all six. The fix is in [Duet message 14](duet/14-completeness-fixes.md).
+
+| ID | Severity | Screen | Drawn | Rule | Fix |
+|---|---|---|---|---|---|
+| Z-01 | HIGH | ER-01 (file 14), IV-10 (file 7), IV-11 (file 10) | 103.23 leaves the wallet when the service is turned on. The services of December (1,140) were taken on 1 December | The charge on the 1st is for the month that ended. Nothing is taken when a service is turned on (002 FR-011a, S-05) | R12-01 to R12-03 |
+| Z-02 | MEDIUM | "WhatsApp messages" and "Mobile A" (file 6) | The 6 hours are fixed for all stores and never change | It is a setting that the platform admin controls (ST-018) | R12-04 |
+| Z-03 | MEDIUM | SL-16 (file 7) | The type of the storefront schedule can be changed. The charge text has three moments | The type is always tiered fixed fee (008 FR-040). There are four moments (001 FR-012) | R12-05 |
+| Z-04 | MEDIUM | RP-08 (file 12) | Cost of goods = opening stock + purchases − closing stock. The confirmation rate leaves out orders revealed or confirmed by hand | 004 FR-037 and FR-030 | R12-06 |
+| Z-05 | LOW | PA-07 (file 7) | The 12 groups add up to 140 settings | The catalogue has 176 | R12-07 |
+| Z-06 | LOW | FN-01, FN-14 (file 10), RP-03 (file 12) | The numbers on the chart axis are cut | They must be readable | R12-08 |
+
+**Z-01 comes first.** The tasks of 002 tell the developer to build the services screen from ER-01. Until ER-01 is fixed, build the rule in 002 FR-011a, not the drawing.
+
+### 17c. States with no drawing
+
+| ID | State | Rule | Fix |
+|---|---|---|---|
+| Z-07 | An order is confirmed after its stock ran out: «مفيش مخزون كفاية» | 007 Edge Cases, 003 Edge Cases | R12-09 |
+| Z-08 | «حصل تعارض»: delivered offline after the order was cancelled | 009 Edge Cases | R12-10 |
+| Z-09 | The save is blocked: WhatsApp confirmation off while customer data is «مخفي» | 010 Edge Cases, ST-016 | R12-11 |
+| Z-10 | More than one storefront: the owner's list, adding one, the picker and the filter | 002 FR-005 | R12-12 |
+| Z-11 | The setting for days in «موقوف لعدم الرصيد» | ST-176 | R12-13 |
+| Z-12 | The owner exports all the company's data | 002 FR-007, on `claude/elastic-lederberg-54c077` until it is merged | R12-14 |
+
+SH-07 also shows a closed service in the search results. This was already known (§16) and is R12-15.
+
+### 17d. Rules, contents and choices missing from the specs
+
+They wait for an answer in [open-items.md](open-items.md). Where the business is not clear, the suggestion is a setting that the platform admin controls. No setting was added to the catalogue yet, because a new row needs the owner's answer first.
+
+| ID | Severity | Missing | Where it shows | Open item |
+|---|---|---|---|---|
+| Z-13 | HIGH | Deleting a shopper's data. The store's privacy page promises it within 30 days through WhatsApp, and no requirement, screen or setting does it | File 5, privacy page | G-10 |
+| Z-14 | HIGH | A shopper asks for a return or an exchange: how it arrives, until when, who approves, how the money goes back. 009 FR-022 has only the shipment | File 5, «اطلب استبدال على واتساب» | G-11 |
+| Z-15 | HIGH | The shared WhatsApp number is limited, blocked or down. Confirmation stops for every store | 001 Assumptions, 003 FR-013 | G-12 |
+| Z-16 | HIGH | The text of the terms of use, and the list of goods that may not be sold | Sign-up asks for consent to «شروط الاستخدام» | L-10 |
+| Z-17 | MEDIUM | How stock and reservation work in a store without the service «المخزون والمشتريات» | 002 FR-010 | F-11 |
+| Z-18 | MEDIUM | An unpaid card order that becomes cash on delivery: does confirmation start, and when is the fee taken? Known as B-21, but it was in no open list | 001 A2, ST-142 | F-10 |
+| Z-19 | MEDIUM | The real prices. All fees and prices in the specs are samples | ST-037 and the fee tiers | F-12 |
+| Z-20 | MEDIUM | An accountant has to confirm the withholding tax rates and the default time of each invoice | 005 FR-061, 006 FR-011 | L-09 |
+| Z-21 | LOW | Which SMS provider | 003, "one Egyptian provider" | F-13 |
+
+### 17e. State of the work on 2026-12-23
+
+| ID | Finding | What to do |
+|---|---|---|
+| Z-22 | `claude/elastic-lederberg-54c077` has spec fixes for 002 and 010 and gives the tasks new numbers. `claude/angry-golick-95c318` has the stage 1 code and small task edits on the old numbers. A trial merge of the two conflicts in both `tasks.md` files | Merge the spec branch into `main` first. Then bring the code branch up to date, keep the new task numbers, and tick the tasks that are done. No task is ticked today |
+| Z-23 | Only 002 and 010 have a plan and tasks. 003–009 and the first slice have a spec only | Follow the order in §16 |
+| Z-24 | The 100 scenarios were last scored on round 4 (187 screens) | Score them again after message 14 is accepted |
+| Z-25 | Old status texts: 001 `spec.md` header, `scenarios.md`, `checklists/design-quality.md`, README, and the design spec `.docx` / `.pdf` (457 screens) | README, `scenarios.md` and the checklist now carry a note. The `.docx` / `.pdf` is R12-16 |
+
+`origin/claude/fervent-sagan-2ux7df` is also not merged, and it does not need to be. Its two topics, the delivery code with no network and card payments at the door, are already in `main` in a newer form (009 FR-065a, 005 FR-032).
+
+### 17f. Change to §16
+
+- 002 with 010 has its plan and tasks. The next step is building, not `/speckit-plan`.
+- The first slice needs one answer: F-11. The suggested answer is what the slice already says, so it changes nothing if the owner agrees.
+- F-10 is needed before card payment is planned. The slice does not have card payment.
+- 009 needs G-11 as well, for the exchange and the return that a shopper asks for.
+- Before the first real merchant: G-10, G-12, L-09, L-10 and F-12, with the items already listed as «أول تاجر حقيقي».

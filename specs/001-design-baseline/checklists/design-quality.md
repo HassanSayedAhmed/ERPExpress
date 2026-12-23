@@ -37,7 +37,7 @@
 - [ ] CHK020 One Switch and one Table component. Fails: 2 switches, 3 tables
 - [x] CHK021 RTL: logical properties, mirrored directional icons, skeleton shimmer reversed
 - [x] CHK022 Reduced motion respected; no gradients, glass or glow; shadows only on floating layers
-- [ ] CHK023 No emoji in UI. Fails: 🔗 in the page editor
+- [x] CHK023 No emoji in UI (checked by script on all 468 screens, 2026-12-23)
 
 ## Content consistency
 
@@ -48,5 +48,6 @@
 
 ## Notes
 
-- 9 / 27 passing. The failures are fixed by duet-prompts R5-2 (CHK024–027) and R5-3 (CHK004–020, CHK023).
+- **2026-12-23:** the text after «Fails» is from round 4. Many of these were fixed in rounds 5–11 (for example the ink-3 colour, the stars, text under 13 px). Only CHK023 was confirmed and ticked in this review. The rest need a new check before they are ticked.
+- 8 / 27 ticked. The failures are fixed by duet-prompts R5-2 (CHK024–027) and R5-3 (CHK004–020, CHK023).
 - The overall look (warm neutrals, restrained colour, one filled button per screen, category-adaptive product pages) is strong. Don't let a redesign replace it.

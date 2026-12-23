@@ -2,6 +2,8 @@
 
 **Feature**: [spec.md](spec.md) · **Constitution**: `.specify/memory/constitution.md` v1.0.0 · **Design export checked**: round 4 (17 Dec 2026, 187 screens)
 
+> **Old scores (note of 2026-12-23).** The verdicts below are from round 4 (187 screens). The drawings are now at round 11 (468 screens). The 9 blocked scenarios are drawn now, by text evidence. The 72 partial ones were not scored again. See [analysis §17](../analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23), Z-24.
+
 Each scenario is written in Spec Kit Given/When/Then form and traced to the exact screen captions that support every step. A script checked all 344 caption references against the design files, and every one exists.
 
 **Verdicts**
