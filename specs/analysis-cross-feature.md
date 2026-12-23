@@ -522,7 +522,7 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 
 | ID | Finding | What to do |
 |---|---|---|
-| Z-22 | The spec fixes for 002 and 010 (`claude/elastic-lederberg-54c077`) are in `main` since commit `8ca7e5b`, with new task numbers. The stage 1 code (`claude/angry-golick-95c318`) is not merged and uses the old numbers. A trial merge conflicts in both `tasks.md` files | Commit the open edits of the code branch, bring it up to date with `main`, keep the new task numbers, and tick the tasks that are done. No task is ticked today |
+| Z-22 | The spec fixes for 002 and 010 and the stage 1 code are both in `main` since 2026-12-23. The task files use the new numbers, and no task is ticked | Check each stage 1 task of 002 against the code, then tick it |
 | Z-23 | Only 002 and 010 have a plan and tasks. 003–009 and the first slice have a spec only | Follow the order in §16 |
 | Z-24 | The 100 scenarios were last scored on round 4 (187 screens) | Score them again after message 14 is accepted |
 | Z-25 | Old status texts: 001 `spec.md` header, `scenarios.md`, `checklists/design-quality.md`, README, and the design spec `.docx` / `.pdf` (457 screens) | README, `scenarios.md` and the checklist now carry a note. The `.docx` / `.pdf` is R12-16 |

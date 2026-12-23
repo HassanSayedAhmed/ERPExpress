@@ -121,10 +121,13 @@ public sealed class EventTests(TestDatabase database)
         }
 
         await using var scope = await database.InAsync(TestDatabase.Volt, services);
-        var states = await scope.ServiceProvider.GetRequiredService<EventContext>().Deliveries
-            .Where(d => d.RecordId == record).OrderBy(d => d.EventId).Select(d => new { d.State, d.Error }).ToListAsync();
+        var deliveries = scope.ServiceProvider.GetRequiredService<EventContext>().Deliveries.Where(d => d.RecordId == record);
+        var states = await deliveries.OrderBy(d => d.EventId).Select(d => new { d.State, d.Error }).ToListAsync();
         Assert.Equal([DeliveryState.Failed, DeliveryState.Waiting], states.Select(s => s.State));
         Assert.Equal(nameof(InvalidOperationException), states[0].Error);
+
+        // The second event waits for ever behind the first. Left there, it would show in the tests that run later.
+        await deliveries.ExecuteUpdateAsync(d => d.SetProperty(x => x.State, DeliveryState.Done));
     }
 
     [Fact]
