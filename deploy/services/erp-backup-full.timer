@@ -1,0 +1,10 @@
+[Unit]
+Description=Full ERP backup each night
+
+[Timer]
+OnCalendar=*-*-* 00:30:00 UTC
+Persistent=true
+Unit=erp-backup@full.service
+
+[Install]
+WantedBy=timers.target

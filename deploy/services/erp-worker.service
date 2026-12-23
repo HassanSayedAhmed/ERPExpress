@@ -1,0 +1,21 @@
+[Unit]
+Description=ERP worker
+After=network-online.target mssql-server.service
+Wants=network-online.target
+
+[Service]
+User=erp
+WorkingDirectory=/opt/erp/worker
+ExecStart=/usr/bin/dotnet /opt/erp/worker/Erp.Worker.dll
+EnvironmentFile=/etc/erp/app.env
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/erp
+
+[Install]
+WantedBy=multi-user.target
