@@ -23,6 +23,8 @@ public sealed class IdempotentCall : CompanyRow
     public required string RequestHash { get; init; }
 
     public int Status { get; set; }
+
+    /// <summary>Ids, amounts, times and codes only. <see cref="SavedAnswer"/> refuses the rest.</summary>
     public string? Answer { get; set; }
 }
 
@@ -80,6 +82,11 @@ public static class Idempotency
                 answer = await next(context);
                 var json = http.RequestServices.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
                 var value = answer is IValueHttpResult found ? found.Value : answer is IResult ? null : answer;
+                if (value is not null && SavedAnswer.FirstRefused(value.GetType()) is { } refused)
+                {
+                    throw new InvalidOperationException($"{refused} cannot be in a saved answer. Give an id, or mark a code with NotPersonal.");
+                }
+
                 db.Calls.Add(new IdempotentCall
                 {
                     Key = key,

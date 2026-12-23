@@ -2,11 +2,15 @@ using System.Net.Http.Json;
 using System.Text;
 using Erp.Customization.Contracts;
 using Erp.Kernel.Errors;
+using Erp.Platform.Context;
+using Erp.Platform.Events;
 using Erp.Platform.Http;
 using Erp.TestKits;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Platform.IntegrationTests;
 
@@ -26,6 +30,11 @@ public sealed class ApiTests(TestDatabase database)
             var saved = await items.ApplyAsync(NoteType.Kind, $"once-{Guid.NewGuid():N}", NoteType.Body(input.Text), "تجربة");
             return TypedResults.Created((string?)null, new { saved.ItemId });
         }).OnlyOnce();
+        routes.MapPost("/api/app/test-personal", () =>
+        {
+            Interlocked.Increment(ref _runs);
+            return TypedResults.Ok(new { Phone = "01012345678" });
+        }).OnlyOnce();
         routes.MapPost("/api/app/test-draft/{key}", async (string key, string? version, NoteInput input, IConfigItems items) =>
             await items.SaveDraftAsync(NoteType.Kind, key, NoteType.Body(input.Text), version) is var saved ? Results.Ok(new { version = saved.RowVersion }) : null);
         routes.MapGet("/api/app/test-fault", (HttpContext _) => { throw new InvalidOperationException("secret inside"); });
@@ -44,6 +53,39 @@ public sealed class ApiTests(TestDatabase database)
         Assert.All([.. answers, again], a => Assert.Equal((201, again.Body.GetRawText()), (a.Status, a.Body.GetRawText())));
         Assert.Equal((422, "not_valid"), Result(await OnceAsync(owner, key, "other data")));
         Assert.Equal((400, "idempotency_key_needed"), Result(await OnceAsync(owner, null, "a")));
+    }
+
+    [Fact]
+    public async Task An_answer_with_a_text_that_is_not_marked_is_not_saved()
+    {
+        var owner = await OwnerAsync();
+        var key = Guid.NewGuid().ToString();
+        var request = new HttpRequestMessage(HttpMethod.Post, "/api/app/test-personal");
+        request.Headers.Add(Idempotency.Header, key);
+        Assert.Equal((500, "unexpected"), Result(await owner.SendAsync(request)));
+
+        await using var scope = await database.InAsync(TestDatabase.Volt);
+        Assert.False(await scope.ServiceProvider.GetRequiredService<EventContext>().Calls.AnyAsync(c => c.Key == key));
+    }
+
+    [Fact]
+    public async Task A_saved_answer_goes_after_three_days_and_a_newer_one_stays()
+    {
+        var owner = await OwnerAsync();
+        string old = Guid.NewGuid().ToString(), fresh = Guid.NewGuid().ToString();
+        await OnceAsync(owner, old, "a");
+        await OnceAsync(owner, fresh, "a");
+        await using var scope = await database.InAsync(TestDatabase.Volt);
+        var db = scope.ServiceProvider.GetRequiredService<EventContext>();
+        await using (var admin = await database.AsAdminAsync("shared"))
+        {
+            await admin.EnterAsync(await database.TenantIdAsync(TestDatabase.Volt));
+            await admin.AskAsync($"update evt.IdempotentCall set CreatedAt = dateadd(day, -4, CreatedAt) where [Key] = '{old}'");
+        }
+
+        var company = (await scope.ServiceProvider.GetRequiredService<ICompanyDirectory>().FindAsync(TestDatabase.Volt, default))!;
+        await ActivatorUtilities.CreateInstance<ForgetOldAnswersJob>(scope.ServiceProvider).RunAsync(company, default);
+        Assert.Equal([fresh], await db.Calls.Where(c => c.Key == old || c.Key == fresh).Select(c => c.Key).ToListAsync());
     }
 
     [Fact]

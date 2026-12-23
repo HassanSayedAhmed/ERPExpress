@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Erp.Platform.Http;
 
-/// <summary>A saved answer can hold data of a person, and nobody repeats a call after days. So it does not stay.</summary>
+/// <summary>Nobody repeats a call after days, so its saved answer does not stay.</summary>
 public sealed class ForgetOldAnswersJob(EventContext db, IClock clock) : IDailyCompanyJob
 {
     private const int KeepDays = 3;
