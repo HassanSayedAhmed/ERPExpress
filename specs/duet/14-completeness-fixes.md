@@ -1,14 +1,13 @@
 # Round 12 · fixes from the completeness review · message for Claude Duet
 
-One box, 16 items (R12-01 to R12-16). **Written on 23 December 2026, not sent yet.**
+One box, 16 items (R12-01 to R12-16). **Written on 23 December 2026, ready to send, not sent yet.**
 
 Where each item comes from: [analysis-cross-feature.md](../analysis-cross-feature.md) §17, findings Z-01 to Z-12 and Z-25.
 
 **قبل ما تبعتها:**
 
-1. ادمج الفرع اللي فيه الرسالة دي في `main`، علشان Duet بيقرا من هناك.
-2. ادمج كمان `claude/elastic-lederberg-54c077`، لأن قاعدة R12-14 (تصدير بيانات الشركة) وST-177 لسه موجودين فيه بس.
-3. انسخ اللي جوه الصندوق بس.
+- كل اللي الرسالة بتشاور عليه بقى في `main` من يوم 23 ديسمبر. مفيش حاجة تتدمج الأول.
+- انسخ اللي جوه الصندوق بس.
 
 الرسالة مفيهاش حاجة مستنية قرارك. الحاجات اللي مستنية قرار في [open-items.md](../open-items.md)، وهتترسم بعد ما ترد عليها.
 
@@ -52,7 +51,7 @@ R12-06  File 12, RP-08:
   - هامش الربح: "إزاي بنحسبها: (صافي المبيعات − تكلفة البضاعة المباعة) ÷ صافي المبيعات × 100".
   - نسبة التأكيد: "من الطلبات اللي كان ممكن تتأكد، كام اتأكد". "إزاي بنحسبها: الطلبات اللي اتأكدت ÷ الطلبات اللي رسالتها وصلت، أو اتدفعت بالكارت، أو اتكشفت أو اتأكدت بإيدك من غير رسالة". Add "الطلبات اليدوي والمناديب والجملة والماركت بليس اللي من غير تأكيد واتساب مش محسوبة".
   - Check the same three texts in every «؟» in files 6, 7, 8, 10 and 12, and correct them if they show the old formula.
-R12-07  File 7, PA-07: the number next to each group equals its rows in settings-catalog.md on main. On 23 December: الخدمات والمميزات 10 · بيانات العملاء 7 · تأكيد الطلبات 18 · الرسوم والمحفظة 16 · المتجر 12 · التوصيل والدفع عند الباب 30 · المبيعات والمناديب 12 · المخزون والمشتريات 13 · الحسابات والفواتير 21 · الفريق والموافقات 10 · الرسايل والتقارير والربط 21 · السوق والنشاط والكلام 6. Total 176. If ST-177 is in the file, الفريق والموافقات is 11 and the total is 177. PA-12 shows the same group numbers.
+R12-07  File 7, PA-07: the number next to each group equals its rows in settings-catalog.md on main. On 23 December: الخدمات والمميزات 10 · بيانات العملاء 7 · تأكيد الطلبات 18 · الرسوم والمحفظة 16 · المتجر 12 · التوصيل والدفع عند الباب 30 · المبيعات والمناديب 12 · المخزون والمشتريات 13 · الحسابات والفواتير 21 · الفريق والموافقات 11 · الرسايل والتقارير والربط 21 · السوق والنشاط والكلام 6. Total 177. PA-12 shows the same group numbers.
 R12-08  The numbers on the vertical axis are cut in FN-01 and FN-14 (file 10) and RP-03 (file 12). Give the axis enough width, as in the corrected RP-02. Then look at every other chart in files 8, 10 and 12 for the same fault.
 
 C · STATES THAT ARE NOT DRAWN

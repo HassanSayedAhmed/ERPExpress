@@ -455,7 +455,7 @@ The first slice needs no more decisions. Its order table uses the store and manu
 
 **Answer: no.** The screen set is almost complete, and 002 with 010 is ready to build. The gaps below remain. None of them changes a constitution rule.
 
-**Base:** commit `dac31fd`. Two branches of 2026-12-23 were not merged at that time (§17e).
+**Base:** commit `dac31fd`. The numbers in §17a are from that commit. The spec branch of 2026-12-23 was merged later the same day (§17e). It added 002 FR-007, FR-008 and ST-177, so the catalogue now has 177 settings.
 
 ### 17a. What was checked, and how
 
@@ -484,7 +484,7 @@ The specs are right in all six. The fix is in [Duet message 14](duet/14-complete
 | Z-02 | MEDIUM | "WhatsApp messages" and "Mobile A" (file 6) | The 6 hours are fixed for all stores and never change | It is a setting that the platform admin controls (ST-018) | R12-04 |
 | Z-03 | MEDIUM | SL-16 (file 7) | The type of the storefront schedule can be changed. The charge text has three moments | The type is always tiered fixed fee (008 FR-040). There are four moments (001 FR-012) | R12-05 |
 | Z-04 | MEDIUM | RP-08 (file 12) | Cost of goods = opening stock + purchases − closing stock. The confirmation rate leaves out orders revealed or confirmed by hand | 004 FR-037 and FR-030 | R12-06 |
-| Z-05 | LOW | PA-07 (file 7) | The 12 groups add up to 140 settings | The catalogue has 176 | R12-07 |
+| Z-05 | LOW | PA-07 (file 7) | The 12 groups add up to 140 settings | The catalogue has 177 (176 at the time of the check) | R12-07 |
 | Z-06 | LOW | FN-01, FN-14 (file 10), RP-03 (file 12) | The numbers on the chart axis are cut | They must be readable | R12-08 |
 
 **Z-01 comes first.** The tasks of 002 tell the developer to build the services screen from ER-01. Until ER-01 is fixed, build the rule in 002 FR-011a, not the drawing.
@@ -498,7 +498,7 @@ The specs are right in all six. The fix is in [Duet message 14](duet/14-complete
 | Z-09 | The save is blocked: WhatsApp confirmation off while customer data is «مخفي» | 010 Edge Cases, ST-016 | R12-11 |
 | Z-10 | More than one storefront: the owner's list, adding one, the picker and the filter | 002 FR-005 | R12-12 |
 | Z-11 | The setting for days in «موقوف لعدم الرصيد» | ST-176 | R12-13 |
-| Z-12 | The owner exports all the company's data | 002 FR-007, on `claude/elastic-lederberg-54c077` until it is merged | R12-14 |
+| Z-12 | The owner exports all the company's data | 002 FR-007, ST-177 | R12-14 |
 
 SH-07 also shows a closed service in the search results. This was already known (§16) and is R12-15.
 
@@ -522,7 +522,7 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 
 | ID | Finding | What to do |
 |---|---|---|
-| Z-22 | `claude/elastic-lederberg-54c077` has spec fixes for 002 and 010 and gives the tasks new numbers. `claude/angry-golick-95c318` has the stage 1 code and small task edits on the old numbers. A trial merge of the two conflicts in both `tasks.md` files | Merge the spec branch into `main` first. Then bring the code branch up to date, keep the new task numbers, and tick the tasks that are done. No task is ticked today |
+| Z-22 | The spec fixes for 002 and 010 (`claude/elastic-lederberg-54c077`) are in `main` since commit `8ca7e5b`, with new task numbers. The stage 1 code (`claude/angry-golick-95c318`) is not merged and uses the old numbers. A trial merge conflicts in both `tasks.md` files | Commit the open edits of the code branch, bring it up to date with `main`, keep the new task numbers, and tick the tasks that are done. No task is ticked today |
 | Z-23 | Only 002 and 010 have a plan and tasks. 003–009 and the first slice have a spec only | Follow the order in §16 |
 | Z-24 | The 100 scenarios were last scored on round 4 (187 screens) | Score them again after message 14 is accepted |
 | Z-25 | Old status texts: 001 `spec.md` header, `scenarios.md`, `checklists/design-quality.md`, README, and the design spec `.docx` / `.pdf` (457 screens) | README, `scenarios.md` and the checklist now carry a note. The `.docx` / `.pdf` is R12-16 |
