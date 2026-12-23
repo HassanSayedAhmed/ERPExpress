@@ -1,0 +1,89 @@
+<a class="skip" href="#content" (click)="content.focus(); $event.preventDefault()">{{
+  'shell.skip' | transloco
+}}</a>
+<ng-content select="[shellNote]" />
+<header class="head" [class.inverse]="tone() === 'admin'">
+  <ng-content select="[shellStart]" />
+  <span class="space"></span>
+  <ng-content select="[shellEnd]" />
+</header>
+<div class="body">
+  <aside class="side inverse">
+    <nav [attr.aria-label]="'shell.menu' | transloco">
+      @for (group of groups(); track group.key) {
+        <a
+          class="link"
+          [routerLink]="[base() + '/' + group.key]"
+          routerLinkActive="on"
+          ariaCurrentWhenActive="page"
+        >
+          <erp-icon [name]="group.icon" />
+          <span class="space">{{ 'nav.' + group.key + '.name' | transloco }}</span>
+          @if (group.items) {
+            <erp-icon
+              class="small"
+              [class.flip]="!isOpen(group)"
+              [name]="isOpen(group) ? 'down' : 'next'"
+            />
+          }
+        </a>
+        @if (group.items && isOpen(group)) {
+          <div
+            class="pages"
+            role="group"
+            [attr.aria-label]="'nav.' + group.key + '.name' | transloco"
+          >
+            @for (item of group.items; track item) {
+              <a
+                class="page"
+                [routerLink]="[base() + '/' + group.key + '/' + item]"
+                routerLinkActive="on"
+                ariaCurrentWhenActive="page"
+              >
+                {{ 'nav.' + group.key + '.' + item | transloco }}
+              </a>
+            }
+          </div>
+        }
+      }
+    </nav>
+    <nav class="foot" [attr.aria-label]="'shell.foot' | transloco">
+      @for (group of foot(); track group.key) {
+        <a
+          class="link"
+          [routerLink]="[base() + '/' + group.key]"
+          routerLinkActive="on"
+          ariaCurrentWhenActive="page"
+        >
+          <erp-icon [name]="group.icon" /><span>{{
+            'nav.' + group.key + '.name' | transloco
+          }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
+  <main #content id="content" class="content" tabindex="-1">
+    <ng-content select="[shellBanner]" />
+    <router-outlet />
+  </main>
+</div>
+@if (bar().length > 0) {
+  <nav class="bar" [attr.aria-label]="'shell.bar' | transloco">
+    @for (group of bar(); track group.key) {
+      <a
+        [routerLink]="[base() + '/' + group.key]"
+        routerLinkActive="on"
+        ariaCurrentWhenActive="page"
+      >
+        <erp-icon [name]="group.icon" />{{ 'nav.' + group.key + '.short' | transloco }}
+      </a>
+    }
+    <a
+      [routerLink]="[base() + '/more']"
+      [class.on]="inMore()"
+      [attr.aria-current]="inMore() ? 'page' : null"
+    >
+      <erp-icon name="more" />{{ 'nav.more' | transloco }}
+    </a>
+  </nav>
+}

@@ -1,0 +1,37 @@
+# The two sites of the platform. Caddy gets and renews the certificates itself.
+# ERP_DOMAIN and ERP_WEB come from the service: the domain, and the folder of the built web apps.
+# Shops on their own domains join with 001, and then Caddy asks our API first if a domain is ours (T-26).
+
+(site) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		# Angular writes its component styles in the page, so styles need unsafe-inline. Scripts do not.
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:5080
+	}
+
+	handle {
+		root * {$ERP_WEB}/{args[0]}/browser
+		# The files with a hash in the name never change. The page and the texts are asked for each time.
+		@hashed path_regexp -[A-Z0-9]{8}\.(js|css)$
+		header Cache-Control no-cache
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+admin.{$ERP_DOMAIN} {
+	import site admin
+}
+
+app.{$ERP_DOMAIN} {
+	import site dashboard
+}

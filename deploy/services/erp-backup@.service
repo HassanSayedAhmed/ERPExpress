@@ -1,0 +1,13 @@
+# erp-backup@full and erp-backup@log. It runs as mssql, because SQL Server itself writes the first file.
+[Unit]
+Description=ERP backup (%i)
+After=mssql-server.service
+
+[Service]
+Type=oneshot
+User=mssql
+SupplementaryGroups=erp
+EnvironmentFile=/etc/erp/backup.env
+ExecStart=/usr/bin/pwsh -NoProfile -File /opt/erp/deploy/backup/backup.ps1 -Kind %i
+NoNewPrivileges=true
+ProtectHome=true

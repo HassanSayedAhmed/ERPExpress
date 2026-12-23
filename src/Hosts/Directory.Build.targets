@@ -1,0 +1,6 @@
+<Project>
+  <!-- Every host carries every module. Which ones exist is said once, in src/Platform/Modules/ModuleList.cs. -->
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../Modules/*/*/*.csproj" Exclude="$(MSBuildThisFileDirectory)../Modules/*/*.Contracts/*.csproj" />
+  </ItemGroup>
+</Project>

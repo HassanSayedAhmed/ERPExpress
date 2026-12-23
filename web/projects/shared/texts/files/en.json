@@ -1,0 +1,199 @@
+{
+  "app": {
+    "admin": "Platform administration",
+    "dashboard": "Company dashboard"
+  },
+  "shell": {
+    "skip": "Go to the content",
+    "menu": "Main menu",
+    "foot": "Settings and help",
+    "bar": "Bottom bar",
+    "admin_note": "Platform administration · every action on an account is recorded in your name",
+    "account": "Your account",
+    "change_company": "Change the company",
+    "all_companies": "All your companies",
+    "language": "Language",
+    "sign_out": "Sign out",
+    "support": "You are here as platform support. Every step is recorded.",
+    "implementer": "You are here as an implementer. Every step is recorded.",
+    "until": "Access ends {{time}}",
+    "sandbox": "Sandbox · what you do here does not change the real work"
+  },
+  "desktop_only": {
+    "title": "Open it on a computer",
+    "text": "The platform administration needs a large screen. Copy the link and open it on a computer.",
+    "copy": "Copy the link",
+    "copied": "Copied"
+  },
+  "state": {
+    "loading": "Loading",
+    "retry": "Try again",
+    "empty_title": "Nothing here yet",
+    "empty_text": "",
+    "error_title": "Something went wrong on our side",
+    "error_text": "Something went wrong on our side. Try again.",
+    "offline_title": "We cannot reach the server",
+    "offline_text": "We cannot reach the server. Check your connection and try again."
+  },
+  "not_built": {
+    "title": "This screen is not built yet",
+    "text": "It comes in a later stage."
+  },
+  "sign_in": {
+    "title": "Sign in",
+    "with": "Sign in with",
+    "phone": "Mobile number",
+    "email": "Email",
+    "password": "Password",
+    "enter": "Sign in"
+  },
+  "second": {
+    "title": "Enter the code",
+    "text": "Open the authenticator app on your phone and type the code of 6 digits.",
+    "set_title": "Protect your account",
+    "set_text": "Your account needs a code from an app such as Google Authenticator with the password. Scan this picture with the app, then type the code that it shows.",
+    "qr": "QR code for the authenticator app",
+    "by_hand": "You cannot scan it? Type this key in the app:",
+    "code": "Code",
+    "confirm": "Confirm",
+    "again": "Use another account"
+  },
+  "invitation": {
+    "title": "Welcome",
+    "text": "Choose a password to start. If you already have an account with the same number or email, type its password.",
+    "password": "Password",
+    "repeat": "Type it again",
+    "differs": "The two are not the same",
+    "too_short": "{{length}} characters or more",
+    "save": "Save",
+    "done": "Your account is ready."
+  },
+  "companies": {
+    "title": "Choose the company",
+    "none": "You have no company",
+    "none_text": "Ask the owner of the company to invite you.",
+    "member": "Team member",
+    "support": "Support",
+    "implementer": "Implementer",
+    "sandbox": "Sandbox"
+  },
+  "not_yours": {
+    "title": "This company is not open to you",
+    "text": "The link may be wrong, or your access has ended."
+  },
+  "nav": {
+    "more": "More",
+    "home": {
+      "name": "Home",
+      "about": "What matters today",
+      "short": "Home"
+    },
+    "settings": {
+      "name": "Settings",
+      "about": "All the choices of the company",
+      "short": "Settings"
+    },
+    "help": {
+      "name": "Help",
+      "about": "Guides and videos",
+      "short": "Help"
+    },
+    "sales": {
+      "name": "Sales",
+      "about": "Orders, invoices, customers and agents",
+      "short": "Sales",
+      "orders": "Orders",
+      "quotes": "Quotations",
+      "invoices": "Invoices and receipts",
+      "customers": "Customers",
+      "agents": "Sales agents",
+      "prices": "Price lists and quantity prices",
+      "returns": "Returns"
+    },
+    "delivery": {
+      "name": "Delivery",
+      "about": "Shipments, couriers and the money with them",
+      "short": "Delivery",
+      "today": "Today's shipments",
+      "assign": "Assign to couriers",
+      "pickup": "Pick up from the merchant or branch",
+      "returns": "Returns",
+      "between": "Between branches",
+      "couriers": "Couriers",
+      "cash": "Money with couriers",
+      "carriers": "Carriers",
+      "areas": "Areas and prices"
+    },
+    "stock": {
+      "name": "Stock and purchasing",
+      "about": "Products, vendors and counts",
+      "short": "Stock",
+      "products": "Products",
+      "levels": "Stock",
+      "transfers": "Transfers",
+      "counts": "Stock counts",
+      "vendors": "Vendors",
+      "orders": "Purchase requests and orders",
+      "receipts": "Goods receipts",
+      "bills": "Vendor bills"
+    },
+    "accounts": {
+      "name": "Accounting",
+      "about": "Cash, banks, entries and tax",
+      "short": "Accounting",
+      "money": "Where my money is",
+      "cash": "Cash and banks",
+      "payments": "Receipts and payments",
+      "balances": "Customer and vendor balances",
+      "entries": "Entries",
+      "tax": "Tax",
+      "reports": "Financial reports",
+      "close": "Month close"
+    },
+    "store": {
+      "name": "Online store",
+      "about": "Design, pages and domain",
+      "short": "Online store"
+    },
+    "reports": {
+      "name": "Reports",
+      "about": "Sales, profit and stock",
+      "short": "Reports"
+    },
+    "companies": {
+      "name": "Companies",
+      "about": "All companies and their state",
+      "short": "Companies"
+    },
+    "services": {
+      "name": "Services and prices",
+      "about": "The services and the price of each",
+      "short": "Services and prices"
+    },
+    "money": {
+      "name": "Platform money",
+      "about": "Wallets, fees and adjustments",
+      "short": "Platform money"
+    },
+    "operations": {
+      "name": "Operations",
+      "about": "Databases, connections and jobs",
+      "short": "Operations"
+    },
+    "partners": {
+      "name": "Partners and implementers",
+      "about": "Who sets up the companies",
+      "short": "Partners and implementers"
+    },
+    "team": {
+      "name": "Admin team",
+      "about": "Who may enter the administration",
+      "short": "Admin team"
+    },
+    "log": {
+      "name": "Audit log",
+      "about": "Who did what, and when",
+      "short": "Audit log"
+    }
+  }
+}

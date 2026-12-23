@@ -1,0 +1,5 @@
+# These files run on Linux, or a check reads them, so their lines end the same way on every machine.
+/web/** text=auto eol=lf
+/tests/e2e/** text=auto eol=lf
+/deploy/** text=auto eol=lf
+/.github/** text=auto eol=lf

@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "noEmit": true, "module": "preserve", "target": "ES2022", "types": ["node"], "skipLibCheck": true },
+  "include": ["**/*.ts"]
+}

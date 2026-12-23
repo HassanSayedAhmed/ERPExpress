@@ -1,0 +1,114 @@
+<erp-auth-frame [app]="app()">
+  @if (fault(); as problem) {
+    <div class="banner err" role="alert">
+      <erp-icon name="warning" />
+      <span>{{
+        problem.title ||
+          ('state.' + (problem.code === 'offline' ? 'offline' : 'error') + '_text' | transloco)
+      }}</span>
+    </div>
+  }
+  @switch (step()) {
+    @case ('password') {
+      <h1 class="t-h1">{{ 'sign_in.title' | transloco }}</h1>
+      <div class="tabs" role="tablist" [attr.aria-label]="'sign_in.with' | transloco">
+        @for (way of ways; track way) {
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            [id]="'by-' + way"
+            [attr.aria-selected]="by() === way"
+            aria-controls="by"
+            (click)="choose(way)"
+          >
+            {{ 'sign_in.' + way | transloco }}
+          </button>
+        }
+      </div>
+      <form
+        id="by"
+        role="tabpanel"
+        [attr.aria-labelledby]="'by-' + by()"
+        (submit)="sendPassword(); $event.preventDefault()"
+      >
+        @if (by() === 'phone') {
+          <erp-field
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="username"
+            placeholder="01X XXXX XXXX"
+            [ltr]="true"
+            [label]="'sign_in.phone' | transloco"
+            [(value)]="login"
+          />
+        } @else {
+          <erp-field
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="username"
+            [ltr]="true"
+            [label]="'sign_in.email' | transloco"
+            [(value)]="login"
+          />
+        }
+        <erp-field
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          [ltr]="true"
+          [label]="'sign_in.password' | transloco"
+          [(value)]="password"
+        />
+        <button
+          class="btn btn-primary btn-lg btn-block"
+          [class.is-loading]="busy()"
+          [disabled]="!login() || !password()"
+        >
+          {{ 'sign_in.enter' | transloco }}
+        </button>
+      </form>
+    }
+    @case ('code') {
+      <h1 class="t-h1">{{ 'second.title' | transloco }}</h1>
+      <p class="muted">{{ 'second.text' | transloco }}</p>
+      <ng-container [ngTemplateOutlet]="codeForm" />
+    }
+    @case ('set_up') {
+      <h1 class="t-h1">{{ 'second.set_title' | transloco }}</h1>
+      <p class="muted">{{ 'second.set_text' | transloco }}</p>
+      @if (secret(); as key) {
+        <img class="qr" [src]="key.picture" [alt]="'second.qr' | transloco" />
+        <p class="t-sm muted">{{ 'second.by_hand' | transloco }}</p>
+        <code class="secret">{{ key.text }}</code>
+      }
+      <ng-container [ngTemplateOutlet]="codeForm" />
+    }
+  }
+</erp-auth-frame>
+
+<ng-template #codeForm>
+  <form (submit)="sendCode(); $event.preventDefault()">
+    <erp-field
+      name="code"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      [maxlength]="6"
+      [ltr]="true"
+      [label]="'second.code' | transloco"
+      [(value)]="code"
+    />
+    <button
+      class="btn btn-primary btn-lg btn-block"
+      [class.is-loading]="busy()"
+      [disabled]="code().trim().length !== 6"
+    >
+      {{ 'second.confirm' | transloco }}
+    </button>
+    <button type="button" class="btn btn-ghost" (click)="startAgain()">
+      {{ 'second.again' | transloco }}
+    </button>
+  </form>
+</ng-template>

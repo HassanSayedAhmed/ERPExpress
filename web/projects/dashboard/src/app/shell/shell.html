@@ -1,0 +1,65 @@
+@if (mine(); as company) {
+  <erp-shell [base]="'/c/' + company.code" [groups]="groups" [foot]="foot">
+    <button
+      shellStart
+      type="button"
+      class="btn btn-ghost"
+      [cdkMenuTriggerFor]="menu"
+      [attr.aria-label]="('shell.change_company' | transloco) + ' · ' + language.pick(company.name)"
+    >
+      <span class="mark" aria-hidden="true">{{ language.pick(company.name).charAt(0) }}</span>
+      <b class="t-ui">{{ language.pick(company.name) }}</b>
+      <erp-icon name="down" class="small" />
+    </button>
+    <erp-account-menu shellEnd />
+    <div shellBanner class="banners">
+      @if (company.environment === 'sandbox') {
+        <div class="banner warn" role="status">
+          <erp-icon name="warning" /><span>{{ 'shell.sandbox' | transloco }}</span>
+        </div>
+      }
+      @if (company.way !== 'member') {
+        <div class="banner info" role="status">
+          <erp-icon name="info" />
+          <span>
+            {{ 'shell.' + company.way | transloco }}
+            @if (until(); as time) {
+              {{ 'shell.until' | transloco: { time } }}
+            }
+          </span>
+        </div>
+      }
+    </div>
+  </erp-shell>
+  <ng-template #menu>
+    <div class="menu" cdkMenu>
+      @for (other of others(); track other.code) {
+        <button
+          type="button"
+          class="menu-item"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="open(other.code)"
+        >
+          {{ language.pick(other.name) }}
+        </button>
+      }
+      <button type="button" class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="all()">
+        {{ 'shell.all_companies' | transloco }}
+      </button>
+    </div>
+  </ng-template>
+} @else if (fault(); as kind) {
+  <erp-state [kind]="kind" (retry)="companies.reload()" />
+} @else if (companies.isLoading()) {
+  <erp-state kind="loading" />
+} @else {
+  <erp-state
+    kind="empty"
+    [title]="'not_yours.title' | transloco"
+    [text]="'not_yours.text' | transloco"
+  >
+    <button type="button" class="btn btn-primary" (click)="all()">
+      {{ 'shell.all_companies' | transloco }}
+    </button>
+  </erp-state>
+}

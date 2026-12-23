@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <ProjectReference Include="../../src/Hosts/Api/Api.csproj" />
+    <ProjectReference Include="../../src/Hosts/Worker/Worker.csproj" />
+  </ItemGroup>
+</Project>

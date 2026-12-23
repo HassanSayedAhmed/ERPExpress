@@ -7,3 +7,25 @@
 # OS
 Thumbs.db
 .DS_Store
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+# Web
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+# Logs, secrets and local files
+*.log
+.env*
+.local/
+*.pfx
+*.key
+*.tmp
+.vscode/
