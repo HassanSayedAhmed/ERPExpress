@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../../Platform/Platform.csproj" />
+    <ProjectReference Include="../Configuration.Contracts/Configuration.Contracts.csproj" />
+  </ItemGroup>
+</Project>

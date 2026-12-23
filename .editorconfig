@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:error
+dotnet_sort_system_directives_first = true
+# Names such as Next are fine: the code is used from C# only.
+dotnet_diagnostic.CA1716.severity = none
+# Events, modules and rows are looked up by name on purpose.
+dotnet_diagnostic.CA1711.severity = none
+# Logging is not on a hot path here.
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none
+
+[**/Migrations/**.cs]
+generated_code = true
+csharp_style_namespace_declarations = block_scoped:none
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.IDE0161.severity = none
+
+[tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA1861.severity = none
+# The runner has its own time limit.
+dotnet_diagnostic.xUnit1051.severity = none

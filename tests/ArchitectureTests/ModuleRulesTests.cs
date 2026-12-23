@@ -1,0 +1,137 @@
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Erp.Platform;
+using Erp.Platform.Data;
+using Erp.Platform.Modules;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
+
+namespace Erp.ArchitectureTests;
+
+/// <summary>T016: rules 1 to 4 of module-services §8.</summary>
+public sealed partial class ModuleRulesTests
+{
+    [Fact]
+    public void Every_module_folder_is_in_the_one_list()
+    {
+        var folders = Directory.GetDirectories(Path.Combine(Source.Root, "src", "Modules")).Select(Path.GetFileName).Order();
+        Assert.Equal(ModuleList.Names.Order(), folders);
+        Assert.All(ModuleList.Load(), m => Assert.Contains(m.Name, ModuleList.Names));
+    }
+
+    [Fact]
+    public void Rule_1_a_module_uses_only_the_contracts_of_another()
+    {
+        foreach (var project in Directory.GetFiles(Path.Combine(Source.Root, "src", "Modules"), "*.csproj", SearchOption.AllDirectories))
+        {
+            var name = Path.GetFileNameWithoutExtension(project);
+            var used = XDocument.Load(project).Descendants("ProjectReference")
+                .Select(r => Path.GetFileNameWithoutExtension(r.Attribute("Include")!.Value.Replace('\\', '/'))).ToList();
+            var allowed = name.EndsWith(".Contracts", StringComparison.Ordinal) ? new[] { "Kernel" } : ["Kernel", "Platform"];
+            Assert.All(used, u => Assert.True(allowed.Contains(u) || u.EndsWith(".Contracts", StringComparison.Ordinal), $"{name} uses {u}"));
+        }
+
+        foreach (var file in new[] { "Kernel/Kernel.csproj", "Platform/Platform.csproj" })
+        {
+            Assert.DoesNotContain("Modules", File.ReadAllText(Path.Combine(Source.Root, "src", file)), StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public void Rule_1_a_module_has_its_own_tables_and_no_one_elses()
+    {
+        var owners = new Dictionary<string, Type>();
+        foreach (var context in Contexts())
+        {
+            using var db = StoreRegistration.ForMigration(context.Type, "Server=none");
+            foreach (var entity in db.Model.GetEntityTypes())
+            {
+                var table = $"{(context.IsCompany ? "company" : "platform")}.{entity.GetSchema()}.{entity.GetTableName()}";
+                Assert.True(owners.TryAdd(table, context.Type), $"{table} is in two contexts.");
+                Assert.True(entity.ClrType.Assembly == context.Type.Assembly, $"{context.Type.Name} maps {entity.ClrType.FullName}.");
+            }
+        }
+    }
+
+    [Fact]
+    public void Rule_2_nothing_lifts_the_company_filter()
+    {
+        Assert.Empty(Source.With(new Regex(@"IgnoreQueryFilters")));
+        Assert.Empty(Source.With(new Regex(@"CompanyFilter\.Name")));
+        foreach (var context in Contexts().Where(c => c.IsCompany))
+        {
+            using var db = StoreRegistration.ForMigration(context.Type, "Server=none");
+            Assert.All(db.Model.GetEntityTypes(), e => Assert.Contains(e.GetDeclaredQueryFilters(), f => f.Key == "company"));
+        }
+    }
+
+    [Fact]
+    public void Rule_2_the_cross_company_user_and_new_connections_stay_in_the_base()
+    {
+        Assert.Empty(Source.With(
+            new Regex(@"new SqlConnection\("),
+            "src/Platform/Data/StoreSession.cs", "src/Platform/Data/RowSecurity/CrossCompanyReader.cs",
+            "src/Hosts/Migrator/DatabaseSet.cs", "src/Hosts/Migrator/DatabaseUpdater.cs"));
+        Assert.Empty(Source.With(new Regex(@"\bCrossCompanyReader\b"), "src/Platform/Data/RowSecurity/CrossCompanyReader.cs", "src/Platform/PlatformRegistration.cs", "src/Hosts/Worker/Jobs/Jobs.cs"));
+    }
+
+    [Fact]
+    public void Rule_3_a_class_works_in_one_store()
+    {
+        // The audit log exists in both stores, and writes in the store of the change.
+        var both = new[] { "AuditWriter", "SealDayJob" };
+        foreach (var type in ModuleList.Names.SelectMany(n => Assembly.Load($"Erp.{n}").GetTypes()).Where(t => !both.Contains(t.Name)))
+        {
+            var used = type.GetConstructors().SelectMany(c => c.GetParameters()).Select(p => p.ParameterType).ToList();
+            var company = used.Any(u => u.IsAssignableTo(typeof(CompanyContext)) || u == typeof(CompanyStore));
+            var platform = used.Any(u => u.IsAssignableTo(typeof(PlatformContext)) || u == typeof(PlatformStore));
+            Assert.False(company && platform, $"{type.FullName} uses both stores.");
+        }
+
+        // A name with three parts reaches another database.
+        Assert.Empty(Source.With(new Regex(@"(?i)\b(from|join|into|update)\s+\[?\w+\]?\.\[?\w+\]?\.\[?\w+")));
+    }
+
+    [Fact]
+    public void Rule_4_only_the_clock_service_reads_the_time()
+    {
+        Assert.Empty(Source.With(ServerClock(), "src/Kernel/Time/IClock.cs"));
+    }
+
+    [Fact]
+    public void Each_personal_or_secret_field_is_on_a_record_that_the_log_knows()
+    {
+        foreach (var context in Contexts())
+        {
+            using var db = StoreRegistration.ForMigration(context.Type, "Server=none");
+            foreach (var entity in db.Model.GetEntityTypes().Where(e => e.GetProperties().Any(p => p.IsPersonal() || p.IsSecret())))
+            {
+                Assert.True(
+                    entity.ClrType.GetCustomAttribute<AuditedAttribute>() is not null || entity.ClrType.Name.EndsWith("RecordHistory", StringComparison.Ordinal),
+                    $"{entity.ClrType.Name} has marked fields and is not audited.");
+            }
+        }
+    }
+
+    [Fact]
+    public void Migrations_match_the_model()
+    {
+        foreach (var context in Contexts())
+        {
+            using var db = StoreRegistration.ForMigration(context.Type, "Server=none");
+            Assert.False(db.Database.HasPendingModelChanges(), $"Add a migration to {context.Type.Name}.");
+        }
+    }
+
+    private static List<StoreContextType> Contexts()
+    {
+        var services = new ServiceCollection();
+        services.AddErp(new ConfigurationBuilder().Build());
+        return [.. services.Select(s => s.ImplementationInstance).OfType<StoreContextType>()];
+    }
+
+    [GeneratedRegex(@"(?i)DateTime(Offset)?\.(Utc)?Now|DateTime\.Today|TimeProvider\.System|\bgetdate\(|\bsys(utc)?datetime(offset)?\(|\bgetutcdate\(|current_timestamp")]
+    private static partial Regex ServerClock();
+}
