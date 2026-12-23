@@ -21,6 +21,10 @@
 - The platform admin chooses if the days when a module is «موقوف لعدم الرصيد» are charged (ST-176, FR-011b, S-08).
 - The implementer may prepare settings marked «الأدمن والحساب» in the sandbox only, and the owner approves them (FR-033, S-03).
 
+**Decisions (2026-12-23)**, approved by the founder after `/speckit-analyze`:
+- The company owner can export all the company's data (FR-007).
+- A person who forgot the password gets a code (FR-008), as drawn in `6 Merchant - sign in, overview, products, shipping, settings.txt`.
+
 ---
 
 ## User Scenarios & Testing *(mandatory)*
@@ -120,7 +124,7 @@ The platform admin registers implementation partners, assigns them to tenants, s
 - A custom field is deleted while documents use it → it is archived, not deleted; the values stay visible on old documents.
 - A numbering series reaches its end, or the fiscal year changes → a new series starts from the rule (e.g. `INV-{YYYY}-{#####}`). Numbers are never reused, and gaps are logged.
 - A user is in two branches → the branch switcher is in the header, and each record shows its branch.
-- The wallet cannot cover a module's monthly charge (after the −50 grace limit) → that module becomes «موقوف لعدم الرصيد»: read-only with export allowed, back to normal on top-up. Never delete data. Storefront orders, WhatsApp confirmation and automatic postings keep running (constitution v1.2.0, Principle II; 001 FR-072).
+- The wallet cannot cover a module's monthly charge (after the −50 grace limit) → that module becomes «موقوف لعدم الرصيد»: read-only with export allowed, back to normal on top-up. Never delete data. Storefront orders, WhatsApp confirmation and automatic postings keep running (constitution, Principle II; 001 FR-072).
 - Implementer access expires → sessions end and the console disappears. The audit log keeps every action.
 - RTL/LTR switch → layouts mirror, and numbers stay Western with tabular figures.
 
@@ -144,6 +148,14 @@ The platform admin registers implementation partners, assigns them to tenants, s
   - 009 adds the delivery part (route, commission list) and 008 adds the sales part (territory, customers, targets, commission plan). Adding or removing a role never makes a second record.
   - All the cash the person holds, from deliveries and from sales collections, is in the one custody account and is handed over in one document (009 FR-071).
   - There is one agent app, and its tabs follow the roles. *Founder decision 2026-12-22 (X-08).*
+- **FR-007**: The company owner MUST be able to export all the company's data: one Excel file for each kind of record, in one download. A kind with too many rows for Excel is a CSV file.
+  - It works in every account status, also «مقفولة بطلب الشركة», and while a service is «موقوف لعدم الرصيد».
+  - The data of a closed service follows ST-003: «للقراية بس» is in the export, «مخفية» is not.
+  - Hidden customer data stays hidden (010 FR-071). Every export and every download is in the audit log. The file is removed after a time (ST-177).
+  - An implementer or a support person cannot ask for it. *Founder decision 2026-12-23.*
+- **FR-008**: A person who forgot the password MUST be able to set a new one with a code sent to them. The code comes on WhatsApp. Until WhatsApp sending ships (T-24), it comes by email.
+  - The code works once, for 10 minutes. After 5 wrong passwords, sign-in is locked for 15 minutes, and a new password opens it. These numbers are sign-in security, so they are not settings (010 FR-081).
+  - The answer is the same whether the account exists or not. A new password ends all open sessions. The second factor is still asked. *Founder decision 2026-12-23.*
 
 **Modules and pricing (billed from the wallet)**
 - **FR-010**: A module catalog MUST define each module, its dependencies, its settings and its default roles. This is the one list of services (ST-001), as drawn in ER-01:
@@ -361,7 +373,7 @@ Rules:
 | 2 | Command palette (Ctrl+K / phone search) | Reach anything | grouped results (records, actions, reports, settings), recent, AR/EN | no results ("جرّب «فاتورة» أو «مندوب»"), a «تبان ومقفولة» service (lock + «اطلبها») | example queries under the box |
 | 3 | Module catalog (tenant settings) | See and request modules | the services open to the company, plus those set to «تبان ومقفولة»: module cards (what it does, status, dependency) | enabled, disabled, pending request | "بيعمل إيه" + "محتاج إيه قبله" |
 | 4 | Company, branches and warehouses | Structure | tree + form, map pin, manager | empty (teach), error (duplicate code) | diagram of company → branch → warehouse |
-| 5 | Users and roles | Access | role list, permission matrix (module × action), field rules, record scope, user invite sheet | role in use (can't delete), self-lockout warning | preview "الدور ده هيشوف إيه" |
+| 5 | Users and roles | Access | role list, permission matrix (module × action), field rules, record scope, user invite sheet | role in use (can't delete), self-lockout warning, people from outside (implementer, support) with «إنهاء الدخول» (FR-030) | preview "الدور ده هيشوف إيه" |
 | 6 | Custom fields | Extend entities | entity picker, field list, field editor (type, rules, help, visibility) | archived field, used field warning | live form preview |
 | 7 | Form layout editor | Arrange forms | drag sections and fields, required lock icons | unsaved bar | "اسحب لترتيب الحقول" |
 | 8 | Numbering series | Document numbers | pattern builder with tokens, next number preview | series exhausted, gap log | example "INV-2026-00042" |

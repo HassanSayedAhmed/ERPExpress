@@ -44,7 +44,7 @@ The technical approach in five lines:
 
 **Constraints**: a promotion or a closing is all or nothing inside one company; no number typed in a business rule; the engine must answer from memory when the platform store is slow
 
-**Scale/Scope**: 1,400 companies, 176 settings, 20 profiles at launch, and 10 times as many later. 9 admin screens and the company settings hub
+**Scale/Scope**: 1,400 companies, 177 settings, 20 profiles at launch, and 10 times as many later. 9 admin screens and the company settings hub
 
 **NEEDS CLARIFICATION**: none. Open legal points stay in their safe state (L-06: «جزئي» and «ظاهر» off; L-07: nothing is deleted)
 
@@ -68,7 +68,7 @@ The technical approach in five lines:
 | XIII Self-explanatory | ✅ | Effect text on every setting; source of each value; one approval pattern |
 | XIV Integration | ✅ | API routes and connections use the same access check and gate |
 | XV Data and reporting | ✅ | Reports and data sources are tied to features and pass the gate |
-| **XVI Everything is configured** | ✅ | This feature is the principle. Six new settings from these plans are in the catalogue, ST-171 to ST-176 ([data-model.md](data-model.md#catalogue-rows-added-by-these-plans)) |
+| **XVI Everything is configured** | ✅ | This feature is the principle. Seven new settings from these plans are in the catalogue, ST-171 to ST-177 ([data-model.md](data-model.md#catalogue-rows-added-by-these-plans)) |
 | Four fixed rules | ✅ | Shown with a lock, protected in `FeatureDefinition`, no API to change them |
 
 **After the design**: passes, with no violation to justify.
@@ -87,7 +87,7 @@ specs/010-configuration-engine/
 │   ├── settings-resolution.md       # levels, algorithm, access, customer data gate
 │   ├── module-manifest.md           # what modules 001–009 register
 │   └── settings-api.yaml            # admin and company API
-└── tasks.md                         # later, by /speckit-tasks
+└── tasks.md                         # order table in the 002 tasks
 ```
 
 ### Source Code
@@ -115,7 +115,7 @@ web/projects/shared/config/                  # settings client, feature check, l
 
 ## What works with this build
 
-176 rows are in the catalogue. 39 have 002 or 010 as their source. 34 of them work at the end of this build. The other five need a later feature: ST-012, ST-022 and ST-141 (the first slice), ST-108 (006), ST-145 (009). The rows of the other modules load when each module ships (C-01).
+177 rows are in the catalogue. 40 have 002 or 010 as their source. 35 of them work at the end of this build. The other five need a later feature: ST-012, ST-022 and ST-141 (the first slice), ST-108 (006), ST-145 (009). The rows of the other modules load when each module ships (C-01).
 
 ## Requirement coverage
 
@@ -148,7 +148,7 @@ web/projects/shared/config/                  # settings client, feature check, l
 | FR-080, FR-081 | `IsProtected`; fixed rows in the list; sign-in limits are not settings |
 | FR-090, FR-091, FR-092, FR-093 | C-16; module test kit; review checklist |
 
-**Build stage**: 010 is stage 2, and its profiles are part of stage 3, in the [002 plan](../002-erp-foundation/plan.md#build-stages).
+**Build stage**: the core of 010 is stage 2, profiles and closing are in stage 3, company screens and the second approval in stage 4, and business types in stage 5, in the [002 plan](../002-erp-foundation/plan.md#build-stages).
 
 ## Risks
 

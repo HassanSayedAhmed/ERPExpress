@@ -22,7 +22,7 @@ These rules hold for 002, 010 and every later feature.
 10. **Custom fields**: tables open to them have one JSON column, `Custom` (T-16).
 11. **Personal fields** are marked in the model (T-14). Marked with 🔒 below.
 
-`Created`, `Changed` (time and person) and the row version exist on every table and are not listed.
+`Created`, `Changed` (time and person) and the row version exist on every table and are not listed. The exception is a table whose rows are written once and never changed: AuditEntry, AuditSeal, RecordHistory and BusinessEvent. They have only their own time, and no `Changed` and no row version.
 
 ## Platform store (schema `plat`)
 
@@ -61,7 +61,7 @@ preparing ──> active <──> paused_by_tenant
 
 ### DataStore
 
-Id, Kind (shared · dedicated), connection name (the secret is outside the database), State, SizeLimit (read from the server), LastBackupAt. Used by 001 FR-054 and FR-055.
+Id, Kind (shared · dedicated), connection name (the secret is outside the database), State (active · updating · failed), SizeLimit (read from the server), LastBackupAt. Used by 001 FR-054 and FR-055.
 
 ### StorefrontHost
 
@@ -69,17 +69,18 @@ Host, TenantId, StorefrontId, IsPrimary, State (pending · active · failed), La
 
 It is in the platform store because a visit starts with only a host name, and the company's database is not known yet. The host is unique on the platform. Caddy asks this table before it makes a certificate (T-26).
 
-### User, Session, Membership, Invitation
+### User, Session, SignInCode, Membership, Invitation
 
-- **User**: Id, name, email, phone, password hash, second factor, language, state. One for a person across companies.
+- **User**: Id, name, email, phone, password hash, second factor, language, State (invited, no password yet · active · disabled), LockedUntil? (FR-008). One for a person across companies.
 - **Session**: Id (stored as a hash), UserId, Kind (web · app · preview), TenantId?, DeviceId?, CreatedAt, LastSeenAt, ExpiresAt, EndedAt?, EndReason?.
+- **SignInCode**: UserId, code hash, Channel (email · whatsapp), Tries, ExpiresAt, UsedAt?. For a forgotten password (FR-008). A new code cancels the one before it.
 - **Membership**: UserId, TenantId, State (invited · active · disabled). Tells which companies a person can open. The roles are in the company store.
 - **Invitation**: TenantId, email, phone, role, code hash, ExpiresAt (ST-171), UsedAt?.
 
 ### Partner, Implementer, AccessGrant
 
-- **Partner**: name, contacts, state. **Implementer**: UserId, PartnerId?, certificates, state.
-- **AccessGrant**: Id, UserId, TenantId, Kind (implementer · support), Area (sandbox · production), ReadOnly, Modules?, StartsAt, EndsAt (needed), Reason, GrantedBy, EndedAt?, EndedBy?.
+- **Partner**: name, contacts, State (active · stopped). **Implementer**: UserId, PartnerId?, certificates, State (active · stopped).
+- **AccessGrant**: Id, UserId, TenantId, Kind (implementer · support), Area (sandbox · production), ReadOnly, Modules?, StartsAt, EndsAt (needed), Reason, GrantedBy, State (waiting_owner · active · ended), EndedAt?, EndedBy?.
   - Implementer grants on production need the owner's approval (Assumptions). They do not cover settings marked «الأدمن والحساب» (S-03).
   - A grant that ends closes its sessions.
 
@@ -176,7 +177,7 @@ draft ──> submitted ──> approved ──> applied
 
 - **ApprovalRequest**: Id, SubjectKind, SubjectId, WorkflowVersionId, Amount?, RequestedBy, State, CurrentStep, ClosedAt?.
 - **ApprovalStep**: RequestId, StepNo, Mode (one · all), approvers found at that time, DueAt?, EscalatedAt?, State.
-- **ApprovalDecision**: StepId, DecidedBy, OnBehalfOf?, Decision, Reason (needed to reject), At.
+- **ApprovalDecision**: StepId, DecidedBy, OnBehalfOf?, Decision (approve · reject), Reason (needed to reject), At.
 
 ```text
 waiting ──> approved
@@ -204,6 +205,7 @@ The subject is locked while the request waits. If a role has no person in it, th
 
 - **BusinessEvent**: Id, Type, Version, RecordKind, RecordId, At, ActorId, LegalEntityId, BranchId, StorefrontId?, IsMoney, Data, ConfigAt.
 - **EventDelivery**: EventId, Listener, State (waiting · done · failed), Tries, NextTryAt, Error.
+- **IdempotentCall**: Key, request hash, status, answer. The same `Idempotency-Key` gives the saved answer again, and the same key with other data is refused. Unique: company + key. A row is deleted after 3 days. The answer holds ids, amounts and codes, never 🔒 values.
 
 Events with `IsMoney` are kept for good. `Data` never holds 🔒 values.
 
@@ -211,7 +213,7 @@ Events with `IsMoney` are kept for good. `Data` never holds 🔒 values.
 
 | Table | Fields | Rules |
 |---|---|---|
-| **Wallet** | Id, TenantId, **Currency**, Balance, State | unique: company + currency (T-28, F-01) |
+| **Wallet** | Id, TenantId, **Currency**, Balance, State (active · frozen, for a closed company until L-01) | unique: company + currency (T-28, F-01) |
 | **WalletEntry** | WalletId, Type (top_up · order_fee · module_charge · adjustment · refund), Amount, BalanceAfter, **ChargeKey**, RefKind, RefId, StorefrontId?, Base?, Method?, ActorId?, IsAutomatic, At | never changed or deleted. `ChargeKey` unique in the wallet. Each line writes one money event |
 | **ModuleState** | Module, State (ok · unpaid), Since | unpaid = «موقوف لعدم الرصيد», while any `ModuleCharge` of the module is unpaid |
 | **ModuleCharge** | Module, Period (the month that ended), Days, UsersCounted, UnitPrices, Amount, Currency, WalletEntryId?, State (unpaid · paid), InvoiceLineRef? | unique: company + module + period. The price used is copied here. `Days` counts the days in `unpaid` only if ST-176 was «تتحسب» on that day. With no days there is no line |
@@ -220,9 +222,10 @@ The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and
 
 ### Shared records
 
-- **Attachment** (schema `doc`): RecordKind, RecordId, name, type, size, storage key, state.
-- **Notification** and **NotificationDelivery** (schema `msg`): event, member, texts, read at; channel, state, tries, error.
-- **SearchEntry** (schema `srch`): RecordKind, RecordId, title, cleaned text, BranchId, OwnerId, updated at. No hidden customer data.
+- **Attachment** (schema `doc`): RecordKind, RecordId, name, type, size, storage key, State (active · archived).
+- **Notification** and **NotificationDelivery** (schema `msg`): event, member, texts, read at; channel, State (waiting · sent · failed), tries, error.
+- **DataExport** (schema `doc`): RequestedBy, Kinds, State (waiting · running · ready · failed · expired), StorageKey?, FailReason?, ReadyAt?, ExpiresAt? (ST-177). FR-007.
+- **SearchEntry** (schema `srch`): RecordKind, RecordId, title, cleaned text (a word that starts with «ال» is saved with it and without it, T-19), BranchId, OwnerId, updated at. No hidden customer data.
 - **SavedView** (schema `ui`): MemberId or shared, list key, filters, columns, order.
 
 The timeline of a document (FR-043) is read from the audit log, approvals and events. It has no table of its own.

@@ -47,6 +47,8 @@ Expected: all pass. The build also fails on the five cases in C-16.
 | 18 | Open «اتفرّج كأنك الشركة» | The product shows as the company sees it. No customer data, no saving | FR-057 |
 | 19 | Send a test order through the gate in the three modes, for every purpose | The table in settings-resolution §5, with 0 hidden fields shown | SC-008 |
 
+Settings of modules that are not built yet (ST-016, ST-022, ST-063, ST-092) load only in the test data, from the sample module. A live server does not have them until their module ships.
+
 Rows 11 and 19 use a stand-in order here. They run again on real orders in the first slice.
 
 ## Measure

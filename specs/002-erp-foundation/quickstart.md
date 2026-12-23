@@ -25,6 +25,7 @@ npm --prefix web run start:all
 - `Migrator` makes **three** databases on the local server: platform store, shared company store, and one dedicated. They are separate on purpose (T-04).
 - `--seed test` loads the shared sample data: فولت (shared), ستايل كورنر (dedicated), and the platform's own company. It writes test users and their passwords to a local file that is not in git.
 - Emails go to a local folder.
+- A new live server uses `--first-admin` in place of `--reset --seed test`.
 
 ## Automatic checks
 
@@ -70,6 +71,10 @@ Expected: all pass, also in English and left to right.
 | 25a | Leave a service unpaid for a whole month, then run the next charge (ST-176 at its default) | No line for the stopped month. The old line stays unpaid. A top-up pays it and opens the service | FR-011b, ST-176 |
 | 25b | The same with ST-176 = «تتحسب», then top up for one month only, then for the rest | Two unpaid lines, the second for the full month. The first top-up pays the oldest and the service stays read only. The second opens it | FR-011b, ST-176 |
 | 26 | Restore last night's backup on another machine | It opens, and the last log copy is 15 minutes old or less | T-26 |
+
+| 27 | On an empty server, run the Migrator with `--first-admin`, then open the admin app | The platform's own company, the market مصر and its default profile are there. The admin sets a password and a second factor first | FR-004 |
+| 28 | Forget the password: ask for a code, use it, then use it again | A new password, the second use refused, and the old sessions closed. An unknown account gets the same answer | FR-008 |
+| 29 | As the owner, export all the data. Then the same in a closed company, and as an implementer | One file for each kind, with no hidden customer data. It also works in the closed company. The implementer is refused | FR-007, FR-003 |
 
 Settings scenarios are in the [010 quickstart](../010-configuration-engine/quickstart.md).
 

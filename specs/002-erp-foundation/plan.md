@@ -69,7 +69,7 @@ The technical approach in six lines:
 | XIII Self-explanatory | ✅ | Role homes, Ctrl+K, checklists, one pattern for list, form, document and approval |
 | XIV Integration first | ✅ | Events have names and versions from day one. 003 adds the public API and webhooks |
 | XV Data and reporting | ✅ | Record scope and company rules sit below every query. Report storage is A-01, before 004 |
-| XVI Everything is configured | ✅ | Numbers come from the catalogue; six rows were added, ST-171 to ST-176 ([catalogue](../010-configuration-engine/settings-catalog.md)) |
+| XVI Everything is configured | ✅ | Numbers come from the catalogue; seven rows were added, ST-171 to ST-177 ([catalogue](../010-configuration-engine/settings-catalog.md)) |
 | Four fixed rules | ✅ | Charge key · permanent money events · audit in the same transaction · config items instead of client code |
 | Platform constraints | ✅ | Same architecture and database model. The size limit of Express is read from the server and tested in the first week; the texts stay until then (S-02) |
 
@@ -89,7 +89,7 @@ specs/002-erp-foundation/
 │   ├── foundation-api.yaml       # API of the dashboards
 │   ├── module-services.md        # audit, events, numbers, approvals, wallet …
 │   └── config-package.md         # sandbox → production
-└── tasks.md                      # later, by /speckit-tasks
+└── tasks.md                      # the one build order for 002 and 010
 ```
 
 ### Source Code (repository root)
@@ -108,7 +108,7 @@ src/
 │   ├── Audit/
 │   ├── Messaging/                # notification matrix and delivery
 │   ├── Wallet/                   # wallet record, service charges
-│   └── Workspace/                # search, saved views, attachments, import, export
+│   └── Workspace/                # search, saved views, attachments, import, export of all company data
 │       (each module: X.Contracts, X)
 ├── Hosts/
 │   ├── Api/
@@ -136,17 +136,19 @@ One order for 002 and 010. Each stage ends with something that can be shown.
 
 | Stage | Contents | Shown at the end |
 |---|---|---|
-| **1. Base** | hosts, both stores, ids, company walls, sign-in, audit, events, jobs, backup | Two companies. One cannot see the other, not even with a hand-written query |
-| **2. Settings core** (010) | catalogue, values and levels, changes, lists, access check, customer data gate, test kit | A setting changed at five levels, planned, and restored |
-| **3. Companies and people** | company creation, structure, storefront and agent records, team and roles, business types and contract profiles (010), services on and off | US1 and US3 of 002, US1 to US3 of 010 |
-| **4. Shared services** | approvals, notifications, attachments, search, lists, wallet record, settings screens of the company | US4 and US5 of 002; second approval on fees and data mode |
-| **5. Implementer** | custom fields, layouts, numbering, workflow builder, sandbox, packages, templates, import, setup wizard | US2 of 002, from template to promotion |
-| **6. Services billing and overview** | monthly charge, reminders, unpaid state, operations overview, partners | US6 and US7 of 002 |
+| **1. Base** | hosts, both stores, ids, company walls, sign-in, forgotten password, email sender, audit, events, jobs, backup, the store of config items, the shared list and page parts, the first admin of a new server | Two companies. One cannot see the other, not even with a hand-written query |
+| **2. Settings core** (010) | catalogue, values and levels, changes, lists, access check, customer data gate, test kit, the tables of profiles and business types | A setting changed at five levels, planned, and restored |
+| **3. Companies and people** | company creation, structure, storefront and agent records, team and roles, business types and contract profiles (010), services on and off, wallet record, access for implementers and support, export of all company data, first version of the overview | US1 and US3 of 002, US1 to US3 of 010 |
+| **4. Shared services** | approvals, notifications, workflow builder, attachments, search, homes, settings screens of the company | US4 and US5 of 002; second approval on fees and data mode |
+| **5. Implementer** | custom fields, layouts, numbering, sandbox, packages, production access for an implementer, templates, import, setup wizard | US2 of 002, from template to promotion |
+| **6. Services billing and overview** | monthly charge, reminders, unpaid state, the full operations overview, support mode, partners | US6 and US7 of 002 |
 
 - The owner's order is 002 and 010 first, then the first slice. This plan keeps it.
 - For information: the slice uses stages 1 to 4 only. If the owner wants it earlier, it could start after stage 4, beside stages 5 and 6.
 
-**First week, four small trials** that could change a recommendation: the size limit of Express on the chosen server (T-03), with the result sent to the owner (S-02); the cost of row-level security on 5 million rows (T-05); the JSON type with EF Core 10 (T-16); Arabic word search (T-19).
+The tasks are in [tasks.md](tasks.md) and [010 tasks.md](../010-configuration-engine/tasks.md), in one order of 12 steps.
+
+**First week, four small trials** that could change a recommendation: the size limit of Express on the chosen server (T-03), with the result sent to the owner (S-02); the cost of row-level security on 5 million rows (T-05); the JSON type with EF Core 10 (T-16); Arabic word search (T-19). The first one waits for the server and does not stop the others or the build: the code reads the limit from the server. It must be done before the first live company.
 
 ## Requirement coverage
 
@@ -157,6 +159,8 @@ One order for 002 and 010. Each stage ends with something that can be shown.
 | FR-004 | T-12; `Tenant.Kind` = platform |
 | FR-005 | `Storefront`, `StorefrontHost`, `StorefrontCounter` |
 | FR-006 | `Agent`, `AgentRole`; one `CustodyKey` |
+| FR-007 | `DataExport`; export service in module-services §7; ST-003, ST-177 |
+| FR-008 | T-10; `SignInCode`, `User.LockedUntil` |
 | FR-010 | `ModuleDefinition`; module manifest (010) |
 | FR-011, FR-011a, FR-011b | T-28; ST-037, ST-038, ST-143; `ModuleCharge`; module estimate in the API |
 | FR-012 | `SetupTask`; access check and closing check (010) |

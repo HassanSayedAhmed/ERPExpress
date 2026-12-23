@@ -336,7 +336,7 @@ The admin creates a business type, such as a clinic, a factory or a delivery com
 - The default for a new company is the current behaviour in all specs and designs. Nothing changes for existing companies until the admin changes it.
 - All numbers here (30 days, 15 minutes, 20 points, 5 minutes) are defaults in the catalogue.
 - **Out of scope:** personal preferences of one user (language, table columns), and settings for a single order. Both stay in their own features.
-- Expected size at launch: about 1,400 companies, 150 settings and 20 contract profiles. The screens must stay easy to use with 10 times as many.
+- Expected size at launch: about 1,400 companies, 177 settings and 20 contract profiles. The screens must stay easy to use with 10 times as many.
 - A business type combines services that exist. It changes modules, fields, words and lists, not the data model. Businesses that sell a date or a seat (trips, hotels, clinic appointments) need a bookings service that is not specified yet, so they must not be promised to clients before that ([open-items.md](../open-items.md), G-01).
 - The six launch templates (002 FR-032) become the first business types. The seventh, «شركة شحن», comes with 009.
 - The settings screens are part of the platform and cannot be turned off for the platform admin.

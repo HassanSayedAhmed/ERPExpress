@@ -71,6 +71,7 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 | online index rebuild | maintenance at night |
 
 - The limit and the alert are read from the server and from ST-152. No code says "10".
+- **Trial 1, first look** (2026-12-23, `tests/Trials/ExpressLimit/`, SQL Server 2025 Express 17.0.4025.3 on Windows, a developer machine): a file of 11 GB was accepted. A file of 51 GB was refused with error 1827, "licensed limit of 51200 MB per database". So the limit on this machine is 50 GB. **S-02 stays open**: run the same script on the chosen server.
 - The constitution, 001 FR-054 and ST-152 say 10 GB. They stay as they are until the test below (S-02).
 - **Test in the first week, then report to the owner**: Microsoft's page for Linux still lists 10 GB for Express in our search results. Test the real limit on the chosen system before buying the server.
 
@@ -93,6 +94,13 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 - **Why both**: one forgotten filter or one hand-written query would show a company another company's data. EF's documentation does not say that filters cover raw SQL.
 - Temporal history tables do not inherit the rule [6]. We do not use them.
 - **Cost**: a small check on each row read. Measure it in the first load test.
+- **Trial 2** (2026-12-23, `tests/Trials/RowSecurity/`, 5 million rows, 1,400 companies, Express): **accepted**. Without a company filter in the query, the database gave only the 3,571 rows of the company on the connection.
+
+| Query | Without, ms | With, ms | Times |
+|---|---|---|---|
+| one record | 0.004 | 0.005 | 1.25 |
+| a list of 50 | 0.016 | 0.024 | 1.50 |
+| the sum of one company | 0.319 | 0.375 | 1.18 |
 
 ### T-06 Ids
 
@@ -122,7 +130,8 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 
 ### T-10 Sign-in
 
-- **Decision**: one user for a person across companies. The password uses the ASP.NET Core hasher. The server keeps the session, and the browser holds only a random id in a protected cookie. The agent app uses the same session table with a random key. Platform admins and implementers must use a second factor.
+- **Decision**: one user for a person across companies. The password uses the ASP.NET Core hasher. The server keeps the session, and the browser holds only a random id in a protected cookie. The agent app uses the same session table with a random key. Platform admins and implementers must use a second factor. A person who needs one and has none sets it up at the first sign-in, before anything else opens. The session key changes after the right code.
+- **Forgotten password**: a code sent to the person, with the times of FR-008. The code is stored as a hash.
 - **Why**: "the session ends at once" is needed for an expired implementer (Edge Cases) and a disabled courier (009 FR-050). A self-contained token (JWT) stays valid until it expires.
 - One person with several companies picks one. Each call names the company in `X-Tenant`, and the server checks the right to it every time.
 
@@ -172,6 +181,7 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 - **Why**: one read brings the whole record, and no customer ever causes a schema change (constitution, "Configuration storage").
 - **Rejected**: one row per value (a list of 50 records with 10 fields needs 500 rows); spare columns (run out).
 - SQL Server 2025 has a native JSON type in Express [3]. Try it with EF Core 10 in the first week. If it is not ready, a text column works the same way.
+- **Trial 3** (2026-12-23, `tests/Trials/JsonColumn/`): **use the native JSON type**. With EF Core 10.0.16 and compatibility level 170, saving, reading, changing and searching inside the value work, also with Arabic text. The server refuses a text that is not JSON (error 13609).
 
 ### T-17 Conditions and formulas
 
@@ -189,6 +199,8 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 
 - **Decision**: a `SearchEntry` row for each record, with text cleaned by the app: أ إ آ → ا, ة → ه, ى → ي, no diacritics, Arabic and Western digits the same. SQL full-text search finds word starts. Screens, settings and actions come from the module manifests, not the table.
 - Every result passes the access check and the record scope. Hidden names and phones are never written there (C-14).
+- **Trial 4** (2026-12-23, `tests/Trials/ArabicSearch/`, 50,000 rows, 1,399 companies): **accepted, with one addition**. The search finds only word starts, so «معادي» does not find «المعادي». The cleaning must also save each word that starts with «ال» without it, and drop «ال» from what the person types. With this, all 8 test searches found their rows in 12 to 29 ms.
+- LocalDB has no full-text search. Search tests need the full Express or Developer edition.
 - **Later**: a search server, if a measured need appears.
 
 ### T-20 Document numbers
