@@ -41,18 +41,18 @@ Do not finish one file and then start the other. Follow this table:
 
 **Purpose**: the folders, the hosts, the build, and the four trials that can still change a choice.
 
-- [ ] T001 Create the solution `Erp.slnx` with `global.json` (.NET 10), `Directory.Build.props` (nullable on, warnings are errors) and `Directory.Packages.props` (one place for versions), and the empty folders of [plan.md](plan.md) "Source Code"
-- [ ] T002 Create the projects `src/Kernel/`, `src/Platform/`, and for each module a pair `X.Contracts` and `X` under `src/Modules/` (Configuration, Tenancy, Access, Organization, Customization, Approvals, Audit, Messaging, Wallet, Workspace), after T001
-- [ ] T003 Create the hosts `src/Hosts/Api/`, `src/Hosts/Worker/` and `src/Hosts/Migrator/`. Each loads the modules from one list in `src/Platform/Modules/ModuleList.cs`, after T002
-- [ ] T004 [P] Create the Angular 22 workspace in `web/` with the apps `admin` and `dashboard`, the libraries under `web/projects/shared/` (`ui`, `config`, `api`, `texts`), and the script `start:all` in `web/package.json`
+- [x] T001 Create the solution `Erp.slnx` with `global.json` (.NET 10), `Directory.Build.props` (nullable on, warnings are errors) and `Directory.Packages.props` (one place for versions), and the empty folders of [plan.md](plan.md) "Source Code"
+- [x] T002 Create the projects `src/Kernel/`, `src/Platform/`, and for each module a pair `X.Contracts` and `X` under `src/Modules/` (Configuration, Tenancy, Access, Organization, Customization, Approvals, Audit, Messaging, Wallet, Workspace), after T001
+- [x] T003 Create the hosts `src/Hosts/Api/`, `src/Hosts/Worker/` and `src/Hosts/Migrator/`. Each loads the modules from one list in `src/Platform/Modules/ModuleList.cs`, after T002
+- [x] T004 [P] Create the Angular 22 workspace in `web/` with the apps `admin` and `dashboard`, the libraries under `web/projects/shared/` (`ui`, `config`, `api`, `texts`), and the script `start:all` in `web/package.json`
 - [ ] T005 [P] Create the test projects `tests/<Module>.UnitTests/`, `tests/<Module>.IntegrationTests/`, `tests/ArchitectureTests/` and `tests/Kits/ModuleTestKit/`. Integration tests use a real SQL Server (T-27), with one helper in `tests/Kits/Database/TestDatabase.cs`, after T002
-- [ ] T006 [P] Set up Playwright in `tests/e2e/playwright.config.ts` with the projects `foundation` and `settings`, each run in Arabic right to left and in English left to right
+- [x] T006 [P] Set up Playwright in `tests/e2e/playwright.config.ts` with the projects `foundation` and `settings`, each run in Arabic right to left and in English left to right
 - [ ] T007 [P] Add `.editorconfig`, the .NET analyzers, and ESLint with Prettier in `web/eslint.config.js`. A lint rule refuses `left` and `right` in styles (T-25)
-- [ ] T008 Add the build in `.github/workflows/build.yml`: build, unit tests, architecture tests, integration tests on SQL Server, web build and e2e, after T005 and T006
+- [x] T008 Add the build in `.github/workflows/build.yml`: build, unit tests, architecture tests, integration tests on SQL Server, web build and e2e, after T005 and T006
 - [ ] T009 [P] Trial 1: test the real size limit of SQL Server 2025 Express on the chosen server, with a script in `tests/Trials/ExpressLimit/`. Write the result under T-03 in [research.md](research.md) and take it to the owner (S-02). It needs the server, so the owner chooses it first. It stops no other task, because the code reads the limit from the server. It must be done before the first live company
-- [ ] T010 [P] Trial 2: measure row-level security on 5 million rows in `tests/Trials/RowSecurity/`, and write the result under T-05 in [research.md](research.md)
-- [ ] T011 [P] Trial 3: try the native JSON type with EF Core 10 in `tests/Trials/JsonColumn/`, and write under T-16 in [research.md](research.md) if we use it or a text column
-- [ ] T012 [P] Trial 4: try full-text search on cleaned Arabic words in `tests/Trials/ArabicSearch/`, and write the result under T-19 in [research.md](research.md)
+- [x] T010 [P] Trial 2: measure row-level security on 5 million rows in `tests/Trials/RowSecurity/`, and write the result under T-05 in [research.md](research.md)
+- [x] T011 [P] Trial 3: try the native JSON type with EF Core 10 in `tests/Trials/JsonColumn/`, and write under T-16 in [research.md](research.md) if we use it or a text column
+- [x] T012 [P] Trial 4: try full-text search on cleaned Arabic words in `tests/Trials/ArabicSearch/`, and write the result under T-19 in [research.md](research.md)
 
 **Checkpoint**: the empty solution builds, and the results of trials 2, 3 and 4 are written. Trial 1 can come later. If a trial changes a choice, update [research.md](research.md) before phase 2.
 
@@ -64,43 +64,78 @@ Do not finish one file and then start the other. Follow this table:
 
 ### Tests
 
-- [ ] T013 [P] Integration test in `tests/Platform.IntegrationTests/CompanyWallsTests.cs`: a user of فولت cannot read or write a ستايل كورنر record through the API, through EF, or with a hand-written query using the app's database user (quickstart 3)
-- [ ] T014 [P] Integration test in `tests/Audit.IntegrationTests/AuditLogTests.cs`: a failed audit line fails the change; an audit line cannot be changed or deleted (quickstart 19); a personal field leaves only its name and a reference (quickstart 17); a reason with a phone number is refused (quickstart 18)
-- [ ] T015 [P] Integration test in `tests/Platform.IntegrationTests/EventTests.cs`: an event is saved with its change or not at all, a listener gets events in order for each record, and a repeat changes nothing
+- [x] T013 [P] Integration test in `tests/Platform.IntegrationTests/CompanyWallsTests.cs`: a user of فولت cannot read or write a ستايل كورنر record through the API, through EF, or with a hand-written query using the app's database user (quickstart 3)
+- [x] T014 [P] Integration test in `tests/Audit.IntegrationTests/AuditLogTests.cs`: a failed audit line fails the change; an audit line cannot be changed or deleted (quickstart 19); a personal field leaves only its name and a reference (quickstart 17); a reason with a phone number is refused (quickstart 18)
+- [x] T015 [P] Integration test in `tests/Platform.IntegrationTests/EventTests.cs`: an event is saved with its change or not at all, a listener gets events in order for each record, and a repeat changes nothing
 - [ ] T016 [P] Integration test in `tests/Access.IntegrationTests/ForgotPasswordTests.cs`: a code works once and for 10 minutes, 5 wrong passwords lock the sign-in, an unknown account gets the same answer, and old sessions end (FR-008, quickstart 28)
 - [ ] T017 [P] Architecture tests in `tests/ArchitectureTests/ModuleRulesTests.cs` for rules 1 to 4 of [module-services.md](contracts/module-services.md) §8: only `Contracts` are shared, no query without the company filter, no join between the two stores, no direct use of the server clock, and no personal field in an event (§3)
 
 ### Implementation
 
-- [ ] T018 [P] Make the 64-bit id maker and its JSON form as text in `src/Kernel/Ids/RecordId.cs` (T-06)
-- [ ] T019 [P] Make `Money`, the clock service and the error codes in `src/Kernel/Values/Money.cs`, `src/Kernel/Time/IClock.cs` and `src/Kernel/Errors/ErrorCode.cs`. Follow rules 4 and 5 of data-model.md "Rules for every table"
-- [ ] T020 [P] Make the condition tree and the small formulas in `src/Kernel/Rules/Condition.cs` and `src/Kernel/Rules/Formula.cs`, with a readable sentence in Arabic and English for each. No scripts (T-17)
-- [ ] T021 Make the platform store and the company store in `src/Platform/Data/PlatformStore.cs` and `src/Platform/Data/CompanyStore.cs`, with two connections that never share a transaction, and one transaction for all modules inside a company (T-04, T-07), after T018
+- [x] T018 [P] Make the 64-bit id maker and its JSON form as text in `src/Kernel/Ids/RecordId.cs` (T-06)
+- [x] T019 [P] Make `Money`, the clock service and the error codes in `src/Kernel/Values/Money.cs`, `src/Kernel/Time/IClock.cs` and `src/Kernel/Errors/ErrorCode.cs`. Follow rules 4 and 5 of data-model.md "Rules for every table"
+- [x] T020 [P] Make the condition tree and the small formulas in `src/Kernel/Rules/Condition.cs` and `src/Kernel/Rules/Formula.cs`, with a readable sentence in Arabic and English for each. No scripts (T-17)
+- [x] T021 Make the platform store and the company store in `src/Platform/Data/PlatformStore.cs` and `src/Platform/Data/CompanyStore.cs`, with two connections that never share a transaction, and one transaction for all modules inside a company (T-04, T-07), after T018
 - [ ] T022 Put the common table rules in `src/Platform/Data/TableConventions.cs`: company first in keys and indexes, scope columns, UTC, row version with the message «اتعدّل من … · اعرض الفرق», the `Custom` JSON column, `ConfigAt`, and the mark for personal fields (data-model.md "Rules for every table", 1 to 11), after T021
 - [ ] T023 Create the platform tables Tenant, DataStore and StorefrontHost in `src/Modules/Tenancy/Tenancy/Data/`. Constraints are in data-model.md: `Tenant.Code`, `Tenant.Kind`, `Tenant.Environment`, `Tenant.SandboxOfTenantId`, `Tenant.BaseCurrency`, `Tenant.Status`, `Tenant.GoLiveOn`, `DataStore.Kind`, `DataStore.State`, `DataStore.SizeLimit`, `StorefrontHost.Host`, `StorefrontHost.State`, `StorefrontHost.LastError`. After T022
-- [ ] T024 Add the first wall in `src/Platform/Data/CompanyFilter.cs`: a named EF filter on every company table that no code can lift (T-05), after T022
+- [x] T024 Add the first wall in `src/Platform/Data/CompanyFilter.cs`: a named EF filter on every company table that no code can lift (T-05), after T022
 - [ ] T025 Add the second wall in `src/Platform/Data/RowSecurity/`: a security policy for every company table, the company id set read only on the connection, and a separate read-only user for cross-company lists with each use logged (T-05), after T024
 - [ ] T026 [P] Create User, Session, SignInCode, Membership and Invitation in `src/Modules/Access/Access/Data/Platform/`. Constraints are in data-model.md: `User.State`, `User.LockedUntil`, `SignInCode.Channel`, `SignInCode.ExpiresAt`, `SignInCode.UsedAt`, `Session.Kind`, `Session.TenantId`, `Session.DeviceId`, `Session.EndedAt`, `Session.EndReason`, `Membership.State`, `Invitation.ExpiresAt`, `Invitation.UsedAt`. After T022
 - [ ] T027 [P] Create Partner, Implementer and AccessGrant in `src/Modules/Tenancy/Tenancy/Data/Access/`. Constraints are in data-model.md: `Implementer.PartnerId`, `Implementer.State`, `AccessGrant.State`, `AccessGrant.ReadOnly`, `AccessGrant.Kind`, `AccessGrant.Area`, `AccessGrant.Modules`, `AccessGrant.EndsAt`, `AccessGrant.EndedAt`, `AccessGrant.EndedBy`. After T022
-- [ ] T028 Build the audit log in `src/Modules/Audit/Audit/`: AuditEntry in both stores, RecordHistory, a save hook that writes in the same transaction, a database user with no edit or delete right, and the check that refuses a phone number in a reason (FR-027, T-13, T-14). Constraints are in data-model.md: `AuditEntry.ActorKind`, `AuditEntry.OnBehalfOf`, `AuditEntry.AccessGrantId`, `AuditEntry.Action`, `AuditEntry.RecordLabel`, `AuditEntry.Changes`, `AuditEntry.Reason`, `AuditEntry.LegalEntityId`, `AuditEntry.BranchId`, `RecordHistory.AuditEntryId`. After T022
-- [ ] T029 Build events in `src/Platform/Events/`: BusinessEvent, EventDelivery, `Publish`, `Listen` and `Read from the start` ([module-services.md](contracts/module-services.md) §3). Constraints are in data-model.md: `BusinessEvent.StorefrontId`, `BusinessEvent.IsMoney`, `BusinessEvent.Data`, `EventDelivery.State`. After T022
-- [ ] T030 Set up Hangfire in `src/Hosts/Worker/Jobs/` with the company time zone, retries, and the event delivery job (T-09), after T029
+- [x] T028 Build the audit log in `src/Modules/Audit/Audit/`: AuditEntry in both stores, RecordHistory, a save hook that writes in the same transaction, a database user with no edit or delete right, and the check that refuses a phone number in a reason (FR-027, T-13, T-14). Constraints are in data-model.md: `AuditEntry.ActorKind`, `AuditEntry.OnBehalfOf`, `AuditEntry.AccessGrantId`, `AuditEntry.Action`, `AuditEntry.RecordLabel`, `AuditEntry.Changes`, `AuditEntry.Reason`, `AuditEntry.LegalEntityId`, `AuditEntry.BranchId`, `RecordHistory.AuditEntryId`. After T022
+- [x] T029 Build events in `src/Platform/Events/`: BusinessEvent, EventDelivery, `Publish`, `Listen` and `Read from the start` ([module-services.md](contracts/module-services.md) §3). Constraints are in data-model.md: `BusinessEvent.StorefrontId`, `BusinessEvent.IsMoney`, `BusinessEvent.Data`, `EventDelivery.State`. After T022
+- [x] T030 Set up Hangfire in `src/Hosts/Worker/Jobs/` with the company time zone, retries, and the event delivery job (T-09), after T029
 - [ ] T031 [P] Build a small email sender in `src/Platform/Email/EmailSender.cs`: a text in Arabic and English, a retry by a job, and a local folder in tests. The invitation and the password code need it before notifications exist, and notifications use the same sender later. After T030
-- [ ] T032 [P] Encrypt secrets in `src/Platform/Security/SecretStore.cs`: the keys of the second factor now, gateway keys later. The key stays outside the database (T-14)
-- [ ] T033 [P] Add the nightly seal in `src/Modules/Audit/Audit/Jobs/SealDayJob.cs` (AuditSeal: day, line count, hash) and its copy off the server, after T028 and T030
-- [ ] T034 Build sign-in in `src/Modules/Access/Access/SignIn/`: password, server session in a protected cookie, a session key for the app, a second factor for platform admins and implementers, and ending a session at once (T-10). Endpoints: `/api/auth/sign-in`, `/api/auth/second-factor/setup`, `/api/auth/second-factor`, `/api/auth/sign-out` and `/api/me/companies`. After T026 and T032
+- [x] T032 [P] Encrypt secrets in `src/Platform/Security/SecretStore.cs`: the keys of the second factor now, gateway keys later. The key stays outside the database (T-14)
+- [x] T033 [P] Add the nightly seal in `src/Modules/Audit/Audit/Jobs/SealDayJob.cs` (AuditSeal: day, line count, hash) and its copy off the server, after T028 and T030
+- [x] T034 Build sign-in in `src/Modules/Access/Access/SignIn/`: password, server session in a protected cookie, a session key for the app, a second factor for platform admins and implementers, and ending a session at once (T-10). Endpoints: `/api/auth/sign-in`, `/api/auth/second-factor/setup`, `/api/auth/second-factor`, `/api/auth/sign-out` and `/api/me/companies`. After T026 and T032
 - [ ] T035 Build the forgotten password in `src/Modules/Access/Access/SignIn/ForgotPassword.cs` with `/api/auth/forgot-password` and `/api/auth/reset-password`, and the lock after 5 wrong passwords (FR-008). The code goes by email, and by WhatsApp when that channel ships. After T034 and T031
-- [ ] T036 Build "who and where" in `src/Platform/Context/`: read `X-Tenant`, check on every call that the person may enter the company by membership or by a valid AccessGrant, and set the company on the connection ([module-services.md](contracts/module-services.md) §1). `/api/admin/*` opens only for a person with an active Membership in the platform's own company, because the admin screens of 010 come before the roles of phase 3. After T034, T027 and T025
-- [ ] T037 Set up the API in `src/Hosts/Api/`: one error shape, `Idempotency-Key` with IdempotentCall and its nightly clean-up (data-model.md "Events"), `X-Config-Version`, no request bodies in logs, and a test in `tests/ArchitectureTests/ApiContractTests.cs` that compares the running API with [foundation-api.yaml](contracts/foundation-api.yaml) and [settings-api.yaml](../010-configuration-engine/contracts/settings-api.yaml). A path that is not built yet is in a list in the test, and the list is empty at the end of stage 6. After T036
+- [x] T036 Build "who and where" in `src/Platform/Context/`: read `X-Tenant`, check on every call that the person may enter the company by membership or by a valid AccessGrant, and set the company on the connection ([module-services.md](contracts/module-services.md) §1). `/api/admin/*` opens only for a person with an active Membership in the platform's own company, because the admin screens of 010 come before the roles of phase 3. After T034, T027 and T025
+- [x] T037 Set up the API in `src/Hosts/Api/`: one error shape, `Idempotency-Key` with IdempotentCall and its nightly clean-up (data-model.md "Events"), `X-Config-Version`, no request bodies in logs, and a test in `tests/ArchitectureTests/ApiContractTests.cs` that compares the running API with [foundation-api.yaml](contracts/foundation-api.yaml) and [settings-api.yaml](../010-configuration-engine/contracts/settings-api.yaml). A path that is not built yet is in a list in the test, and the list is empty at the end of stage 6. After T036
 - [ ] T038 Build the store of config items in `src/Modules/Customization/Customization/Items/`: ConfigItem, ConfigItemVersion, draft and publish, a published version never changes, and the five operations each type registers ([config-package.md](contracts/config-package.md) §2). Constraints are in data-model.md: `ConfigItem.Key`, `ConfigItem.State`, `ConfigItemVersion.State`, `ConfigItemVersion.PackageId`. Add the endpoints `/api/app/config-items/*`. Roles, workflows, homes and notifications need them in stages 3 and 4, so they are built here. After T028 and T037
 - [ ] T039 Build the list service in `src/Modules/Workspace/Workspace/Lists/`: filters, columns, SavedView, bulk actions, and one export that passes the permission and the audit log, with `/api/app/saved-views/{listKey}` (FR-042). The customer data gate of 010 phase 5 joins the same export. After T037
-- [ ] T040 Finish `src/Hosts/Migrator/`: update every database one by one, stop and report on a failure, and `--reset --seed test` with three databases and the test companies فولت, ستايل كورنر and the platform's own company ([quickstart.md](quickstart.md) "Prepare"). Each later phase adds its own tables to the seed. Add `--first-admin` for a new server: it makes the platform's own company and one admin, who sets a password and a second factor at the first sign-in (FR-004, quickstart 27). After T023, T038, T029 and T036
+- [x] T040 Finish `src/Hosts/Migrator/`: update every database one by one, stop and report on a failure, and `--reset --seed test` with three databases and the test companies فولت, ستايل كورنر and the platform's own company ([quickstart.md](quickstart.md) "Prepare"). Each later phase adds its own tables to the seed. Add `--first-admin` for a new server: it makes the platform's own company and one admin, who sets a password and a second factor at the first sign-in (FR-004, quickstart 27). After T023, T038, T029 and T036
 - [ ] T041 [P] Build the shared parts in `web/projects/shared/ui/` from the design file `1 Design system.txt`: buttons, fields, dates, tables, dialogs, and the empty, loading, error and offline states. Light theme always, start and end instead of left and right, Western digits (FR-050, 001 FR-077), after T004
-- [ ] T042 [P] Load texts at run time in `web/projects/shared/texts/`, with a switch between Arabic and English at any time (T-25, FR-050, ST-137). Check the licence and Angular 22 support of Transloco first, after T004
+- [x] T042 [P] Load texts at run time in `web/projects/shared/texts/`, with a switch between Arabic and English at any time (T-25, FR-050, ST-137). Check the licence and Angular 22 support of Transloco first, after T004
 - [ ] T043 [P] Build the shared list in `web/projects/shared/ui/list/`: filters, saved views, columns, bulk actions, export, and an empty state that teaches (FR-042, US4.3), after T041 and T039
 - [ ] T044 [P] Build the title, purpose and «?» help, and the one ConfirmDialog with effect, amounts and undo, in `web/projects/shared/ui/page/` and `web/projects/shared/ui/confirm/` (FR-044, FR-045, SH-13), after T041
 - [ ] T045 Build the two shells in `web/projects/admin/src/app/shell/` and `web/projects/dashboard/src/app/shell/` from `8 App shell and navigation.txt` (SH-01 to SH-05, SH-15, SH-18), with sign-in, the setup of the second factor, the forgotten password (drawn in `6 Merchant - sign in, overview, products, shipping, settings.txt`), the choice of company, and «افتحها من الكمبيوتر» with a link to copy when the admin app opens on a phone (Assumptions). After T041, T042 and T035
 - [ ] T046 [P] Write `deploy/`: Caddy, the services, and encrypted backups (full each night, log every 15 minutes, a copy in another place) with a restore script `deploy/backup/restore.ps1`, a test restore each week in `deploy/backup/test-restore.ps1`, and an encrypted server disk (T-14, T-26)
+
+### What is still open in stage 1
+
+Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. **27 of 46 are done and ticked.** A task is ticked only when every part of its text is in the code. No code was changed in this check.
+
+| Task | State | What is missing |
+|---|---|---|
+| T005 | partly | `tests/Kits/ModuleTestKit/` with a stand-in for each service (module-services.md §8, rule 5). Test projects exist only for Kernel, Platform, Access, Audit and Customization |
+| T007 | partly | The lint rule catches `margin-left` and `text-align: right`. It misses `border-top-left-radius`, `float: left !important`, `background-position: left top`, and styles written inside an `.html` file. No code uses these today |
+| T009 | waits | The script ran on a developer machine only. The owner chooses the server first (S-02) |
+| T016 | not started | It goes with T035 |
+| T017 | partly | No test for "no personal field in an event". `EventCatalogue` refuses one, but only when it is first used, and it looks at the first level of the event only |
+| T022 | partly | The API returns who saved first and when. No screen shows «اتعدّل من … · اعرض الفرق» |
+| T023 | partly | `DataStore.State` is active, failed, retired in the code, and active, updating, failed in data-model.md. The Migrator never sets it |
+| T025 | partly | Each use of the cross-company user is logged at the level Debug. The hosts log from Information, so a live server keeps no line |
+| T026 | partly | `SignInCode` and `User.LockedUntil` |
+| T027 | partly | `AccessGrant.State` (waiting_owner, active, ended). When it is added, `AccessGrants.ValidAsync` must refuse a grant that waits for the owner |
+| T031 | not started | The email sender |
+| T035 | not started | The forgotten password, its two endpoints, and the lock. Today 5 wrong tries make a wait of 15 minutes that is kept in memory only, so a restart clears it |
+| T038 | partly | The store is done. The endpoints `/api/app/config-items/*` are missing |
+| T039 | not started | The list service, saved views and export |
+| T041 | partly | Buttons, a text field and the four states are there. Tables and dialogs are styles only. Dates are missing |
+| T043 | not started | The shared list |
+| T044 | not started | Title, purpose, «?» help and ConfirmDialog |
+| T045 | partly | The forgotten password screen (needs T035), and the state of the account in the shell, such as «قيد المراجعة» (SH-18). The unpaid state is T133 |
+| T046 | partly | **On Linux the backup cannot read the keys and the seals.** The API and the worker write them with `UMask=0077`, so only the user `erp` can read them, and the backup runs as `mssql`. This was found by reading the files. The Linux parts were never run |
+
+Notes on ticked tasks:
+
+- T008: the build file is complete. Its result on GitHub was not seen in this check.
+- T032: the code is in `src/Platform/SecretKeys.cs`, not in `src/Platform/Security/SecretStore.cs`.
+- T033: the job writes the seal and its copy to a folder. Taking that folder off the server is part of T046.
+- T037: `X-Config-Version` is always 0 until the settings core (stage 2).
+
+**Order for the rest**: T026 and T031, then T035 with T016, then the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023, T025, T027, T046) need nothing else first.
 
 **Checkpoint (stage 1)**: two companies exist, and one cannot see the other, not even with a hand-written query. **Next: 010 phases 1 to 5 (stage 2).**
 
