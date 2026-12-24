@@ -12,8 +12,11 @@ public sealed class TryLimiter(IClock clock, IOptions<SignInSettings> settings)
     private readonly Dictionary<string, (int Count, DateTime Until)> _wrong = [];
     private readonly Lock _lock = new();
 
-    /// <summary>Counts the try before it is checked, so many tries at the same moment cannot pass together.</summary>
-    public void Take(string who)
+    /// <summary>
+    /// Counts the try before it is checked, so many tries at the same moment cannot pass together. The wait is counted from
+    /// the last try that was allowed. Gives true for that last one.
+    /// </summary>
+    public bool Take(string who)
     {
         lock (_lock)
         {
@@ -32,7 +35,9 @@ public sealed class TryLimiter(IClock clock, IOptions<SignInSettings> settings)
                 throw new DomainException(ErrorCode.TooManyTries);
             }
 
-            _wrong[who] = (count + 1, until);
+            var isLast = count + 1 >= settings.Value.MaxTries;
+            _wrong[who] = (count + 1, isLast ? now + settings.Value.TriesTime : until);
+            return isLast;
         }
     }
 

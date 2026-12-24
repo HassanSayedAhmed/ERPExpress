@@ -69,7 +69,5 @@ POST /api/app/saved-views/{listKey}
 POST /api/app/setting-changes
 POST /api/app/setting-changes/preview
 POST /api/app/structure/{kind}
-POST /api/auth/forgot-password
-POST /api/auth/reset-password
 PUT /api/admin/setting-sets/{id}/draft
 PUT /api/app/config-items/{type}/{key}

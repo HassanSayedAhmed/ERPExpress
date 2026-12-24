@@ -31,6 +31,9 @@ public interface IEmailSender
 
 public sealed class EmailSender(EmailContext db, IDataProtectionProvider protection, IClock clock, IRecordIdMaker ids) : IEmailSender
 {
+    /// <summary>One plain address, without a name and without a second address.</summary>
+    public static bool IsAddress(string text) => MailboxAddress.TryParse(text, out var address) && address.Address == text;
+
     public async Task QueueAsync(NewEmail email, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(email);
@@ -40,14 +43,14 @@ public sealed class EmailSender(EmailContext db, IDataProtectionProvider protect
         }
 
         // The address is not in the message of the fault: faults go to the log.
-        if (!MailboxAddress.TryParse(email.To, out var to) || to.Address != email.To)
+        if (!IsAddress(email.To))
         {
             throw new ArgumentException("This is not one plain email address.", nameof(email));
         }
 
         var isEnglish = email.Language == "en";
         string In(Text2 text) => isEnglish ? text.En : text.Ar;
-        var content = new EmailContent(to.Address, isEnglish ? "en" : "ar", In(email.Subject), In(email.Body), email.Link?.AbsoluteUri);
+        var content = new EmailContent(email.To, isEnglish ? "en" : "ar", In(email.Subject), In(email.Body), email.Link?.AbsoluteUri);
         db.Messages.Add(new EmailMessage
         {
             Id = ids.Next(), Kind = email.Kind, Content = EmailContent.Protector(protection).Protect(JsonSerializer.Serialize(content)),

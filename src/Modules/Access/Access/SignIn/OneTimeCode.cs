@@ -16,8 +16,7 @@ public static class OneTimeCode
     /// <summary>The step of a code that is right, or null. A code of the step before or after is accepted, for a clock that is a little wrong.</summary>
     public static long? Find(byte[] secret, string typed, DateTime now, long lastUsedStep)
     {
-        ArgumentNullException.ThrowIfNull(typed);
-        var code = string.Concat(typed.Where(char.IsDigit).Select(c => (char)('0' + (int)char.GetNumericValue(c))));
+        var code = LoginName.Digits(typed);
         var current = Step(now);
         long? found = null;
         for (var step = current - 1; step <= current + 1; step++)

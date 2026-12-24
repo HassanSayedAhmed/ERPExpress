@@ -131,7 +131,7 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 ### T-10 Sign-in
 
 - **Decision**: one user for a person across companies. The password uses the ASP.NET Core hasher. The server keeps the session, and the browser holds only a random id in a protected cookie. The agent app uses the same session table with a random key. Platform admins and implementers must use a second factor. A person who needs one and has none sets it up at the first sign-in, before anything else opens. The session key changes after the right code.
-- **Forgotten password**: a code sent to the person, with the times of FR-008. The code is stored as a hash.
+- **Forgotten password**: a code sent to the person, with the times of FR-008. The code has 6 digits and is stored with the password hasher, because a plain hash of 6 digits is easy to guess. It ends after 5 wrong tries. Wrong passwords are counted for the person, whether the email or the phone was typed.
 - **Why**: "the session ends at once" is needed for an expired implementer (Edge Cases) and a disabled courier (009 FR-050). A self-contained token (JWT) stays valid until it expires.
 - One person with several companies picks one. Each call names the company in `X-Tenant`, and the server checks the right to it every time.
 

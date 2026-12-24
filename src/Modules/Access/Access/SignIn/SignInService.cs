@@ -32,26 +32,35 @@ public sealed class SignInService(
     PeopleContext db, SessionStore sessions, TryLimiter tries, IPasswordHasher<User> passwords, IDataProtectionProvider protection,
     ICompanyDirectory companies, IAccessGrants grants, IAuditLog audit, CallContext call, IClock clock, IOptions<SignInSettings> settings)
 {
-    /// <summary>Checked when there is no such person, so that the answer takes the same time.</summary>
-    private static readonly string NobodyHash = new PasswordHasher<User>().HashPassword(null!, Keys.New());
-
     private readonly IDataProtector _protector = protection.CreateProtector("Erp.Access.SecondFactor");
 
     /// <param name="companyCode">Given by the agent app. That session works in this company only.</param>
     public async Task<SignedIn> SignInAsync(string login, string password, string? companyCode, CancellationToken ct)
     {
         var name = LoginName.Clean(login, settings.Value.HomeCountryCode);
-        tries.Take($"login:{name}");
         var user = name.Length == 0 ? null : await db.Users.SingleOrDefaultAsync(u => u.Email == name || u.Phone == name, ct);
-        var check = passwords.VerifyHashedPassword(user!, user?.PasswordHash ?? NobodyHash, password);
+        if (user?.LockedUntil > clock.UtcNow)
+        {
+            throw new DomainException(ErrorCode.TooManyTries);
+        }
+
+        // One count for a person, whether the email or the phone was typed. An unknown name has its own, and gets the same answers.
+        var who = user is null ? $"login:{name}" : TriesOf(user.Id);
+        var isLastTry = tries.Take(who);
+        var check = passwords.VerifyHashedPassword(user!, user?.PasswordHash ?? Passwords.NobodyHash, password);
         var member = companyCode is null ? null : await MemberCompanyAsync(user?.Id, companyCode, ct);
         if (user is not { State: UserState.Active, PasswordHash: not null } || check == PasswordVerificationResult.Failed || (companyCode is not null && member is null))
         {
             await audit.LogAsync(AuditStore.Platform, "sign_in_failed", "user", user?.Id, ct: ct);
+            if (isLastTry && user is not null)
+            {
+                await LockAsync(user.Id, ct);
+            }
+
             throw new DomainException(ErrorCode.SignInFailed);
         }
 
-        tries.Clear($"login:{name}");
+        tries.Clear(who);
         if (check == PasswordVerificationResult.SuccessRehashNeeded)
         {
             user.PasswordHash = passwords.HashPassword(user, password);
@@ -129,6 +138,21 @@ public sealed class SignInService(
             {
                 await sessions.EndAsync(person.SessionId, "sign_out", inner);
                 await audit.LogAsync(AuditStore.Platform, "sign_out", "user", person.UserId, ct: inner);
+            },
+            ct);
+    }
+
+    internal static string TriesOf(RecordId userId) => $"user:{userId}";
+
+    /// <summary>In the database, so a restart of the API does not open it. A new password does (FR-008).</summary>
+    private Task LockAsync(RecordId userId, CancellationToken ct)
+    {
+        var until = clock.UtcNow + settings.Value.TriesTime;
+        return db.Session.InTransactionAsync(
+            async inner =>
+            {
+                await db.Users.Where(u => u.Id == userId).ExecuteUpdateAsync(u => u.SetProperty(x => x.LockedUntil, until), inner);
+                await audit.LogAsync(AuditStore.Platform, "sign_in_locked", "user", userId, ct: inner);
             },
             ct);
     }

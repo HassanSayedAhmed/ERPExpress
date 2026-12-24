@@ -15,10 +15,13 @@ public static class LoginName
     public static string Email(string typed) => typed?.Trim().ToLowerInvariant() ?? "";
 #pragma warning restore CA1308
 
+    /// <summary>Only the digits, also when they are typed as ٠١٢.</summary>
+    public static string Digits(string typed) =>
+        string.Concat((typed ?? "").Where(char.IsDigit).Select(c => (char)('0' + (int)char.GetNumericValue(c))));
+
     public static string Phone(string typed, string homeCode)
     {
-        ArgumentNullException.ThrowIfNull(typed);
-        var digits = string.Concat(typed.Where(char.IsDigit).Select(c => (char)('0' + (int)char.GetNumericValue(c))));
+        var digits = Digits(typed);
         return digits.StartsWith("00", StringComparison.Ordinal) ? digits[2..]
             : digits.StartsWith('0') ? homeCode + digits[1..]
             : digits;

@@ -27,7 +27,7 @@ public sealed class AccessModule : IModule
         services.AddOptions<SignInSettings>().Bind(configuration.GetSection(SignInSettings.Section));
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
         services.AddSingleton<TryLimiter>();
-        services.AddScoped<SignInService>().AddScoped<InvitationService>();
+        services.AddScoped<SignInService>().AddScoped<InvitationService>().AddScoped<ForgotPassword>();
         services.AddScoped<SessionStore>();
         services.AddScoped<ISessionReader>(p => p.GetRequiredService<SessionStore>());
         services.AddScoped<ISessions>(p => p.GetRequiredService<SessionStore>());

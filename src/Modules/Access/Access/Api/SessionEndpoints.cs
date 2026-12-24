@@ -21,6 +21,10 @@ public sealed record CodeInput(string? Code);
 
 public sealed record PasswordInput(string? Password);
 
+public sealed record ForgotPasswordInput(string? Login);
+
+public sealed record ResetPasswordInput(string? Login, string? Code, string? Password);
+
 public sealed record CompanyAccess(string Code, Text2 Name, string Way, string Environment, DateTime? Until);
 
 public static class SessionEndpoints
@@ -35,6 +39,8 @@ public static class SessionEndpoints
             .WithMetadata(new PendingSessionAllowed());
         auth.MapPost("/second-factor", SecondFactorAsync).WithMetadata(new PendingSessionAllowed());
         auth.MapPost("/sign-out", SignOutAsync).WithMetadata(new PendingSessionAllowed());
+        auth.MapPost("/forgot-password", ForgotPasswordAsync).AllowAnonymous();
+        auth.MapPost("/reset-password", ResetPasswordAsync).AllowAnonymous();
         routes.MapPost("/api/invitations/{code}/accept", AcceptAsync).AllowAnonymous().RequireRateLimiting(SignInLimit);
         routes.MapGet("/api/me/companies", CompaniesAsync);
     }
@@ -68,6 +74,19 @@ public static class SessionEndpoints
     {
         await signIn.SignOutAsync(ct);
         response.Cookies.Delete(CallContextMiddleware.SessionCookie, Cookie());
+        return TypedResults.NoContent();
+    }
+
+    /// <summary>The same answer whether the account exists or not.</summary>
+    private static async Task<IResult> ForgotPasswordAsync(ForgotPasswordInput input, ForgotPassword forgot, CancellationToken ct)
+    {
+        await forgot.SendCodeAsync(Needed(input.Login, "login"), ct);
+        return TypedResults.StatusCode(StatusCodes.Status202Accepted);
+    }
+
+    private static async Task<IResult> ResetPasswordAsync(ResetPasswordInput input, ForgotPassword forgot, CancellationToken ct)
+    {
+        await forgot.ResetAsync(Needed(input.Login, "login"), Needed(input.Code, "code"), Needed(input.Password, "password"), ct);
         return TypedResults.NoContent();
     }
 

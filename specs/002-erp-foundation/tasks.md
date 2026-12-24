@@ -67,7 +67,7 @@ Do not finish one file and then start the other. Follow this table:
 - [x] T013 [P] Integration test in `tests/Platform.IntegrationTests/CompanyWallsTests.cs`: a user of فولت cannot read or write a ستايل كورنر record through the API, through EF, or with a hand-written query using the app's database user (quickstart 3)
 - [x] T014 [P] Integration test in `tests/Audit.IntegrationTests/AuditLogTests.cs`: a failed audit line fails the change; an audit line cannot be changed or deleted (quickstart 19); a personal field leaves only its name and a reference (quickstart 17); a reason with a phone number is refused (quickstart 18)
 - [x] T015 [P] Integration test in `tests/Platform.IntegrationTests/EventTests.cs`: an event is saved with its change or not at all, a listener gets events in order for each record, and a repeat changes nothing
-- [ ] T016 [P] Integration test in `tests/Access.IntegrationTests/ForgotPasswordTests.cs`: a code works once and for 10 minutes, 5 wrong passwords lock the sign-in, an unknown account gets the same answer, and old sessions end (FR-008, quickstart 28)
+- [x] T016 [P] Integration test in `tests/Access.IntegrationTests/ForgotPasswordTests.cs`: a code works once and for 10 minutes, 5 wrong passwords lock the sign-in, an unknown account gets the same answer, and old sessions end (FR-008, quickstart 28)
 - [ ] T017 [P] Architecture tests in `tests/ArchitectureTests/ModuleRulesTests.cs` for rules 1 to 4 of [module-services.md](contracts/module-services.md) §8: only `Contracts` are shared, no query without the company filter, no join between the two stores, no direct use of the server clock, and no personal field in an event (§3)
 
 ### Implementation
@@ -89,7 +89,7 @@ Do not finish one file and then start the other. Follow this table:
 - [x] T032 [P] Encrypt secrets in `src/Platform/Security/SecretStore.cs`: the keys of the second factor now, gateway keys later. The key stays outside the database (T-14)
 - [x] T033 [P] Add the nightly seal in `src/Modules/Audit/Audit/Jobs/SealDayJob.cs` (AuditSeal: day, line count, hash) and its copy off the server, after T028 and T030
 - [x] T034 Build sign-in in `src/Modules/Access/Access/SignIn/`: password, server session in a protected cookie, a session key for the app, a second factor for platform admins and implementers, and ending a session at once (T-10). Endpoints: `/api/auth/sign-in`, `/api/auth/second-factor/setup`, `/api/auth/second-factor`, `/api/auth/sign-out` and `/api/me/companies`. After T026 and T032
-- [ ] T035 Build the forgotten password in `src/Modules/Access/Access/SignIn/ForgotPassword.cs` with `/api/auth/forgot-password` and `/api/auth/reset-password`, and the lock after 5 wrong passwords (FR-008). The code goes by email, and by WhatsApp when that channel ships. After T034 and T031
+- [x] T035 Build the forgotten password in `src/Modules/Access/Access/SignIn/ForgotPassword.cs` with `/api/auth/forgot-password` and `/api/auth/reset-password`, and the lock after 5 wrong passwords (FR-008). The code goes by email, and by WhatsApp when that channel ships. After T034 and T031
 - [x] T036 Build "who and where" in `src/Platform/Context/`: read `X-Tenant`, check on every call that the person may enter the company by membership or by a valid AccessGrant, and set the company on the connection ([module-services.md](contracts/module-services.md) §1). `/api/admin/*` opens only for a person with an active Membership in the platform's own company, because the admin screens of 010 come before the roles of phase 3. After T034, T027 and T025
 - [x] T037 Set up the API in `src/Hosts/Api/`: one error shape, `Idempotency-Key` with IdempotentCall and its nightly clean-up (data-model.md "Events"), `X-Config-Version`, no request bodies in logs, and a test in `tests/ArchitectureTests/ApiContractTests.cs` that compares the running API with [foundation-api.yaml](contracts/foundation-api.yaml) and [settings-api.yaml](../010-configuration-engine/contracts/settings-api.yaml). A path that is not built yet is in a list in the test, and the list is empty at the end of stage 6. After T036
 - [ ] T038 Build the store of config items in `src/Modules/Customization/Customization/Items/`: ConfigItem, ConfigItemVersion, draft and publish, a published version never changes, and the five operations each type registers ([config-package.md](contracts/config-package.md) §2). Constraints are in data-model.md: `ConfigItem.Key`, `ConfigItem.State`, `ConfigItemVersion.State`, `ConfigItemVersion.PackageId`. Add the endpoints `/api/app/config-items/*`. Roles, workflows, homes and notifications need them in stages 3 and 4, so they are built here. After T028 and T037
@@ -104,38 +104,36 @@ Do not finish one file and then start the other. Follow this table:
 
 ### What is still open in stage 1
 
-Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T025, T026, T027 and T031 were finished later on the same day. **31 of 46 are done and ticked.**
+Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T016, T025, T026, T027, T031 and T035 were finished later on the same day. **33 of 46 are done and ticked.**
 
 | Task | State | What is missing |
 |---|---|---|
 | T005 | partly | `tests/Kits/ModuleTestKit/` with a stand-in for each service (module-services.md §8, rule 5). Test projects exist only for Kernel, Platform, Access, Audit and Customization |
 | T007 | partly | The lint rule catches `margin-left` and `text-align: right`. It misses `border-top-left-radius`, `float: left !important`, `background-position: left top`, and styles written inside an `.html` file. No code uses these today |
 | T009 | waits | The script ran on a developer machine only. The owner chooses the server first (S-02) |
-| T016 | not started | It goes with T035 |
 | T017 | partly | No test for "no personal field in an event". `EventCatalogue` refuses one, but only when it is first used, and it looks at the first level of the event only |
 | T022 | partly | The API returns who saved first and when. No screen shows «اتعدّل من … · اعرض الفرق» |
 | T023 | partly | `DataStore.State` is active, failed, retired in the code, and active, updating, failed in data-model.md. The Migrator never sets it |
-| T035 | not started | The forgotten password, its two endpoints, and the lock. Today 5 wrong tries make a wait of 15 minutes that is kept in memory only, so a restart clears it |
 | T038 | partly | The store is done. The endpoints `/api/app/config-items/*` are missing |
 | T039 | not started | The list service, saved views and export |
 | T041 | partly | Buttons, a text field and the four states are there. Tables and dialogs are styles only. Dates are missing |
 | T043 | not started | The shared list |
 | T044 | not started | Title, purpose, «?» help and ConfirmDialog |
-| T045 | partly | The forgotten password screen (needs T035), and the state of the account in the shell, such as «قيد المراجعة» (SH-18). The unpaid state is T133 |
+| T045 | partly | The forgotten password screen (its two endpoints are ready), and the state of the account in the shell, such as «قيد المراجعة» (SH-18). The unpaid state is T133 |
 | T046 | waits | The code is complete. **The Linux parts were never run**, so it needs the first server (S-02): start `erp-backup@full` by hand and look for the line `files.… saved` (deploy/README.md, part 4) |
 
 Notes on ticked tasks:
 
 - T008: the build file is complete. Its result on GitHub was not seen in this check.
 - T025: the worker asks every 5 seconds, so it writes about 17,000 log lines a day for each company store. `Worker:EventDeliverySeconds` changes this.
-- T026: only the tables. Nothing writes `SignInCode` or `User.LockedUntil` yet. T035 does, and makes the code hash with the password hasher, because six digits are easy to guess from a plain hash.
 - T027: nothing gives a grant yet. T061 does, and it must let the owner agree to an implementer's grant on production (`waiting_owner` → `active`), or refuse it (`ended`). The API contract has no address for this answer yet, so T061 adds one.
-- T031: the sender takes a text in both languages from its caller, and nothing sends an email yet. The text of the password code is part of T035, and the text of the invitation is part of T060. It was tested with a small mail server of the tests, not with a real provider and not with encryption (`StartTls`, `Tls`). The first server needs the `Email__*` values (deploy/README.md, part 2).
+- T031: the sender takes a text in both languages from its caller, and only the password code uses it so far. The text of the invitation is part of T060. It was tested with a small mail server of the tests, not with a real provider and not with encryption (`StartTls`, `Tls`). The first server needs the `Email__*` values (deploy/README.md, part 2).
 - T032: the code is in `src/Platform/SecretKeys.cs`, not in `src/Platform/Security/SecretStore.cs`.
 - T033: the job writes the seal and its copy to a folder. Taking that folder off the server is part of T046. .NET gives each key file the mode `0600` whatever `UMask` says, so the backup service, and not SQL Server, has the right `CAP_DAC_READ_SEARCH`.
 - T037: `X-Config-Version` is always 0 until the settings core (stage 2).
+- T035: a person with a phone and no email gets no code until the WhatsApp channel ships, and the answer does not say so. The screen of T045 must tell the person what to do then. A wrong, old or used code and an unknown account all get `code_not_right` (410). The count of wrong passwords is in memory, so a restart before the fifth one starts it again. The lock itself is in the database.
 
-**Order for the rest**: T035 with T016, then the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
+**Order for the rest**: the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
 
 **Checkpoint (stage 1)**: two companies exist, and one cannot see the other, not even with a hand-written query. **Next: 010 phases 1 to 5 (stage 2).**
 

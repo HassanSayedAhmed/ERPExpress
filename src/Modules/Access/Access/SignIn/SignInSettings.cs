@@ -19,9 +19,12 @@ public sealed class SignInSettings
     /// <summary>The time to finish the second factor.</summary>
     public TimeSpan SecondFactorTime { get; set; } = TimeSpan.FromMinutes(10);
 
+    /// <summary>The life of a code for a forgotten password (FR-008).</summary>
+    public TimeSpan CodeTime { get; set; } = TimeSpan.FromMinutes(10);
+
     public int MaxTries { get; set; } = 5;
 
-    /// <summary>After <see cref="MaxTries"/> wrong tries, wait this long.</summary>
+    /// <summary>After <see cref="MaxTries"/> wrong tries, wait this long. For passwords the lock is in the database.</summary>
     public TimeSpan TriesTime { get; set; } = TimeSpan.FromMinutes(15);
 
     /// <summary>Calls to the sign-in routes from one address in one minute. An office shares one address.</summary>

@@ -2,6 +2,7 @@ using Erp.Access.Data.Platform;
 using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Time;
+using Erp.Platform.Email;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -22,6 +23,12 @@ public sealed class InvitationService(
         if (string.IsNullOrEmpty(email) && string.IsNullOrEmpty(phone))
         {
             throw new DomainException(ErrorCode.NotValid, fields: new Dictionary<string, string> { ["email"] = "needed" });
+        }
+
+        if (!string.IsNullOrEmpty(email) && !EmailSender.IsAddress(email))
+        {
+            // Refused here, because a code or an invitation could never reach it.
+            throw new DomainException(ErrorCode.NotValid, fields: new Dictionary<string, string> { ["email"] = "not_valid" });
         }
 
         var user = await db.Users.FirstOrDefaultAsync(u => (email != null && u.Email == email) || (phone != null && u.Phone == phone), ct);
@@ -65,7 +72,7 @@ public sealed class InvitationService(
 
         if (user.PasswordHash is null)
         {
-            CheckPassword(password);
+            Passwords.Check(password, settings.Value);
             user.PasswordHash = passwords.HashPassword(user, password);
             user.State = UserState.Active;
         }
@@ -82,12 +89,4 @@ public sealed class InvitationService(
 
     public Task<bool> HasActiveMemberAsync(int tenantId, CancellationToken ct = default) =>
         db.Memberships.AnyAsync(m => m.TenantId == tenantId && m.State == MembershipState.Active, ct);
-
-    private void CheckPassword(string password)
-    {
-        if (password.Length < settings.Value.MinPasswordLength)
-        {
-            throw new DomainException(ErrorCode.NotValid, fields: new Dictionary<string, string> { ["password"] = $"min_length:{settings.Value.MinPasswordLength}" });
-        }
-    }
 }
