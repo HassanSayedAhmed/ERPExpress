@@ -119,7 +119,7 @@ Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24.
 | T041 | partly | Buttons, a text field and the four states are there. Tables and dialogs are styles only. Dates are missing |
 | T043 | not started | The shared list |
 | T044 | not started | Title, purpose, «?» help and ConfirmDialog |
-| T045 | partly | The forgotten password screen (its two endpoints are ready), and the state of the account in the shell, such as «قيد المراجعة» (SH-18). The unpaid state is T133 |
+| T045 | partly | The state of the account in the shell, such as «قيد المراجعة» (SH-18). The unpaid state is T133 |
 | T046 | waits | The code is complete. **The Linux parts were never run**, so it needs the first server (S-02): start `erp-backup@full` by hand and look for the line `files.… saved` (deploy/README.md, part 4) |
 
 Notes on ticked tasks:
@@ -131,9 +131,10 @@ Notes on ticked tasks:
 - T032: the code is in `src/Platform/SecretKeys.cs`, not in `src/Platform/Security/SecretStore.cs`.
 - T033: the job writes the seal and its copy to a folder. Taking that folder off the server is part of T046. .NET gives each key file the mode `0600` whatever `UMask` says, so the backup service, and not SQL Server, has the right `CAP_DAC_READ_SEARCH`.
 - T037: `X-Config-Version` is always 0 until the settings core (stage 2).
-- T035: a person with a phone and no email gets no code until the WhatsApp channel ships, and the answer does not say so. The screen of T045 must tell the person what to do then. A wrong, old or used code and an unknown account all get `code_not_right` (410). The count of wrong passwords is in memory, so a restart before the fifth one starts it again. The lock itself is in the database.
+- T035: a person with a phone and no email gets no code until the WhatsApp channel ships, and the answer does not say so. The screen says it, and sends the person to the one who added them. No screen can add an email to a person yet. A wrong, old or used code and an unknown account all get `code_not_right` (410). The count of wrong passwords is in memory, so a restart before the fifth one starts it again. The lock itself is in the database.
+- T045: the forgotten password is one page in both apps, `/forgot-password`. It differs from the drawing in four things. The words say email, not WhatsApp (T-24). One field takes the number or the email. The code and the new password are on one page, because the server checks them together. «فاضلك محاولتين» and the time when the lock ends are not shown, because the server does not send them. The person signs in again after the change, so the second factor is still asked. The email is in the language saved for the person (Arabic until they can change it), not in the language of the page.
 
-**Order for the rest**: the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
+**Order for the rest**: T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
 
 **Checkpoint (stage 1)**: two companies exist, and one cannot see the other, not even with a hand-written query. **Next: 010 phases 1 to 5 (stage 2).**
 

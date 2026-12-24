@@ -9,5 +9,6 @@ export * from './shell/more';
 export * from './shell/not-built';
 export * from './sign-in/sign-in';
 export * from './sign-in/invitation';
+export * from './sign-in/forgot-password';
 export * from './sign-in/auth-frame';
 export * from './sign-in/guards';

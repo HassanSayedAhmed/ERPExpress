@@ -65,11 +65,11 @@ test('an invitation: a short password, then a good one', async ({ page, words, l
   await page.goto(`${admin}/invitations/abc`);
   const send = async (password: string) => {
     await page.getByLabel(words('invitation.password'), { exact: true }).fill(password);
-    await page.getByLabel(words('invitation.repeat')).fill(password);
+    await page.getByLabel(words('new_password.repeat')).fill(password);
     await page.getByRole('button', { name: words('invitation.save') }).click();
   };
   await send('short');
-  await expect(page.getByText(words('invitation.too_short').replace('{{length}}', '10'))).toBeVisible();
+  await expect(page.getByText(words('new_password.too_short').replace('{{length}}', '10'))).toBeVisible();
   await expectGoodPage(page, lang);
   await send('a much longer one');
   await expect(page.getByText(words('invitation.done'))).toBeVisible();
@@ -78,7 +78,7 @@ test('an invitation: a short password, then a good one', async ({ page, words, l
 test('the server does not know an invitation', async ({ page, words }) => {
   await page.goto(`${admin}/invitations/not-a-real-code`);
   await page.getByLabel(words('invitation.password'), { exact: true }).fill('a much longer one');
-  await page.getByLabel(words('invitation.repeat')).fill('a much longer one');
+  await page.getByLabel(words('new_password.repeat')).fill('a much longer one');
   await page.getByRole('button', { name: words('invitation.save') }).click();
   await expect(page.getByRole('alert')).toBeVisible();
 });

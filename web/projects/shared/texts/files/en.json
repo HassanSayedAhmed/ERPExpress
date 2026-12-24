@@ -45,7 +45,8 @@
     "phone": "Mobile number",
     "email": "Email",
     "password": "Password",
-    "enter": "Sign in"
+    "enter": "Sign in",
+    "locked": "If you forgot the password, set a new one and sign in at once."
   },
   "second": {
     "title": "Enter the code",
@@ -58,13 +59,34 @@
     "confirm": "Confirm",
     "again": "Use another account"
   },
+  "forgot": {
+    "title": "Forgot your password?",
+    "text": "Type your number or email, and we send a code to the email of your account.",
+    "login": "Mobile number or email",
+    "no_email": "If your account has no email, the code cannot reach you yet. Ask the person who added you.",
+    "send": "Send the code",
+    "new_title": "New password",
+    "sent": "If there is an account with these details, a code of 6 digits comes to its email. Type it here and choose a new password.",
+    "code": "Code",
+    "password": "New password",
+    "other_devices": "We sign you out of every other device.",
+    "save": "Save",
+    "not_arrived": "The code did not come? Look in the spam folder.",
+    "wait": "You can ask for a new code in {{seconds}} seconds.",
+    "again": "Send a new code",
+    "change": "Change the number or email",
+    "done": "Your password is changed. Sign in with the new one.",
+    "back": "Back to sign in"
+  },
+  "new_password": {
+    "repeat": "Type it again",
+    "differs": "The two are not the same",
+    "too_short": "{{length}} characters or more"
+  },
   "invitation": {
     "title": "Welcome",
     "text": "Choose a password to start. If you already have an account with the same number or email, type its password.",
     "password": "Password",
-    "repeat": "Type it again",
-    "differs": "The two are not the same",
-    "too_short": "{{length}} characters or more",
     "save": "Save",
     "done": "Your account is ready."
   },

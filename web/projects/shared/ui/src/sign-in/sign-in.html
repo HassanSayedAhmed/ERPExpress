@@ -1,13 +1,9 @@
 <erp-auth-frame [app]="app()">
-  @if (fault(); as problem) {
-    <div class="banner err" role="alert">
-      <erp-icon name="warning" />
-      <span>{{
-        problem.title ||
-          ('state.' + (problem.code === 'offline' ? 'offline' : 'error') + '_text' | transloco)
-      }}</span>
-    </div>
-  }
+  <erp-fault [problem]="fault()">
+    @if (step() === 'password' && fault()?.code === 'too_many_tries') {
+      <br />{{ 'sign_in.locked' | transloco }}
+    }
+  </erp-fault>
   @switch (step()) {
     @case ('password') {
       <h1 class="t-h1">{{ 'sign_in.title' | transloco }}</h1>
@@ -62,6 +58,7 @@
           [label]="'sign_in.password' | transloco"
           [(value)]="password"
         />
+        <a class="forgot t-ui" routerLink="/forgot-password">{{ 'forgot.title' | transloco }}</a>
         <button
           class="btn btn-primary btn-lg btn-block"
           [class.is-loading]="busy()"

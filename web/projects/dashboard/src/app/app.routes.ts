@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Invitation, More, NotBuilt, SignIn, signedIn } from '@erp/ui';
+import { ForgotPassword, Invitation, More, NotBuilt, SignIn, signedIn } from '@erp/ui';
 import { Companies } from './companies';
 import { foot, groups } from './shell/nav';
 import { CompanyShell } from './shell/shell';
@@ -8,6 +8,7 @@ const data = { app: 'dashboard' };
 
 export const routes: Routes = [
   { path: 'sign-in', component: SignIn, data },
+  { path: 'forgot-password', component: ForgotPassword, data },
   { path: 'invitations/:code', component: Invitation, data },
   {
     path: '',

@@ -44,6 +44,17 @@ export class Session {
     );
   }
 
+  /** The answer is the same whether the account exists or not. */
+  async forgotPassword(login: string): Promise<void> {
+    await firstValueFrom(this.http.post('/api/auth/forgot-password', { login }));
+  }
+
+  /** Ends every session of the person, also the one of this browser. */
+  async resetPassword(login: string, code: string, password: string): Promise<void> {
+    await firstValueFrom(this.http.post('/api/auth/reset-password', { login, code, password }));
+    this.companies = null;
+  }
+
   async signOut(): Promise<void> {
     this.companies = null;
     await firstValueFrom(this.http.post('/api/auth/sign-out', {}));

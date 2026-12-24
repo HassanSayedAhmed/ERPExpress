@@ -1,24 +1,31 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, input, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NextStep, Problem, Session, problemOf } from '@erp/api';
 import { TranslocoPipe } from '@erp/texts';
 import { toDataURL } from 'qrcode';
 import { Field } from '../field';
-import { Icon } from '../icon';
 import { AuthFrame } from './auth-frame';
+import { Fault } from './fault';
 
 type Step = 'password' | 'code' | 'set_up';
 
 /** Sign-in with a phone or an email, and the second step for a person who needs one (T-10). */
 @Component({
   selector: 'erp-sign-in',
-  imports: [AuthFrame, Field, Icon, NgTemplateOutlet, TranslocoPipe],
+  imports: [AuthFrame, Fault, Field, NgTemplateOutlet, RouterLink, TranslocoPipe],
   templateUrl: './sign-in.html',
   styles: `
     form {
       display: grid;
       gap: 18px;
+    }
+    .forgot {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      min-height: var(--tap-min);
+      font-weight: 600;
     }
     .qr {
       justify-self: center;
