@@ -50,6 +50,8 @@ public sealed class TestDatabase : IAsyncLifetime
 
     public TestClock Clock { get; } = new();
 
+    public TestPermissions Permissions { get; } = new();
+
     public IReadOnlyDictionary<string, string?> Settings { get; private set; } = new Dictionary<string, string?>();
 
     public IReadOnlyList<TestUser> Users { get; private set; } = [];
@@ -118,7 +120,7 @@ public sealed class TestDatabase : IAsyncLifetime
     public TestUser User(string company) => Users.Single(u => u.Company == company);
 
     /// <summary>The real API in memory.</summary>
-    public async Task<TestApi> StartApiAsync(Action<IEndpointRouteBuilder>? more = null)
+    public async Task<TestApi> StartApiAsync(Action<IEndpointRouteBuilder>? more = null, Action<IServiceCollection>? change = null)
     {
         var app = ApiHost.Create(
             [],
@@ -129,6 +131,7 @@ public sealed class TestDatabase : IAsyncLifetime
                 builder.Logging.SetMinimumLevel(LogLevel.Critical);
                 builder.WebHost.UseTestServer();
                 AddTestParts(builder.Services);
+                change?.Invoke(builder.Services);
             },
             more);
         await app.StartAsync();
@@ -165,6 +168,7 @@ public sealed class TestDatabase : IAsyncLifetime
     private void AddTestParts(IServiceCollection services)
     {
         services.Replace(ServiceDescriptor.Singleton<IClock>(Clock));
+        services.Replace(ServiceDescriptor.Scoped<IPermissions>(_ => Permissions));
         services.AddScoped<IConfigItemType, NoteType>();
     }
 

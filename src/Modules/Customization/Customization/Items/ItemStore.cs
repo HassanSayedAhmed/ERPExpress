@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Erp.Customization.Contracts;
 using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
@@ -8,8 +9,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Erp.Customization.Items;
 
-public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemType> types, CallContext call, IClock clock, IRecordIdMaker ids) : IConfigItems
+public sealed partial class ItemStore(CustomizationContext db, IEnumerable<IConfigItemType> types, CallContext call, IClock clock, IRecordIdMaker ids) : IConfigItems
 {
+    private const int MaxReason = 1000;
+
     private readonly Dictionary<string, IConfigItemType> _types = types.ToDictionary(t => t.Type, StringComparer.Ordinal);
 
     public async Task<IReadOnlyList<ConfigItemInfo>> ListAsync(string type, bool withArchived = false, CancellationToken ct = default)
@@ -55,15 +58,12 @@ public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemTy
                 var (text, hash) = PlainJson.From(body);
                 if (draft is null)
                 {
+                    await CheckSeenAsync(item, null, rowVersion, inner);
                     draft = await NewVersionAsync(item, text, hash, inner);
                 }
                 else
                 {
-                    if (rowVersion is null || !Convert.ToBase64String(draft.RowVersion).Equals(rowVersion, StringComparison.Ordinal))
-                    {
-                        throw new DomainException(ErrorCode.ChangedByOther) { ChangedAt = draft.ChangedAt, ChangedByUserId = draft.ChangedBy?.Value };
-                    }
-
+                    await CheckSeenAsync(item, draft, rowVersion ?? "", inner);
                     (draft.Body, draft.BodyHash) = (text, hash);
                 }
 
@@ -74,7 +74,7 @@ public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemTy
         return saved!;
     }
 
-    public async Task<ConfigItemInfo> PublishAsync(string type, string key, string reason, CancellationToken ct = default)
+    public async Task<ConfigItemInfo> PublishAsync(string type, string key, string reason, string? rowVersion = null, CancellationToken ct = default)
     {
         SetReason(reason);
         ConfigItemInfo? saved = null;
@@ -87,10 +87,35 @@ public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemTy
                     throw new DomainException(ErrorCode.NotFound);
                 }
 
+                await CheckSeenAsync(item, draft, rowVersion, inner);
                 // Again, because the company can have changed since the draft was saved.
                 using var body = JsonDocument.Parse(draft.Body);
                 await CheckAsync(type, key, body.RootElement, inner);
                 saved = await StartAsync(item, draft, reason, null, inner);
+            },
+            ct);
+        return saved!;
+    }
+
+    public async Task<ConfigItemInfo> RestoreAsync(string type, string key, int versionNo, string reason, string? rowVersion = null, CancellationToken ct = default)
+    {
+        SetReason(reason);
+        ConfigItemInfo? saved = null;
+        await db.Session.InTransactionAsync(
+            async inner =>
+            {
+                var (item, draft) = await OpenAsync(type, key, inner);
+                var old = await db.Versions.AsNoTracking().SingleOrDefaultAsync(v => v.ItemId == item.Id && v.VersionNo == versionNo && v.State == VersionState.Published, inner)
+                    ?? throw new DomainException(ErrorCode.NotFound);
+                if (draft is not null)
+                {
+                    throw Wrong("restoresVersionNo", "draft_exists");
+                }
+
+                await CheckSeenAsync(item, null, rowVersion, inner);
+                using var body = JsonDocument.Parse(old.Body);
+                await CheckAsync(type, key, body.RootElement, inner);
+                saved = await StartAsync(item, await NewVersionAsync(item, old.Body, old.BodyHash, inner), reason, null, inner);
             },
             ct);
         return saved!;
@@ -132,7 +157,8 @@ public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemTy
 
     private async Task<(ConfigItem Item, ConfigItemVersion? Draft)> OpenAsync(string type, string key, CancellationToken ct)
     {
-        var item = await db.Items.SingleOrDefaultAsync(i => i.Type == type && i.Key == key, ct);
+        // The lock makes a second person wait, also when the item is not there yet. Then the second one sees the draft of the first.
+        var item = await db.Items.FromSql($"select * from cfg.ConfigItem with (updlock, holdlock) where Type = {type} and [Key] = {key}").SingleOrDefaultAsync(ct);
         if (item is null)
         {
             item = new ConfigItem { Id = ids.Next(), Type = type, Key = key };
@@ -142,10 +168,25 @@ public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemTy
 
         if (item.State == ItemState.Archived)
         {
-            throw new DomainException(ErrorCode.NotValid, fields: new Dictionary<string, string> { ["key"] = "archived" });
+            throw Wrong("key", "archived");
         }
 
         return (item, await db.Versions.SingleOrDefaultAsync(v => v.ItemId == item.Id && v.State == VersionState.Draft, ct));
+    }
+
+    /// <summary>Refuses a person who looked at something older than the draft, or than the version in force when there is no draft.</summary>
+    private async Task CheckSeenAsync(ConfigItem item, ConfigItemVersion? draft, string? rowVersion, CancellationToken ct)
+    {
+        if (rowVersion is null)
+        {
+            return;
+        }
+
+        var now = draft ?? await db.Versions.AsNoTracking().SingleOrDefaultAsync(v => v.Id == item.CurrentVersionId, ct);
+        if (now is null || Mark(now) != rowVersion)
+        {
+            throw new DomainException(ErrorCode.ChangedByOther) { ChangedAt = now?.ChangedAt, ChangedByUserId = now?.ChangedBy?.Value };
+        }
     }
 
     private async Task<ConfigItemVersion> NewVersionAsync(ConfigItem item, string body, string hash, CancellationToken ct)
@@ -172,26 +213,46 @@ public sealed class ItemStore(CustomizationContext db, IEnumerable<IConfigItemTy
 
     private async Task CheckAsync(string type, string key, JsonElement body, CancellationToken ct)
     {
-        var problems = body.ValueKind == JsonValueKind.Object
-            ? await Known(type).CheckAsync(key, body, ct)
-            : throw new DomainException(ErrorCode.NotValid, fields: new Dictionary<string, string> { ["body"] = "object_needed" });
+        if (!KeyShape().IsMatch(key))
+        {
+            throw Wrong("key", "letters_digits_only");
+        }
+
+        var problems = body.ValueKind == JsonValueKind.Object ? await Known(type).CheckAsync(key, body, ct) : throw Wrong("body", "object_needed");
         if (problems.Count > 0)
         {
-            throw new DomainException(ErrorCode.NotValid, fields: problems.DistinctBy(p => p.Path).ToDictionary(p => p.Path, p => p.Message.Ar));
+            throw new DomainException(ErrorCode.NotValid) { FieldTexts = problems.DistinctBy(p => p.Path).ToDictionary(p => p.Path, p => p.Message) };
         }
     }
 
     private IConfigItemType Known(string type) => _types.GetValueOrDefault(type) ?? throw new DomainException(ErrorCode.NotFound);
 
     /// <summary>The audit log checks it for a phone number in the same transaction.</summary>
-    private void SetReason(string reason) =>
-        call.Reason = string.IsNullOrWhiteSpace(reason) ? throw new DomainException(ErrorCode.ReasonNeeded) : reason.Trim();
+    private void SetReason(string reason)
+    {
+        var text = reason?.Trim() ?? "";
+        call.Reason = text.Length switch
+        {
+            < 3 => throw new DomainException(ErrorCode.ReasonNeeded),
+            > MaxReason => throw Wrong("reason", $"max_length:{MaxReason}"),
+            _ => text,
+        };
+    }
+
+    /// <summary>What a person sends back to show which version they saw.</summary>
+    internal static string Mark(ConfigItemVersion version) => Convert.ToBase64String(version.RowVersion);
+
+    private static DomainException Wrong(string field, string code) => new(ErrorCode.NotValid, fields: new Dictionary<string, string> { [field] = code });
+
+    /// <summary>Readable and the same in every company, because a package and a link use it. Not Arabic: that is the name.</summary>
+    [GeneratedRegex(@"\A[a-z0-9]([a-z0-9_.\-]{0,98}[a-z0-9])?\z")]
+    private static partial Regex KeyShape();
 
     private static ConfigItemInfo Info(ConfigItem item, ConfigItemVersion v)
     {
         using var body = JsonDocument.Parse(v.Body);
         return new ConfigItemInfo(
             item.Id, item.Type, item.Key, item.State == ItemState.Archived, v.Id, v.VersionNo, v.State == VersionState.Draft,
-            body.RootElement.Clone(), v.BodyHash, v.PublishedAt, v.Author, v.Reason, Convert.ToBase64String(v.RowVersion));
+            body.RootElement.Clone(), v.BodyHash, v.PublishedAt, v.Author, v.Reason, Mark(v));
     }
 }

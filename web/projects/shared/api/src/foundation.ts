@@ -1305,7 +1305,10 @@ export interface paths {
                 content: {
                     "application/json": {
                         reason: string;
+                        /** @description Publishes this old version again as a new one. Refused while there is a draft */
                         restoresVersionNo?: number;
+                        /** @description What the person saw. An old one gives 409 */
+                        version?: string;
                     };
                 };
             };
@@ -1320,6 +1323,7 @@ export interface paths {
                     };
                 };
                 403: components["responses"]["Problem"];
+                409: components["responses"]["Problem"];
                 422: components["responses"]["Problem"];
             };
         };
@@ -2042,6 +2046,228 @@ export interface paths {
                         "application/json": components["schemas"]["SavedView"];
                     };
                 };
+                403: components["responses"]["Problem"];
+                422: components["responses"]["Problem"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/saved-views/{listKey}/{id}": {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Tenant": components["parameters"]["Tenant"];
+            };
+            path: {
+                listKey: string;
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a view. A shared one of another person needs the right to share */
+        put: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Tenant": components["parameters"]["Tenant"];
+                };
+                path: {
+                    listKey: string;
+                    id: components["parameters"]["Id"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SavedView"];
+                };
+            };
+            responses: {
+                /** @description Saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SavedView"];
+                    };
+                };
+                403: components["responses"]["Problem"];
+                422: components["responses"]["Problem"];
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Tenant": components["parameters"]["Tenant"];
+                };
+                path: {
+                    listKey: string;
+                    id: components["parameters"]["Id"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                403: components["responses"]["Problem"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/lists/{listKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The columns, filters and actions that this person has on a list. The rows come from the route of the module */
+        get: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Tenant": components["parameters"]["Tenant"];
+                };
+                path: {
+                    listKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The list */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ListInfo"];
+                    };
+                };
+                403: components["responses"]["Problem"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/lists/{listKey}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The rows of a list as a file, with the same `q`, filters, `sort` and `view`. It needs its own permission and leaves an audit line */
+        get: {
+            parameters: {
+                query?: {
+                    format?: "xlsx" | "csv";
+                    /** @description Column keys with a comma between them. Without it: the columns of the view, or those shown at the start */
+                    columns?: string;
+                };
+                header: {
+                    "X-Tenant": components["parameters"]["Tenant"];
+                };
+                path: {
+                    listKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The file */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/csv": string;
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                    };
+                };
+                403: components["responses"]["Problem"];
+                422: components["responses"]["Problem"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/lists/{listKey}/actions/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** One step on many records. Each record is saved alone, so one refusal does not stop the others. No Idempotency-Key: the step checks the state of each record, so a repeat does no harm */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Tenant": components["parameters"]["Tenant"];
+                };
+                path: {
+                    listKey: string;
+                    action: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        ids: string[];
+                        /** @description What the person chose for all the records */
+                        input?: unknown;
+                    };
+                };
+            };
+            responses: {
+                /** @description One line for each record */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            /** @enum {string} */
+                            state: "done" | "refused" | "not_run";
+                            code?: string | null;
+                            title?: string | null;
+                        }[];
+                    };
+                };
+                403: components["responses"]["Problem"];
+                422: components["responses"]["Problem"];
             };
         };
         delete?: never;
@@ -2647,8 +2873,18 @@ export interface components {
             key: string;
             /** @enum {string} */
             state: "active" | "archived";
-            published?: Record<string, never> | null;
-            draft?: Record<string, never> | null;
+            published?: {
+                versionNo?: number;
+                /** Format: date-time */
+                publishedAt?: string;
+                body?: Record<string, never>;
+            } | null;
+            draft?: {
+                versionNo?: number;
+                /** Format: date-time */
+                changedAt?: string;
+                body?: Record<string, never>;
+            } | null;
             versions?: {
                 versionNo?: number;
                 /** Format: date-time */
@@ -2730,9 +2966,34 @@ export interface components {
             id?: string;
             name: string;
             shared?: boolean;
+            readonly canChange?: boolean;
+            /** @description The name is the same as in the address, such as `total.gte`. The value is a text or a list of texts */
             filters: Record<string, never>;
-            columns?: string[];
-            sort?: string;
+            columns?: string[] | null;
+            sort?: string | null;
+        };
+        ListInfo: {
+            key: string;
+            name: components["schemas"]["Text2"];
+            columns: {
+                key: string;
+                name: components["schemas"]["Text2"];
+                /** @enum {string} */
+                kind: "text" | "number" | "date" | "time" | "yes_no" | "choice" | "record";
+                canSort: boolean;
+                inSearch: boolean;
+                shownAtStart: boolean;
+                options: {
+                    value: string;
+                    name: components["schemas"]["Text2"];
+                }[];
+            }[];
+            actions: {
+                key: string;
+                name: components["schemas"]["Text2"];
+            }[];
+            canExport: boolean;
+            canShareViews: boolean;
         };
         AuditLine: {
             id: string;

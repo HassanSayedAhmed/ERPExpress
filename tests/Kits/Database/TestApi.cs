@@ -64,7 +64,8 @@ public sealed class Browser(HttpClient http)
             Cookie = set[4..].Split(';')[0] is { Length: > 0 } key ? key : null;
         }
 
-        var text = await response.Content.ReadAsStringAsync();
+        var isJson = response.Content.Headers.ContentType?.MediaType?.EndsWith("json", StringComparison.Ordinal) ?? false;
+        var text = isJson ? await response.Content.ReadAsStringAsync() : "";
         using var json = JsonDocument.Parse(text.Length == 0 ? "null" : text);
         return new Answer((int)response.StatusCode, json.RootElement.Clone(), response);
     }

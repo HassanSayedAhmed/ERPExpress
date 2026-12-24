@@ -78,7 +78,7 @@ public sealed partial class ProblemAnswers(ILogger<ProblemAnswers> log) : IExcep
         var problem = new Problem(refusal.Code.Code, IsEnglish(http) ? refusal.Code.TitleEn : refusal.Code.TitleAr, refusal.Code.Status)
         {
             Detail = refusal.Detail,
-            Fields = refusal.Fields,
+            Fields = refusal.FieldTexts?.ToDictionary(f => f.Key, f => IsEnglish(http) ? f.Value.En : f.Value.Ar) ?? refusal.Fields,
             ChangedAt = refusal.ChangedAt,
             ChangedBy = refusal.ChangedByUserId is { } by
                 ? await http.RequestServices.GetRequiredService<IPersonNames>().FindAsync(new RecordId(by), ct)
@@ -89,7 +89,7 @@ public sealed partial class ProblemAnswers(ILogger<ProblemAnswers> log) : IExcep
     }
 
     /// <summary>Arabic unless the screen asks for English.</summary>
-    private static bool IsEnglish(HttpContext http) =>
+    public static bool IsEnglish(HttpContext http) =>
         http.Request.Headers.AcceptLanguage.ToString().TrimStart().StartsWith("en", StringComparison.OrdinalIgnoreCase);
 
     [LoggerMessage(LogLevel.Error, "{Method} {Route} failed. Request {RequestId}")]

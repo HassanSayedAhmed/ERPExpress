@@ -1,3 +1,5 @@
+using Erp.Kernel.Values;
+
 namespace Erp.Kernel.Errors;
 
 /// <summary>
@@ -42,6 +44,9 @@ public sealed class DomainException : Exception
     public string? Detail { get; }
 
     public IReadOnlyDictionary<string, string>? Fields { get; }
+
+    /// <summary>What is wrong with each field, in words. For a rule that a module describes itself.</summary>
+    public IReadOnlyDictionary<string, Text2>? FieldTexts { get; init; }
 
     /// <summary>Who saved first, for <see cref="ErrorCode.ChangedByOther"/>.</summary>
     public long? ChangedByUserId { get; init; }

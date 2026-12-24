@@ -14,8 +14,6 @@ GET /api/app/access-grants
 GET /api/app/approvals
 GET /api/app/audit
 GET /api/app/audit/personal/{historyId}
-GET /api/app/config-items/{type}
-GET /api/app/config-items/{type}/{key}
 GET /api/app/data-exports
 GET /api/app/data-exports/{id}/file
 GET /api/app/imports/{id}
@@ -28,7 +26,6 @@ GET /api/app/packages
 GET /api/app/packages/{id}
 GET /api/app/packages/{id}/file
 GET /api/app/sandbox/compare
-GET /api/app/saved-views/{listKey}
 GET /api/app/search
 GET /api/app/settings
 GET /api/app/setup
@@ -56,7 +53,6 @@ POST /api/app/account/pause
 POST /api/app/approvals/{id}/decision
 POST /api/app/attachments
 POST /api/app/change-requests
-POST /api/app/config-items/{type}/{key}/publish
 POST /api/app/data-exports
 POST /api/app/delegations
 POST /api/app/imports
@@ -65,9 +61,7 @@ POST /api/app/members
 POST /api/app/packages
 POST /api/app/packages/{id}/{action}
 POST /api/app/sandbox/refresh
-POST /api/app/saved-views/{listKey}
 POST /api/app/setting-changes
 POST /api/app/setting-changes/preview
 POST /api/app/structure/{kind}
 PUT /api/admin/setting-sets/{id}/draft
-PUT /api/app/config-items/{type}/{key}

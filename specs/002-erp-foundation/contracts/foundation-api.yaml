@@ -11,7 +11,10 @@ info:
     - `X-Config-Version` on every answer (010 C-08).
     - Ids are strings. Times are UTC. Amounts are { amount, currency } with the amount as a string.
     - Errors: application/problem+json with a stable `code` and a text that says how to fix it.
-    - Lists: cursor paging, `q`, filters by field, `sort`, `view` (saved view).
+    - Lists: `q`, `sort` (a column, `-` in front for the largest first), `view` (saved view), `limit`, `cursor`, and filters.
+      A filter is `column=value` (more than once means any of them), or `column.gte`, `.gt`, `.lte`, `.lt`, `.ne`, `.empty`,
+      `.filled`. A day in a time column is a day of the company. An unknown filter is refused, never ignored.
+      The answer is an array. `X-Next-Cursor` is there when there is a next page, and `X-Total-Count` on the first page.
     - Changing a record: send `version`. An old one gives 409 `changed_by_other` with the name and time.
     - Calls that move money or can run twice need `Idempotency-Key`.
     - A closed service: see 010 settings-resolution §4.
@@ -236,8 +239,8 @@ paths:
         - $ref: '#/components/parameters/Tenant'
         - $ref: '#/components/parameters/ItemType'
         - { name: key, in: path, required: true, schema: { type: string } }
-      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 }, restoresVersionNo: { type: integer } } } } } }
-      responses: { '200': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } }, '403': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 }, restoresVersionNo: { type: integer, description: Publishes this old version again as a new one. Refused while there is a draft }, version: { type: string, description: What the person saw. An old one gives 409 } } } } } }
+      responses: { '200': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/ConfigItem' } } } }, '403': { $ref: '#/components/responses/Problem' }, '409': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
   /api/app/sandbox/compare:
     get:
       tags: [configuration]
@@ -344,7 +347,56 @@ paths:
     post:
       tags: [work]
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } }
-      responses: { '201': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } } }
+      responses: { '201': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } }, '403': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
+  /api/app/saved-views/{listKey}/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - { name: listKey, in: path, required: true, schema: { type: string } }
+      - $ref: '#/components/parameters/Id'
+    put:
+      tags: [work]
+      summary: Change a view. A shared one of another person needs the right to share
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } }
+      responses: { '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SavedView' } } } }, '403': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } }
+    delete:
+      tags: [work]
+      responses: { '204': { description: Deleted }, '403': { $ref: '#/components/responses/Problem' } }
+  /api/app/lists/{listKey}:
+    get:
+      tags: [work]
+      summary: The columns, filters and actions that this person has on a list. The rows come from the route of the module
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - { name: listKey, in: path, required: true, schema: { type: string } }
+      responses: { '200': { description: The list, content: { application/json: { schema: { $ref: '#/components/schemas/ListInfo' } } } }, '403': { $ref: '#/components/responses/Problem' } }
+  /api/app/lists/{listKey}/export:
+    get:
+      tags: [work]
+      summary: The rows of a list as a file, with the same `q`, filters, `sort` and `view`. It needs its own permission and leaves an audit line
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - { name: listKey, in: path, required: true, schema: { type: string } }
+        - { name: format, in: query, schema: { type: string, enum: [xlsx, csv], default: xlsx } }
+        - { name: columns, in: query, schema: { type: string }, description: 'Column keys with a comma between them. Without it: the columns of the view, or those shown at the start' }
+      responses:
+        '200': { description: The file, content: { text/csv: { schema: { type: string } }, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: { schema: { type: string, format: binary } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/lists/{listKey}/actions/{action}:
+    post:
+      tags: [work]
+      summary: >
+        One step on many records. Each record is saved alone, so one refusal does not stop the others. No Idempotency-Key:
+        the step checks the state of each record, so a repeat does no harm
+      parameters:
+        - $ref: '#/components/parameters/Tenant'
+        - { name: listKey, in: path, required: true, schema: { type: string } }
+        - { name: action, in: path, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string } }, input: { description: What the person chose for all the records } } } } } }
+      responses:
+        '200': { description: One line for each record, content: { application/json: { schema: { type: array, items: { type: object, required: [id, state], properties: { id: { type: string }, state: { type: string, enum: [done, refused, not_run] }, code: { type: [string, 'null'] }, title: { type: [string, 'null'] } } } } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /api/app/audit:
     get:
       tags: [work]
@@ -590,8 +642,8 @@ components:
         type: { type: string }
         key: { type: string }
         state: { type: string, enum: [active, archived] }
-        published: { type: [object, 'null'] }
-        draft: { type: [object, 'null'] }
+        published: { type: [object, 'null'], properties: { versionNo: { type: integer }, publishedAt: { type: string, format: date-time }, body: { type: object } } }
+        draft: { type: [object, 'null'], properties: { versionNo: { type: integer }, changedAt: { type: string, format: date-time }, body: { type: object } } }
         versions: { type: array, items: { type: object, properties: { versionNo: { type: integer }, publishedAt: { type: string, format: date-time }, author: { type: string }, reason: { type: string } } } }
         usedCount: { type: integer }
         sentence: { $ref: '#/components/schemas/Text2' }
@@ -650,9 +702,32 @@ components:
         id: { type: string }
         name: { type: string }
         shared: { type: boolean }
-        filters: { type: object }
-        columns: { type: array, items: { type: string } }
-        sort: { type: string }
+        canChange: { type: boolean, readOnly: true }
+        filters: { type: object, description: 'The name is the same as in the address, such as `total.gte`. The value is a text or a list of texts' }
+        columns: { type: [array, 'null'], items: { type: string } }
+        sort: { type: [string, 'null'] }
+    ListInfo:
+      type: object
+      required: [key, name, columns, actions, canExport, canShareViews]
+      properties:
+        key: { type: string }
+        name: { $ref: '#/components/schemas/Text2' }
+        columns:
+          type: array
+          items:
+            type: object
+            required: [key, name, kind, canSort, inSearch, shownAtStart, options]
+            properties:
+              key: { type: string }
+              name: { $ref: '#/components/schemas/Text2' }
+              kind: { type: string, enum: [text, number, date, time, yes_no, choice, record] }
+              canSort: { type: boolean }
+              inSearch: { type: boolean }
+              shownAtStart: { type: boolean }
+              options: { type: array, items: { type: object, required: [value, name], properties: { value: { type: string }, name: { $ref: '#/components/schemas/Text2' } } } }
+        actions: { type: array, items: { type: object, required: [key, name], properties: { key: { type: string }, name: { $ref: '#/components/schemas/Text2' } } } }
+        canExport: { type: boolean }
+        canShareViews: { type: boolean }
     AuditLine:
       type: object
       required: [id, at, actor, action]

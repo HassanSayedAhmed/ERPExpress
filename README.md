@@ -42,7 +42,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 | 009 | Delivery agents, branches, courier app | [spec](specs/009-delivery-agents-branches/spec.md) |
 | 010 | Everything is configured: settings, contract profiles, opening and closing features | [spec](specs/010-configuration-engine/spec.md) · [settings catalogue](specs/010-configuration-engine/settings-catalog.md) |
 
-**Status on 24 December 2026:** 002 and 010 have a plan and tasks. 003–009 and the first build slice have a spec only. Stage 1 of the build: 33 of 46 tasks are done ([what is open](specs/002-erp-foundation/tasks.md#what-is-still-open-in-stage-1)). What is complete and what is missing: [completeness review](specs/analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23).
+**Status on 24 December 2026:** 002 and 010 have a plan and tasks. 003–009 and the first build slice have a spec only. Stage 1 of the build: 35 of 46 tasks are done ([what is open](specs/002-erp-foundation/tasks.md#what-is-still-open-in-stage-1)). What is complete and what is missing: [completeness review](specs/analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23).
 
 Across features: [open decisions](specs/open-items.md) · [answer to the GLM review](specs/review-glm-2026-12-22.md) · [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
 

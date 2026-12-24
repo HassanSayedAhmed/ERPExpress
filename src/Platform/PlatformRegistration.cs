@@ -26,6 +26,7 @@ public static class PlatformRegistration
             p.GetRequiredService<IClock>(),
             configuration.GetValue<int?>("ServerNumber") ?? throw new InvalidOperationException("Set ServerNumber. Each running process needs its own (T-06).")));
         services.AddScoped<CallContext>().AddScoped<StoreGuard>().AddScoped<PlatformStore>().AddScoped<CompanyStore>();
+        services.TryAddScoped<IPermissions, PlatformMembersOnly>();
         services.AddSingleton<CrossCompanyReader>();
         services.AddEvents();
         services.AddEmail(configuration);

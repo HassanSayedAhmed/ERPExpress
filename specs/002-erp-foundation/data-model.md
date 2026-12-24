@@ -228,7 +228,7 @@ The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and
 - **Notification** and **NotificationDelivery** (schema `msg`): event, member, texts, read at; channel, State (waiting · sent · failed), tries, error.
 - **DataExport** (schema `doc`): RequestedBy, Kinds, State (waiting · running · ready · failed · expired), StorageKey?, FailReason?, ReadyAt?, ExpiresAt? (ST-177). FR-007.
 - **SearchEntry** (schema `srch`): RecordKind, RecordId, title, cleaned text (a word that starts with «ال» is saved with it and without it, T-19), BranchId, OwnerId, updated at. No hidden customer data.
-- **SavedView** (schema `ui`): MemberId or shared, list key, filters, columns, order.
+- **SavedView** (schema `ui`): OwnerId (the user, because Member comes in stage 3), shared or not, name (once for each owner and list), list key, filters, columns, order. The owner can delete it.
 
 The timeline of a document (FR-043) is read from the audit log, approvals and events. It has no table of its own.
 

@@ -26,11 +26,17 @@ public interface IConfigItems
 
     Task<ConfigItemInfo?> FindDraftAsync(string type, string key, CancellationToken ct = default);
 
-    /// <summary>Makes or changes the one draft of an item. <paramref name="rowVersion"/> is what the person saw.</summary>
+    /// <summary>
+    /// Makes or changes the one draft of an item. <paramref name="rowVersion"/> is what the person saw: the draft, or the
+    /// published version when there was no draft. It is needed to change a draft.
+    /// </summary>
     Task<ConfigItemInfo> SaveDraftAsync(string type, string key, JsonElement body, string? rowVersion, CancellationToken ct = default);
 
-    /// <summary>The draft starts now. The version before it stays for old records.</summary>
-    Task<ConfigItemInfo> PublishAsync(string type, string key, string reason, CancellationToken ct = default);
+    /// <summary>The draft starts now. The version before it stays for old records. With <paramref name="rowVersion"/>, only the draft that the person saw.</summary>
+    Task<ConfigItemInfo> PublishAsync(string type, string key, string reason, string? rowVersion = null, CancellationToken ct = default);
+
+    /// <summary>Publishes an old version again, as a new one. Refused while there is a draft, so that nobody loses their work.</summary>
+    Task<ConfigItemInfo> RestoreAsync(string type, string key, int versionNo, string reason, string? rowVersion = null, CancellationToken ct = default);
 
     /// <summary>Writes a body as a new published version in the transaction of the caller. For packages and starting data.</summary>
     Task<ConfigItemInfo> ApplyAsync(string type, string key, JsonElement body, string reason, RecordId? packageId = null, CancellationToken ct = default);

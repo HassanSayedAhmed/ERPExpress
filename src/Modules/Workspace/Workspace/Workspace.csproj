@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="ClosedXML" />
     <ProjectReference Include="../../../Platform/Platform.csproj" />
     <ProjectReference Include="../Workspace.Contracts/Workspace.Contracts.csproj" />
   </ItemGroup>
