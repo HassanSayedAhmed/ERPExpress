@@ -69,13 +69,14 @@ Host, TenantId, StorefrontId, IsPrimary, State (pending · active · failed), La
 
 It is in the platform store because a visit starts with only a host name, and the company's database is not known yet. The host is unique on the platform. Caddy asks this table before it makes a certificate (T-26).
 
-### User, Session, SignInCode, Membership, Invitation
+### User, Session, SignInCode, Membership, Invitation, EmailMessage
 
 - **User**: Id, name, email, phone, password hash, second factor, language, State (invited, no password yet · active · disabled), LockedUntil? (FR-008). One for a person across companies.
 - **Session**: Id (stored as a hash), UserId, Kind (web · app · preview), TenantId?, DeviceId?, CreatedAt, LastSeenAt, ExpiresAt, EndedAt?, EndReason?.
-- **SignInCode**: UserId, code hash, Channel (email · whatsapp), Tries, ExpiresAt, UsedAt?. For a forgotten password (FR-008). A new code cancels the one before it.
+- **SignInCode**: UserId, code hash, Channel (email · whatsapp), Tries, ExpiresAt, UsedAt?. For a forgotten password (FR-008). One row for a person, so a new code takes the place of the one before it.
 - **Membership**: UserId, TenantId, State (invited · active · disabled). Tells which companies a person can open. The roles are in the company store.
 - **Invitation**: TenantId, email, phone, role, code hash, ExpiresAt (ST-171), UsedAt?.
+- **EmailMessage**: Id, Kind (such as `password_code`), Content? (address and text, encrypted by the app), State (waiting · sent · failed), Tries, NextTryAt, UseBefore?, SentAt?, Error? (the type only). It is saved in the transaction of its change, and the worker sends it. Content is deleted when the email is sent or given up, so no address and no code stays. An email with a `UseBefore` in the past is not sent.
 
 ### Partner, Implementer, AccessGrant
 

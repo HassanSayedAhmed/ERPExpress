@@ -80,12 +80,12 @@ Do not finish one file and then start the other. Follow this table:
 - [ ] T023 Create the platform tables Tenant, DataStore and StorefrontHost in `src/Modules/Tenancy/Tenancy/Data/`. Constraints are in data-model.md: `Tenant.Code`, `Tenant.Kind`, `Tenant.Environment`, `Tenant.SandboxOfTenantId`, `Tenant.BaseCurrency`, `Tenant.Status`, `Tenant.GoLiveOn`, `DataStore.Kind`, `DataStore.State`, `DataStore.SizeLimit`, `StorefrontHost.Host`, `StorefrontHost.State`, `StorefrontHost.LastError`. After T022
 - [x] T024 Add the first wall in `src/Platform/Data/CompanyFilter.cs`: a named EF filter on every company table that no code can lift (T-05), after T022
 - [x] T025 Add the second wall in `src/Platform/Data/RowSecurity/`: a security policy for every company table, the company id set read only on the connection, and a separate read-only user for cross-company lists with each use logged (T-05), after T024
-- [ ] T026 [P] Create User, Session, SignInCode, Membership and Invitation in `src/Modules/Access/Access/Data/Platform/`. Constraints are in data-model.md: `User.State`, `User.LockedUntil`, `SignInCode.Channel`, `SignInCode.ExpiresAt`, `SignInCode.UsedAt`, `Session.Kind`, `Session.TenantId`, `Session.DeviceId`, `Session.EndedAt`, `Session.EndReason`, `Membership.State`, `Invitation.ExpiresAt`, `Invitation.UsedAt`. After T022
+- [x] T026 [P] Create User, Session, SignInCode, Membership and Invitation in `src/Modules/Access/Access/Data/Platform/`. Constraints are in data-model.md: `User.State`, `User.LockedUntil`, `SignInCode.Channel`, `SignInCode.ExpiresAt`, `SignInCode.UsedAt`, `Session.Kind`, `Session.TenantId`, `Session.DeviceId`, `Session.EndedAt`, `Session.EndReason`, `Membership.State`, `Invitation.ExpiresAt`, `Invitation.UsedAt`. After T022
 - [x] T027 [P] Create Partner, Implementer and AccessGrant in `src/Modules/Tenancy/Tenancy/Data/Access/`. Constraints are in data-model.md: `Implementer.PartnerId`, `Implementer.State`, `AccessGrant.State`, `AccessGrant.ReadOnly`, `AccessGrant.Kind`, `AccessGrant.Area`, `AccessGrant.Modules`, `AccessGrant.EndsAt`, `AccessGrant.EndedAt`, `AccessGrant.EndedBy`. After T022
 - [x] T028 Build the audit log in `src/Modules/Audit/Audit/`: AuditEntry in both stores, RecordHistory, a save hook that writes in the same transaction, a database user with no edit or delete right, and the check that refuses a phone number in a reason (FR-027, T-13, T-14). Constraints are in data-model.md: `AuditEntry.ActorKind`, `AuditEntry.OnBehalfOf`, `AuditEntry.AccessGrantId`, `AuditEntry.Action`, `AuditEntry.RecordLabel`, `AuditEntry.Changes`, `AuditEntry.Reason`, `AuditEntry.LegalEntityId`, `AuditEntry.BranchId`, `RecordHistory.AuditEntryId`. After T022
 - [x] T029 Build events in `src/Platform/Events/`: BusinessEvent, EventDelivery, `Publish`, `Listen` and `Read from the start` ([module-services.md](contracts/module-services.md) §3). Constraints are in data-model.md: `BusinessEvent.StorefrontId`, `BusinessEvent.IsMoney`, `BusinessEvent.Data`, `EventDelivery.State`. After T022
 - [x] T030 Set up Hangfire in `src/Hosts/Worker/Jobs/` with the company time zone, retries, and the event delivery job (T-09), after T029
-- [ ] T031 [P] Build a small email sender in `src/Platform/Email/EmailSender.cs`: a text in Arabic and English, a retry by a job, and a local folder in tests. The invitation and the password code need it before notifications exist, and notifications use the same sender later. After T030
+- [x] T031 [P] Build a small email sender in `src/Platform/Email/EmailSender.cs`: a text in Arabic and English, a retry by a job, and a local folder in tests. The invitation and the password code need it before notifications exist, and notifications use the same sender later. After T030
 - [x] T032 [P] Encrypt secrets in `src/Platform/Security/SecretStore.cs`: the keys of the second factor now, gateway keys later. The key stays outside the database (T-14)
 - [x] T033 [P] Add the nightly seal in `src/Modules/Audit/Audit/Jobs/SealDayJob.cs` (AuditSeal: day, line count, hash) and its copy off the server, after T028 and T030
 - [x] T034 Build sign-in in `src/Modules/Access/Access/SignIn/`: password, server session in a protected cookie, a session key for the app, a second factor for platform admins and implementers, and ending a session at once (T-10). Endpoints: `/api/auth/sign-in`, `/api/auth/second-factor/setup`, `/api/auth/second-factor`, `/api/auth/sign-out` and `/api/me/companies`. After T026 and T032
@@ -104,7 +104,7 @@ Do not finish one file and then start the other. Follow this table:
 
 ### What is still open in stage 1
 
-Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T025 and T027 were finished later on the same day. **29 of 46 are done and ticked.**
+Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T025, T026, T027 and T031 were finished later on the same day. **31 of 46 are done and ticked.**
 
 | Task | State | What is missing |
 |---|---|---|
@@ -115,8 +115,6 @@ Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24.
 | T017 | partly | No test for "no personal field in an event". `EventCatalogue` refuses one, but only when it is first used, and it looks at the first level of the event only |
 | T022 | partly | The API returns who saved first and when. No screen shows «اتعدّل من … · اعرض الفرق» |
 | T023 | partly | `DataStore.State` is active, failed, retired in the code, and active, updating, failed in data-model.md. The Migrator never sets it |
-| T026 | partly | `SignInCode` and `User.LockedUntil` |
-| T031 | not started | The email sender |
 | T035 | not started | The forgotten password, its two endpoints, and the lock. Today 5 wrong tries make a wait of 15 minutes that is kept in memory only, so a restart clears it |
 | T038 | partly | The store is done. The endpoints `/api/app/config-items/*` are missing |
 | T039 | not started | The list service, saved views and export |
@@ -130,12 +128,14 @@ Notes on ticked tasks:
 
 - T008: the build file is complete. Its result on GitHub was not seen in this check.
 - T025: the worker asks every 5 seconds, so it writes about 17,000 log lines a day for each company store. `Worker:EventDeliverySeconds` changes this.
+- T026: only the tables. Nothing writes `SignInCode` or `User.LockedUntil` yet. T035 does, and makes the code hash with the password hasher, because six digits are easy to guess from a plain hash.
 - T027: nothing gives a grant yet. T061 does, and it must let the owner agree to an implementer's grant on production (`waiting_owner` → `active`), or refuse it (`ended`). The API contract has no address for this answer yet, so T061 adds one.
+- T031: the sender takes a text in both languages from its caller, and nothing sends an email yet. The text of the password code is part of T035, and the text of the invitation is part of T060. It was tested with a small mail server of the tests, not with a real provider and not with encryption (`StartTls`, `Tls`). The first server needs the `Email__*` values (deploy/README.md, part 2).
 - T032: the code is in `src/Platform/SecretKeys.cs`, not in `src/Platform/Security/SecretStore.cs`.
 - T033: the job writes the seal and its copy to a folder. Taking that folder off the server is part of T046. .NET gives each key file the mode `0600` whatever `UMask` says, so the backup service, and not SQL Server, has the right `CAP_DAC_READ_SEARCH`.
 - T037: `X-Config-Version` is always 0 until the settings core (stage 2).
 
-**Order for the rest**: T026 and T031, then T035 with T016, then the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
+**Order for the rest**: T035 with T016, then the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
 
 **Checkpoint (stage 1)**: two companies exist, and one cannot see the other, not even with a hand-written query. **Next: 010 phases 1 to 5 (stage 2).**
 

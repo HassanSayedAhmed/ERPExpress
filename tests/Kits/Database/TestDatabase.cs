@@ -58,6 +58,9 @@ public sealed class TestDatabase : IAsyncLifetime
 
     public string SealFolder => Path.Combine(_folder, "seals");
 
+    /// <summary>Each email that was sent is a file here.</summary>
+    public string MailFolder => Path.Combine(_folder, "mail");
+
     public async ValueTask InitializeAsync()
     {
         await _databases.RecreateAsync();
@@ -67,6 +70,8 @@ public sealed class TestDatabase : IAsyncLifetime
             [SecretKeys.Folder] = Path.Combine(_folder, "keys"),
             [$"{SealSettings.Section}:{nameof(SealSettings.CopyFolder)}"] = SealFolder,
             ["SignIn:CallsPerMinute"] = "10000",
+            ["Email:Folder"] = MailFolder,
+            ["Email:From"] = "erp@example.test",
         };
         var services = NewServices();
         await new DatabaseUpdater(services, new ConfigurationBuilder().AddInMemoryCollection(Settings).Build(), TextWriter.Null).UpdateAllAsync();

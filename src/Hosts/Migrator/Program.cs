@@ -51,6 +51,8 @@ async Task ResetAsync()
     {
         [SecretKeys.Folder] = Path.Combine(local, "keys"),
         ["AuditSeal:CopyFolder"] = Path.Combine(local, "seals"),
+        ["Email:Folder"] = Path.Combine(local, "mail"),
+        ["Email:From"] = "erp@example.test",
     };
     await File.WriteAllTextAsync(Path.Combine(local, LocalSettings.FileName), JsonSerializer.Serialize(settings, json));
     var (services, configuration) = Services(settings);

@@ -38,6 +38,35 @@ public sealed class User : Row
 
     public string Language { get; set; } = "ar";
     public UserState State { get; set; }
+
+    /// <summary>After too many wrong passwords, nobody signs in before this moment. A new password opens it (FR-008).</summary>
+    public DateTime? LockedUntil { get; set; }
+}
+
+public enum CodeChannel
+{
+    Email,
+    Whatsapp,
+}
+
+/// <summary>
+/// The code for a forgotten password (FR-008). A person has one row, so a new code takes the place of the one before it,
+/// and two codes can never work at the same time.
+/// </summary>
+public sealed class SignInCode : Row
+{
+    public RecordId UserId { get; init; }
+
+    /// <summary>Made by the password hasher. Six digits are few, so a plain hash would give the code away.</summary>
+    public required string CodeHash { get; set; }
+
+    public CodeChannel Channel { get; set; }
+
+    /// <summary>Wrong tries on this code.</summary>
+    public int Tries { get; set; }
+
+    public DateTime ExpiresAt { get; set; }
+    public DateTime? UsedAt { get; set; }
 }
 
 public enum SessionKind
@@ -106,6 +135,7 @@ public sealed class PeopleContext(DbContextOptions<PeopleContext> options, Store
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Session> Sessions => Set<Session>();
+    public DbSet<SignInCode> SignInCodes => Set<SignInCode>();
     public DbSet<Membership> Memberships => Set<Membership>();
     public DbSet<Invitation> Invitations => Set<Invitation>();
 
@@ -134,6 +164,12 @@ public sealed class PeopleContext(DbContextOptions<PeopleContext> options, Store
             e.HasIndex(x => x.KeyHash).IsUnique();
             e.HasIndex(x => x.UserId).HasFilter("[EndedAt] is null");
             e.HasOne<User>().WithMany().HasForeignKey(x => x.UserId);
+        });
+        model.Entity<SignInCode>(e =>
+        {
+            e.ToTable("SignInCode").HasKey(x => x.UserId);
+            e.Property(x => x.CodeHash).HasMaxLength(400).IsUnicode(false);
+            e.HasOne<User>().WithOne().HasForeignKey<SignInCode>(x => x.UserId);
         });
         model.Entity<Membership>(e =>
         {

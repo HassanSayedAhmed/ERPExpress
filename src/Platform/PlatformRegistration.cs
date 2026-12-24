@@ -3,6 +3,7 @@ using Erp.Kernel.Time;
 using Erp.Platform.Context;
 using Erp.Platform.Data;
 using Erp.Platform.Data.RowSecurity;
+using Erp.Platform.Email;
 using Erp.Platform.Events;
 using Erp.Platform.Http;
 using Erp.Platform.Jobs;
@@ -27,6 +28,7 @@ public static class PlatformRegistration
         services.AddScoped<CallContext>().AddScoped<StoreGuard>().AddScoped<PlatformStore>().AddScoped<CompanyStore>();
         services.AddSingleton<CrossCompanyReader>();
         services.AddEvents();
+        services.AddEmail(configuration);
         services.TryAddSingleton<IConfigVersion, NoConfigVersion>();
         services.AddDailyJob<ForgetOldAnswersJob>();
         var modules = ModuleList.Load();

@@ -22,6 +22,7 @@ $env:SQLCMDUSER = 'sa'; $env:SQLCMDPASSWORD = Read-Host 'Password'
 It makes the databases and two logins with new passwords. It stops if one of them is there already.
 
 - Move `out/app.env` to `/etc/erp/app.env`: owner `root`, mode `0600`. The API and the worker use it.
+- Add the mail server to `app.env`: `Email__Host`, `Email__Port` (587), `Email__Security` (`StartTls`, or `Tls` for port 465), `Email__User`, `Email__Password`, `Email__From` and `Email__FromName`. Without them each email is tried 8 times in about two hours, and then given up. The worker's log says why, without the address.
 - Keep `out/migrator.env` off the server between updates. It holds the admin login.
 
 ## 3. The programs

@@ -4,6 +4,7 @@ using Erp.Kernel.Time;
 using Erp.Platform.Context;
 using Erp.Platform.Data;
 using Erp.Platform.Data.RowSecurity;
+using Erp.Platform.Email;
 using Erp.Platform.Events;
 using Erp.Platform.Jobs;
 using Hangfire;
@@ -36,6 +37,15 @@ public sealed class EventDeliveryJob(ICompanyDirectory companies, CrossCompanyRe
             await dispatcher.DeliverAsync(company.Place, ct);
         }
     }
+}
+
+/// <summary>Sends the emails that wait. The dispatcher plans the next try of each one itself.</summary>
+public sealed class EmailDeliveryJob(EmailDispatcher dispatcher)
+{
+    [DisplayName("Send waiting emails")]
+    [DisableConcurrentExecution(timeoutInSeconds: 1)]
+    [AutomaticRetry(Attempts = 0)] // It runs again in a few seconds anyway.
+    public Task RunAsync(CancellationToken ct) => dispatcher.SendWaitingAsync(ct);
 }
 
 /// <summary>Runs one daily job for one company, in a scope of that company.</summary>
@@ -73,8 +83,9 @@ public sealed class ScheduleJob(ICompanyDirectory companies, IEnumerable<DailyJo
     {
         recurring.AddOrUpdate<ScheduleJob>("schedule", j => j.RunAsync(CancellationToken.None), Cron.Hourly);
         recurring.AddOrUpdate<EventDeliveryJob>(
-            "events", j => j.RunAsync(CancellationToken.None),
-            string.Create(CultureInfo.InvariantCulture, $"*/{Math.Clamp(settings.EventDeliverySeconds, 1, 59)} * * * * *"));
+            "events", j => j.RunAsync(CancellationToken.None), EverySeconds(settings.EventDeliverySeconds));
+        recurring.AddOrUpdate<EmailDeliveryJob>(
+            "emails", j => j.RunAsync(CancellationToken.None), EverySeconds(settings.EmailDeliverySeconds));
 
         var wanted = new HashSet<string>(StringComparer.Ordinal);
         var zones = (await companies.ListAsync(ct)).Select(c => c.TimeZone).Distinct().ToList();
@@ -96,6 +107,8 @@ public sealed class ScheduleJob(ICompanyDirectory companies, IEnumerable<DailyJo
             recurring.RemoveIfExists(old.Id);
         }
     }
+
+    private static string EverySeconds(int seconds) => string.Create(CultureInfo.InvariantCulture, $"*/{Math.Clamp(seconds, 1, 59)} * * * * *");
 }
 
 internal sealed class ScheduleAtStart(IServiceScopeFactory scopes) : BackgroundService
