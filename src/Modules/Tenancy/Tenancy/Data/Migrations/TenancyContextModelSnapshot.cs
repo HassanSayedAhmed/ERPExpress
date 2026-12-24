@@ -88,6 +88,12 @@ namespace Erp.Tenancy.Data.Migrations
                     b.Property<DateTime>("StartsAt")
                         .HasColumnType("datetime2(3)");
 
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(40)");
+
                     b.Property<int>("TenantId")
                         .HasColumnType("int");
 
@@ -102,6 +108,8 @@ namespace Erp.Tenancy.Data.Migrations
 
                     b.ToTable("AccessGrant", "plat", t =>
                         {
+                            t.HasCheckConstraint("CK_AccessGrant_Ended", "([State] = 'Ended' and [EndedAt] is not null) or ([State] <> 'Ended' and [EndedAt] is null)");
+
                             t.HasCheckConstraint("CK_AccessGrant_Time", "[EndsAt] > [StartsAt]");
                         });
                 });

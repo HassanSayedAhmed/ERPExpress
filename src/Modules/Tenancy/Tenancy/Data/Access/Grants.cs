@@ -47,6 +47,17 @@ public enum GrantArea
     Production,
 }
 
+/// <summary>Waiting comes first, so a grant that is made without a state opens nothing.</summary>
+public enum GrantState
+{
+    /// <summary>An implementer's grant on production opens nothing until the owner of the company agrees.</summary>
+    WaitingOwner,
+    Active,
+
+    /// <summary>Ended by a person before its time, or refused by the owner. A grant whose time has passed stays active here.</summary>
+    Ended,
+}
+
 [Audited("access_grant")]
 public sealed class AccessGrant : Row
 {
@@ -67,6 +78,9 @@ public sealed class AccessGrant : Row
 
     public required string Reason { get; init; }
     public RecordId GrantedBy { get; init; }
+    public GrantState State { get; set; }
+
+    /// <summary>Set together with <see cref="GrantState.Ended"/>. The database refuses one without the other.</summary>
     public DateTime? EndedAt { get; set; }
     public RecordId? EndedBy { get; set; }
 }

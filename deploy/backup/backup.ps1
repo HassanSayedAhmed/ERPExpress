@@ -47,6 +47,19 @@ function Save-File([string] $Plain, [string] $Name) {
     Write-Output "$Name saved"
 }
 
+function Save-Folder([string[]] $From, [string] $Zip) {
+    $count = @(Get-ChildItem -Path $From -Recurse -File -Force -ErrorAction Stop).Count
+    Compress-Archive -Path $From -DestinationPath $Zip -ErrorAction Stop
+    # A file that could not be read must stop the backup, not disappear from it.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $open = [IO.Compression.ZipFile]::OpenRead($Zip)
+    try { $saved = @($open.Entries | Where-Object { $_.Name }).Count } finally { $open.Dispose() }
+    if ($saved -lt $count) {
+        Remove-Item $Zip -Force
+        throw "Only $saved of $count files were saved."
+    }
+}
+
 function Remove-OldFile([string] $Database) {
     foreach ($place in $folder, $copy) {
         $files = @(Get-BackupFile $place $Database)
@@ -78,7 +91,7 @@ if ($Kind -eq 'full' -and $env:ERP_BACKUP_FILES) {
     try {
         $name = "files.$([datetime]::UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'")).full"
         $plain = Join-Path $folder "$name.zip"
-        Compress-Archive -Path $env:ERP_BACKUP_FILES.Split(',').Trim() -DestinationPath $plain
+        Save-Folder $env:ERP_BACKUP_FILES.Split(',').Trim() $plain
         Save-File $plain "$name.gz.age"
         Remove-OldFile 'files'
     } catch {

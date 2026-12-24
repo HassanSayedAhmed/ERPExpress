@@ -522,7 +522,7 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 
 | ID | Finding | What to do |
 |---|---|---|
-| Z-22 | The spec fixes for 002 and 010 and the stage 1 code are both in `main` since 2026-12-23. The task files use the new numbers | **Checked on 2026-12-24**: 27 of 46 stage 1 tasks are done and ticked, 12 are partly done, 6 are not started, and 1 waits for the server. The list is in [002 tasks](002-erp-foundation/tasks.md#what-is-still-open-in-stage-1) |
+| Z-22 | The spec fixes for 002 and 010 and the stage 1 code are both in `main` since 2026-12-23. The task files use the new numbers | **Checked on 2026-12-24**: 29 of 46 stage 1 tasks are done and ticked, 9 are partly done, 6 are not started, and 2 wait for the server. The list is in [002 tasks](002-erp-foundation/tasks.md#what-is-still-open-in-stage-1) |
 | Z-23 | Only 002 and 010 have a plan and tasks. 003–009 and the first slice have a spec only | Follow the order in §16 |
 | Z-24 | The 100 scenarios were last scored on round 4 (187 screens) | Score them again after message 14 is accepted |
 | Z-25 | Old status texts: 001 `spec.md` header, `scenarios.md`, `checklists/design-quality.md`, README, and the design spec `.docx` / `.pdf` (457 screens) | README, `scenarios.md` and the checklist now carry a note. The `.docx` / `.pdf` is R12-16 |

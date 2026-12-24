@@ -7,7 +7,7 @@ namespace Erp.Platform.Data.RowSecurity;
 
 /// <summary>
 /// The only way to read rows of many companies: a separate read-only database user and this short list of named
-/// queries (T-05). A new one is added here, where a review sees it. Each use is logged.
+/// queries (T-05). A new one is added here, where a review sees it. Each use is logged at a level that a live server keeps.
 /// </summary>
 public sealed partial class CrossCompanyReader(IOptions<StoreSettings> settings, ILogger<CrossCompanyReader> log)
 {
@@ -46,6 +46,6 @@ public sealed partial class CrossCompanyReader(IOptions<StoreSettings> settings,
         return rows;
     }
 
-    [LoggerMessage(LogLevel.Debug, "Cross-company query {Name} on {Store} gave {Count} rows")]
+    [LoggerMessage(LogLevel.Information, "Cross-company query {Name} on {Store} gave {Count} rows")]
     private static partial void LogUse(ILogger log, string name, string store, int count);
 }

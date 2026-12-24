@@ -72,7 +72,11 @@ public sealed class TenancyContext(DbContextOptions<TenancyContext> options, Sto
         });
         model.Entity<AccessGrant>(e =>
         {
-            e.ToTable("AccessGrant", t => t.HasCheckConstraint("CK_AccessGrant_Time", "[EndsAt] > [StartsAt]"));
+            e.ToTable("AccessGrant", t =>
+            {
+                t.HasCheckConstraint("CK_AccessGrant_Time", "[EndsAt] > [StartsAt]");
+                t.HasCheckConstraint("CK_AccessGrant_Ended", "([State] = 'Ended' and [EndedAt] is not null) or ([State] <> 'Ended' and [EndedAt] is null)");
+            });
             e.Property(x => x.Modules).HasMaxLength(400).IsUnicode(false);
             e.Property(x => x.Reason).HasMaxLength(1000);
             e.HasIndex(x => new { x.UserId, x.EndsAt });

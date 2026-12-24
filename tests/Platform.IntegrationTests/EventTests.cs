@@ -10,6 +10,7 @@ using Erp.Platform.Events;
 using Erp.TestKits;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Erp.Platform.IntegrationTests;
 
@@ -39,6 +40,25 @@ public sealed class NoteListener(IConfigItems items, NoteListener.Notebook noteb
     {
         public ConcurrentQueue<(RecordId Record, RecordId Event)> Seen { get; } = new();
         public ConcurrentDictionary<RecordId, bool> Refuse { get; } = new();
+    }
+}
+
+/// <summary>The lines that a host would write.</summary>
+internal sealed class KeptLines : ILoggerProvider, ILogger
+{
+    public ConcurrentQueue<string> Lines { get; } = new();
+
+    public ILogger CreateLogger(string categoryName) => this;
+
+    public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+    public bool IsEnabled(LogLevel logLevel) => true;
+
+    public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+        Lines.Enqueue(formatter(state, exception));
+
+    public void Dispose()
+    {
     }
 }
 
@@ -139,6 +159,16 @@ public sealed class EventTests(TestDatabase database)
         Assert.Equal([await database.TenantIdAsync(TestDatabase.Volt)], waiting);
         await DeliverAsync(services);
         Assert.Empty(await services.GetRequiredService<CrossCompanyReader>().CompaniesWithWaitingEventsAsync("shared", database.Clock.UtcNow, default));
+    }
+
+    [Fact]
+    public async Task Each_use_of_the_cross_company_user_is_kept_in_the_log_of_a_live_server()
+    {
+        using var log = new KeptLines();
+        // Information is the level of both hosts (appsettings.json).
+        await using var services = database.NewServices(s => s.AddLogging(l => l.SetMinimumLevel(LogLevel.Information).AddProvider(log))).BuildServiceProvider();
+        await services.GetRequiredService<CrossCompanyReader>().CompaniesWithWaitingEventsAsync("shared", database.Clock.UtcNow, default);
+        Assert.Contains(log.Lines, l => l.Contains("CompaniesWithWaitingEventsAsync on shared", StringComparison.Ordinal));
     }
 
     [Fact]

@@ -1,4 +1,6 @@
 # erp-backup@full and erp-backup@log. It runs as mssql, because SQL Server itself writes the first file.
+# Only the user erp can read the keys and the seals (.NET gives each key file the mode 0600, whatever UMask says).
+# So this service, and not SQL Server, gets one more right: to read files of other users. It cannot write them.
 [Unit]
 Description=ERP backup (%i)
 After=mssql-server.service
@@ -6,7 +8,8 @@ After=mssql-server.service
 [Service]
 Type=oneshot
 User=mssql
-SupplementaryGroups=erp
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
 EnvironmentFile=/etc/erp/backup.env
 ExecStart=/usr/bin/pwsh -NoProfile -File /opt/erp/deploy/backup/backup.ps1 -Kind %i
 NoNewPrivileges=true

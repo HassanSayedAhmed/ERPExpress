@@ -13,7 +13,7 @@ public sealed class AccessGrants(TenancyContext db, IClock clock) : IAccessGrant
     {
         var now = clock.UtcNow;
         return await db.Grants.AsNoTracking()
-            .Where(g => g.UserId == userId && g.StartsAt <= now && g.EndsAt > now && g.EndedAt == null)
+            .Where(g => g.UserId == userId && g.State == GrantState.Active && g.StartsAt <= now && g.EndsAt > now)
             .Where(g => g.Kind != GrantKind.Implementer || db.Implementers.Any(i => i.UserId == userId && i.State == ImplementerState.Active))
             .Join(db.Tenants, g => g.TenantId, t => t.Id, (g, t) => new { g, t })
             // The platform's own company is for its members only (T-12). A sandbox grant never opens production.

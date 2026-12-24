@@ -82,6 +82,7 @@ It is in the platform store because a visit starts with only a host name, and th
 - **Partner**: name, contacts, State (active · stopped). **Implementer**: UserId, PartnerId?, certificates, State (active · stopped).
 - **AccessGrant**: Id, UserId, TenantId, Kind (implementer · support), Area (sandbox · production), ReadOnly, Modules?, StartsAt, EndsAt (needed), Reason, GrantedBy, State (waiting_owner · active · ended), EndedAt?, EndedBy?.
   - Implementer grants on production need the owner's approval (Assumptions). They do not cover settings marked «الأدمن والحساب» (S-03).
+  - Only an `active` grant opens a company. A new grant without a state is `waiting_owner`. `ended` and `EndedAt` are always set together, and the database checks it. A grant whose time has passed keeps its state, because `EndsAt` already closes it.
   - A grant that ends closes its sessions.
 
 ### ModuleDefinition

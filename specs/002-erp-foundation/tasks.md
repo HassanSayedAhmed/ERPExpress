@@ -79,9 +79,9 @@ Do not finish one file and then start the other. Follow this table:
 - [ ] T022 Put the common table rules in `src/Platform/Data/TableConventions.cs`: company first in keys and indexes, scope columns, UTC, row version with the message «اتعدّل من … · اعرض الفرق», the `Custom` JSON column, `ConfigAt`, and the mark for personal fields (data-model.md "Rules for every table", 1 to 11), after T021
 - [ ] T023 Create the platform tables Tenant, DataStore and StorefrontHost in `src/Modules/Tenancy/Tenancy/Data/`. Constraints are in data-model.md: `Tenant.Code`, `Tenant.Kind`, `Tenant.Environment`, `Tenant.SandboxOfTenantId`, `Tenant.BaseCurrency`, `Tenant.Status`, `Tenant.GoLiveOn`, `DataStore.Kind`, `DataStore.State`, `DataStore.SizeLimit`, `StorefrontHost.Host`, `StorefrontHost.State`, `StorefrontHost.LastError`. After T022
 - [x] T024 Add the first wall in `src/Platform/Data/CompanyFilter.cs`: a named EF filter on every company table that no code can lift (T-05), after T022
-- [ ] T025 Add the second wall in `src/Platform/Data/RowSecurity/`: a security policy for every company table, the company id set read only on the connection, and a separate read-only user for cross-company lists with each use logged (T-05), after T024
+- [x] T025 Add the second wall in `src/Platform/Data/RowSecurity/`: a security policy for every company table, the company id set read only on the connection, and a separate read-only user for cross-company lists with each use logged (T-05), after T024
 - [ ] T026 [P] Create User, Session, SignInCode, Membership and Invitation in `src/Modules/Access/Access/Data/Platform/`. Constraints are in data-model.md: `User.State`, `User.LockedUntil`, `SignInCode.Channel`, `SignInCode.ExpiresAt`, `SignInCode.UsedAt`, `Session.Kind`, `Session.TenantId`, `Session.DeviceId`, `Session.EndedAt`, `Session.EndReason`, `Membership.State`, `Invitation.ExpiresAt`, `Invitation.UsedAt`. After T022
-- [ ] T027 [P] Create Partner, Implementer and AccessGrant in `src/Modules/Tenancy/Tenancy/Data/Access/`. Constraints are in data-model.md: `Implementer.PartnerId`, `Implementer.State`, `AccessGrant.State`, `AccessGrant.ReadOnly`, `AccessGrant.Kind`, `AccessGrant.Area`, `AccessGrant.Modules`, `AccessGrant.EndsAt`, `AccessGrant.EndedAt`, `AccessGrant.EndedBy`. After T022
+- [x] T027 [P] Create Partner, Implementer and AccessGrant in `src/Modules/Tenancy/Tenancy/Data/Access/`. Constraints are in data-model.md: `Implementer.PartnerId`, `Implementer.State`, `AccessGrant.State`, `AccessGrant.ReadOnly`, `AccessGrant.Kind`, `AccessGrant.Area`, `AccessGrant.Modules`, `AccessGrant.EndsAt`, `AccessGrant.EndedAt`, `AccessGrant.EndedBy`. After T022
 - [x] T028 Build the audit log in `src/Modules/Audit/Audit/`: AuditEntry in both stores, RecordHistory, a save hook that writes in the same transaction, a database user with no edit or delete right, and the check that refuses a phone number in a reason (FR-027, T-13, T-14). Constraints are in data-model.md: `AuditEntry.ActorKind`, `AuditEntry.OnBehalfOf`, `AuditEntry.AccessGrantId`, `AuditEntry.Action`, `AuditEntry.RecordLabel`, `AuditEntry.Changes`, `AuditEntry.Reason`, `AuditEntry.LegalEntityId`, `AuditEntry.BranchId`, `RecordHistory.AuditEntryId`. After T022
 - [x] T029 Build events in `src/Platform/Events/`: BusinessEvent, EventDelivery, `Publish`, `Listen` and `Read from the start` ([module-services.md](contracts/module-services.md) §3). Constraints are in data-model.md: `BusinessEvent.StorefrontId`, `BusinessEvent.IsMoney`, `BusinessEvent.Data`, `EventDelivery.State`. After T022
 - [x] T030 Set up Hangfire in `src/Hosts/Worker/Jobs/` with the company time zone, retries, and the event delivery job (T-09), after T029
@@ -104,7 +104,7 @@ Do not finish one file and then start the other. Follow this table:
 
 ### What is still open in stage 1
 
-Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. **27 of 46 are done and ticked.** A task is ticked only when every part of its text is in the code. No code was changed in this check.
+Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T025 and T027 were finished later on the same day. **29 of 46 are done and ticked.**
 
 | Task | State | What is missing |
 |---|---|---|
@@ -115,9 +115,7 @@ Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24.
 | T017 | partly | No test for "no personal field in an event". `EventCatalogue` refuses one, but only when it is first used, and it looks at the first level of the event only |
 | T022 | partly | The API returns who saved first and when. No screen shows «اتعدّل من … · اعرض الفرق» |
 | T023 | partly | `DataStore.State` is active, failed, retired in the code, and active, updating, failed in data-model.md. The Migrator never sets it |
-| T025 | partly | Each use of the cross-company user is logged at the level Debug. The hosts log from Information, so a live server keeps no line |
 | T026 | partly | `SignInCode` and `User.LockedUntil` |
-| T027 | partly | `AccessGrant.State` (waiting_owner, active, ended). When it is added, `AccessGrants.ValidAsync` must refuse a grant that waits for the owner |
 | T031 | not started | The email sender |
 | T035 | not started | The forgotten password, its two endpoints, and the lock. Today 5 wrong tries make a wait of 15 minutes that is kept in memory only, so a restart clears it |
 | T038 | partly | The store is done. The endpoints `/api/app/config-items/*` are missing |
@@ -126,16 +124,18 @@ Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24.
 | T043 | not started | The shared list |
 | T044 | not started | Title, purpose, «?» help and ConfirmDialog |
 | T045 | partly | The forgotten password screen (needs T035), and the state of the account in the shell, such as «قيد المراجعة» (SH-18). The unpaid state is T133 |
-| T046 | partly | **On Linux the backup cannot read the keys and the seals.** The API and the worker write them with `UMask=0077`, so only the user `erp` can read them, and the backup runs as `mssql`. This was found by reading the files. The Linux parts were never run |
+| T046 | waits | The code is complete. **The Linux parts were never run**, so it needs the first server (S-02): start `erp-backup@full` by hand and look for the line `files.… saved` (deploy/README.md, part 4) |
 
 Notes on ticked tasks:
 
 - T008: the build file is complete. Its result on GitHub was not seen in this check.
+- T025: the worker asks every 5 seconds, so it writes about 17,000 log lines a day for each company store. `Worker:EventDeliverySeconds` changes this.
+- T027: nothing gives a grant yet. T061 does, and it must let the owner agree to an implementer's grant on production (`waiting_owner` → `active`), or refuse it (`ended`). The API contract has no address for this answer yet, so T061 adds one.
 - T032: the code is in `src/Platform/SecretKeys.cs`, not in `src/Platform/Security/SecretStore.cs`.
-- T033: the job writes the seal and its copy to a folder. Taking that folder off the server is part of T046.
+- T033: the job writes the seal and its copy to a folder. Taking that folder off the server is part of T046. .NET gives each key file the mode `0600` whatever `UMask` says, so the backup service, and not SQL Server, has the right `CAP_DAC_READ_SEARCH`.
 - T037: `X-Config-Version` is always 0 until the settings core (stage 2).
 
-**Order for the rest**: T026 and T031, then T035 with T016, then the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023, T025, T027, T046) need nothing else first.
+**Order for the rest**: T026 and T031, then T035 with T016, then the forgotten password of T045. T038 and T039 come before T043. The small ones (T007, T017, T022, T023) need nothing else first.
 
 **Checkpoint (stage 1)**: two companies exist, and one cannot see the other, not even with a hand-written query. **Next: 010 phases 1 to 5 (stage 2).**
 

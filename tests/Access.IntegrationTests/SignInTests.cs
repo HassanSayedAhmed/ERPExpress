@@ -183,13 +183,35 @@ public sealed class SignInTests(TestDatabase database)
         Assert.Equal(404, (await browser.GetAsync("/api/app/test")).Status);
 
         browser.Company = TestDatabase.Volt;
-        await ChangeAsync(db => db.Grants.Where(g => g.Id == grant).ExecuteUpdateAsync(s => s.SetProperty(g => g.EndedAt, database.Clock.UtcNow)));
+        await EndGrantsAsync(userId);
         Assert.Equal(404, (await browser.GetAsync("/api/app/test")).Status);
 
         await GrantAsync(userId, volt, GrantArea.Production, readOnly: false);
         Assert.Equal(200, (await browser.GetAsync("/api/app/test")).Status);
         await ChangeAsync(db => db.Implementers.Where(i => i.UserId == userId).ExecuteUpdateAsync(s => s.SetProperty(i => i.State, ImplementerState.Stopped)));
         Assert.Equal(404, (await browser.GetAsync("/api/app/test")).Status);
+    }
+
+    [Fact]
+    public async Task A_grant_that_waits_for_the_owner_opens_nothing_until_the_owner_agrees()
+    {
+        var api = await StartAsync();
+        var (browser, userId) = await NewImplementerAsync(api);
+        browser.Company = TestDatabase.Volt;
+        Assert.Equal(GrantState.WaitingOwner, new AccessGrant { Reason = "تجربة" }.State);
+        var grant = await GrantAsync(userId, await database.TenantIdAsync(TestDatabase.Volt), GrantArea.Production, readOnly: false, state: GrantState.WaitingOwner);
+        Assert.Equal((404, "not_found"), Result(await browser.GetAsync("/api/app/test")));
+        browser.Company = null;
+        Assert.Empty((await browser.GetAsync("/api/me/companies")).Body.EnumerateArray());
+        browser.Company = TestDatabase.Volt;
+
+        await ChangeAsync(db => db.Grants.Where(g => g.Id == grant).ExecuteUpdateAsync(s => s.SetProperty(g => g.State, GrantState.Active)));
+        Assert.Equal(200, (await browser.GetAsync("/api/app/test")).Status);
+        Assert.Single((await browser.GetAsync("/api/me/companies")).Body.EnumerateArray());
+
+        // Half an end is refused, so a grant never looks ended in one column and open in the other.
+        await Assert.ThrowsAsync<Microsoft.Data.SqlClient.SqlException>(() =>
+            ChangeAsync(db => db.Grants.Where(g => g.Id == grant).ExecuteUpdateAsync(s => s.SetProperty(g => g.EndedAt, database.Clock.UtcNow))));
     }
 
     [Fact]
@@ -214,7 +236,7 @@ public sealed class SignInTests(TestDatabase database)
         Assert.Equal((401, "second_factor_needed"), Result(await owner.GetAsync("/api/app/test")));
         owner.Company = TestDatabase.Volt;
         Assert.Equal(200, (await owner.GetAsync("/api/app/test")).Status);
-        await ChangeAsync(db => db.Grants.Where(g => g.UserId == id).ExecuteUpdateAsync(s => s.SetProperty(g => g.EndedAt, database.Clock.UtcNow)));
+        await EndGrantsAsync(id);
     }
 
     [Fact]
@@ -287,20 +309,23 @@ public sealed class SignInTests(TestDatabase database)
         return (browser, id);
     }
 
-    private async Task<RecordId> GrantAsync(RecordId userId, int tenantId, GrantArea area, bool readOnly, GrantKind kind = GrantKind.Implementer)
+    private async Task<RecordId> GrantAsync(RecordId userId, int tenantId, GrantArea area, bool readOnly, GrantKind kind = GrantKind.Implementer, GrantState state = GrantState.Active)
     {
         var id = database.Services.GetRequiredService<IRecordIdMaker>().Next();
         await ChangeAsync(async db =>
         {
             db.Grants.Add(new AccessGrant
             {
-                Id = id, UserId = userId, TenantId = tenantId, Kind = kind, Area = area, ReadOnly = readOnly,
+                Id = id, UserId = userId, TenantId = tenantId, Kind = kind, Area = area, ReadOnly = readOnly, State = state,
                 StartsAt = database.Clock.UtcNow.AddMinutes(-1), EndsAt = database.Clock.UtcNow.AddHours(8), Reason = "تجربة", GrantedBy = userId,
             });
             await db.SaveChangesAsync();
         });
         return id;
     }
+
+    private Task EndGrantsAsync(RecordId userId) => ChangeAsync(db => db.Grants.Where(g => g.UserId == userId)
+        .ExecuteUpdateAsync(s => s.SetProperty(g => g.State, GrantState.Ended).SetProperty(g => g.EndedAt, database.Clock.UtcNow)));
 
     private async Task ChangeAsync(Func<TenancyContext, Task> change)
     {

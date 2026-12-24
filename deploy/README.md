@@ -10,7 +10,7 @@ The scripts were run on a developer's machine (Windows, SQL Server 2025 Express)
 2. Set the time zone to UTC. Open ports 80, 443 and SSH only. SQL Server listens on `127.0.0.1`.
 3. Install SQL Server 2025 Express, the .NET 10 ASP.NET runtime, PowerShell 7, `sqlcmd`, `age` and Caddy.
 4. Run trial 1 (`tests/Trials/ExpressLimit/`) and send the result to the owner (S-02).
-5. Make a user `erp`, and the folders `/var/lib/erp/keys` and `/var/lib/erp/seals` for it, with the mode `0750`.
+5. Make a user `erp`, and the folders `/var/lib/erp/keys` and `/var/lib/erp/seals` for it, with the mode `0700`. Make `/var/lib/erp-backup` for the user `mssql`, with the mode `0700`: for a moment it holds the open backup, before it is encrypted.
 
 ## 2. The databases
 
@@ -45,8 +45,9 @@ For an update: back up, stop the worker, run the Migrator, then change the progr
 ## 4. Backups
 
 1. On another machine, run `age-keygen`. The private key stays there. **Without it no backup can be opened, so keep two copies.**
-2. Write `/etc/erp/backup.env` with the names in the head of `backup/backup.ps1`. `ERP_BACKUP_KEY` is the public key. `ERP_BACKUP_COPY` must be a folder on another machine. `ERP_BACKUP_FILES` is `/var/lib/erp/keys,/var/lib/erp/seals`.
-3. Each week, on a machine that is not the live server, run `backup/test-restore.ps1`. It restores every database, checks it, and deletes the test copy.
+2. Write `/etc/erp/backup.env` with the names in the head of `backup/backup.ps1`. `ERP_BACKUP_KEY` is the public key. `ERP_BACKUP_COPY` must be a folder on another machine. `ERP_BACKUP_FILES` is `/var/lib/erp/keys,/var/lib/erp/seals`, and `ERP_BACKUP_FOLDER` is `/var/lib/erp-backup`.
+3. Start the first one by hand after the API and the worker have run: `systemctl start erp-backup@full`. Then `journalctl -u erp-backup@full` must show a line `files.… saved`. The backup reads the keys and the seals with the right `CAP_DAC_READ_SEARCH`, which only this service has.
+4. Each week, on a machine that is not the live server, run `backup/test-restore.ps1`. It restores every database, checks it, and deletes the test copy.
 
 To restore, use `backup/restore.ps1`. It always makes a new database, so the old one stays until you are sure. On **another** server, connect the users to its logins after the restore:
 
@@ -55,4 +56,4 @@ alter user erp_app with login = Erp_app;
 alter user erp_reader with login = Erp_reader;
 ```
 
-Then point `app.env` to the new database, run the Migrator, and put the files of `files.*.age` back in `/var/lib/erp`. Without the keys, every person must set the second factor again.
+Then point `app.env` to the new database, run the Migrator, and put the files of `files.*.age` back in `/var/lib/erp`, and give them to their user again: `chown -R erp:erp /var/lib/erp`. Without the keys, every person must set the second factor again.
