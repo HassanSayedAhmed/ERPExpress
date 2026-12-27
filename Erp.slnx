@@ -51,15 +51,19 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Access.IntegrationTests/Access.IntegrationTests.csproj" />
+    <Project Path="tests/Access.UnitTests/Access.UnitTests.csproj" />
     <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
     <Project Path="tests/Audit.IntegrationTests/Audit.IntegrationTests.csproj" />
     <Project Path="tests/Customization.IntegrationTests/Customization.IntegrationTests.csproj" />
     <Project Path="tests/Kernel.UnitTests/Kernel.UnitTests.csproj" />
+    <Project Path="tests/ModuleTestKit.IntegrationTests/ModuleTestKit.IntegrationTests.csproj" />
     <Project Path="tests/Platform.IntegrationTests/Platform.IntegrationTests.csproj" />
+    <Project Path="tests/Tenancy.IntegrationTests/Tenancy.IntegrationTests.csproj" />
     <Project Path="tests/Workspace.IntegrationTests/Workspace.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/tests/Kits/">
     <Project Path="tests/Kits/Database/Database.csproj" />
+    <Project Path="tests/Kits/ModuleTestKit/ModuleTestKit.csproj" />
     <Project Path="tests/Kits/SampleApi/SampleApi.csproj" />
   </Folder>
   <Folder Name="/tests/Trials/">

@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Text.Json;
 using Erp.Kernel.Events;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Time;
@@ -57,6 +56,21 @@ public sealed class EventCatalogue
         ? type
         : throw new InvalidOperationException($"The event «{name}» is not declared by any module.");
 
+    /// <summary>The type of an event that may be published, or a fault that says what is wrong with it.</summary>
+    public EventType Check(NewEvent happened)
+    {
+        ArgumentNullException.ThrowIfNull(happened);
+        var type = Find(happened.Type);
+        if (happened.Data.GetType() != type.Data)
+        {
+            throw new InvalidOperationException($"The event {type.Name} carries {type.Data.Name}, not {happened.Data.GetType().Name}.");
+        }
+
+        return type.IsMoney && happened.LegalEntityId is null
+            ? throw new InvalidOperationException($"The money event {type.Name} needs its legal entity.")
+            : type;
+    }
+
     public IEnumerable<string> ListenersOf(string name) => _listeners[name];
 
     private static IEnumerable<PropertyInfo> PersonalFields(Type data) =>
@@ -85,34 +99,9 @@ public sealed class EventWriter(EventContext db, EventCatalogue catalogue, CallC
             throw new InvalidOperationException("Publish inside the transaction of the change (T-08).");
         }
 
-        var type = catalogue.Find(happened.Type);
-        if (happened.Data.GetType() != type.Data)
-        {
-            throw new InvalidOperationException($"The event {type.Name} carries {type.Data.Name}, not {happened.Data.GetType().Name}.");
-        }
-
-        if (type.IsMoney && happened.LegalEntityId is null)
-        {
-            throw new InvalidOperationException($"The money event {type.Name} needs its legal entity.");
-        }
-
+        var type = catalogue.Check(happened);
         var now = clock.UtcNow;
-        var saved = new BusinessEvent
-        {
-            Id = ids.Next(),
-            Type = type.Name,
-            Version = type.Version,
-            RecordKind = happened.RecordKind,
-            RecordId = happened.RecordId,
-            At = now,
-            ActorId = call.Person?.UserId,
-            LegalEntityId = happened.LegalEntityId,
-            BranchId = happened.BranchId,
-            StorefrontId = happened.StorefrontId,
-            IsMoney = type.IsMoney,
-            Data = JsonSerializer.Serialize(happened.Data, type.Data, JsonSerializerOptions.Web),
-            ConfigAt = happened.ConfigAt ?? now,
-        };
+        var saved = BusinessEvent.From(happened, type, ids.Next(), call.Person?.UserId, now);
         db.Events.Add(saved);
         db.Deliveries.AddRange(catalogue.ListenersOf(type.Name).Select(listener => new EventDelivery
         {

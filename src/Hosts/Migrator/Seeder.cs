@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using Erp.Access.SignIn;
+using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
 using Erp.Platform.Context;
 using Erp.Tenancy.Data;
@@ -104,8 +105,19 @@ public sealed class Seeder(IServiceProvider provider)
         signInScope.ServiceProvider.GetRequiredService<CallContext>().SetPerson(new CallPerson(session!.UserId, session.SessionId));
         var setup = await signIn.SetUpSecondFactorAsync(ct);
         // The code of the step before: it still works, and the next code stays free for the first real sign-in.
-        var now = signInScope.ServiceProvider.GetRequiredService<Erp.Kernel.Time.IClock>().UtcNow;
-        await signIn.SecondFactorAsync(OneTimeCode.At(OneTimeCode.Bytes(setup.Secret), now.AddSeconds(-30)), ct);
+        var clock = signInScope.ServiceProvider.GetRequiredService<Erp.Kernel.Time.IClock>();
+        string EarlierCode() => OneTimeCode.At(OneTimeCode.Bytes(setup.Secret), clock.UtcNow.AddSeconds(-30));
+        var typed = EarlierCode();
+        try
+        {
+            await signIn.SecondFactorAsync(typed, ct);
+        }
+        catch (DomainException refusal) when (refusal.Code == ErrorCode.SignInFailed)
+        {
+            // A new step of 30 seconds began between the code and its check, so the code was two steps old.
+            await signIn.SecondFactorAsync(EarlierCode(), ct);
+        }
+
         return new TestUser(company, email, password, setup.Secret);
     }
 

@@ -78,4 +78,9 @@ The module does not know who approves.
 2. No query without the company filter. No use of the cross-company user outside the platform screens.
 3. No join or shared transaction between the platform store and the company store.
 4. No time taken from the server clock directly. One clock service gives it, so tests can move time.
-5. Each service above has a stand-in for module tests.
+5. Each service above has a stand-in for module tests, in `tests/Kits/ModuleTestKit/StandIns.cs`. A service that is not built yet gets its stand-in in the task that builds it, and the build fails without it.
+
+| Stand-in | Services |
+|---|---|
+| Ready | clock, ids, permissions, companies, names of people, audit log, events, email, sessions, access grants, config items, lists, settings version |
+| With its task | wallet (T056), company export and files (T065), search (T087), attachments (T089), approvals (T097), custom fields (T111), numbers (T114), import (T121), settings, access answers and the customer data gate (010) |

@@ -45,7 +45,7 @@ Do not finish one file and then start the other. Follow this table:
 - [x] T002 Create the projects `src/Kernel/`, `src/Platform/`, and for each module a pair `X.Contracts` and `X` under `src/Modules/` (Configuration, Tenancy, Access, Organization, Customization, Approvals, Audit, Messaging, Wallet, Workspace), after T001
 - [x] T003 Create the hosts `src/Hosts/Api/`, `src/Hosts/Worker/` and `src/Hosts/Migrator/`. Each loads the modules from one list in `src/Platform/Modules/ModuleList.cs`, after T002
 - [x] T004 [P] Create the Angular 22 workspace in `web/` with the apps `admin` and `dashboard`, the libraries under `web/projects/shared/` (`ui`, `config`, `api`, `texts`), and the script `start:all` in `web/package.json`
-- [ ] T005 [P] Create the test projects `tests/<Module>.UnitTests/`, `tests/<Module>.IntegrationTests/`, `tests/ArchitectureTests/` and `tests/Kits/ModuleTestKit/`. Integration tests use a real SQL Server (T-27), with one helper in `tests/Kits/Database/TestDatabase.cs`, after T002
+- [x] T005 [P] Create the test projects `tests/<Module>.UnitTests/`, `tests/<Module>.IntegrationTests/`, `tests/ArchitectureTests/` and `tests/Kits/ModuleTestKit/`. Integration tests use a real SQL Server (T-27), with one helper in `tests/Kits/Database/TestDatabase.cs`, after T002
 - [x] T006 [P] Set up Playwright in `tests/e2e/playwright.config.ts` with the projects `foundation` and `settings`, each run in Arabic right to left and in English left to right
 - [ ] T007 [P] Add `.editorconfig`, the .NET analyzers, and ESLint with Prettier in `web/eslint.config.js`. A lint rule refuses `left` and `right` in styles (T-25)
 - [x] T008 Add the build in `.github/workflows/build.yml`: build, unit tests, architecture tests, integration tests on SQL Server, web build and e2e, after T005 and T006
@@ -104,11 +104,10 @@ Do not finish one file and then start the other. Follow this table:
 
 ### What is still open in stage 1
 
-Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T016, T025, T026, T027, T031, T035, T038 and T039 were finished later on the same day, and T041, T043, T044 and T045 on 2026-12-27. **39 of 46 are done and ticked.**
+Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24. A task is ticked only when every part of its text is in the code. T016, T025, T026, T027, T031, T035, T038 and T039 were finished later on the same day, and T005, T041, T043, T044 and T045 on 2026-12-27. **40 of 46 are done and ticked.**
 
 | Task | State | What is missing |
 |---|---|---|
-| T005 | partly | `tests/Kits/ModuleTestKit/` with a stand-in for each service (module-services.md §8, rule 5). Test projects exist only for Kernel, Platform, Access, Audit, Customization and Workspace |
 | T007 | partly | The lint rule catches `margin-left` and `text-align: right`. It misses `border-top-left-radius`, `float: left !important`, `background-position: left top`, and styles written inside an `.html` file. No code uses these today |
 | T009 | waits | The script ran on a developer machine only. The owner chooses the server first (S-02) |
 | T017 | partly | No test for "no personal field in an event". `EventCatalogue` refuses one, but only when it is first used, and it looks at the first level of the event only |
@@ -118,6 +117,10 @@ Each task was compared with the code in `main` (commit `3b81219`) on 2026-12-24.
 
 Notes on ticked tasks:
 
+- T005, the kit: `services.AddStandIns(new StandIns())` in `tests/Kits/ModuleTestKit/` puts a stand-in in the place of every service that a module calls and that exists today. It works without a database, and on `TestDatabase.NewServices` with `HasDatabase = true`. A service can stay real. `SameRulesTests` runs the same tests on the real service and on its stand-in for config items, events, the audit log, emails, companies and the permission of a list, so these cannot become different. Sessions and grants have tests of their stand-in only. An event, an email or an item stays in its stand-in when the transaction fails later, so a test about that needs the real service. The list stand-in does not filter or sort.
+- T005, what comes later: approvals, wallet, numbering, custom fields, attachments, search, import, company export and files out are not built, so they have no stand-in yet. The table in [module-services.md](contracts/module-services.md) §8 names the task of each one. Rule 5 in `tests/ArchitectureTests/ModuleRulesTests.cs` fails the build when one of them adds an interface without a stand-in.
+- T005, the test projects: each module with code has its own `<Module>.IntegrationTests`, and the build fails without it. A module that is still empty gets its project with its first code, because a project with no tests fails the run. `<Module>.UnitTests` is made only where a part needs no database: today that is Access.
+- T005, a fault found on the way: about once in many runs, the test users could not be made, because a new step of 30 seconds began between the second factor code and its check. `Seeder.AddUserAsync` now tries once more with a new code. It is about test users only. Real sign-in was not wrong.
 - T008: the build file is complete. Its result on GitHub was not seen in this check.
 - T025: the worker asks every 5 seconds, so it writes about 17,000 log lines a day for each company store. `Worker:EventDeliverySeconds` changes this.
 - T027: nothing gives a grant yet. T061 does, and it must let the owner agree to an implementer's grant on production (`waiting_owner` → `active`), or refuse it (`ended`). The API contract has no address for this answer yet, so T061 adds one.
@@ -142,7 +145,7 @@ Notes on ticked tasks:
 - T044, the question: `Confirm.ask({…})` in `web/projects/shared/ui/src/confirm/confirm.ts` is the one ConfirmDialog. It always says whether the step can be undone. It shows the amounts, what changes, and asks for a reason when the API needs one (3 letters or more). The work runs inside it, so a refusal of the server is read there and a second press does not send it twice. Every way out is a no. A delete that can come back does not ask: it uses a toast with «تراجع». Two parts of the drawings are left for the screens that need them: the message to the company in the admin questions (no API sends one yet), and «اشحن المحفظة» in the place of the button when the balance is not enough (wallet).
 - SH-13: the rest of the help system has no task yet: the menu of «؟» (مقالات، جولة سريعة، الجديد، كلّمنا), the help centre, the tours, and the link «اعرف أكتر» in «?». Its words are not written either (G-05). No button for them is shown until then.
 
-**Order for the rest**: T005. The small ones (T007, T017, T022, T023) need nothing else first.
+**Order for the rest**: the small ones (T007, T017, T022, T023), in any order. T009 and T046 wait for the server (S-02).
 
 **Checkpoint (stage 1)**: two companies exist, and one cannot see the other, not even with a hand-written query. **Next: 010 phases 1 to 5 (stage 2).**
 

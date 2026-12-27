@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Erp.Kernel.Ids;
 using Erp.Platform.Data;
 using Erp.Platform.Data.RowSecurity;
@@ -22,6 +23,28 @@ public sealed class BusinessEvent : CompanyLogRow, IScopedRow, IHasConfigTime, I
     public bool IsMoney { get; init; }
     public string Data { get; init; } = "{}";
     public DateTime ConfigAt { get; init; }
+
+    public static BusinessEvent From(NewEvent happened, EventType type, RecordId id, RecordId? actorId, DateTime now)
+    {
+        ArgumentNullException.ThrowIfNull(happened);
+        ArgumentNullException.ThrowIfNull(type);
+        return new BusinessEvent
+        {
+            Id = id,
+            Type = type.Name,
+            Version = type.Version,
+            RecordKind = happened.RecordKind,
+            RecordId = happened.RecordId,
+            At = now,
+            ActorId = actorId,
+            LegalEntityId = happened.LegalEntityId,
+            BranchId = happened.BranchId,
+            StorefrontId = happened.StorefrontId,
+            IsMoney = type.IsMoney,
+            Data = JsonSerializer.Serialize(happened.Data, type.Data, JsonSerializerOptions.Web),
+            ConfigAt = happened.ConfigAt ?? now,
+        };
+    }
 }
 
 public enum DeliveryState

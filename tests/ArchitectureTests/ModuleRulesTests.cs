@@ -4,13 +4,14 @@ using System.Xml.Linq;
 using Erp.Platform;
 using Erp.Platform.Data;
 using Erp.Platform.Modules;
+using Erp.TestKits;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 
 namespace Erp.ArchitectureTests;
 
-/// <summary>T017: rules 1 to 4 of module-services §8.</summary>
+/// <summary>T017 and T005: the rules of module-services §8.</summary>
 public sealed partial class ModuleRulesTests
 {
     [Fact]
@@ -98,6 +99,49 @@ public sealed partial class ModuleRulesTests
     public void Rule_4_only_the_clock_service_reads_the_time()
     {
         Assert.Empty(Source.With(ServerClock(), "src/Kernel/Time/IClock.cs"));
+    }
+
+    /// <summary>Interfaces that a module does not call. Each needs a reason here, or a stand-in in tests/Kits/ModuleTestKit/StandIns.cs.</summary>
+    private static readonly Dictionary<string, string> NotCalledByModules = new()
+    {
+        ["IModule"] = "the module itself",
+        ["IEventListener"] = "the module writes it",
+        ["IDailyCompanyJob"] = "the module writes it",
+        ["IListSource"] = "the module writes it",
+        ["IConfigItemType"] = "the module writes it",
+        ["IRuleFacts"] = "the module writes it",
+        ["IRuleWords"] = "the module writes it",
+        ["IMoneyEvent"] = "the shape of a record",
+        ["ICompanyRow"] = "the shape of a record",
+        ["IScopedRow"] = "the shape of a record",
+        ["IHasConfigTime"] = "the shape of a record",
+        ["IHasCustomFields"] = "the shape of a record",
+        ["IWrittenOnce"] = "the shape of a record",
+        ["INeverChanged"] = "the shape of a record",
+        ["IChangeRecorder"] = "the base calls it on each save",
+        ["ISessionReader"] = "the base calls it on each request",
+        ["ICompanyDoor"] = "the base calls it on each request",
+        ["IEmailTransport"] = "the worker calls it",
+    };
+
+    [Fact]
+    public void Rule_5_each_service_has_a_stand_in_for_module_tests()
+    {
+        var all = new[] { "Kernel", "Platform" }.Concat(ModuleList.Names.Select(n => $"{n}.Contracts"))
+            .SelectMany(n => Assembly.Load($"Erp.{n}").GetExportedTypes()).Where(t => t.IsInterface).ToList();
+        var without = all.Except(StandIns.Services).Select(t => t.Name).ToList();
+        Assert.Empty(without.Except(NotCalledByModules.Keys));
+        Assert.Empty(NotCalledByModules.Keys.Except(without)); // A line here that is not needed any more.
+    }
+
+    [Fact]
+    public void Each_module_with_code_has_its_own_test_project()
+    {
+        var solution = File.ReadAllText(Path.Combine(Source.Root, "Erp.slnx"));
+        Assert.All(ModuleList.Load(), m => Assert.Contains($"tests/{m.Name}.IntegrationTests/", solution, StringComparison.Ordinal));
+        // A project that is not in the solution never runs.
+        var projects = Directory.GetFiles(Path.Combine(Source.Root, "tests"), "*Tests.csproj", SearchOption.AllDirectories);
+        Assert.All(projects, p => Assert.Contains(Path.GetFileName(p), solution, StringComparison.Ordinal));
     }
 
     [Fact]

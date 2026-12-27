@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Erp.TestKits</RootNamespace>
+    <AssemblyName>Erp.TestKits.Module</AssemblyName>
+    <NoWarn>$(NoWarn);CA2007</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Platform/Platform.csproj" />
+    <ProjectReference Include="../../../src/Modules/Access/Access.Contracts/Access.Contracts.csproj" />
+    <ProjectReference Include="../../../src/Modules/Customization/Customization.Contracts/Customization.Contracts.csproj" />
+    <ProjectReference Include="../../../src/Modules/Tenancy/Tenancy.Contracts/Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../../src/Modules/Workspace/Workspace.Contracts/Workspace.Contracts.csproj" />
+    <!-- Only for ReasonCheck, so that the rule for a phone number in a reason is written once. -->
+    <ProjectReference Include="../../../src/Modules/Audit/Audit/Audit.csproj" />
+  </ItemGroup>
+</Project>

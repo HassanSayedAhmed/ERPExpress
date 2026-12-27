@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Modules/Access/Access/Access.csproj" />
+    <ProjectReference Include="../Kits/ModuleTestKit/ModuleTestKit.csproj" />
+  </ItemGroup>
+</Project>

@@ -9,5 +9,6 @@
     <PackageReference Include="xunit.v3.extensibility.core" />
     <ProjectReference Include="../../../src/Hosts/Api/Api.csproj" />
     <ProjectReference Include="../../../src/Hosts/Migrator/Migrator.csproj" />
+    <ProjectReference Include="../ModuleTestKit/ModuleTestKit.csproj" />
   </ItemGroup>
 </Project>
