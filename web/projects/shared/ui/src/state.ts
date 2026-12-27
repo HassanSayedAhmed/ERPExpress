@@ -1,8 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { TranslocoPipe } from '@erp/texts';
 import { Icon, IconName } from './icon';
 
-/** Instead of the content: empty, loading, a fault, or no connection (FR-050). */
+/** Instead of the content: empty, loading, a fault, no connection, or no permission (FR-050). */
 @Component({
   selector: 'erp-state',
   imports: [Icon, TranslocoPipe],
@@ -15,16 +15,12 @@ import { Icon, IconName } from './icon';
         }
       </div>
     } @else {
-      <div
-        class="state"
-        [class.err]="kind() === 'error'"
-        [attr.role]="kind() === 'empty' ? null : 'alert'"
-      >
-        <div class="ring"><erp-icon [name]="icons[kind()]" /></div>
+      <div class="state" [class.err]="kind() === 'error'" [attr.role]="canRetry() ? 'alert' : null">
+        <div class="ring"><erp-icon [name]="icon() ?? icons[kind()]" /></div>
         <h2 class="t-h3">{{ title() || ('state.' + kind() + '_title' | transloco) }}</h2>
         <p class="muted">{{ text() || ('state.' + kind() + '_text' | transloco) }}</p>
         <ng-content />
-        @if (kind() !== 'empty') {
+        @if (canRetry()) {
           <button type="button" class="btn btn-secondary" (click)="retry.emit()">
             {{ 'state.retry' | transloco }}
           </button>
@@ -63,6 +59,13 @@ import { Icon, IconName } from './icon';
       display: grid;
       gap: var(--space-4);
       padding: var(--space-6) 0;
+      /* A fast answer never flashes. */
+      animation: wait 300ms step-end;
+    }
+    @keyframes wait {
+      from {
+        visibility: hidden;
+      }
     }
     .line {
       height: 16px;
@@ -81,13 +84,18 @@ import { Icon, IconName } from './icon';
   `,
 })
 export class State {
-  readonly kind = input.required<'empty' | 'loading' | 'error' | 'offline'>();
+  readonly kind = input.required<'empty' | 'loading' | 'error' | 'offline' | 'denied'>();
   readonly title = input('');
   readonly text = input('');
+  readonly icon = input<IconName>();
   readonly retry = output();
+  protected readonly canRetry = computed(
+    () => this.kind() === 'error' || this.kind() === 'offline',
+  );
   protected readonly icons: Record<string, IconName> = {
     empty: 'box',
     error: 'warning',
     offline: 'offline',
+    denied: 'lock',
   };
 }

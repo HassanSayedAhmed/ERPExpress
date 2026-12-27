@@ -60,6 +60,7 @@
   </Folder>
   <Folder Name="/tests/Kits/">
     <Project Path="tests/Kits/Database/Database.csproj" />
+    <Project Path="tests/Kits/SampleApi/SampleApi.csproj" />
   </Folder>
   <Folder Name="/tests/Trials/">
     <Project Path="tests/Trials/JsonColumn/JsonColumn.csproj" />

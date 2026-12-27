@@ -491,11 +491,12 @@ components:
         key: { type: [string, 'null'], description: The session key. For the agent app only. A browser gets it in the cookie }
     CompanyAccess:
       type: object
-      required: [code, name, way]
+      required: [code, name, way, timeZone]
       properties:
         code: { type: string }
         name: { $ref: '#/components/schemas/Text2' }
         way: { type: string, enum: [member, implementer, support] }
+        timeZone: { type: string, description: 'Such as Africa/Cairo. The screens show every time in it' }
         environment: { type: string, enum: [production, sandbox] }
         until: { type: [string, 'null'], format: date-time }
     Start:
@@ -708,7 +709,7 @@ components:
         sort: { type: [string, 'null'] }
     ListInfo:
       type: object
-      required: [key, name, columns, actions, canExport, canShareViews]
+      required: [key, name, columns, actions, canExport, canShareViews, pageSize]
       properties:
         key: { type: string }
         name: { $ref: '#/components/schemas/Text2' }
@@ -728,6 +729,7 @@ components:
         actions: { type: array, items: { type: object, required: [key, name], properties: { key: { type: string }, name: { $ref: '#/components/schemas/Text2' } } } }
         canExport: { type: boolean }
         canShareViews: { type: boolean }
+        pageSize: { type: integer, description: The rows of one page without `limit` }
     AuditLine:
       type: object
       required: [id, at, actor, action]

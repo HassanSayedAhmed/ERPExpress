@@ -17,7 +17,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Erp.Workspace.IntegrationTests;
 
 /// <summary>T039: filters, order, pages, saved views, bulk actions and the one export.</summary>
-public sealed class ListTests(TestDatabase database) : IAsyncLifetime
+public sealed class ListTests(TestDatabase database, ListTests.Setup setup) : IClassFixture<ListTests.Setup>, IAsyncLifetime
 {
     private const string Rows = "/api/app/test-parcels";
     private const string List = $"/api/app/lists/{ParcelList.ListKey}";
@@ -26,14 +26,33 @@ public sealed class ListTests(TestDatabase database) : IAsyncLifetime
 
     private static readonly DateTime Noon = new(2026, 3, 1, 10, 0, 0, DateTimeKind.Utc);
 
-    private ServiceProvider _services = null!;
-    private TestApi _api = null!;
-    private Browser _owner = null!;
+    private readonly ServiceProvider _services = setup.Services;
+    private readonly Browser _owner = setup.Owner;
+
+    /// <summary>One API and one sign-in for all the tests. Each test starts with the same rows.</summary>
+    public sealed class Setup(TestDatabase database) : IAsyncLifetime
+    {
+        public ServiceProvider Services { get; } = database.NewServices(ParcelList.AddTo).BuildServiceProvider();
+
+        public Browser Owner { get; private set; } = null!;
+
+        public async ValueTask InitializeAsync()
+        {
+            await using (var scope = await database.InAsync(TestDatabase.Volt, Services))
+            await using (var admin = await database.AsAdminAsync("shared"))
+            {
+                await ParcelList.BuildTableAsync(admin, scope.ServiceProvider.GetRequiredService<ParcelContext>());
+            }
+
+            Owner = await (await database.StartApiAsync(Routes, ParcelList.AddTo)).SignInAsync(database.User(TestDatabase.Volt));
+            Owner.Company = TestDatabase.Volt;
+        }
+
+        public ValueTask DisposeAsync() => Services.DisposeAsync();
+    }
 
     public async ValueTask InitializeAsync()
     {
-        _services = database.NewServices(ParcelList.AddTo).BuildServiceProvider();
-        await ParcelList.BuildTableAsync(database, _services);
         await using (var admin = await database.AsAdminAsync("shared"))
         {
             // The wall hides the rows from the administrator too, so the table is emptied without looking at rows.
@@ -50,11 +69,9 @@ public sealed class ListTests(TestDatabase database) : IAsyncLifetime
             Make("A6", cod: -5, pieces: 9, due: new DateOnly(2026, 1, 1), booked: new DateTime(2026, 4, 23, 21, 59, 0, DateTimeKind.Utc)),
             Make("A7", cod: 0, pieces: 9, due: null, booked: Noon, note: "a_b", state: ParcelState.OnTheWay));
         await AddAsync(TestDatabase.Neighbour, Make("N1", 10, 1, null, Noon));
-        _api = await database.StartApiAsync(Routes, ParcelList.AddTo);
-        _owner = await SignInAsync(TestDatabase.Volt);
     }
 
-    public ValueTask DisposeAsync() => _services.DisposeAsync();
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 
     [Theory]
     [InlineData("", "A7 A6 A5 A4 A3 A2 A1")]
@@ -391,13 +408,6 @@ public sealed class ListTests(TestDatabase database) : IAsyncLifetime
     {
         await using var scope = await database.InAsync(company, _services);
         return (await scope.ServiceProvider.GetRequiredService<ParcelContext>().Parcels.SingleAsync(p => p.Code == code)).Id;
-    }
-
-    private async Task<Browser> SignInAsync(string company)
-    {
-        var browser = await _api.SignInAsync(database.User(company));
-        browser.Company = company;
-        return browser;
     }
 
     private async Task WithoutAsync(string permission, Func<Task> work)

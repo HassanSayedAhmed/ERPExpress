@@ -59,6 +59,10 @@ module.exports = tseslint.config(
     rules: {
       'erp/sides': 'error',
       '@typescript-eslint/no-extraneous-class': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
       '@angular-eslint/component-selector': [
         'error',
         { type: 'element', prefix: ['app', 'erp'], style: 'kebab-case' },

@@ -1,0 +1,284 @@
+@if (fault(); as kind) {
+  <erp-state
+    [kind]="kind"
+    [title]="kind === 'error' ? ('list.error_title' | transloco) : ''"
+    [text]="faultText()"
+    (retry)="reload()"
+  />
+} @else if (!info.hasValue() || !isReady()) {
+  <erp-state kind="loading" />
+} @else {
+  <div class="views">
+    @if (views().length > 0) {
+      <span class="t-caption muted" id="views-of-{{ key() }}">{{ 'list.views' | transloco }}</span>
+      <div class="chips" role="group" [attr.aria-labelledby]="'views-of-' + key()">
+        @for (view of views(); track view.id) {
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="view.id === viewId()"
+            (click)="open(view.id === viewId() ? null : view)"
+          >
+            {{ view.name }}
+          </button>
+        }
+      </div>
+    }
+    @if (view()?.canChange) {
+      @if (isChanged()) {
+        <button type="button" class="btn btn-secondary btn-sm" (click)="saveChange()">
+          {{ 'list.view_update' | transloco }}
+        </button>
+      }
+      <button
+        type="button"
+        class="btn btn-ghost btn-icon"
+        [cdkMenuTriggerFor]="viewMenu"
+        [attr.aria-label]="('list.view_more' | transloco) + ' · ' + view()?.name"
+      >
+        <erp-icon name="more" />
+      </button>
+    }
+    <button type="button" class="btn btn-ghost btn-sm" (click)="saveNew()">
+      <erp-icon name="plus" class="small" />{{ 'list.view_save' | transloco }}
+    </button>
+  </div>
+
+  <div class="tools">
+    @if (canSearch()) {
+      <label class="search">
+        <erp-icon name="search" />
+        <span class="sr">{{ 'list.search' | transloco }}</span>
+        <input
+          #box
+          type="search"
+          maxlength="100"
+          autocomplete="off"
+          [placeholder]="searchIn()"
+          [value]="search()"
+          (input)="type(box.value)"
+          (keydown.enter)="find(box.value)"
+        />
+      </label>
+    }
+    @for (column of quick(); track column.key) {
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm quick"
+        [cdkMenuTriggerFor]="choices"
+        [cdkMenuTriggerData]="{ column }"
+      >
+        {{ column.name }}
+        @if (query().filters[column.key]; as chosen) {
+          <span class="count num">{{ chosen.length }}</span>
+        }
+        <erp-icon name="down" class="small" />
+      </button>
+    }
+    <button type="button" class="btn btn-ghost btn-sm" (click)="moreFilters()">
+      <erp-icon name="filter" class="small" />{{ 'list.more_filters' | transloco }}
+    </button>
+    <span class="space"></span>
+    <button
+      type="button"
+      class="btn btn-ghost btn-icon"
+      [cdkMenuTriggerFor]="columnMenu"
+      [attr.aria-label]="'list.columns' | transloco"
+    >
+      <erp-icon name="columns" />
+    </button>
+    <button
+      type="button"
+      class="btn btn-ghost btn-icon"
+      [attr.aria-label]="'list.dense' | transloco"
+      [attr.aria-pressed]="dense()"
+      (click)="setDense(!dense())"
+    >
+      <erp-icon name="density" />
+    </button>
+    @if (info.value().canExport) {
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm"
+        [class.is-loading]="isExporting()"
+        [cdkMenuTriggerFor]="exportMenu"
+      >
+        <erp-icon name="download" class="small" />{{ 'list.export' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (chips().length > 0) {
+    <div class="chips" role="group" [attr.aria-label]="'list.filters' | transloco">
+      @for (chip of chips(); track chip.name) {
+        <span class="used">
+          {{ chip.text }}
+          <button
+            type="button"
+            [attr.aria-label]="('list.remove' | transloco) + ' ' + chip.text"
+            (click)="filter(chip.name, [])"
+          >
+            <erp-icon name="close" class="small" />
+          </button>
+        </span>
+      }
+      <button type="button" class="btn btn-ghost btn-sm" (click)="clear()">
+        {{ 'list.clear' | transloco }}
+      </button>
+    </div>
+  }
+
+  @if (picked().size > 0) {
+    <div class="bulk inverse" role="region" [attr.aria-label]="'list.picked_name' | transloco">
+      <span role="status">{{ 'list.picked' | transloco: { count: picked().size } }}</span>
+      @for (action of info.value().actions; track action.key) {
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          [class.is-loading]="running() === action.key"
+          [disabled]="running() !== null && running() !== action.key"
+          (click)="run(action.key)"
+        >
+          {{ language.pick(action.name) }}
+        </button>
+      }
+      <button type="button" class="btn btn-ghost btn-sm" (click)="picked.set(none)">
+        {{ 'list.pick_none' | transloco }}
+      </button>
+    </div>
+  }
+
+  @if (rowsFault(); as kind) {
+    <erp-state
+      [kind]="kind"
+      [title]="kind === 'error' ? ('list.error_title' | transloco) : ''"
+      [text]="rowsFaultText()"
+      (retry)="page.reload()"
+    >
+      @if (chips().length > 0) {
+        <button type="button" class="btn btn-ghost" (click)="clear()">
+          {{ 'list.clear' | transloco }}
+        </button>
+      }
+    </erp-state>
+  } @else if (rows(); as found) {
+    @if (found.length > 0) {
+      <erp-table
+        [name]="language.pick(info.value().name)"
+        [columns]="shown()"
+        [rows]="found"
+        [link]="link()"
+        [templates]="cells()"
+        [busy]="page.isLoading()"
+        [dense]="dense()"
+        [canSelect]="info.value().actions.length > 0"
+        [picked]="picked()"
+        (pickedChange)="pick($event)"
+        [sort]="query().sort"
+        (sortChange)="change({ sort: $event })"
+      />
+    } @else if (isNarrowed()) {
+      <erp-state
+        kind="empty"
+        icon="search"
+        [title]="'list.no_results' | transloco"
+        [text]="'list.no_results_text' | transloco"
+      >
+        <button type="button" class="btn btn-secondary" (click)="clear()">
+          {{ 'list.clear' | transloco }}
+        </button>
+      </erp-state>
+    } @else {
+      <erp-state kind="empty" [title]="emptyTitle()" [text]="emptyText()">
+        <ng-content select="[listEmpty]" />
+      </erp-state>
+    }
+    <div class="foot t-sm muted">
+      <span role="status">{{ 'list.total' | transloco: { total: formats.number(total()) } }}</span>
+      <span class="space"></span>
+      @if (pages() > 1) {
+        <button
+          type="button"
+          class="btn btn-ghost btn-icon"
+          [disabled]="cursors().length === 0 || page.isLoading()"
+          [attr.aria-label]="'list.page_before' | transloco"
+          (click)="back()"
+        >
+          <erp-icon name="next" class="before" />
+        </button>
+        <span>{{
+          'list.page' | transloco: { page: cursors().length + 1, pages: formats.number(pages()) }
+        }}</span>
+        <button
+          type="button"
+          class="btn btn-ghost btn-icon"
+          [disabled]="next() === null || page.isLoading()"
+          [attr.aria-label]="'list.page_after' | transloco"
+          (click)="forward()"
+        >
+          <erp-icon name="next" class="flip" />
+        </button>
+      }
+    </div>
+  } @else {
+    <erp-state kind="loading" />
+  }
+
+  <ng-template #viewMenu>
+    <div class="menu" cdkMenu>
+      <button type="button" class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="rename()">
+        {{ 'list.view_rename' | transloco }}
+      </button>
+      <button type="button" class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="deleteView()">
+        {{ 'list.view_delete' | transloco }}
+      </button>
+    </div>
+  </ng-template>
+  <ng-template #choices let-column="column">
+    <div class="menu" cdkMenu>
+      @for (choice of column.choices; track choice.value) {
+        <button
+          type="button"
+          class="menu-item"
+          cdkMenuItemCheckbox
+          [cdkMenuItemChecked]="query().filters[column.key]?.includes(choice.value) ?? false"
+          (cdkMenuItemTriggered)="toggle(column.key, choice.value)"
+        >
+          {{ choice.name }}
+          @if (query().filters[column.key]?.includes(choice.value)) {
+            <erp-icon name="check" class="small" />
+          }
+        </button>
+      }
+    </div>
+  </ng-template>
+  <ng-template #columnMenu>
+    <div class="menu" cdkMenu>
+      @for (column of columns(); track column.key; let first = $first) {
+        <button
+          type="button"
+          class="menu-item"
+          cdkMenuItemCheckbox
+          [cdkMenuItemDisabled]="first"
+          [cdkMenuItemChecked]="isShown(column.key)"
+          (cdkMenuItemTriggered)="toggleColumn(column.key)"
+        >
+          {{ column.name }}
+          @if (isShown(column.key)) {
+            <erp-icon name="check" class="small" />
+          }
+        </button>
+      }
+    </div>
+  </ng-template>
+  <ng-template #exportMenu>
+    <div class="menu" cdkMenu>
+      <button type="button" class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="save('xlsx')">
+        {{ 'list.excel' | transloco }}
+      </button>
+      <button type="button" class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="save('csv')">
+        {{ 'list.csv' | transloco }}
+      </button>
+    </div>
+  </ng-template>
+}

@@ -33,7 +33,9 @@
     "error_title": "Something went wrong on our side",
     "error_text": "Something went wrong on our side. Try again.",
     "offline_title": "We cannot reach the server",
-    "offline_text": "We cannot reach the server. Check your connection and try again."
+    "offline_text": "We cannot reach the server. Check your connection and try again.",
+    "denied_title": "Not available to you",
+    "denied_text": "Your role cannot see this. Ask the account owner to change your permissions."
   },
   "not_built": {
     "title": "This screen is not built yet",
@@ -216,6 +218,89 @@
       "name": "Audit log",
       "about": "Who did what, and when",
       "short": "Audit log"
+    }
+  },
+  "value": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "dialog": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "ok": "OK"
+  },
+  "date": {
+    "pick": "Pick from the calendar",
+    "example": "1/12/2026",
+    "wrong": "Write the day, month and year, such as 1/12/2026.",
+    "outside": "This day is outside the allowed dates.",
+    "month_before": "Previous month",
+    "month_after": "Next month"
+  },
+  "table": {
+    "pick_all": "Select the whole page",
+    "pick": "Select",
+    "actions": "Actions",
+    "nothing": "Empty"
+  },
+  "list": {
+    "views": "Saved views:",
+    "view_save": "Save view",
+    "view_update": "Save changes",
+    "view_more": "View options",
+    "view_rename": "Rename",
+    "view_delete": "Delete view",
+    "view_deleted": "Deleted the view \"{{name}}\"",
+    "view_saved": "Changes saved",
+    "view_name": "Name of the view",
+    "view_help": "It keeps the filters, the order and the columns.",
+    "view_share": "Show it to everyone who sees this list",
+    "view_share_help": "Without this, only you see the view.",
+    "view_keep": "Save",
+    "undo": "Undo",
+    "search": "Search",
+    "search_in": "Search in: {{names}}",
+    "filters": "Filters",
+    "more_filters": "More filters",
+    "clear": "Clear filters",
+    "clear_all": "Clear all",
+    "remove": "Remove",
+    "show": "Show results",
+    "show_count": "Show results ({{count}})",
+    "exactly": "Exactly",
+    "from": "From",
+    "to": "To",
+    "not_number": "Write a number.",
+    "columns": "Columns",
+    "dense": "Narrow rows",
+    "export": "Export",
+    "excel": "Excel file",
+    "csv": "CSV file",
+    "exported": "File downloaded: {{name}}",
+    "picked_name": "Selected",
+    "picked": "Selected: {{count}}",
+    "pick_none": "Clear selection",
+    "done": "Done for {{count}}",
+    "result_title": "Not everything was done",
+    "result_text": "Done for {{done}}. These {{others}} stayed as they were:",
+    "not_run": "A fault stopped the work before this one. Try again.",
+    "total": "Results: {{total}}",
+    "page": "Page {{page}} of {{pages}}",
+    "page_before": "Previous page",
+    "page_after": "Next page",
+    "no_results": "No results with these filters",
+    "no_results_text": "Try removing a filter or two.",
+    "error_title": "The list did not load",
+    "denied": "Your role cannot see this list. Ask the account owner to change your permissions.",
+    "how": {
+      "is": "{{column}}: {{value}}",
+      "ne": "{{column}} is not {{value}}",
+      "gte": "{{column}} from {{value}}",
+      "gt": "{{column}} after {{value}}",
+      "lte": "{{column}} up to {{value}}",
+      "lt": "{{column}} before {{value}}",
+      "empty": "{{column}} is empty",
+      "filled": "{{column}} is not empty"
     }
   }
 }

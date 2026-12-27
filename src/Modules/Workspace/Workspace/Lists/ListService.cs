@@ -19,7 +19,7 @@ public sealed record ListColumnInfo(string Key, Text2 Name, ColumnKind Kind, boo
 public sealed record ListActionInfo(string Key, Text2 Name);
 
 /// <summary>What a person can do with a list. The shared list of the screens is drawn from it.</summary>
-public sealed record ListInfo(string Key, Text2 Name, IReadOnlyList<ListColumnInfo> Columns, IReadOnlyList<ListActionInfo> Actions, bool CanExport, bool CanShareViews);
+public sealed record ListInfo(string Key, Text2 Name, IReadOnlyList<ListColumnInfo> Columns, IReadOnlyList<ListActionInfo> Actions, bool CanExport, bool CanShareViews, int PageSize);
 
 public enum BulkState
 {
@@ -62,7 +62,7 @@ public sealed partial class ListService(
         return new ListInfo(
             list.Key, list.Name,
             [.. list.Columns.Values.Select(c => new ListColumnInfo(c.Column.Key, c.Column.Name, c.Kind, c.CanSort, c.Column.InSearch, c.Column.ShownAtStart, c.Column.Options))],
-            actions, await can.CanAsync($"{list.Permission}.export", ct), await can.CanAsync(SavedViews.Share, ct));
+            actions, await can.CanAsync($"{list.Permission}.export", ct), await can.CanAsync(SavedViews.Share, ct), settings.Value.PageSize);
     }
 
     public async Task<ExportFile> ExportAsync(string listKey, ListQuery query, FileFormat format, bool isEnglish, CancellationToken ct)

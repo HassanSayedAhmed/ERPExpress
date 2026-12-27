@@ -70,6 +70,12 @@ export class CompanyShell {
 
   constructor() {
     effect(() => this.current.code.set(this.company()));
+    effect(() => {
+      const company = this.mine();
+      if (company) {
+        this.current.timeZone.set(company.timeZone);
+      }
+    });
   }
 
   protected open(code: string): Promise<boolean> {

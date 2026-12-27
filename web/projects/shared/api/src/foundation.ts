@@ -2660,6 +2660,8 @@ export interface components {
             name: components["schemas"]["Text2"];
             /** @enum {string} */
             way: "member" | "implementer" | "support";
+            /** @description Such as Africa/Cairo. The screens show every time in it */
+            timeZone: string;
             /** @enum {string} */
             environment?: "production" | "sandbox";
             /** Format: date-time */
@@ -2994,6 +2996,8 @@ export interface components {
             }[];
             canExport: boolean;
             canShareViews: boolean;
+            /** @description The rows of one page without `limit` */
+            pageSize: number;
         };
         AuditLine: {
             id: string;

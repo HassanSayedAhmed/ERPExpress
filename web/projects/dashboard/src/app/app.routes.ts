@@ -4,7 +4,15 @@ import { Companies } from './companies';
 import { foot, groups } from './shell/nav';
 import { CompanyShell } from './shell/shell';
 
+declare const ngDevMode: unknown;
+
 const data = { app: 'dashboard' };
+
+/** The page of the shared parts, for the people who build the screens. The real build has no trace of it. */
+const parts: Routes =
+  typeof ngDevMode === 'undefined' || ngDevMode
+    ? [{ path: 'parts', loadComponent: () => import('./parts').then((m) => m.Parts) }]
+    : [];
 
 export const routes: Routes = [
   { path: 'sign-in', component: SignIn, data },
@@ -29,6 +37,7 @@ export const routes: Routes = [
         component: More,
         data: { groups: [...groups.filter((g) => !g.inBar), ...foot] },
       },
+      ...parts,
       { path: ':group', component: NotBuilt },
       { path: ':group/:item', component: NotBuilt },
     ],

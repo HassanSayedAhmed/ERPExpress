@@ -34,6 +34,19 @@ const paths = {
   next: '<path d="M9 6l6 6-6 6"/>',
   person:
     '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.7-3.4 3.4-5.5 7-5.5s6.3 2.1 7 5.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  columns:
+    '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  density: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/>',
+  calendar:
+    '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  trash: '<path d="M5 7h14M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/>',
+  up: '<path d="M6 15l6-6 6 6"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   offline:
     '<path d="M4 4l16 16M8.5 15.5a5 5 0 0 1 7 0M5.5 12.2a9.500 9.500 0 0 1 4-2.300M14 9.800a9.500 9.500 0 0 1 4.500 2.400M12 19h.01"/>',
 } as const;

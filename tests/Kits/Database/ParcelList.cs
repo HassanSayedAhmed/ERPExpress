@@ -5,12 +5,12 @@ using Erp.Kernel.Ids;
 using Erp.Kernel.Values;
 using Erp.Platform.Data;
 using Erp.Platform.Data.RowSecurity;
-using Erp.TestKits;
 using Erp.Workspace.Contracts;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Erp.Workspace.IntegrationTests;
+namespace Erp.TestKits;
 
 public enum ParcelState
 {
@@ -41,7 +41,7 @@ public sealed class ParcelContext(DbContextOptions<ParcelContext> options, Store
 
     protected override string Schema => "parcel";
 
-    protected override void Shape(ModelBuilder model) => model.Entity<Parcel>(e =>
+    protected override void Shape(ModelBuilder model) => model!.Entity<Parcel>(e =>
     {
         e.ToTable("Parcel").HasKey(x => new { x.TenantId, x.Id });
         e.Property(x => x.Code).HasMaxLength(50);
@@ -103,17 +103,15 @@ public sealed class ParcelList(ParcelContext db) : ListSource<Parcel>
     public static void AddTo(IServiceCollection services) => services.AddCompanyContext<ParcelContext>().AddScoped<IListSource, ParcelList>();
 
     /// <summary>Makes the table in the shared store, with the wall and the rights that the migrator gives.</summary>
-    public static async Task BuildTableAsync(TestDatabase database, IServiceProvider services)
+    public static async Task BuildTableAsync(SqlConnection admin, ParcelContext db)
     {
-        await using var scope = await database.InAsync(TestDatabase.Volt, services);
-        var db = scope.ServiceProvider.GetRequiredService<ParcelContext>();
-        await using var admin = await database.AsAdminAsync("shared");
+        ArgumentNullException.ThrowIfNull(db);
         if (await admin.AskAsync("select object_id('parcel.Parcel')") is not DBNull)
         {
             return;
         }
 
-        foreach (var part in db.Database.GenerateCreateScript().Split("GO\r\n", StringSplitOptions.RemoveEmptyEntries).Where(p => p.Trim().Length > 0))
+        foreach (var part in db.Database.GenerateCreateScript().ReplaceLineEndings("\n").Split("GO\n", StringSplitOptions.RemoveEmptyEntries).Where(p => p.Trim().Length > 0))
         {
             await admin.AskAsync(part);
         }

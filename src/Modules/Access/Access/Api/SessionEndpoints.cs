@@ -25,7 +25,7 @@ public sealed record ForgotPasswordInput(string? Login);
 
 public sealed record ResetPasswordInput(string? Login, string? Code, string? Password);
 
-public sealed record CompanyAccess(string Code, Text2 Name, string Way, string Environment, DateTime? Until);
+public sealed record CompanyAccess(string Code, Text2 Name, string Way, string Environment, DateTime? Until, string TimeZone);
 
 public static class SessionEndpoints
 {
@@ -107,7 +107,7 @@ public static class SessionEndpoints
         {
             var grant = ways.GetValueOrDefault(c.Place.TenantId);
             var way = grant is null ? "member" : grant.Kind == GrantKind.Support ? "support" : "implementer";
-            return new CompanyAccess(c.Place.Code, c.Name, way, c.Place.IsSandbox ? "sandbox" : "production", grant?.EndsAt);
+            return new CompanyAccess(c.Place.Code, c.Name, way, c.Place.IsSandbox ? "sandbox" : "production", grant?.EndsAt, c.TimeZone);
         }));
     }
 

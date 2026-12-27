@@ -15,6 +15,7 @@ import {
   TranslocoService,
   provideTransloco,
 } from '@jsverse/transloco';
+import { Directionality } from '@angular/cdk/bidi';
 import { firstValueFrom } from 'rxjs';
 
 export { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -32,6 +33,7 @@ const Saved = 'erp.lang';
 export class Language {
   private readonly texts = inject(TranslocoService);
   private readonly page = inject(DOCUMENT);
+  private readonly direction = inject(Directionality);
   private readonly value = signal<Lang>('ar');
 
   readonly current = this.value.asReadonly();
@@ -42,7 +44,11 @@ export class Language {
     await firstValueFrom(this.texts.load(lang));
     this.texts.setActiveLang(lang);
     this.page.documentElement.lang = lang;
-    this.page.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const dir = lang === 'ar' ? 'rtl' : 'ltr';
+    this.page.documentElement.dir = dir;
+    // Menus and dialogs read the direction once, at the start. Without this they open on the wrong side.
+    this.direction.valueSignal.set(dir);
+    this.direction.change.emit(dir);
     this.value.set(lang);
     this.page.defaultView?.localStorage.setItem(Saved, lang);
   }

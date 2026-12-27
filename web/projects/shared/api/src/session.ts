@@ -10,6 +10,8 @@ export type NextStep = components['schemas']['SignInAnswer']['next'];
 @Injectable({ providedIn: 'root' })
 export class CurrentCompany {
   readonly code = signal<string | null>(null);
+  /** Every time on the screens is in the zone of the company, not of the computer. */
+  readonly timeZone = signal('Africa/Cairo');
 }
 
 /** The session is a cookie that no script can read. This class only asks the server. */

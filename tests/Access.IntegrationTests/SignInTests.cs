@@ -33,6 +33,7 @@ public sealed class SignInTests(TestDatabase database)
         Assert.Equal(0, await admin.AskAsync($"select count(*) from plat.[Session] where KeyHash = '{browser.Cookie}'"));
 
         var companies = (await browser.GetAsync("/api/me/companies")).Body;
+        Assert.All(companies.EnumerateArray(), c => Assert.Equal("Africa/Cairo", c.GetProperty("timeZone").GetString()));
         var only = Assert.Single(companies.EnumerateArray());
         Assert.Equal(("volt", "member", "production"), (only.GetProperty("code").GetString(), only.GetProperty("way").GetString(), only.GetProperty("environment").GetString()));
     }
