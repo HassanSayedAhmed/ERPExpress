@@ -1,4 +1,5 @@
 using Erp.Kernel.Ids;
+using Erp.Platform.Context;
 using Erp.Platform.Data;
 
 namespace Erp.Tenancy.Data;
@@ -13,15 +14,6 @@ public enum TenantEnvironment
 {
     Production,
     Sandbox,
-}
-
-public enum TenantStatus
-{
-    Preparing,
-    Active,
-    PausedByTenant,
-    UnderReview,
-    Closed,
 }
 
 /// <summary>A client company, its sandbox, or the platform's own company (data-model "Tenant").</summary>

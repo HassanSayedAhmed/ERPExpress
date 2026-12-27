@@ -1,9 +1,15 @@
+using Erp.Kernel.Ids;
 using Erp.Kernel.Values;
 
 namespace Erp.Platform.Context;
 
-/// <summary>One company as the base needs it. <paramref name="IsClosed"/> means read only for everybody.</summary>
-public sealed record CompanyRecord(CompanyPlace Place, Text2 Name, string TimeZone, bool IsClosed);
+/// <summary>One company as the base needs it.</summary>
+/// <param name="StatusReason">Can say what a customer or a person did, so only the owner of the company may read it.</param>
+public sealed record CompanyRecord(CompanyPlace Place, Text2 Name, string TimeZone, TenantStatus Status, string? StatusReason, RecordId? OwnerUserId)
+{
+    /// <summary>Read only for everybody.</summary>
+    public bool IsClosed => Status == TenantStatus.Closed;
+}
 
 /// <summary>The list of companies. The Tenancy module supplies it.</summary>
 public interface ICompanyDirectory

@@ -25,6 +25,6 @@ public sealed class CompanyDirectory(TenancyContext db) : ICompanyDirectory
             .OrderBy(x => x.t.Id)
             .Select(x => new CompanyRecord(
                 new CompanyPlace(x.t.Id, x.t.Code, x.Name, x.t.Environment == TenantEnvironment.Sandbox, x.t.Kind == TenantKind.Platform),
-                new Text2(x.t.NameAr, x.t.NameEn), x.t.TimeZone, x.t.Status == TenantStatus.Closed))
+                new Text2(x.t.NameAr, x.t.NameEn), x.t.TimeZone, x.t.Status, x.t.StatusReason, x.t.OwnerUserId))
             .ToListAsync(ct);
 }

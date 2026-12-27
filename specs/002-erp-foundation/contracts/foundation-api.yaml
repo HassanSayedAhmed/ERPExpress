@@ -491,12 +491,14 @@ components:
         key: { type: [string, 'null'], description: The session key. For the agent app only. A browser gets it in the cookie }
     CompanyAccess:
       type: object
-      required: [code, name, way, timeZone]
+      required: [code, name, way, timeZone, status]
       properties:
         code: { type: string }
         name: { $ref: '#/components/schemas/Text2' }
         way: { type: string, enum: [member, implementer, support] }
         timeZone: { type: string, description: 'Such as Africa/Cairo. The screens show every time in it' }
+        status: { $ref: '#/components/schemas/TenantStatus' }
+        statusReason: { type: [string, 'null'], description: 'Why, for the owner of the company only. Null for everyone else' }
         environment: { type: string, enum: [production, sandbox] }
         until: { type: [string, 'null'], format: date-time }
     Start:

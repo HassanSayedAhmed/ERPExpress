@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { CurrentCompany, Session, faultKind } from '@erp/api';
 import { Language, TranslocoPipe } from '@erp/texts';
 import { AccountMenu, Icon, Shell, State } from '@erp/ui';
+import { AccountState } from './account-state';
 import { foot, groups } from './nav';
 
 /**
@@ -12,7 +13,17 @@ import { foot, groups } from './nav';
  */
 @Component({
   selector: 'app-shell',
-  imports: [AccountMenu, CdkMenu, CdkMenuItem, CdkMenuTrigger, Icon, Shell, State, TranslocoPipe],
+  imports: [
+    AccountState,
+    AccountMenu,
+    CdkMenu,
+    CdkMenuItem,
+    CdkMenuTrigger,
+    Icon,
+    Shell,
+    State,
+    TranslocoPipe,
+  ],
   templateUrl: './shell.html',
   styles: `
     .mark {

@@ -18,6 +18,9 @@
           <erp-icon name="warning" /><span>{{ 'shell.sandbox' | transloco }}</span>
         </div>
       }
+      @if (company.status !== 'active') {
+        <app-account-state [company]="company" />
+      }
       @if (company.way !== 'member') {
         <div class="banner info" role="status">
           <erp-icon name="info" />

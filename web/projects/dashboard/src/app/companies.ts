@@ -18,6 +18,11 @@ import { AuthFrame, Icon, State } from '@erp/ui';
               <b class="t-ui">{{ language.pick(company.name) }}</b>
               <span class="t-sm muted">{{ 'companies.' + company.way | transloco }}</span>
             </span>
+            @if (company.status !== 'active') {
+              <span class="badge" [class.warn]="company.status !== 'preparing'">{{
+                'account.' + company.status + '.name' | transloco
+              }}</span>
+            }
             @if (company.environment === 'sandbox') {
               <span class="badge warn">{{ 'companies.sandbox' | transloco }}</span>
             }

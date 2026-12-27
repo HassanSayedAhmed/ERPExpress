@@ -2,6 +2,7 @@ using Erp.Access.Contracts;
 using Erp.Access.Data.Platform;
 using Erp.Access.SignIn;
 using Erp.Kernel.Ids;
+using Erp.Platform.Context;
 using Erp.Tenancy.Contracts;
 using Erp.Tenancy.Data;
 using Erp.Tenancy.Data.Access;
@@ -36,6 +37,39 @@ public sealed class SignInTests(TestDatabase database)
         Assert.All(companies.EnumerateArray(), c => Assert.Equal("Africa/Cairo", c.GetProperty("timeZone").GetString()));
         var only = Assert.Single(companies.EnumerateArray());
         Assert.Equal(("volt", "member", "production"), (only.GetProperty("code").GetString(), only.GetProperty("way").GetString(), only.GetProperty("environment").GetString()));
+    }
+
+    [Fact]
+    public async Task Everyone_sees_the_status_of_the_company_and_only_the_owner_sees_why()
+    {
+        var api = await StartAsync();
+        var (owner, ownerId) = await NewMemberAsync(api, TestDatabase.Neighbour);
+        var (member, _) = await NewMemberAsync(api, TestDatabase.Neighbour);
+        var tenant = await database.TenantIdAsync(TestDatabase.Neighbour);
+        Task SetAsync(TenantStatus status, string? reason, RecordId? ownerOf) => ChangeAsync(db => db.Tenants.Where(t => t.Id == tenant)
+            .ExecuteUpdateAsync(s => s.SetProperty(t => t.Status, status).SetProperty(t => t.StatusReason, reason).SetProperty(t => t.OwnerUserId, ownerOf)));
+        async Task<(string?, string?, bool)> SeenAsync(Browser browser)
+        {
+            var company = Assert.Single((await browser.GetAsync("/api/me/companies")).Body.EnumerateArray());
+            browser.Company = TestDatabase.Neighbour;
+            var readOnly = (await browser.GetAsync("/api/app/test")).Body.GetProperty("readOnly").GetBoolean();
+            return (company.GetProperty("status").GetString(), company.GetProperty("statusReason").GetString(), readOnly);
+        }
+
+        try
+        {
+            Assert.Equal(("active", null, false), await SeenAsync(owner));
+            await SetAsync(TenantStatus.UnderReview, "حالة 92", ownerId);
+            Assert.Equal(("under_review", "حالة 92", false), await SeenAsync(owner));
+            Assert.Equal(("under_review", null, false), await SeenAsync(member));
+            await SetAsync(TenantStatus.Closed, "بطلب الشركة", ownerId);
+            Assert.Equal(("closed", "بطلب الشركة", true), await SeenAsync(owner));
+            Assert.Equal(("closed", null, true), await SeenAsync(member));
+        }
+        finally
+        {
+            await SetAsync(TenantStatus.Active, null, null);
+        }
     }
 
     [Fact]
@@ -287,6 +321,16 @@ public sealed class SignInTests(TestDatabase database)
     }
 
     /// <summary>A person with no company of their own, who signed in with a second factor.</summary>
+    private async Task<(Browser Browser, RecordId UserId)> NewMemberAsync(TestApi api, string company)
+    {
+        var email = $"member-{Guid.NewGuid():N}@example.test";
+        var code = await InviteAsync(email, company);
+        var browser = api.NewBrowser();
+        Assert.Equal(204, (await browser.PostAsync($"/api/invitations/{code}/accept", new { password = "a long password" })).Status);
+        Assert.Equal(200, (await browser.PostAsync("/api/auth/sign-in", new { login = email, password = "a long password" })).Status);
+        return (browser, await UserIdAsync(email));
+    }
+
     private async Task<(Browser Browser, RecordId UserId)> NewImplementerAsync(TestApi api)
     {
         var email = $"implementer-{Guid.NewGuid():N}@example.test";

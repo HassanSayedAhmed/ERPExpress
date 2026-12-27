@@ -2662,6 +2662,9 @@ export interface components {
             way: "member" | "implementer" | "support";
             /** @description Such as Africa/Cairo. The screens show every time in it */
             timeZone: string;
+            status: components["schemas"]["TenantStatus"];
+            /** @description Why, for the owner of the company only. Null for everyone else */
+            statusReason?: string | null;
             /** @enum {string} */
             environment?: "production" | "sandbox";
             /** Format: date-time */

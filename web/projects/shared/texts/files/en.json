@@ -326,5 +326,28 @@
     "purpose": "Every section that is not in the bar below",
     "help": "The bar below has the four sections that people use most on a phone. The others are here.",
     "example": "today's shipments are inside Delivery."
+  },
+  "account": {
+    "why": "Why?",
+    "preparing": {
+      "name": "Setting up",
+      "title": "The account is still being set up",
+      "text": "Prepare your data at your own pace. The stores open for customers when the account is active."
+    },
+    "paused_by_tenant": {
+      "name": "Paused",
+      "title": "The account is paused",
+      "text": "Customers see the stores as closed. Orders made before continue as usual."
+    },
+    "under_review": {
+      "name": "Under review",
+      "title": "The account is under review",
+      "text": "You can go on with your work, but the messages that confirm orders wait until the review ends."
+    },
+    "closed": {
+      "name": "Closed",
+      "title": "The account was closed at the request of the company",
+      "text": "The data is read only and cannot be changed."
+    }
   }
 }
