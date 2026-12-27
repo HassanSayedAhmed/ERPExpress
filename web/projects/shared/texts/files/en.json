@@ -302,5 +302,29 @@
       "empty": "{{column}} is empty",
       "filled": "{{column}} is not empty"
     }
+  },
+  "help": {
+    "what": "What is this? {{name}}",
+    "example": "Example: {{text}}"
+  },
+  "page": {
+    "what": "What is this page?",
+    "path": "Breadcrumb"
+  },
+  "confirm": {
+    "changes": "What will change",
+    "was": "Was",
+    "becomes": "Becomes",
+    "reason": "Reason",
+    "details": "Details",
+    "pick": "Pick a reason",
+    "pick_one": "Pick a reason from the list.",
+    "write_it": "Write the reason in a word or two.",
+    "logged": "This is logged with your name."
+  },
+  "more": {
+    "purpose": "Every section that is not in the bar below",
+    "help": "The bar below has the four sections that people use most on a phone. The others are here.",
+    "example": "today's shipments are inside Delivery."
   }
 }

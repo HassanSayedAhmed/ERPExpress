@@ -297,7 +297,7 @@ export class List {
         count: (next) =>
           this.api.count(this.source(), { ...this.query(), filters: next }, this.search()),
       },
-      true,
+      { asDrawer: true },
     );
     if (filters) {
       this.change({ filters });

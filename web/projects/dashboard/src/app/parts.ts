@@ -1,10 +1,16 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import {
   Chips,
   CheckField,
+  Confirm,
+  Confirmation,
   DateField,
   Field,
   List,
+  OtherReason,
+  PageHead,
   Row,
   SelectField,
   State,
@@ -18,9 +24,26 @@ import {
  */
 @Component({
   selector: 'app-parts',
-  imports: [Chips, CheckField, DateField, Field, List, SelectField, State],
+  imports: [Chips, CheckField, DateField, Field, List, PageHead, SelectField, State],
   template: `
-    <h1 class="t-h2">Shared parts</h1>
+    <erp-page-head
+      [title]="'Shared parts'"
+      purpose="Every part of the screens in one place"
+      help="A screen is built from these parts, so all screens work the same way."
+      example="the same date field is in an invoice and in a filter."
+      [path]="['Developers', 'Shared parts']"
+    >
+      <span pageMark class="badge">Maadi branch</span>
+      <button type="button" class="btn btn-primary" (click)="toast()">Primary action</button>
+    </erp-page-head>
+    <section aria-label="Questions">
+      <div class="chips">
+        <button type="button" class="btn btn-secondary" (click)="pay()">Ask to pay</button>
+        <button type="button" class="btn btn-secondary" (click)="remove()">Ask to delete</button>
+        <button type="button" class="btn btn-secondary" (click)="review()">Ask for a reason</button>
+      </div>
+      <output data-testid="answer">{{ answer() }}</output>
+    </section>
     <section aria-label="Fields">
       <erp-field name="text" label="Text" help="A line of help" [(value)]="text" />
       <erp-field name="wrong" label="Wrong" error="What is wrong" [(value)]="text" />
@@ -80,6 +103,9 @@ import {
 })
 export class Parts {
   private readonly toasts = inject(Toasts);
+  private readonly confirm = inject(Confirm);
+  private readonly http = inject(HttpClient);
+  protected readonly answer = signal('');
   protected readonly choices = [
     { value: 'a', name: 'First' },
     { value: 'b', name: 'Second' },
@@ -104,6 +130,63 @@ export class Parts {
       december: this.december(),
       yes: this.yes(),
     });
+  }
+
+  protected pay(): Promise<void> {
+    const money = (amount: string) => ({ amount, currency: 'EGP' });
+    return this.ask({
+      title: 'Show the customer data?',
+      text: 'You will see the name, the phone and the address.',
+      amounts: [
+        { name: 'Order fee', money: money('15') },
+        { name: 'Balance now', money: money('1240') },
+        { name: 'Balance after', money: money('1225'), isTotal: true },
+      ],
+      undo: { isPossible: false, text: 'This cannot be undone, and the fee does not come back.' },
+      yes: 'Show the data and pay EGP 15',
+      no: 'No, wait for the customer',
+    });
+  }
+
+  protected remove(): Promise<void> {
+    return this.ask({
+      title: 'Delete 3 products?',
+      text: 'They leave your store and every open cart.',
+      undo: { isPossible: true, text: 'You can bring them back within 30 days.' },
+      yes: 'Delete 3 products',
+      no: 'Keep them',
+      isDanger: true,
+    });
+  }
+
+  protected review(): Promise<void> {
+    return this.ask({
+      title: 'Put this company under review?',
+      text: 'Its store stays open.',
+      changes: [
+        { name: 'State', from: 'Active', to: 'Under review' },
+        { name: 'Store', to: 'Open as it is' },
+      ],
+      reason: {
+        choices: [
+          { value: 'complaints', name: 'Complaints of customers' },
+          { value: OtherReason, name: 'Other' },
+        ],
+      },
+      undo: { isPossible: true, text: 'You can lift the review at any time.' },
+      yes: 'Put it under review',
+      no: 'Go back',
+      isDanger: true,
+    });
+  }
+
+  /** The browser tests answer this address in the place of a server. */
+  private async ask(question: Omit<Confirmation, 'run'>): Promise<void> {
+    const isDone = await this.confirm.ask({
+      ...question,
+      run: (reason) => firstValueFrom(this.http.post('/api/app/test-confirm', { reason })),
+    });
+    this.answer.set(isDone ? 'done' : 'not done');
   }
 
   protected toast(): void {

@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
 import { TOTP } from 'otpauth';
 
-export { expect, type Page } from '@playwright/test';
+export { expect, type Page, type Route } from '@playwright/test';
 export { admin, adminSession, dashboard, ownerSession } from '../playwright.config';
 
 type Lang = 'ar' | 'en';

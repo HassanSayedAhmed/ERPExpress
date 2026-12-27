@@ -2,14 +2,20 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@erp/texts';
 import { Icon } from '../icon';
+import { PageHead } from '../page/page-head';
 import { NavGroup } from './nav';
 
 /** «المزيد» on a phone: every group with one line about it (SH-05). */
 @Component({
   selector: 'erp-more',
-  imports: [Icon, RouterLink, TranslocoPipe],
+  imports: [Icon, PageHead, RouterLink, TranslocoPipe],
   template: `
-    <h1 class="t-h2">{{ 'nav.more' | transloco }}</h1>
+    <erp-page-head
+      [title]="'nav.more' | transloco"
+      [purpose]="'more.purpose' | transloco"
+      [help]="'more.help' | transloco"
+      [example]="'more.example' | transloco"
+    />
     <nav [attr.aria-label]="'nav.more' | transloco">
       @for (group of groups(); track group.key) {
         <a [routerLink]="['../' + group.key]">
