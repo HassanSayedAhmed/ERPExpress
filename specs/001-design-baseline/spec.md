@@ -360,7 +360,8 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - The wallet record carries the company and the currency from the start (FR-083). The slice opens the wallet of the base currency only.
 - Every wallet movement is saved as an event with the data 005 needs. When 005 is built, it posts the old events too.
 - The slice is a build step, not a launch. Real merchants also need shipping (FR-030, 009 or 003), onboarding, team permissions and the platform admin screens (FR-050 to FR-056).
-- After the slice, the build order in the constitution continues: 005 → 006 → 003 → 004 → 007 → 008 → 009.
+- What is left of this file after the slice, with sign-up, is in feature [014](../014-store-launch/spec.md). Its release A is proposed before the first real merchant, and so before 005 (the owner approves it with the plan of 014).
+- After that, the build order in the constitution continues: 005 → 006 → 003 → 004 → 007 → 008 → 009.
 
 ## Assumptions
 

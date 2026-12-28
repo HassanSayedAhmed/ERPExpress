@@ -240,12 +240,13 @@ The shopper follows the order from a private link. The team corrects or cancels 
 
 | What | Comes with |
 |---|---|
-| Coupons, own domain, reviews, back-in-stock alerts, pixels | 001, after the slice |
-| Card payment by the shopper | 001 A2 and 003 |
-| Shipping, tracking of the parcel, returns, exchanges, money back | 009 and 001 FR-030, FR-076, FR-084 |
-| Report a problem, blocked numbers, delete my data, moving to the standby number | 001 FR-032, FR-073, FR-080, FR-081, before the first real merchant |
-| Alerts of misuse and the cost of WhatsApp for each order | 001 FR-068, FR-086 |
-| Gift balance: giving and ending it | 001 FR-082. The wallet already keeps it apart |
+| Coupons, own domain, reviews, back-in-stock alerts | [014](../014-store-launch/spec.md) |
+| Ad pixels | 003 US6 |
+| Card payment by the shopper | 014 (the order side, 001 A2) and 003 (the connection) |
+| Shipping, tracking of the parcel, returns, exchanges, money back | 014 (001 FR-030, FR-076, FR-084), with 003 and 009 for the carriers |
+| Report a problem, blocked numbers, delete my data, moving to the standby number | 014 release A (001 FR-032, FR-073, FR-080, FR-081), before the first real merchant |
+| Alerts of misuse and the cost of WhatsApp for each order | 014 (001 FR-068, FR-086) |
+| Gift balance: giving and ending it | 014 (001 FR-082). The wallet already keeps it apart |
 | Purchasing, transfers, counts, batches, cost | 007 |
 | Quantity tiers, price lists, agents, B2B, marketplaces | 008 and 003 |
 | Entries in the books, tax lines, invoices | 005 and 006. They read the saved events |
