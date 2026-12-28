@@ -24,6 +24,8 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 10. **Everything is configured (done, merged):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md) · [retest](specs/duet/retest-round10.md) · [fixes retest](specs/duet/retest-round10-fixes.md).
 11. **Fixes from the full review (done, merged):** [specs/duet/13-review-fixes.md](specs/duet/13-review-fixes.md) · [retest and our fixes](specs/duet/retest-round11.md).
 12. **Fixes from the completeness review (written, not sent yet):** [specs/duet/14-completeness-fixes.md](specs/duet/14-completeness-fixes.md). Until it is done, ER-01, IV-10 and IV-11 show the old monthly service charge. The rule is in 002 FR-011a.
+13. **Fixes from the business review (written, send after round 13, the owner's decisions, is merged):** [specs/duet/16-business-fixes.md](specs/duet/16-business-fixes.md) · [100 scenarios scored again](specs/001-design-baseline/scenarios-retest-2026-12-28.md).
+14. **Fixes from the unslop review (written, send last, it is looks only):** [specs/duet/17-unslop-fixes.md](specs/duet/17-unslop-fixes.md) · [report](specs/duet/review-unslop-design-2026-12-28.md).
 
 «Done» in a Duet report means delivered. An item is accepted only after an independent retest.
 
@@ -44,7 +46,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 
 **Status on 27 December 2026:** 002 and 010 have a plan and tasks. 003–009 and the first build slice have a spec only. Stage 1 of the build: 40 of 46 tasks are done ([what is open](specs/002-erp-foundation/tasks.md#what-is-still-open-in-stage-1)). What is complete and what is missing: [completeness review](specs/analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23).
 
-Across features: [open decisions](specs/open-items.md) · [answer to the GLM review](specs/review-glm-2026-12-22.md) · [screen review with unslop](specs/review-unslop-2026-12-28.md) · [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
+Across features: [open decisions](specs/open-items.md) · [answer to the GLM review](specs/review-glm-2026-12-22.md) · [screen review with unslop](specs/review-unslop-2026-12-28.md) · [design review with unslop](specs/duet/review-unslop-design-2026-12-28.md) · [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
 
 ## Design exports
 
