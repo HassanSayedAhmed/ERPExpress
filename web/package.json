@@ -7,7 +7,7 @@
     "start:dashboard": "ng serve dashboard",
     "start:all": "concurrently -k -n admin,dashboard \"npm:start:admin\" \"npm:start:dashboard\"",
     "build": "ng build admin && ng build dashboard",
-    "lint": "eslint . && prettier --check .",
+    "lint": "node --test lint/sides.test.js && eslint . && prettier --check .",
     "format": "prettier --write .",
     "api": "npx -y -p typescript@5.9.3 -p openapi-typescript@7.13.0 openapi-typescript ../specs/002-erp-foundation/contracts/foundation-api.yaml -o projects/shared/api/src/foundation.ts"
   },
