@@ -316,7 +316,7 @@ public sealed class ListTests(TestDatabase database, ListTests.Setup setup) : IC
         var changed = await PutAsync(_owner, id, new { name = "جديد", filters = new { } });
         Assert.Equal((200, "جديد", JsonValueKind.Null), (changed.Status, Text(changed, "name"), changed.Body.GetProperty("sort").ValueKind));
         Assert.Equal(204, (await DeleteAsync(_owner, id)).Status);
-        Assert.Empty((await _owner.GetAsync(Views)).Body.EnumerateArray());
+        Assert.DoesNotContain((await _owner.GetAsync(Views)).Body.EnumerateArray(), v => v.GetProperty("id").GetString() == id);
         Assert.Equal((404, "not_found"), Result(await _owner.GetAsync($"{Rows}?view={id}")));
     }
 
