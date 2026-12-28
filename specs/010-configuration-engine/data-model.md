@@ -171,6 +171,6 @@ One row for the platform and one for each company: Scope, Version, ChangedAt. Ra
 
 ## Catalogue rows added by these plans
 
-FR-090 needs a row for each number that a client could want differently. The owner approved six on 22 December 2026, and they are in [settings-catalog.md](settings-catalog.md): ST-171 to ST-175 in the group «الفريق والموافقات», and ST-176 in «الرسوم والمحفظة». On 23 December 2026 the data export (002 FR-007) added ST-177. On 27 December 2026 the decision on stock without the stock service (F-11) added ST-178 in «المتجر». Its code comes with the first build slice. On 28 December 2026 the other owner decisions added ST-179 to ST-197. Each one is built with the feature named in its source.
+FR-090 needs a row for each number that a client could want differently. The owner approved six on 22 December 2026, and they are in [settings-catalog.md](settings-catalog.md): ST-171 to ST-175 in the group «الفريق والموافقات», and ST-176 in «الرسوم والمحفظة». On 23 December 2026 the data export (002 FR-007) added ST-177. On 27 December 2026 the decision on stock without the stock service (F-11) added ST-178 in «المتجر». Its code comes with the first build slice. On 28 December 2026 the other owner decisions added ST-179 to ST-197, and the design of the first slice (013) added ST-198 to ST-204. Each one is built with the feature named in its source.
 
 Sign-in limits (tries, session length) are not in the list. FR-081 says sign-in security is not a setting. Technical numbers such as the 10-second check are server configuration.

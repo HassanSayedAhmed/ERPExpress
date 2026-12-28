@@ -220,7 +220,7 @@ Events with `IsMoney` are kept for good. `Data` never holds 🔒 values.
 | **ModuleState** | Module, State (ok · unpaid), Since | unpaid = «موقوف لعدم الرصيد», while any `ModuleCharge` of the module is unpaid |
 | **ModuleCharge** | Module, Period (the month that ended), Days, UsersCounted, UnitPrices, Amount, Currency, WalletEntryId?, State (unpaid · paid), InvoiceLineRef? | unique: company + module + period. The price used is copied here. `Days` counts the days in `unpaid` only if ST-176 was «تتحسب» on that day. With no days there is no line |
 
-The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and rules, not columns. A gift balance is separate from paid money (001 FR-082, decided 2026-12-28). It comes with the wallet rules of 001, as a second balance.
+The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and rules. It also adds four columns, for the gift balance, the linked line and the label ([013](../013-first-slice/data-model.md#wallet-module-wallet-schema-bil)). A gift balance is separate from paid money (001 FR-082, decided 2026-12-28). It comes with the wallet rules of 001, as a second balance.
 
 ### Shared records
 
