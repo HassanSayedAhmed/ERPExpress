@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "A dynamic reporting, statistics and charts module."
-**Constitution**: v2.0.0, Principles XV, XIII, XI, III, XVI
+**Constitution**: v2.1.0, Principles XV, XIII, XI, III, XVI
 
 ---
 
@@ -113,9 +113,20 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 - **FR-013**: Reports MUST be savable as private, shared with users/roles, or published to the module library (by permission).
 - **FR-014**: Exports MUST support PDF (tenant logo, filters printed), Excel (keeping pivot and totals) and CSV (UTF-8 with BOM for Arabic).
 - **FR-015**: Scheduling MUST support daily/weekly/monthly at a time, channels (email, WhatsApp, in-app), recipients and format, with run history and failure alerts.
+- **FR-016**: Reporting MUST be one dynamic engine. A report is a saved definition, not code. The same definition feeds the table, the chart, the KPI, the dashboard widget, the schedule, the export and the API. The platform admin adds a ready report, a metric or a chart without a release. The sources stay the governed ones of FR-001: nobody types a query or connects to a database directly (Principle XV). *Founder decision 2026-12-28, in the way of the owner's earlier dynamic reporting project.* On top of FR-010 to FR-015 it has:
+  - sorting by more than one column, in a chosen order;
+  - values that the viewer is asked for when the report opens (a date, a branch, an agent);
+  - the first N rows, with the rest in «الباقي»;
+  - colors by rule (for example red under the target);
+  - a new chart type without building the report again;
+  - "save as copy" for any report the user can open.
+- **FR-017**: A report MAY fill a template that the company uploads (Word) or builds (PDF). The user connects each empty place in it to a column or a fixed value (report name, date, user). A table row repeats for each record. A place with no value is listed before printing. Example: a monthly letter to each vendor with its balance. Invoices keep their own designer (006 FR-020).
+- **FR-018**: Another program MAY read a saved report through an API key (003 FR-012, ST-133), with the rights of the key's owner. It gets the saved report only, never a free query.
+- **FR-019**: A shared sheet (ST-197, off by default): several users open one Excel-like sheet inside the platform and edit it at the same time, starting from a report. It shows who is in it, keeps its versions, and never changes the company's records. It is the largest part, so it is planned last (P3).
+- FR-017 to FR-019 follow FR-040: nobody sees in them what they cannot see on the screen. *Founder decision 2026-12-28.*
 
 **Dashboards**
-- **FR-020**: The dashboard builder MUST support a grid layout, widgets from saved reports or metrics, global filters (date, branch, channel), per-widget overrides, auto-refresh (default every 5 minutes, ST-128) and full-screen TV mode.
+- **FR-020**: The dashboard builder MUST support a grid layout, widgets from saved reports or metrics, global filters (date, branch, channel), per-widget overrides, auto-refresh (default every 5 minutes, ST-128, for widgets that read the live data; the others say the time of the copy) and full-screen TV mode.
 - **FR-021**: Dashboards MUST be assignable as a role home (002 FR-040).
 
 **KPI library (initial)**
@@ -182,7 +193,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 
 **Security, performance, RTL**
 - **FR-040**: Row-level security MUST apply tenant, company, branch, warehouse, agent and record scope from the user's role to every report, dashboard, export and schedule. Field visibility rules (002 FR-024) and the company's customer-data mode (Principle III, 010 FR-071) MUST also apply.
-- **FR-041**: Interactive reports MUST return within 5 s for up to 1M source rows. Larger or slower queries (over 1M rows or 30 s by default, ST-160) run in the background with a notification. Heavy queries never slow down operational screens.
+- **FR-041**: Interactive reports MUST return within 5 s for up to 1M source rows. Larger or slower queries (over 1M rows or 30 s by default, ST-160) run in the background with a notification. Heavy queries never slow down operational screens: reports read a separate copy of the data on the reporting database, made every night (ST-191). The admin can change its times or make it more often. The home page, its quick numbers (today's orders, the balance, the couriers' cash) and the accounting statements read the live data, with small queries only. *Founder decision 2026-12-28 (A-01).*
 - **FR-042**: Arabic RTL chart rules:
   - the time axis runs right-to-left in Arabic UI;
   - legends sit at the top, aligned to the start side;
@@ -191,7 +202,7 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
   - labels are never mirrored character by character;
   - tooltips show the full label.
 - **FR-043**: Chart colors MUST meet WCAG contrast. Every series also has a non-color cue (pattern, label or marker), and every chart has a "show as table" toggle.
-- **FR-044**: Every report MUST show its data freshness ("آخر تحديث من 3 دقايق") and the definitions of the metrics used.
+- **FR-044**: Every report MUST show its data freshness ("البيانات لحد امبارح 11:59 م" on the nightly copy, "آخر تحديث من 3 دقايق" on live numbers) and the definitions of the metrics used.
 
 ### Key Entities
 
@@ -212,8 +223,8 @@ Trial balance, P&L, balance sheet, cash flow, AR/AP aging, and customer, vendor,
 
 ## Assumptions
 
-- Real-time is not required. Data freshness of ≤ 5 minutes is acceptable for analytics, while accounting statements are real-time from the ledger.
-- **Open decision (X-12):** the launch database is SQL Server Express, which has no readable replica. The 5-second target on 1M rows (FR-041, SC-005) and the 5-minute freshness are accepted only after a load test on the chosen setup. Options and recommendation: A-01 in [open-items.md](../open-items.md).
+- Real-time is not required for analytics: reports show the data of the last nightly copy (ST-191). Accounting statements and the home page numbers are live (FR-041).
+- The launch database is SQL Server Express, which has no readable replica, so the copy is a database of its own (X-12, A-01). The 5-second target on 1M rows (FR-041, SC-005) is accepted only after a load test on the chosen server.
 - Advanced data science and forecasting are out of scope. Simple period comparison and targets are in scope.
 
 ## Screens to design

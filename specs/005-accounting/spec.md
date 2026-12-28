@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "A complete accounting module."
-**Constitution**: v2.0.0, Principles XII (non-negotiable), VIII, XI, XV, XVI
+**Constitution**: v2.1.0, Principles XII (non-negotiable), VIII, XI, XV, XVI
 
 Accounting is a module per tenant. The **platform itself is a tenant**: its fees, wallet liabilities, Paymob receipts and platform invoices post to the platform's books through the same engine.
 
@@ -144,6 +144,8 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 - **FR-010**: Posting rules MUST map event types to debit/credit lines with account selection by condition (branch, channel, product category, payment method, carrier, agent), including tax and cost center derivation. Rules are versioned and editable by implementers.
 - **FR-011**: The default rules MUST cover the events in User Story 1 (1–10), plus:
   - wallet manual adjustment
+  - a top-up that the bank took back (001 FR-079)
+  - gift balance given, spent and ended (001 FR-082)
   - fee reversal on admin decision
   - reveal fee
   - gateway fees
@@ -164,6 +166,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 - **FR-021**: Agent custody MUST be a sub-ledger with one account per agent, whatever the agent's roles (002 FR-006). Delivery cash and sales collections go to the same account. It has a balance, aging and hand-over history, reconciled to its control account.
 - **FR-022**: Carrier accounts MUST track COD receivable, shipping payable, settlements and differences per carrier.
 - **FR-023**: Wallet sub-ledgers MUST reconcile the platform's liability to the sum of merchant wallet balances, with zero difference as a daily check.
+- **FR-024**: Advance payments («عربون») MUST be in the first version. Money from a customer before the invoice is kept as owed to the customer. Money to a vendor before the bill is kept as owed by the vendor. Each one is later matched to one invoice or more, in full or in part, and what is left can be returned. It shows on the customer or vendor statement. When its VAT is due is a question for the accountant (L-08). A discount for early payment is not in the first version. *Founder decision 2026-12-28 (G-09).*
 
 **Cash and bank**
 - **FR-030**: Cash boxes (per branch) and bank accounts MUST support receipts, payments, transfers and cash counts.
@@ -225,7 +228,7 @@ Sales invoices and receipts can be submitted to the Egyptian Tax Authority throu
 
 - Egyptian VAT 14% standard; WHT rates per current law are configured as data and reviewed by an accountant before launch.
 - Payroll calculation is out of scope (import hook only). Fixed assets come in phase 2.
-- Money paid before the invoice (customer deposits, vendor advances) and early-payment discounts have no rules yet: G-09 in [open-items.md](../open-items.md).
+- Early-payment discounts are not in the first version (FR-024).
 - ETA integration requires the tenant's own ETA registration. The platform provides the connector.
 
 ## Screens to design

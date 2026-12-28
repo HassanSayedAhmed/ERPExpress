@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "Put vendors in the admin… become an ERP."
-**Constitution**: v2.0.0, Principles XI, XII, XIII, XV, XVI
+**Constitution**: v2.1.0, Principles XI, XII, XIII, XV, XVI
 
 ---
 
@@ -86,8 +86,8 @@ Stock shows Maadi 65, Zamalek 30 and in transit 0. The stock value matches the G
 
 **Items and locations**
 - **FR-001**: Products MUST support variants, barcodes, units of measure with conversions, tracking type (none/batch/serial), costing, reorder point/quantity/max per warehouse, preferred vendor, and custom fields (002). The first build slice (001) creates this product model, and this feature completes it.
-- **FR-002**: Locations MUST be: warehouse (per branch), optional bins, returns/inspection, in transit, and agent vehicle (009).
-- **FR-003**: Stock quantities MUST be tracked as on hand, reserved, available, incoming and in transit, per location, variant and batch/serial.
+- **FR-002**: Locations MUST be: warehouse (per branch), optional bins, returns/inspection, in transit, and agent vehicle (009). Goods that leave with a courier stay in the company's stock, in the location «مع المندوب» under the courier's name, until they are delivered. If they come back, they move to the returns location, then to the warehouse. *Founder decision 2026-12-28 (A-04).* Parcels of another company are shipments, never stock.
+- **FR-003**: Stock quantities MUST be tracked as on hand, reserved, available, incoming and in transit, per location, variant and batch/serial. A company with the store and without this service has on hand, reserved and available in one warehouse (002 FR-010, ST-178).
 
 **Purchasing**
 - **FR-010**: The purchase flow MUST be: purchase request → purchase order → goods receipt (GRN) → vendor bill → payment (005), with partial receipts, partial billing and cancellation of open quantities.

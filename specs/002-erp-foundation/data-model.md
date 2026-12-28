@@ -61,7 +61,7 @@ preparing ──> active <──> paused_by_tenant
 
 ### DataStore
 
-Id, Kind (shared · dedicated), connection name (the secret is outside the database), State (active · updating · failed), SizeLimit (read from the server), LastBackupAt. Used by 001 FR-054 and FR-055.
+Id, Kind (shared · dedicated), connection name (the secret is outside the database), State (active · updating · failed; the Migrator writes it at each update), SizeLimit (read from the server), LastBackupAt. Used by 001 FR-054 and FR-055.
 
 ### StorefrontHost
 
@@ -220,7 +220,7 @@ Events with `IsMoney` are kept for good. `Data` never holds 🔒 values.
 | **ModuleState** | Module, State (ok · unpaid), Since | unpaid = «موقوف لعدم الرصيد», while any `ModuleCharge` of the module is unpaid |
 | **ModuleCharge** | Module, Period (the month that ended), Days, UsersCounted, UnitPrices, Amount, Currency, WalletEntryId?, State (unpaid · paid), InvoiceLineRef? | unique: company + module + period. The price used is copied here. `Days` counts the days in `unpaid` only if ST-176 was «تتحسب» on that day. With no days there is no line |
 
-The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and rules, not columns. A gift balance (F-02) would be a new entry type or a second balance. It is not decided here.
+The columns of `WalletEntry` cover 001 FR-022, so the first slice adds types and rules, not columns. A gift balance is separate from paid money (001 FR-082, decided 2026-12-28). It comes with the wallet rules of 001, as a second balance.
 
 ### Shared records
 

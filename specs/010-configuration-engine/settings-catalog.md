@@ -6,7 +6,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 177 is the last one) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 197 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -34,6 +34,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-013 | مدة مشاهدة الأدمن لبيانات طلب | limit | 30 minutes | platform | الأدمن بس | 001 FR-052 |
 | ST-014 | قفل بيانات العميل عند المندوب بعد الشحنة | limit | 7 days | market → company | الأدمن والحساب | 009 FR-067 |
 | ST-015 | تكرار رقم الموبايل: مدة التنبيه | limit | off until set | company | الأدمن والحساب | 009 FR-025 |
+| ST-183 | مهلة مسح بيانات العميل لما يطلب | limit | 30 days | platform → market | الأدمن بس | 001 FR-081 |
 
 ## تأكيد الطلبات · Order confirmation
 
@@ -57,6 +58,12 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-031 | بلاغ عن مشكلة في طلب وأسبابه | switch + list | on | market → company | الأدمن بس | 001 FR-032 |
 | ST-032 | قيد المراجعة: بيوقف إيه | list | رسايل التأكيد | platform → market | الأدمن بس | 001 FR-053 |
 | ST-142 | مهلة دفع طلب الكارت | limit | 30 minutes | market → company | الأدمن بس | 001 A2 |
+| ST-180 | طلب كارت اتحوّل لدفع عند الاستلام: يحتاج تأكيد، يتحسب متأكد | choice | يحتاج تأكيد | market → company | الأدمن بس | 001 A2 |
+| ST-181 | التحويل لرقم الواتساب الاحتياطي بعد | limit | 30 minutes | platform | الأدمن بس | 001 FR-080 |
+| ST-182 | التأكيد اليدوي المؤقت لما رقم الواتساب يقف | switch + limit | off, 24 hours | platform → company | الأدمن بس | 001 FR-080 |
+| ST-192 | تنبيه كذا حساب لنفس الشخص | switch | on | platform → market | الأدمن بس | 001 FR-086 |
+| ST-193 | تنبيه الكشف وبعده إلغاء | switch + limit | on, 30% in 30 days | market → company | الأدمن بس | 001 FR-086 |
+| ST-196 | تنبيه بوليصة شحن من غير طلب | switch | on | market → company | الأدمن بس | 001 FR-086 |
 
 ## الرسوم والمحفظة · Fees and wallet
 
@@ -73,11 +80,14 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-041 | أقل مبلغ شحن | limit | 200 ج.م | market → profile | الأدمن بس | 001 FR-071 |
 | ST-042 | تنبيه الرصيد القليل | limit | 150 ج.م | market → company | الأدمن والحساب | 001 US4 |
 | ST-043 | حد السماح | limit | −50 ج.م | market → company | الأدمن بس | 001 FR-021 |
-| ST-044 | حد المديونية: شغال، تنبيه، قفل، بيقفل إيه | switch + limit | on, −250 / −500, الكارت والطلبات اليدوية | market → company | الأدمن بس | 001 FR-069 |
+| ST-044 | حد المديونية: شغال، تنبيه، قفل، بيقفل إيه | switch + limit | on, −250 / −500, كل القنوات | market → company | الأدمن بس | 001 FR-069 |
 | ST-045 | موافقة تانية على تعديل الرصيد | switch | on | platform | الأدمن بس | 001 FR-051 |
 | ST-046 | تنبيه تكلفة واتساب | limit | 25% for 7 days | market | الأدمن بس | 001 FR-068 |
 | ST-143 | تذكير إن الرصيد مش هيكفي رسوم الخدمات | limit | 7 days and 1 day before | market | الأدمن بس | 002 FR-011b |
 | ST-176 | أيام «موقوف لعدم الرصيد» في رسوم الخدمة: متتحسبش، تتحسب | choice | متتحسبش | market → company | الأدمن بس | 002 FR-011b |
+| ST-179 | شحن محفظة رجّعه البنك: بعد كام مرة الشركة تروح للمراجعة | limit | 2 | market | الأدمن بس | 001 FR-079 |
+| ST-184 | يتصرف الأول: الهدية، المدفوع | choice | الهدية | market | الأدمن بس | 001 FR-082 |
+| ST-185 | مدة الرصيد الهدية | limit | من غير انتهاء | market → company | الأدمن بس | 001 FR-082 |
 
 ## المتجر · Store
 
@@ -96,6 +106,12 @@ A company with more than one storefront can give each one its own value in this 
 | ST-055 | دومين خاص | switch | on | profile → company | الأدمن بس | 001 FR-044 |
 | ST-056 | المتجر يتقفل مؤقتًا من التاجر | switch | on | profile → company | الأدمن بس | 001 FR-042 |
 | ST-057 | شكل المتجر حسب النشاط | choice | from business type | business type → company | الأدمن والحساب | 001 FR-003 |
+| ST-178 | متابعة كمية المنتجات (لما خدمة «المخزون والمشتريات» مقفولة) | switch | on | market → company | الأدمن بس | 007 FR-003 |
+| ST-186 | طلب الاستبدال والترجيع من صفحة الأوردر | switch | on | market → company | الأدمن والحساب | 001 FR-084 |
+| ST-187 | مدة طلب الاستبدال والترجيع | limit | 14 days after delivery | market → company | الأدمن والحساب | 001 FR-084 |
+| ST-188 | طرق ترجيع الفلوس للعميل | list | تحويل بنكي، محفظة موبايل | market → company | الأدمن والحساب | 001 FR-084 |
+| ST-189 | مين يدفع شحن الاستبدال، ومين يدفع شحن الترجيع | choice لكل نوع | العميل في الاتنين | company | الأدمن والحساب | 001 FR-084 |
+| ST-195 | منع أرقام التليفون واللينكات في كلام المنتجات والصفحات | switch | on | market → company | الأدمن بس | 001 FR-086 |
 | ST-144 | الوضع الليلي: فاتح بس، المستخدم يختار، زي الجهاز | choice | فاتح بس | platform → company | الأدمن بس | 001 FR-077 |
 
 ## التوصيل والدفع عند الباب · Delivery and payment at the door
@@ -226,6 +242,7 @@ A company with more than one storefront can give each one its own value in this 
 | ST-131 | مدة سجل الربط | limit | 90 days | platform | الأدمن بس | 003 FR-005 |
 | ST-132 | رصيد الأمان لكل متجر مربوط | number | 0 | company → connection | الأدمن والحساب | 003 FR-022 |
 | ST-133 | مفاتيح API و webhooks | switch | off | profile → company | الأدمن بس | 003 FR-011, FR-012 |
+| ST-190 | مزودين الـ SMS: القايمة، الترتيب، وكل واحد بيخدم مين | list | مزود واحد لكل الشركات | platform → market → company → storefront, connection | الأدمن بس | 003 FR-018 |
 | ST-149 | تنبيه أخطاء الربط | limit | 5% in 15 minutes | platform → company | الأدمن والمنفّذ | 003 FR-007 |
 | ST-150 | مدة حفظ الرسايل اللي فشلت كل محاولاتها | limit | 14 days | platform | الأدمن بس | 003 Edge Cases |
 | ST-151 | متجر من غير شحن: بعد كام يوم يتحسب واقف | limit | 30 days | platform → market | الأدمن بس | 004 FR-038 |
@@ -234,6 +251,9 @@ A company with more than one storefront can give each one its own value in this 
 | ST-158 | تأكيد واتساب لطلبات الكاش المستوردة | switch | off | company → connection | الأدمن بس | 003 FR-024 |
 | ST-159 | صفوف المعاينة في عمل التقارير | limit | 1,000 | platform | الأدمن بس | 004 US2 |
 | ST-160 | التقرير يكمل في الخلفية بعد | limit | 1M rows or 30 seconds | platform | الأدمن بس | 004 FR-041 |
+| ST-191 | ميعاد نسخة بيانات التقارير | schedule | كل ليلة 3:00 ص | platform | الأدمن بس | 004 FR-041 |
+| ST-194 | حماية التصدير: أقصى صفوف، اسم اللي صدّر على الملف، ملخص يومي | switch + limit | on, 50,000 rows | market → company | الأدمن بس | 001 FR-086 |
+| ST-197 | الشيت المشترك | switch | off | profile → company | الأدمن بس | 004 FR-019 |
 | ST-152 | تنبيه حجم قاعدة البيانات | limit | 7 GB (the 10 GB limit comes from the database edition) | platform | الأدمن بس | 001 FR-054 |
 
 ## السوق والنشاط والكلام · Market, business type and words

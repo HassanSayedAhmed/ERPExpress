@@ -1,5 +1,6 @@
 using Erp.Platform.Data;
 using Erp.Platform.Data.RowSecurity;
+using Erp.Tenancy.Data;
 using Hangfire.SqlServer;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -25,8 +26,19 @@ public sealed class DatabaseUpdater(IServiceCollection services, IConfiguration 
         await UpdateAsync("platform", platform, isCompany: false, ct);
         foreach (var store in configuration.GetSection("Migrator:Company").GetChildren())
         {
-            var version = await UpdateAsync(store.Key, store.Value!, isCompany: true, ct);
-            await NoteVersionAsync(platform, store.Key, version, ct);
+            await NoteStateAsync(platform, store.Key, DataStoreState.Updating, ct);
+            try
+            {
+                var version = await UpdateAsync(store.Key, store.Value!, isCompany: true, ct);
+                await NoteVersionAsync(platform, store.Key, version, ct);
+            }
+            catch (InvalidOperationException)
+            {
+                await NoteStateAsync(platform, store.Key, DataStoreState.Failed, ct);
+                throw;
+            }
+
+            await NoteStateAsync(platform, store.Key, DataStoreState.Active, ct);
         }
     }
 
@@ -84,13 +96,22 @@ public sealed class DatabaseUpdater(IServiceCollection services, IConfiguration 
         await command.ExecuteNonQueryAsync(ct);
     }
 
-    private static async Task NoteVersionAsync(string platform, string store, string version, CancellationToken ct)
+    private static Task NoteVersionAsync(string platform, string store, string version, CancellationToken ct) => NoteAsync(
+        platform, "update t set SchemaVersion = @value from plat.Tenant t join plat.DataStore s on s.Id = t.DataStoreId where s.Name = @store", store, version, ct);
+
+    /// <summary>A new store has no line yet. It gets one, already active, when it is added.</summary>
+    private static Task NoteStateAsync(string platform, string store, DataStoreState state, CancellationToken ct) => NoteAsync(
+        platform, "update plat.DataStore set State = @value where Name = @store", store, state.ToString(), ct);
+
+    private static async Task NoteAsync(string platform, string sql, string store, string value, CancellationToken ct)
     {
         await using var admin = new SqlConnection(platform);
         await admin.OpenAsync(ct);
         await using var command = admin.CreateCommand();
-        command.CommandText = "update t set SchemaVersion = @version from plat.Tenant t join plat.DataStore s on s.Id = t.DataStoreId where s.Name = @store";
-        command.Parameters.AddWithValue("@version", version);
+#pragma warning disable CA2100 // The two texts above.
+        command.CommandText = sql;
+#pragma warning restore CA2100
+        command.Parameters.AddWithValue("@value", value);
         command.Parameters.AddWithValue("@store", store);
         await command.ExecuteNonQueryAsync(ct);
     }

@@ -202,9 +202,9 @@ It must add: product, stock, order, customer, top-up, order fees, WhatsApp sendi
 
 | Decision | How the design stays open |
 |---|---|
-| F-01 one wallet, or one per currency | the currency is in the wallet key |
-| F-02 gift balance | a line type or a second balance can be added |
-| F-09 agent with two roles, monthly price | `AgentRole` keeps each role, so both ways can be counted |
+| F-01 one wallet for each currency (**decided 2026-12-28**, 001 FR-083) | the currency is in the wallet key |
+| F-02 gift balance is separate (**decided 2026-12-28**, 001 FR-082) | a second balance can be added |
+| F-09 agent with two roles, monthly price: counted in both services (**decided 2026-12-28**, FR-011) | `AgentRole` keeps each role |
 | L-01 balance when a company leaves | the wallet stays, frozen, in a closed company |
 | L-04, L-07 how long data is kept | nothing is deleted. Personal data has its own tables, so it can be removed later |
 | L-06 «جزئي» and «ظاهر» | off until ST-011 is on for the market |

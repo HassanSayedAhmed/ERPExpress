@@ -8,7 +8,7 @@
 **Decision (2026-12-21, founder)**: Sales-agent and B2B orders have a different platform price from storefront orders. Some products have quantity price segments. Founder's example: "from 1 to 5 pieces the unit price is X, from 5 to 15 it is Y, and so on". This becomes:
 - a platform fee schedule per channel (US6);
 - quantity-break pricing per product/variant and per price list (US7).
-**Constitution**: v2.0.0, Principles I–III (for the online channel), XI, XII, XIII, XV, XVI
+**Constitution**: v2.1.0, Principles I–III (for the online channel), XI, XII, XIII, XV, XVI
 
 ---
 
@@ -86,7 +86,7 @@ The storefront schedule is constitution Principle I: 5 / 15 / 30 EGP on <500 / 5
    - Storefront: 5 / 15 / 30 on <500 / 500–2,000 / >2,000.
    - Sales agent and B2B portal: 10 / 40 / 75 on <5,000 / 5,000–25,000 / >25,000.
    - Marketplace import: 5 / 15 / 30, same as storefront.
-   - Manual: locked to the storefront schedule (5 / 15 / 30), charged at creation (founder decision 2026-12-21). The card shows «زي المتجر · مش قابل للتعديل».
+   - Manual: the storefront schedule by default (5 / 15 / 30), charged at creation. The card shows «زي المتجر», and the admin can give it its own schedule (founder decision 2026-12-28).
 2. **Given** a sales-agent order of 120 pieces at 165 EGP = 19,800 EGP products after discount, plus 250 EGP shipping, **When** the manager approves it and it becomes «مؤكد», **Then**:
    - the fee is 40 EGP from the «مندوب مبيعات» schedule;
    - it is charged from the merchant's wallet once;
@@ -242,10 +242,10 @@ Tiers can be set:
   - storefront: the moments of Principle I (001 FR-012);
   - sales agent and B2B portal: the order reaching «مؤكد» after all approvals;
   - marketplace import: import acceptance;
-  - manual: at creation, using the storefront tier table (001 FR-060, resolved 2026-12-21). If the merchant enables WhatsApp confirmation for that order, the storefront moments apply;
+  - manual: at creation, using the storefront tier table unless the admin set another one (001 FR-060). If the merchant enables WhatsApp confirmation for that order, the storefront moments apply;
   - **any order of any channel sent for WhatsApp confirmation**: the storefront moments (constitution v1.2.0, Principle I).
 
-  Manual orders are subject to the debt floor (001 FR-069) when the admin's floor scope includes them (default: yes): at the block amount (default −500) a new manual order can't be saved until top-up. The admin can set the scope to card only, manual only, or turn the floor off.
+  Every channel is subject to the debt floor (001 FR-069) when the admin's scope includes it (default: all). At the block amount (default −500), until a top-up: a new manual order can't be saved, a sales-agent or B2B order is saved and waits before «مؤكد» with the reason shown to the approver, and a marketplace order is imported and held. The admin chooses the channels, or turns the floor off. *Founder decision 2026-12-28 (F-06).*
 
   The fee is charged once per order and never recalculated after charging (A1). It is kept on returns and refusals, and is refunded only through an admin adjustment (Principle I). Cancelling before the charge moment is free.
 - **FR-043**: The schedule in effect at the charge moment applies. A new version needs a reason, is audited, and is announced to affected merchants at least 7 days before its effective date (default, ST-036). Past orders are never repriced.

@@ -1,8 +1,12 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Erp.Kernel.Events;
+using Erp.Kernel.Ids;
+using Erp.Kernel.Values;
 using Erp.Platform;
 using Erp.Platform.Data;
+using Erp.Platform.Events;
 using Erp.Platform.Modules;
 using Erp.TestKits;
 using Microsoft.Extensions.Configuration;
@@ -11,7 +15,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Erp.ArchitectureTests;
 
-/// <summary>T017 and T005: the rules of module-services §8.</summary>
+/// <summary>T017 and T005: the rules of module-services §8, and "no personal field in an event" of §3.</summary>
 public sealed partial class ModuleRulesTests
 {
     [Fact]
@@ -134,6 +138,34 @@ public sealed partial class ModuleRulesTests
         Assert.Empty(NotCalledByModules.Keys.Except(without)); // A line here that is not needed any more.
     }
 
+    /// <summary>The catalogue refuses the event when it is made. Without this test, that is the first event on a server.</summary>
+    [Fact]
+    public void No_event_of_a_module_can_hold_personal_data()
+    {
+        using var services = Services().BuildServiceProvider();
+        Assert.NotNull(services.GetRequiredService<EventCatalogue>());
+    }
+
+    [Theory]
+    [InlineData(typeof(Moved), null)]
+    [InlineData(typeof(WithMark), "WithMark.Phone")]
+    [InlineData(typeof(WithText), "WithText.Note")]
+    [InlineData(typeof(Deep), "Deep.Stops.Note")]
+    public void An_event_with_personal_data_is_refused_at_every_depth(Type data, string? refused)
+    {
+        var fault = Record.Exception(() => new EventCatalogue([new EventType("test.moved", 1, data)], []));
+        Assert.Equal(refused is null, fault is null);
+        Assert.Contains(refused ?? "", fault?.Message ?? "", StringComparison.Ordinal);
+    }
+
+    private sealed record Moved(RecordId Id, [property: NotPersonal] string Code, Money Amount, PartyRef? OtherParty, IReadOnlyList<int> Steps);
+
+    private sealed record WithMark(RecordId Id, [property: Personal] long Phone);
+
+    private sealed record WithText(RecordId Id, string Note);
+
+    private sealed record Deep(RecordId Id, IReadOnlyList<WithText> Stops);
+
     [Fact]
     public void Each_module_with_code_has_its_own_test_project()
     {
@@ -169,11 +201,13 @@ public sealed partial class ModuleRulesTests
         }
     }
 
-    private static List<StoreContextType> Contexts()
+    private static List<StoreContextType> Contexts() => [.. Services().Select(s => s.ImplementationInstance).OfType<StoreContextType>()];
+
+    private static ServiceCollection Services()
     {
         var services = new ServiceCollection();
         services.AddErp(new ConfigurationBuilder().Build());
-        return [.. services.Select(s => s.ImplementationInstance).OfType<StoreContextType>()];
+        return services;
     }
 
     [GeneratedRegex(@"(?i)DateTime(Offset)?\.(Utc)?Now|DateTime\.Today|TimeProvider\.System|\bgetdate\(|\bsys(utc)?datetime(offset)?\(|\bgetutcdate\(|current_timestamp")]

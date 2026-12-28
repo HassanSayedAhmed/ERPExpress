@@ -289,7 +289,7 @@ The evidence column shows the text **before** the fix. ✅ = fixed in the specs 
 | Y-04 ✅ (constitution wording: F-08) | Constitution XI (9 modules, with Orders & Confirmation and Invoicing, no Support) ↔ ST-001 (8 services, with الدعم, without those two) ↔ 002 FR-010 (no list; "Invoicing needs Accounting") ↔ 009 FR-091 | There is no single module list. Pricing, dependencies and switches all depend on it | Put the full list, with dependencies, in 002 FR-010. ST-001 copies it. Say where Orders and Invoicing sit. Adding Support to Principle XI needs a constitution PATCH |
 | Y-05 ✅ | 002 FR-033 (package promoted after the **tenant owner's** approval) ↔ 010 FR-054 and the catalogue (admin-only settings, second approval for fees and data mode) | A package could carry an admin-only setting to production with only the owner's approval | 002 FR-033: "a package holds only settings its author may change; admin-only settings are left out and listed". Also: ST-007 lets the sandbox be off, but FR-033 says every tenant has one. Write "on by default" |
 | Y-06 ✅ | 001 FR-031 (order states) ↔ 008 FR-002 (7 pipeline steps) ↔ 009 FR-040 (19 shipment statuses, 6 stages) | Three state lists with no mapping and no owner. Example: is «partially delivered» a pipeline step? | 008 FR-002 owns the order state. Add one mapping table: order state ↔ 001 label ↔ 009 stage, and who moves it |
-| Y-07 ⏳ owner, F-06 | Constitution II, 001 FR-069, ST-044 (floor scope: card and manual only) ↔ 008 US6 scenario 5 and FR-042 (agent, B2B and marketplace orders are charged too) | 008 applies the grace limit to B2B, but does not say what happens below −50. Marketplace imports have no limit at all, so that debt can grow freely | Owner decision (new, see §13). Suggested: ST-044 scope lists every channel. At the limit, agent and B2B orders wait for a top-up, and imports are accepted but held |
+| Y-07 ✅ F-06, **decided 2026-12-28** as suggested | Constitution II, 001 FR-069, ST-044 (floor scope: card and manual only) ↔ 008 US6 scenario 5 and FR-042 (agent, B2B and marketplace orders are charged too) | 008 applies the grace limit to B2B, but does not say what happens below −50. Marketplace imports have no limit at all, so that debt can grow freely | Owner decision (new, see §13). Suggested: ST-044 scope lists every channel. At the limit, agent and B2B orders wait for a top-up, and imports are accepted but held |
 | Y-08 ✅ | 005 US1 scenario 2 (top-up 500: Dr wallet 500 / Cr bank 500; platform books the gateway fee as its own expense) ↔ Constitution II, 001 FR-071, ST-040 (the merchant pays the fee; the design shows 513 paid, 500 added) | The entry misses the 13 paid by the merchant. The tenant's bank will not match, and the platform shows a cost it did not carry | 005 US1.2, tenant: Dr wallet 500, Dr payment fees 13 / Cr bank 513. Platform: receivable 513 / wallet liability 500 + gateway fee recovery 13. Follow ST-040 when the platform pays |
 | Y-09 ⏳ accountant, L-08 | 006 FR-011 (card: invoice at payment; B2B and agents: at confirmation) ↔ 005 US1 scenario 3 (sales and cost of goods posted together) ↔ 007 FR-025 (stock posts when it moves) | For card and B2B orders the invoice comes days before delivery. No rule says if sales wait for delivery, or if cost posts before the goods leave | 005 US1.3: "cost posts when goods are delivered. An invoice issued earlier posts to deferred sales until then". The accountant confirms it with A-04 and G-09 |
 | Y-10 ✅ | 001 FR-030 ("only confirmed or revealed orders, and only through connected carriers") ↔ 009 FR-067 (card-paid, manual, hand-confirmed, agent, B2B, marketplace) and FR-080 («مندوبينا») | Read literally, 001 blocks card orders and the company's own couriers | 001 FR-030: "only orders past their charge moment (009 FR-067), through a connected carrier or «مندوبينا» (009 FR-080)" |
@@ -304,7 +304,7 @@ The evidence column shows the text **before** the fix. ✅ = fixed in the specs 
 | Y-14 ✅ | 005 FR-011 ↔ 002 FR-011 (monthly service charge), 009 US3 scenario 2 (delivery commission), 008 US4 scenario 4 (sales commission) | Events with money but no line in the list of default rules | Add the three to 005 FR-011 |
 | Y-15 ✅ | 004 FR-030 (confirmed ÷ (messages delivered + card)) ↔ 010 FR-072 (hand confirm "counts as a confirmed order in every report"), 001 C1 (reveal after an undeliverable message) | Those orders are in the top number but not in the bottom one, so the rate can pass 100%. «Confirmed orders» itself has no definition | 004 FR-030: define confirmed order = past its charge moment. Rate = confirmed ÷ all orders that could be confirmed, manual orders left out |
 | Y-16 ✅ (constitution wording: F-08) | Constitution I (four charge moments, then "the three moments above") ↔ 008 FR-042 ("the three moments of Principle I"), 001 FR-012 (four) | The hand-confirm moment was added, the count was not | Say "the moments above" in both. Constitution PATCH |
-| Y-17 ⏳ owner, F-07 | 008 US6 scenario 1 (manual schedule «مش قابل للتعديل») ↔ Constitution XVI, ST-034 (every channel's fee is editable by the admin) | A founder decision from 21 Dec reads as fixed after Principle XVI | Owner decision (new, see §13). Suggested: default «زي المتجر», and the admin may change it |
+| Y-17 ✅ F-07, **decided 2026-12-28** as suggested | 008 US6 scenario 1 (manual schedule «مش قابل للتعديل») ↔ Constitution XVI, ST-034 (every channel's fee is editable by the admin) | A founder decision from 21 Dec reads as fixed after Principle XVI | Owner decision (new, see §13). Suggested: default «زي المتجر», and the admin may change it |
 | Y-18 ✅ | 007 US1 scenario 2 (stock reserved at confirmation) ↔ 001 FR-011, FR-015 (confirmation can come up to 3 days later) | No rule when the shopper confirms and the stock is gone. 003 has one for imports only | 007 Edge Cases: "confirmed with no stock → the order is confirmed and marked «مفيش مخزون كفاية», and the merchant chooses to wait or cancel". Whether the fee is kept follows Principle I |
 | Y-19 ✅ | 003 US5 scenario 8, FR-020 («Odoo هو المرجع») ↔ 003 FR-022 (one stock pool here); 005 and 002 FR-010 do not mention it; the design asks «مين ماسك الحسابات» | If Odoo holds the stock or the books, our stock pool and posting rules have no stated behaviour (this is X-21) | 002 FR-010: Accounting is "ours" or "outside (connected)". 003 FR-022: except when the stock owner is Odoo. 005: with outside books, entries are exported, not posted |
 | Y-20 ✅ | 010 US2 scenario 4 (contract ends → "read-only") ↔ 002 FR-003 (no such account status) | It is not clear what happens to the storefront, waiting orders and the wallet | 010: "read-only" closes modules one by one (FR-012, FR-014), and the account stays «شغال». Say the same for «متوقف مؤقتًا» |
@@ -359,10 +359,10 @@ IDs are from [open-items.md](open-items.md). They belong to the project owner an
 
 | Decision | Blocks the plan of | Why |
 |---|---|---|
-| A-04 goods with the courier | 005, 007, 009 | Stock and cost entries |
-| G-09 deposits and early-payment discount | 005 | Only if they are in the first version |
-| A-01 reporting database | 004 | The 5-second promise |
-| F-01 one wallet per currency | 005 | The wallet key. Cheap to support from the start |
+| A-04 goods with the courier (**decided 2026-12-28**: 007 FR-002) | 005, 007, 009 | Stock and cost entries |
+| G-09 deposits and early-payment discount (**decided 2026-12-28**: 005 FR-024) | 005 | Only if they are in the first version |
+| A-01 reporting database (**decided 2026-12-28**: a nightly copy, 004 FR-041) | 004 | The 5-second promise |
+| F-01 one wallet per currency (**decided 2026-12-28**) | 005 | The wallet key. Cheap to support from the start |
 
 The others do not block planning. L-01 to L-07 block launch or a market. F-02 to F-05 and G-01 to G-06 block a feature or a promise to a client.
 
@@ -370,11 +370,11 @@ The others do not block planning. L-01 to L-07 block launch or a market. F-02 to
 
 | ID | Question | Blocks the plan of |
 |---|---|---|
-| F-06 (Y-07) | Does the debt limit cover sales-agent, B2B and marketplace orders? | 008 |
-| F-07 (Y-17) | May the admin change the manual-order fee, or does it always follow the store? | 008 |
+| F-06 (Y-07), **decided 2026-12-28** | Does the debt limit cover sales-agent, B2B and marketplace orders? | 008 |
+| F-07 (Y-17), **decided 2026-12-28** | May the admin change the manual-order fee, or does it always follow the store? | 008 |
 | L-08 (Y-09) | An invoice issued before delivery: when do sales and cost post? | 005, 006 |
-| F-08 (Y-04, Y-16) | A wording PATCH to the constitution: "three moments" → "the moments above", and Support added to the module list | nothing |
-| F-09 | An agent with both roles: is the monthly price counted in one service or in both? | 008 |
+| F-08 (Y-04, Y-16) | A wording PATCH to the constitution: "three moments" → "the moments above", and Support added to the module list. **Done in v2.1.0, 2026-12-28** | nothing |
+| F-09, **decided 2026-12-28** | An agent with both roles: is the monthly price counted in one service or in both? | 008 |
 
 ## 14. Constitution check with 010 included
 
@@ -383,12 +383,12 @@ After the fixes of 2026-12-22.
 | Principle | Result | Still open |
 |---|---|---|
 | I | ✅ (was ❌, Y-01) | F-08 wording |
-| II | ⚠️ | F-06 |
+| II | ✅ | F-06 was decided |
 | III, IV, V, VI, VII, VIII, IX, X, XIII, XIV | ✅ | — |
 | XI | ✅ | F-08 wording |
-| XII | ⚠️ | L-08, A-04 |
-| XV | ⚠️ | A-01 |
-| XVI | ⚠️ | F-07 |
+| XII | ⚠️ | L-08 (A-04 was decided) |
+| XV | ✅ | A-01 was decided |
+| XVI | ✅ | F-07 was decided |
 
 ## 15. Spec edits made
 
@@ -424,7 +424,7 @@ Requirements are now 358 (new: 001 FR-078, 002 FR-005 and FR-006, 005 FR-014). T
 
 - No CRITICAL finding is open.
 - The four decisions that blocked it are made and written in the specs (§13).
-- The only known contradictions left between specs are Y-07, Y-09 and Y-17. They wait for an answer and do not touch 002 or 010.
+- The only known contradiction left between specs is Y-09. It waits for the accountant (L-08) and does not touch 002 or 010. Y-07 and Y-17 were decided on 2026-12-28.
 
 **Order of planning:** 002 with 010 → the first slice (001) → 005 → 006 → 003 → 004 → 007 → 008 → 009.
 
@@ -434,13 +434,13 @@ The first slice needs no more decisions. Its order table uses the store and manu
 
 | Plan | Decide first |
 |---|---|
-| 005 | A-04, F-01, G-09, L-08 |
+| 005 | L-08 (the others were decided on 2026-12-28) |
 | 006 | L-08 |
 | 003 | — |
-| 004 | A-01 |
-| 007 | A-04 |
-| 008 | F-06, F-07, F-09 |
-| 009 | A-04 |
+| 004 | nothing (A-01 was decided on 2026-12-28) |
+| 007 | nothing (A-04 was decided on 2026-12-28) |
+| 008 | nothing (F-06, F-07 and F-09 were decided on 2026-12-28) |
+| 009 | nothing (A-04 was decided on 2026-12-28) |
 
 **For the next design round** (the specs are right, the drawings need a small change):
 
@@ -484,7 +484,7 @@ The specs are right in all six. The fix is in [Duet message 14](duet/14-complete
 | Z-02 | MEDIUM | "WhatsApp messages" and "Mobile A" (file 6) | The 6 hours are fixed for all stores and never change | It is a setting that the platform admin controls (ST-018) | R12-04 |
 | Z-03 | MEDIUM | SL-16 (file 7) | The type of the storefront schedule can be changed. The charge text has three moments | The type is always tiered fixed fee (008 FR-040). There are four moments (001 FR-012) | R12-05 |
 | Z-04 | MEDIUM | RP-08 (file 12) | Cost of goods = opening stock + purchases − closing stock. The confirmation rate leaves out orders revealed or confirmed by hand | 004 FR-037 and FR-030 | R12-06 |
-| Z-05 | LOW | PA-07 (file 7) | The 12 groups add up to 140 settings | The catalogue has 177 (176 at the time of the check) | R12-07 |
+| Z-05 | LOW | PA-07 (file 7) | The 12 groups add up to 140 settings | The catalogue has 197 since 2026-12-28 (176 at the time of the check) | R12-07 |
 | Z-06 | LOW | FN-01, FN-14 (file 10), RP-03 (file 12) | The numbers on the chart axis are cut | They must be readable | R12-08 |
 
 **Z-01 comes first.** The tasks of 002 tell the developer to build the services screen from ER-01. Until ER-01 is fixed, build the rule in 002 FR-011a, not the drawing.
@@ -508,21 +508,21 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 
 | ID | Severity | Missing | Where it shows | Open item |
 |---|---|---|---|---|
-| Z-13 | HIGH | Deleting a shopper's data. The store's privacy page promises it within 30 days through WhatsApp, and no requirement, screen or setting does it | File 5, privacy page | G-10 |
-| Z-14 | HIGH | A shopper asks for a return or an exchange: how it arrives, until when, who approves, how the money goes back. 009 FR-022 has only the shipment | File 5, «اطلب استبدال على واتساب» | G-11 |
-| Z-15 | HIGH | The shared WhatsApp number is limited, blocked or down. Confirmation stops for every store | 001 Assumptions, 003 FR-013 | G-12 |
+| Z-13 | HIGH | Deleting a shopper's data. The store's privacy page promises it within 30 days through WhatsApp, and no requirement, screen or setting does it | File 5, privacy page | G-10, **decided on 2026-12-27**: 001 FR-081, ST-183 |
+| Z-14 | HIGH | A shopper asks for a return or an exchange: how it arrives, until when, who approves, how the money goes back. 009 FR-022 has only the shipment | File 5, «اطلب استبدال على واتساب» | G-11, **decided 2026-12-28**: 001 FR-084, ST-186 to ST-189 |
+| Z-15 | HIGH | The shared WhatsApp number is limited, blocked or down. Confirmation stops for every store | 001 Assumptions, 003 FR-013 | G-12, **decided on 2026-12-27**: 001 FR-080, ST-181, ST-182 |
 | Z-16 | HIGH | The text of the terms of use, and the list of goods that may not be sold | Sign-up asks for consent to «شروط الاستخدام» | L-10 |
-| Z-17 | MEDIUM | How stock and reservation work in a store without the service «المخزون والمشتريات» | 002 FR-010 | F-11 |
-| Z-18 | MEDIUM | An unpaid card order that becomes cash on delivery: does confirmation start, and when is the fee taken? Known as B-21, but it was in no open list | 001 A2, ST-142 | F-10 |
+| Z-17 | MEDIUM | How stock and reservation work in a store without the service «المخزون والمشتريات» | 002 FR-010 | F-11, **decided on 2026-12-27**: quantities work in the store, with the switch ST-178 |
+| Z-18 | MEDIUM | An unpaid card order that becomes cash on delivery: does confirmation start, and when is the fee taken? Known as B-21, but it was in no open list | 001 A2, ST-142 | F-10, **decided on 2026-12-27**: the admin chooses, ST-180 |
 | Z-19 | MEDIUM | The real prices. All fees and prices in the specs are samples | ST-037 and the fee tiers | F-12 |
 | Z-20 | MEDIUM | An accountant has to confirm the withholding tax rates and the default time of each invoice | 005 FR-061, 006 FR-011 | L-09 |
-| Z-21 | LOW | Which SMS provider | 003, "one Egyptian provider" | F-13 |
+| Z-21 | LOW | Which SMS provider | 003, "one Egyptian provider" | F-13, **decided 2026-12-28**: many providers, 003 FR-018 |
 
 ### 17e. State of the work on 2026-12-23
 
 | ID | Finding | What to do |
 |---|---|---|
-| Z-22 | The spec fixes for 002 and 010 and the stage 1 code are both in `main` since 2026-12-23. The task files use the new numbers | **Checked on 2026-12-24, updated on 2026-12-27**: 40 of 46 stage 1 tasks are done and ticked, 4 are partly done, none is not started, and 2 wait for the server. The list is in [002 tasks](002-erp-foundation/tasks.md#what-is-still-open-in-stage-1) |
+| Z-22 | The spec fixes for 002 and 010 and the stage 1 code are both in `main` since 2026-12-23. The task files use the new numbers | **Checked on 2026-12-24, updated on 2026-12-28**: 44 of 46 stage 1 tasks are done and ticked, and 2 wait for the server. The list is in [002 tasks](002-erp-foundation/tasks.md#what-is-still-open-in-stage-1) |
 | Z-23 | Only 002 and 010 have a plan and tasks. 003–009 and the first slice have a spec only | Follow the order in §16 |
 | Z-24 | The 100 scenarios were last scored on round 4 (187 screens) | Score them again after message 14 is accepted |
 | Z-25 | Old status texts: 001 `spec.md` header, `scenarios.md`, `checklists/design-quality.md`, README, and the design spec `.docx` / `.pdf` (457 screens) | README, `scenarios.md` and the checklist now carry a note. The `.docx` / `.pdf` is R12-16 |
@@ -532,7 +532,7 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 ### 17f. Change to §16
 
 - 002 with 010 has its plan and tasks. The next step is building, not `/speckit-plan`.
-- The first slice needs one answer: F-11. The suggested answer is what the slice already says, so it changes nothing if the owner agrees.
-- F-10 is needed before card payment is planned. The slice does not have card payment.
-- 009 needs G-11 as well, for the exchange and the return that a shopper asks for.
-- Before the first real merchant: G-10, G-12, L-09, L-10 and F-12, with the items already listed as «أول تاجر حقيقي».
+- The first slice needed one answer: F-11. The owner agreed to the suggested one on 2026-12-27. It adds one switch to the slice, ST-178.
+- F-10 was needed before card payment is planned. It was decided on 2026-12-27 (ST-180). The slice does not have card payment.
+- 009 needed G-11 as well, for the exchange and the return that a shopper asks for. It was decided on 2026-12-28 (001 FR-084).
+- Before the first real merchant: L-09, L-10 and F-12, with the items already listed as «أول تاجر حقيقي».

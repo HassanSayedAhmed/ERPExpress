@@ -6,6 +6,8 @@ export * from './calendar';
 export * from './date-field';
 export * from './dialog';
 export * from './toast';
+export * from './sign-in/fault';
+export * from './compare';
 export * from './table';
 export * from './state';
 export * from './page/help';

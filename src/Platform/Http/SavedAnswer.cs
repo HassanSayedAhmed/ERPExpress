@@ -8,15 +8,9 @@ using Erp.Platform.Data;
 namespace Erp.Platform.Http;
 
 /// <summary>
-/// On a text of an answer that <see cref="Idempotency.OnlyOnce"/> saves: it is a code or a number of a document,
-/// and never something about a person.
-/// </summary>
-[AttributeUsage(AttributeTargets.Property)]
-public sealed class NotPersonalAttribute : Attribute;
-
-/// <summary>
 /// A saved answer stays for days outside the marked fields, so it holds only ids, amounts, times and codes (T-14).
-/// What this check does not know, it refuses: a new field cannot bring personal data here by mistake.
+/// An event stays for years, so it has the same rule. What this check does not know, it refuses:
+/// a new field cannot bring personal data here by mistake.
 /// </summary>
 public static class SavedAnswer
 {

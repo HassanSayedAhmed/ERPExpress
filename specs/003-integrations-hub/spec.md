@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Founder: "I want dynamic integration screens."
 **Clarified (2026-12-21)**: Marketplaces at launch are 5 open-source platforms (WooCommerce, Magento Open Source, PrestaShop, Bagisto, Odoo Community). Founder: "you pick 5 open-source marketplaces that are easy to integrate and that you can integrate without needing me." Amazon.eg, Noon and Jumia are phase 2.
-**Constitution**: v2.0.0, Principles XIV, XI, VIII, III, XVI
+**Constitution**: v2.1.0, Principles XIV, XI, VIII, III, XVI
 
 Integrations exist at two levels:
 - **Platform integrations**, run by the platform admin: the shared WhatsApp number, Paymob for wallet top-ups, the platform's email/SMS, and the e-invoice authority for platform invoices.
@@ -165,6 +165,11 @@ A tenant that already sells on one of these platforms can do three things:
 - **FR-015**: In every customer-data mode (010 FR-070), customer personal data MUST NOT be sent to any connector before confirmation, except the WhatsApp confirmation itself and the carrier/agent after the order is confirmed (Principle III).
 - **FR-016**: The platform WhatsApp, SMS and email connectors MUST return a delivery status for each delivery code, so the next channel is tried when one fails (009 FR-065). The code is masked in logs.
 - **FR-017**: Our public API MUST carry its version in the address (`/v1`), as Principle XIV asks. A new version never breaks the old one, and the end date of an old version is announced on the keys screen. Every key has a request limit (default 60 per minute, ST-156). Over the limit, the answer is 429 with the time to wait, and the keys screen shows it in plain words. *From the review of 2026-12-22 (D11-01).*
+- **FR-018**: SMS providers MUST be a list that the platform admin manages (ST-190): add as many as needed, edit, order, turn on or off.
+  - Each provider is given a scope: every company, a market, a company, one storefront, a carrier connection, or the couriers of a company. One provider can serve all of them. The narrowest scope wins.
+  - If the first provider fails, the next one in the order is tried, before the next channel (FR-016, 009 FR-065).
+  - A new provider is added with its settings form or with the custom connector (FR-002, FR-010), without a release.
+  - *Founder decision 2026-12-28 (F-13).*
 
 **Marketplace and store-platform connectors (US5)**
 - **FR-020**: The catalog MUST include 5 launch connectors in the category «متاجر وماركت بليس», each with the capabilities below. "→ هنا" means into our system; "هنا →" means out to the platform.
@@ -227,7 +232,7 @@ A tenant that already sells on one of these platforms can do three things:
 - Initial catalog:
   - Paymob, Kashier
   - Bosta, J&T, Mylerz, Aramex
-  - WhatsApp Business (platform), SMS (one Egyptian provider), email
+  - WhatsApp Business (platform), SMS (any number of providers, FR-018; the first one is chosen in the plan of this feature), email
   - Meta, TikTok, Snap and Google pixels
   - Excel accounting export
   - ETA e-invoice/e-receipt
