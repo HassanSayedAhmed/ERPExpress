@@ -21,14 +21,16 @@ export const callContext: HttpInterceptorFn = (request, next) => {
   const version = inject(ConfigVersion);
   const company = inject(CurrentCompany).code();
   let headers = request.headers.set('Accept-Language', inject(Language).current());
-  if (company !== null && request.url.startsWith('/api/app/')) {
+  const ofCompany = company !== null && request.url.startsWith('/api/app/');
+  if (ofCompany) {
     headers = headers.set('X-Tenant', company);
   }
 
   const read = (answer: HttpHeaders) => {
     const value = answer.get('X-Config-Version');
-    if (value !== null) {
-      version.seen(value);
+    // A call without a company has the version of the platform. It says nothing about the settings of this company.
+    if (value !== null && ofCompany) {
+      version.seen(company, value);
     }
   };
   return next(request.clone({ headers })).pipe(

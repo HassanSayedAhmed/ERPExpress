@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "approvals",
+    "nameAr": "الموافقات",
+    "nameEn": "Approvals",
+    "purposeAr": "الطلبات اللي محتاجة موافقة شخص تاني",
+    "purposeEn": "Requests that need the approval of another person"
+  }
+}

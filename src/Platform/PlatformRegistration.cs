@@ -30,7 +30,6 @@ public static class PlatformRegistration
         services.AddSingleton<CrossCompanyReader>();
         services.AddEvents();
         services.AddEmail(configuration);
-        services.TryAddSingleton<IConfigVersion, NoConfigVersion>();
         services.AddDailyJob<ForgetOldAnswersJob>();
         var modules = ModuleList.Load();
         foreach (var module in modules)

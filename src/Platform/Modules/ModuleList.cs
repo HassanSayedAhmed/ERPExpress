@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Erp.Platform.Modules;
 
-/// <summary>What a module gives to every host. The manifest of 010 joins it in stage 2.</summary>
+/// <summary>What a module gives to every host. Its features and settings are data, in the settings.json beside it (010 module-manifest).</summary>
 public interface IModule
 {
     string Name { get; }

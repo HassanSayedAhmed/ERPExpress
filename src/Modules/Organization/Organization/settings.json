@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "organization",
+    "nameAr": "هيكل الشركة",
+    "nameEn": "Company structure",
+    "purposeAr": "الكيانات القانونية والفروع والمخازن والمتاجر",
+    "purposeEn": "Legal entities, branches, warehouses and storefronts"
+  }
+}

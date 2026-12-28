@@ -5,7 +5,9 @@ namespace Erp.Platform.Context;
 
 /// <summary>One company as the base needs it.</summary>
 /// <param name="StatusReason">Can say what a customer or a person did, so only the owner of the company may read it.</param>
-public sealed record CompanyRecord(CompanyPlace Place, Text2 Name, string TimeZone, TenantStatus Status, string? StatusReason, RecordId? OwnerUserId)
+/// <param name="MarketCode">Its settings of the market level come from here (010 settings-resolution §1).</param>
+public sealed record CompanyRecord(
+    CompanyPlace Place, Text2 Name, string TimeZone, TenantStatus Status, string? StatusReason, RecordId? OwnerUserId, string MarketCode)
 {
     /// <summary>Read only for everybody.</summary>
     public bool IsClosed => Status == TenantStatus.Closed;

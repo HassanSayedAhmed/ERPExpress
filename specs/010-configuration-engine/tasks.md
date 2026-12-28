@@ -35,9 +35,9 @@
 
 **Needs**: 002 phases 1 and 2 (stage 1).
 
-- [ ] T201 Define the public shapes in `src/Modules/Configuration/Configuration.Contracts/`: setting key, place, level, value with its source, access answer, and the operations of [settings-resolution.md](contracts/settings-resolution.md) §3
-- [ ] T202 Define the manifest shapes and a JSON schema in `src/Modules/Configuration/Configuration.Contracts/Manifest/` for every part of [module-manifest.md](contracts/module-manifest.md) §1 and one interface for the questions of §2 (impact, open work, rules, option use), after T201
-- [ ] T203 [P] Make the sample module in `tests/Kits/ModuleTestKit/SampleModule/`: one feature, one list, one limit, one record, and open work with money and without. It also has test copies of ST-016, ST-022, ST-063 and ST-092, which load only in the test data. It stands in for modules that are not built ([quickstart.md](quickstart.md)), after T202
+- [x] T201 Define the public shapes in `src/Modules/Configuration/Configuration.Contracts/`: setting key, place, level, value with its source, access answer, and the operations of [settings-resolution.md](contracts/settings-resolution.md) §3
+- [x] T202 Define the manifest shapes and a JSON schema in `src/Modules/Configuration/Configuration.Contracts/Manifest/` for every part of [module-manifest.md](contracts/module-manifest.md) §1 and one interface for the questions of §2 (impact, open work, rules, option use), after T201
+- [x] T203 [P] Make the sample module in `tests/Kits/ModuleTestKit/SampleModule/`: one feature, one list, one limit, one record, and open work with money and without. It also has test copies of ST-016, ST-022, ST-063 and ST-092, which load only in the test data. It stands in for modules that are not built ([quickstart.md](quickstart.md)), after T202
 
 ---
 
@@ -47,32 +47,64 @@
 
 ### Tests
 
-- [ ] T204 [P] Unit tests in `tests/Configuration.UnitTests/ResolutionExamplesTests.cs` for E1 to E10 of [settings-resolution.md](contracts/settings-resolution.md) §2
-- [ ] T205 [P] Random test in `tests/Configuration.UnitTests/ResolutionRandomTests.cs`: the fast snapshot gives the same answer as a slow, simple version of the algorithm
-- [ ] T206 [P] Integration test in `tests/Configuration.IntegrationTests/ManifestLoadTests.cs`: a new release adds settings, never overwrites a value the admin set, and lists changed defaults
-- [ ] T207 [P] Integration test in `tests/Configuration.IntegrationTests/ChangePathTests.cs`: no save without a valid preview, no save without a reason, the second admin must look again (quickstart 8), and rules also run on planned dates (C-11)
+- [x] T204 [P] Unit tests in `tests/Configuration.UnitTests/ResolutionExamplesTests.cs` for E1 to E10 of [settings-resolution.md](contracts/settings-resolution.md) §2
+- [x] T205 [P] Random test in `tests/Configuration.UnitTests/ResolutionRandomTests.cs`: the fast snapshot gives the same answer as a slow, simple version of the algorithm
+- [x] T206 [P] Integration test in `tests/Configuration.IntegrationTests/ManifestLoadTests.cs`: a new release adds settings, never overwrites a value the admin set, and lists changed defaults
+- [x] T207 [P] Integration test in `tests/Configuration.IntegrationTests/ChangePathTests.cs`: no save without a valid preview, no save without a reason, the second admin must look again (quickstart 8), and rules also run on planned dates (C-11)
 
 ### Implementation
 
-- [ ] T208 Create the catalogue tables in `src/Modules/Configuration/Configuration/Catalogue/Data/`: SettingDefinition, SettingPolicy, FeatureDefinition and Market. Constraints are in data-model.md: `SettingDefinition.Key`, `SettingDefinition.Kind`, `SettingDefinition.ValueSchema`, `SettingDefinition.DefaultValue`, `SettingDefinition.Range`, `SettingDefinition.MostGeneralLevel`, `SettingDefinition.MostSpecificLevel`, `SettingDefinition.RecordTypes`, `SettingDefinition.ChangeRule`, `SettingDefinition.ChangeableBy`, `SettingDefinition.ClosedStyle`, `SettingDefinition.Origin`, `SettingDefinition.Status`, `SettingPolicy.ChangeableBy`, `SettingPolicy.VisibleToCompany`, `SettingPolicy.Range`, `FeatureDefinition.ParentKey`, `FeatureDefinition.Level`, `FeatureDefinition.IsProtected`, `Market.Status`
-- [ ] T209 Create SettingValue in both stores and RecordSettingValue in the company store, in `src/Modules/Configuration/Configuration/Resolution/Data/`. Rows are added, never edited. Constraints are in data-model.md: `SettingValue.Level`, `SettingValue.Value`, `SettingValue.IsInherit`, `SettingValue.IsLocked`, `SettingValue.IsRangeException`, `SettingValue.EffectiveFrom`, `SettingValue.CancelledAt`, `RecordSettingValue.RecordType`. After T208
-- [ ] T210 [P] Create OptionList, OptionItem and OptionState in `src/Modules/Configuration/Configuration/Catalogue/Lists/Data/`. Constraints are in data-model.md: `OptionList.MustHaveActive`, `OptionItem.Id`, `OptionItem.Fields`, `OptionState.State`, `OptionState.SortOrder`, `OptionState.NameAr`, `OptionState.NameEn`. After T208
-- [ ] T211 [P] Create SettingChange, ChangeBatch and ConfigVersion in `src/Modules/Configuration/Configuration/Changes/Data/`. Constraints are in data-model.md: `ChangeBatch.State`, `SettingChange.BatchId`, `SettingChange.TenantId`, `SettingChange.ActorKind`, `SettingChange.Reason`, `SettingChange.EffectiveFrom`, `SettingChange.State`, `SettingChange.ApprovalRequestId`, `SettingChange.ApprovedBy`, `SettingChange.RestoresChangeId`, `SettingChange.RestoresDate`. After T208
-- [ ] T212 [P] Create SettingSet, SettingSetVersion, SettingSetValue and TenantSettingSet in `src/Modules/Configuration/Configuration/SettingSets/Data/` (FR-031, FR-032, C-05). The resolver reads the business type and contract levels from them. Constraints are in data-model.md: `SettingSet.Kind`, `SettingSet.MarketCode`, `SettingSet.Status`, `SettingSet.CopiedFromId`, `SettingSetVersion.Status`, `SettingSetVersion.StartsOn`, `SettingSetVersion.EndsOn`, `SettingSetVersion.EndAction`, `SettingSetVersion.StarterPackageId`, `TenantSettingSet.Kind`, `TenantSettingSet.ContractStart`, `TenantSettingSet.ContractEnd`, `TenantSettingSet.EndAction`, `TenantSettingSet.CancelledAt`. After T208
-- [ ] T213 Build the manifest loader in `src/Modules/Configuration/Configuration/Catalogue/ManifestLoader.cs`: one catalogue row becomes one or more keys (C-02), and the rows in research.md "Catalogue rows whose default is not a value" load as written there (FR-002, FR-003), after T208 and T210
-- [ ] T214 Build the algorithm in `src/Modules/Configuration/Configuration/Resolution/Resolver.cs`: levels, time, inherit, lock, legal entity, branch and record (FR-020, FR-021, [settings-resolution.md](contracts/settings-resolution.md) §2), after T209 and T212
-- [ ] T215 Build the snapshot in `src/Modules/Configuration/Configuration/Resolution/SettingsSnapshot.cs`: all values of a company in memory, versions read every 10 seconds, a rebuild at the next planned change, and answers from memory when the store is slow (C-08), after T214
-- [ ] T216 Combine lists item by item across levels in `src/Modules/Configuration/Configuration/Catalogue/Lists/ListResolver.cs` (C-06), after T210 and T214
-- [ ] T217 Build the one change path in `src/Modules/Configuration/Configuration/Changes/`: preview with a token, save now or on a date, cancel before the start, reason, audit line and version number in one transaction (FR-050, FR-051, FR-052, C-12), after T211 and T215
-- [ ] T218 Build the rules R-01 to R-06 in `src/Modules/Configuration/Configuration/Changes/Rules/`, on the result, at any level, in both directions and on each planned date (C-11). Modules can add rules. A rule does nothing while its settings are not loaded, so R-01 starts with the first slice and is tested here with the sample module. After T217
-- [ ] T219 Build the access check in `src/Modules/Configuration/Configuration/Access/FeatureAccess.cs`: the seven lines of [settings-resolution.md](contracts/settings-resolution.md) §4, the API codes, the closed style ST-002, and the late save of an open form with ST-140 (FR-010 to FR-013, FR-015, FR-024). Lines 5 and 6 ask roles through an interface, with a stand-in until 002 phase 4, after T215
-- [ ] T220 Write the manifest of this module in `src/Modules/Configuration/Configuration/settings.json`, and an empty one for each 002 module in its own folder. Each later phase adds a row in the same change as the code that reads it, so no switch does nothing. At the end of stage 6 the 35 rows of plan.md "What works with this build" are loaded. ST-012, ST-022, ST-108, ST-141 and ST-145 wait for their feature, after T213
-- [ ] T221 Add the build checks of C-16 in `tests/ArchitectureTests/ConfigurationRulesTests.cs`: unknown key, missing text or default, a difference from [settings-catalog.md](settings-catalog.md), an item with no feature, a feature with no on, off, on test, and a module with settings that does not answer the questions of module-manifest §2 (FR-001, FR-090), after T220
-- [ ] T222 Finish the module test kit in `tests/Kits/ModuleTestKit/`: on, off, on again and shown locked for every feature, and the four checks for every setting (FR-091), after T219 and T203
-- [ ] T223 Build the server side of the push in `src/Hosts/Api/Realtime/ConfigHub.cs`: after a change or a planned start, tell the open screens of the companies it touches within 1 minute (FR-056, C-08), after T217
-- [ ] T224 [P] Build the web client in `web/projects/shared/config/`: settings, feature check, labels, the push message, and a refresh when `X-Config-Version` moves (FR-056), after T219 and T223
+- [x] T208 Create the catalogue tables in `src/Modules/Configuration/Configuration/Catalogue/Data/`: SettingDefinition, SettingPolicy, FeatureDefinition and Market. Constraints are in data-model.md: `SettingDefinition.Key`, `SettingDefinition.Kind`, `SettingDefinition.ValueSchema`, `SettingDefinition.DefaultValue`, `SettingDefinition.Range`, `SettingDefinition.MostGeneralLevel`, `SettingDefinition.MostSpecificLevel`, `SettingDefinition.RecordTypes`, `SettingDefinition.ChangeRule`, `SettingDefinition.ChangeableBy`, `SettingDefinition.ClosedStyle`, `SettingDefinition.Origin`, `SettingDefinition.Status`, `SettingPolicy.ChangeableBy`, `SettingPolicy.VisibleToCompany`, `SettingPolicy.Range`, `FeatureDefinition.ParentKey`, `FeatureDefinition.Level`, `FeatureDefinition.IsProtected`, `Market.Status`
+- [x] T209 Create SettingValue in both stores and RecordSettingValue in the company store, in `src/Modules/Configuration/Configuration/Resolution/Data/`. Rows are added, never edited. Constraints are in data-model.md: `SettingValue.Level`, `SettingValue.Value`, `SettingValue.IsInherit`, `SettingValue.IsLocked`, `SettingValue.IsRangeException`, `SettingValue.EffectiveFrom`, `SettingValue.CancelledAt`, `RecordSettingValue.RecordType`. After T208
+- [x] T210 [P] Create OptionList, OptionItem and OptionState in `src/Modules/Configuration/Configuration/Catalogue/Lists/Data/`. Constraints are in data-model.md: `OptionList.MustHaveActive`, `OptionItem.Id`, `OptionItem.Fields`, `OptionState.State`, `OptionState.SortOrder`, `OptionState.NameAr`, `OptionState.NameEn`. After T208
+- [x] T211 [P] Create SettingChange, ChangeBatch and ConfigVersion in `src/Modules/Configuration/Configuration/Changes/Data/`. Constraints are in data-model.md: `ChangeBatch.State`, `SettingChange.BatchId`, `SettingChange.TenantId`, `SettingChange.ActorKind`, `SettingChange.Reason`, `SettingChange.EffectiveFrom`, `SettingChange.State`, `SettingChange.ApprovalRequestId`, `SettingChange.ApprovedBy`, `SettingChange.RestoresChangeId`, `SettingChange.RestoresDate`. After T208
+- [x] T212 [P] Create SettingSet, SettingSetVersion, SettingSetValue and TenantSettingSet in `src/Modules/Configuration/Configuration/SettingSets/Data/` (FR-031, FR-032, C-05). The resolver reads the business type and contract levels from them. Constraints are in data-model.md: `SettingSet.Kind`, `SettingSet.MarketCode`, `SettingSet.Status`, `SettingSet.CopiedFromId`, `SettingSetVersion.Status`, `SettingSetVersion.StartsOn`, `SettingSetVersion.EndsOn`, `SettingSetVersion.EndAction`, `SettingSetVersion.StarterPackageId`, `TenantSettingSet.Kind`, `TenantSettingSet.ContractStart`, `TenantSettingSet.ContractEnd`, `TenantSettingSet.EndAction`, `TenantSettingSet.CancelledAt`. After T208
+- [x] T213 Build the manifest loader in `src/Modules/Configuration/Configuration/Catalogue/ManifestLoader.cs`: one catalogue row becomes one or more keys (C-02), and the rows in research.md "Catalogue rows whose default is not a value" load as written there (FR-002, FR-003), after T208 and T210
+- [x] T214 Build the algorithm in `src/Modules/Configuration/Configuration/Resolution/Resolver.cs`: levels, time, inherit, lock, legal entity, branch and record (FR-020, FR-021, [settings-resolution.md](contracts/settings-resolution.md) §2), after T209 and T212
+- [x] T215 Build the snapshot in `src/Modules/Configuration/Configuration/Resolution/SettingsSnapshot.cs`: all values of a company in memory, versions read every 10 seconds, a rebuild at the next planned change, and answers from memory when the store is slow (C-08), after T214
+- [x] T216 Combine lists item by item across levels in `src/Modules/Configuration/Configuration/Catalogue/Lists/ListResolver.cs` (C-06), after T210 and T214
+- [x] T217 Build the one change path in `src/Modules/Configuration/Configuration/Changes/`: preview with a token, save now or on a date, cancel before the start, reason, audit line and version number in one transaction (FR-050, FR-051, FR-052, C-12), after T211 and T215
+- [x] T218 Build the rules R-01 to R-06 in `src/Modules/Configuration/Configuration/Changes/Rules/`, on the result, at any level, in both directions and on each planned date (C-11). Modules can add rules. A rule does nothing while its settings are not loaded, so R-01 starts with the first slice and is tested here with the sample module. After T217
+- [x] T219 Build the access check in `src/Modules/Configuration/Configuration/Access/FeatureAccess.cs`: the seven lines of [settings-resolution.md](contracts/settings-resolution.md) §4, the API codes, the closed style ST-002, and the late save of an open form with ST-140 (FR-010 to FR-013, FR-015, FR-024). Lines 5 and 6 ask roles through an interface, with a stand-in until 002 phase 4, after T215
+- [x] T220 Write the manifest of this module in `src/Modules/Configuration/Configuration/settings.json`, and an empty one for each 002 module in its own folder. Each later phase adds a row in the same change as the code that reads it, so no switch does nothing. At the end of stage 6 the 35 rows of plan.md "What works with this build" are loaded. ST-012, ST-022, ST-108, ST-141 and ST-145 wait for their feature, after T213
+- [x] T221 Add the build checks of C-16 in `tests/ArchitectureTests/ConfigurationRulesTests.cs`: unknown key, missing text or default, a difference from [settings-catalog.md](settings-catalog.md), an item with no feature, a feature with no on, off, on test, and a module with settings that does not answer the questions of module-manifest §2 (FR-001, FR-090), after T220
+- [x] T222 Finish the module test kit in `tests/Kits/ModuleTestKit/`: on, off, on again and shown locked for every feature, and the four checks for every setting (FR-091), after T219 and T203
+- [x] T223 Build the server side of the push in `src/Hosts/Api/Realtime/ConfigHub.cs`: after a change or a planned start, tell the open screens of the companies it touches within 1 minute (FR-056, C-08), after T217
+- [x] T224 [P] Build the web client in `web/projects/shared/config/`: settings, feature check, labels, the push message, and a refresh when `X-Config-Version` moves (FR-056), after T219 and T223
 
-**Checkpoint**: E1 to E10 pass, and the sample module turns on, off and on again.
+**Checkpoint**: E1 to E10 pass, and the sample module turns on, off and on again. **Reached on 2026-12-28.**
+
+### Notes from the build of phases 1 and 2 (2026-12-28)
+
+**Where things are**
+
+- T202: the build makes `Manifest/manifest.schema.json` from the code, and `ConfigurationRulesTests` fails when the two differ. After a change of the shapes, run that test once with `ERP_WRITE_SCHEMA=1`.
+- T209: the platform and the company have the same columns in two tables, one in each store.
+- T211: one change for many companies has its lines in `ChangeBatchLine`. The table is there. The work that runs the lines is T234.
+- T213: the migrator loads every `settings.json` after the migrations, and writes what it added, which defaults changed and for how many companies. A second run adds nothing.
+- T219: the gate reads the feature of a route from `routes` in the manifest and asks before the endpoint runs. No endpoint calls the check itself.
+- T220: this module has its first two rows, ST-002 and ST-140, because the access check reads them. The other nine modules have a file with a header only. Access also names its sign-in routes, which are always on.
+- T221: two waiting lists are beside the test. `settings-not-loaded-yet.txt` has the five settings that the rules R-01 and R-02 read and that no module loads yet, and `routes-without-feature-yet.txt` has the routes of stage 1 that have no feature yet. A row that is done must leave its list, or the build fails. So both lists only get shorter.
+- T222: a module gets the four checks of a feature and the four of a setting from `ModuleManifestTests`, with one small class of its own (`SampleManifestTests` is the example). `StandIns.Settings` gives settings to a module test that has no database.
+- T223: `/api/live/config?company=…` is WebSocket only. It checks the session, the company and the site of the page. The server gives back the database connection of the sign-in check as soon as the screen is connected. Without this, about 100 open screens would take every connection.
+- T224: `Settings` in `@erp/config` gives signals: `feature(key)`, `value(key)`, `options(list)`, `label(term)`. The shell of the company opens it. The admin app does not yet, because it has no company.
+
+**What stands in for later work**
+
+- Roles (002 phase 4) and unpaid services (T056): until then no role takes anything away and every service is paid. Two small classes at the end of `FeatureAccess.cs` say so.
+- Menus, search, reports and notifications are not built. The kit checks their items through the answer of the access check. API routes are really called.
+- The preview asks each module for its impact, and nothing is saved until every one answers. It does not ask for open work yet: until T252, a feature closes also when it has open money. The sample module already has open work for that test.
+- The second approver comes with T273.
+
+**What the next tasks must know**
+
+- The change path does not check that a branch, a legal entity or a record exists, because those modules are not built. The task that builds each one adds the check.
+- The rules look at the company, its legal entities and its branches. They do not look at the value of a single record.
+- The first screen with a form must keep `X-Form-Opened` from its read and send it with its save (ST-140). The server side is ready and tested. No screen needs it yet.
+- `tests/Kits/SampleApi` has a route that changes ST-002, for the browser tests only. Remove it when T229 gives the real one.
+- A planned change starts at its time, but its row in `SettingChange` still says `scheduled` afterwards. **No task here writes `applied`** (data-model.md, SettingChange). T235 can read the time instead, or a small job can write it. It cannot be cancelled after its start in either case.
+- The targets with 1,400 companies were not measured. That is T278.
+- Every 10 seconds each process writes one log line for its version check, because every cross-company query is logged. This is about 8,600 lines a day for each process.
 
 ---
 

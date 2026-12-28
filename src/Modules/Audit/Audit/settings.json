@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "audit",
+    "nameAr": "سجل التغييرات",
+    "nameEn": "Audit log",
+    "purposeAr": "مين عمل إيه وامتى وليه",
+    "purposeEn": "Who did what, when and why"
+  }
+}

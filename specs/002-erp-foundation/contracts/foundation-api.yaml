@@ -17,7 +17,10 @@ info:
       The answer is an array. `X-Next-Cursor` is there when there is a next page, and `X-Total-Count` on the first page.
     - Changing a record: send `version`. An old one gives 409 `changed_by_other` with the name and time.
     - Calls that move money or can run twice need `Idempotency-Key`.
-    - A closed service: see 010 settings-resolution §4.
+    - A closed service: see 010 settings-resolution §4. Codes: `feature_unavailable` (404), `feature_locked` (403), `feature_read_only` (409).
+    - `X-Form-Opened` comes with the answer of a read of a service. Send it back with the save, so that work which was open when the
+      service closed can still be saved for a while (ST-140).
+    - `/api/live/config?company={code}` is a WebSocket that says that the settings changed (010 settings-resolution §6).
 security:
   - session: []
 tags:

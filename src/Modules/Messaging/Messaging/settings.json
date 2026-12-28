@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "messaging",
+    "nameAr": "الإشعارات والرسايل",
+    "nameEn": "Notifications and messages",
+    "purposeAr": "الإشعارات جوّه النظام والرسايل اللي بتطلع منه",
+    "purposeEn": "Notifications inside the product and messages that leave it"
+  }
+}

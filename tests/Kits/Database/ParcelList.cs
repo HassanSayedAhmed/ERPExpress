@@ -4,7 +4,6 @@ using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Values;
 using Erp.Platform.Data;
-using Erp.Platform.Data.RowSecurity;
 using Erp.Workspace.Contracts;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -102,20 +101,6 @@ public sealed class ParcelList(ParcelContext db) : ListSource<Parcel>
 
     public static void AddTo(IServiceCollection services) => services.AddCompanyContext<ParcelContext>().AddScoped<IListSource, ParcelList>();
 
-    /// <summary>Makes the table in the shared store, with the wall and the rights that the migrator gives.</summary>
-    public static async Task BuildTableAsync(SqlConnection admin, ParcelContext db)
-    {
-        ArgumentNullException.ThrowIfNull(db);
-        if (await admin.AskAsync("select object_id('parcel.Parcel')") is not DBNull)
-        {
-            return;
-        }
-
-        foreach (var part in db.Database.GenerateCreateScript().ReplaceLineEndings("\n").Split("GO\n", StringSplitOptions.RemoveEmptyEntries).Where(p => p.Trim().Length > 0))
-        {
-            await admin.AskAsync(part);
-        }
-
-        await CompanyWall.BuildAsync(admin, [db], isCompany: true, CancellationToken.None);
-    }
+    /// <summary>Makes the table in the shared store.</summary>
+    public static Task BuildTableAsync(SqlConnection admin, ParcelContext db) => admin.BuildTablesAsync(db);
 }

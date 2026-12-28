@@ -5,7 +5,12 @@
     <NoWarn>$(NoWarn);CA2007</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="SampleModule/settings.json" LogicalName="sample.settings.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../../../src/Platform/Platform.csproj" />
+    <ProjectReference Include="../../../src/Modules/Configuration/Configuration.Contracts/Configuration.Contracts.csproj" />
     <ProjectReference Include="../../../src/Modules/Access/Access.Contracts/Access.Contracts.csproj" />
     <ProjectReference Include="../../../src/Modules/Customization/Customization.Contracts/Customization.Contracts.csproj" />
     <ProjectReference Include="../../../src/Modules/Tenancy/Tenancy.Contracts/Tenancy.Contracts.csproj" />

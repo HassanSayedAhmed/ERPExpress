@@ -18,9 +18,9 @@ public sealed class StandInCompanies : ICompanyDirectory
     /// <summary>Adds a company, or changes the one with the same number.</summary>
     public CompanyRecord Add(
         string code, int tenantId, TenantStatus status = TenantStatus.Active, string timeZone = "Africa/Cairo",
-        bool isSandbox = false, bool isPlatform = false, string? statusReason = null, RecordId? ownerUserId = null) =>
+        bool isSandbox = false, bool isPlatform = false, string? statusReason = null, RecordId? ownerUserId = null, string marketCode = "eg") =>
         _companies[tenantId] = new CompanyRecord(
-            new CompanyPlace(tenantId, code, "shared", isSandbox, isPlatform), new Text2(code, code), timeZone, status, statusReason, ownerUserId);
+            new CompanyPlace(tenantId, code, "shared", isSandbox, isPlatform), new Text2(code, code), timeZone, status, statusReason, ownerUserId, marketCode);
 
     public Task<CompanyRecord?> FindAsync(string code, CancellationToken ct = default) =>
         Task.FromResult(_companies.Values.SingleOrDefault(c => string.Equals(c.Place.Code, code, StringComparison.OrdinalIgnoreCase)));
@@ -48,7 +48,9 @@ public sealed class StandInPeople : IPersonNames
 
 public sealed class StandInConfigVersion : IConfigVersion
 {
-    public string Current { get; set; } = "0";
+    public string? Current { get; set; } = "0";
+
+    public ValueTask<string?> FindAsync(CancellationToken ct = default) => ValueTask.FromResult(Current);
 }
 
 /// <param name="TenantId">Null in the log of the platform.</param>

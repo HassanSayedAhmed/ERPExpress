@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "customization",
+    "nameAr": "التخصيص",
+    "nameEn": "Customization",
+    "purposeAr": "الحقول والنماذج وسير العمل والأدوار من غير برمجة",
+    "purposeEn": "Fields, forms, workflows and roles without code"
+  }
+}

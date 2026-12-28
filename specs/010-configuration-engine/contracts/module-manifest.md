@@ -19,7 +19,9 @@
 | API routes | feature and permission on each | access check |
 | Jobs | name, feature or «always» | scheduler |
 
-An item with no feature is refused. A few items are marked «always on»: the settings screens of the platform admin, sign-in, and the audit log.
+An item with no feature is refused. A few items are marked «always on»: the settings screens of the platform admin, sign-in, the audit log, and the settings that every screen asks for when it opens (`/api/app/config`).
+
+The exact shape is `src/Modules/Configuration/Configuration.Contracts/Manifest/manifest.schema.json`. The build makes it from the code and fails when the two differ.
 
 ## 2. Questions a module must answer
 
@@ -34,6 +36,8 @@ An item with no feature is refused. A few items are marked «always on»: the se
 Limits: an answer comes within 2 seconds. A slow module shows «بنحسب…» and saving waits. A module that fails to answer blocks the save. It is never read as "no effect".
 
 ## 3. Example: a part of the delivery module (009)
+
+It is cut short to read easily. The names in English, the switches and the starting items are also needed. A complete one is `tests/Kits/ModuleTestKit/SampleModule/settings.json`.
 
 ```json
 {
@@ -65,5 +69,7 @@ The test kit reads the manifest and runs, for each feature (FR-091):
 2. **Off**: none of them shows. An old link gives «الخدمة دي مش متاحة في حسابك». Another company still has them.
 3. **On again**: the data is the same as before.
 4. **Shown locked**: the lock and «اطلبها» show, and the data does not.
+
+Until menus, search, reports and notifications are built, the kit checks their items through the answer of the access check, which each of them must ask. The API routes are really called.
 
 For each setting: the default loads, a value outside the range is refused, a person who may not change it is refused, and the value changes the behaviour at the company level.

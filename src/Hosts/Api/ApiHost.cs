@@ -1,6 +1,8 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Erp.Api.Realtime;
+using Erp.Configuration.Access;
 using Erp.Platform;
 using Erp.Platform.Context;
 using Erp.Platform.Http;
@@ -33,6 +35,7 @@ public static class ApiHost
         builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
         builder.Services.AddOpenApi();
         builder.Services.AddSecretKeys(builder.Configuration);
+        builder.Services.AddConfigPush();
         // Caddy is on the same machine (T-26). Only it may say who the caller is.
         builder.Services.Configure<ForwardedHeadersOptions>(o =>
         {
@@ -48,7 +51,9 @@ public static class ApiHost
         app.UseRouting();
         app.UseRateLimiter();
         app.UseCallContext();
+        app.UseFeatureAccess();
         app.UseIdempotencyKeys();
+        app.MapConfigPush();
         app.MapGet("/health", () => Results.Ok()).ExcludeFromDescription();
         foreach (var module in modules)
         {

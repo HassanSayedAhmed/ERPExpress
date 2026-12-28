@@ -1,0 +1,7 @@
+# Settings that code reads and that no settings.json has yet. Only the rules R-01 and R-02 may be here (010 T218): they leave a
+# setting out until it is loaded. The slice that loads one removes its line.
+confirmation.by_hand
+confirmation.whatsapp
+customer_data.legal_review
+customer_data.mode
+customer_data.open_fields
