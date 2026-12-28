@@ -349,5 +349,18 @@
       "title": "The account was closed at the request of the company",
       "text": "The data is read only and cannot be changed."
     }
+  },
+  "saved_first": {
+    "by": "Changed by «{{by}}» {{ago}}.",
+    "by_someone": "Someone else changed it {{ago}}.",
+    "not_yet": "Your change is not saved yet.",
+    "show": "Show the difference",
+    "title": "What is saved and what you changed",
+    "saved": "Saved now",
+    "yours": "Your change",
+    "empty": "Empty",
+    "same": "There is no difference. What is saved is what you typed.",
+    "keep_yours": "Save my change",
+    "take_saved": "Use what is saved"
   }
 }
