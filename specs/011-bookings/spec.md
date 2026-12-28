@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Owner, answering F-04: "Write a spec for it now." The question was about a booking service for clinics, hotels and trips: a date, a time and a seat.
 **Decision (2026-12-28)**: The spec is written now. Building it is not planned yet, so no client is promised bookings before the plan is approved.
-**Constitution**: v2.1.0, Principles I to V, VII, X, XI, XII, XV, XVI
+**Constitution**: v2.2.0, Principles I to V, VII, X, XI, XII, XV, XVI
 
 **In short**: a company sells time or places instead of goods. A booking is an order in the same order list, with the same confirmation, wallet and invoices. What is new is the calendar: what is free, on which day, and for how many people.
 

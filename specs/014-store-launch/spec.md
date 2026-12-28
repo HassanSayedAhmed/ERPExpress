@@ -4,7 +4,7 @@
 **Created**: 2026-12-28
 **Status**: Draft
 **Input**: Owner: "Write the spec", answering the review of 2026-12-28 ([analysis §18](../analysis-cross-feature.md), V-01 and V-02). The question was about the rest of 001 after the first slice, and a merchant who signs up alone.
-**Constitution**: v2.1.0, Principles I to X and XVI
+**Constitution**: v2.2.0, Principles I to X and XVI
 
 **In short**: the first slice (013) can take an order, confirm it and charge the fee. This feature adds what a real merchant and the platform need around it: opening a store alone, sending the order and closing it, solving problems, running the platform, and the store tools that are drawn and have no plan.
 
@@ -22,7 +22,7 @@ The feature is big, so it ships in three parts. Each part works alone.
 | **B. A complete store** | US6 to US10 (P2) | After A |
 | **C. More sales** | US11 and US12 (P3) | After A, in any order |
 
-**Proposed place in the build order**: 013, then release A, then 005 as the constitution says. B and C can run beside the ERP features. This is a proposal, and the owner approves it with the plan.
+**Place in the build order**: 013, then release A, then 005, as the constitution says (v2.2.0). B and C run beside the ERP features.
 
 ### Before the first real merchant
 
@@ -277,7 +277,7 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 
 **Orders and problems**
 - **A shipment is marked delivered by mistake**: it can be corrected with a reason, and both lines stay. An order that was sent never goes back to a step before «اتشحن» (008 FR-002).
-- **An order from a blocked number that nobody opens**: it ends by itself after ST-019, counted from the order, because no message was sent. No order may stay forever (Principle IV). An order over the limits in 013 still can, and the owner decides about it (F-26).
+- **An order from a blocked number that nobody opens**: it ends by itself after ST-019, counted from the order, because no message was sent. No order may stay forever (Principle IV). An order over the limits (013) ends in the same way.
 - **A blocked shopper orders with another phone**: it is a normal order.
 - **The customer of a delivered order asks for deletion while a return is open**: the return is finished first.
 - **A report on an order with a gift balance fee**: the money goes back to the gift line, not the paid one.
@@ -352,7 +352,7 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 - **FR-052**: The merchant MUST be able to write pages in Arabic and English, with text and pictures, as a draft or published. The platform gives a first text for «من إحنا», shipping and returns, privacy, terms, contact and questions. The numbers inside them (days, prices, who pays) come from the settings, so a page never says something else (001 FR-006).
 - **FR-053**: The top and bottom menus MUST be ordered by the merchant, from categories, pages and ready pages. A link to something hidden disappears by itself. A link to another site is allowed only for the sites on the admin's list (ST-228).
 - **FR-054**: Domains MUST follow 001 FR-044, with a number of domains for each store (3 by default). The page says which record is missing and the most probable cause. The times of the checks are in ST-239. The merchant is told when a domain works, when it stops, and when its certificate is not renewed.
-- **FR-055**: Closing the store MUST follow 001 FR-042 and ST-056, with an optional text and an optional time to open again. New orders stop at once. Orders already made go on, with their messages and timers. Principle VI says «none» for the messages of a closed store. This file reads it as no **new** order, so no new message. The owner decides the wording (F-27).
+- **FR-055**: Closing the store MUST follow 001 FR-042 and ST-056, with an optional text and an optional time to open again. New orders stop at once. Orders already made go on, with their messages and timers. This is Principle VI (constitution v2.2.0).
 
 **Discounts (Release B)**
 

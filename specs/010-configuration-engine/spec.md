@@ -8,7 +8,7 @@
 
 **Input**: User description: "Everything is configured and can be opened or closed. The system will grow and become an ERP, so make everything configured, to suit any contract or any business."
 
-**Governing document**: `.specify/memory/constitution.md` v2.0.0, Principle XVI (Everything Is Configured) and Principle III (Customer Data Visibility Is Set by the Admin).
+**Governing document**: `.specify/memory/constitution.md` v2.2.0, Principle XVI (Everything Is Configured) and Principle III (Customer Data Visibility Is Set by the Admin).
 
 **Companion files**:
 

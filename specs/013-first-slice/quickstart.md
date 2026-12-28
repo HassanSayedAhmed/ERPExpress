@@ -43,6 +43,7 @@ The table rules can be tried alone, on a LocalDB instance of its own. From Git B
 | 22 | Order products for 2,000.50 with bands that end at 2,000 | The higher band. With ST-199 on «أقرب جنيه», the band is chosen for the rounded amount | F-17 |
 | 23 | Try to close ST-016 in «مخفي» | Refused with the reason | R-01 |
 | 24 | Search the logs, events, audit, exports and search table for the phone of order 4 | Nothing | SC-007 |
+| 25 | Leave the 4th order of scenario 6, and move the clock 3 days | Cancelled by itself, with no message and no fee | US3.8 |
 
 ## Numbers to measure
 

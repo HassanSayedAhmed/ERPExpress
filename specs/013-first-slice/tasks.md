@@ -30,7 +30,7 @@
 
 ### Tests
 
-- [ ] T307 [P] Move the 39 cases of `tests/Trials/SliceSchema/rules.sql` to `tests/Ordering.IntegrationTests/TableRulesTests.cs` and its neighbours, on the tables that come from migrations
+- [ ] T307 [P] Move the 42 cases of `tests/Trials/SliceSchema/rules.sql` to `tests/Ordering.IntegrationTests/TableRulesTests.cs` and its neighbours, on the tables that come from migrations
 - [ ] T308 [P] Unit tests in `tests/Customers.UnitTests/PhoneTests.cs`: one form for every way of writing a phone, another hash in another company, no hash without the key
 - [ ] T309 [P] Unit tests in `tests/Ordering.UnitTests/FeeTests.cs`: every band and its ends, 2,000.50, rounding of ST-199, a fee of 0, a schedule that starts tomorrow
 
@@ -51,7 +51,7 @@
 - [ ] T322 [P] Build the stand-ins of Meta and Paymob in `tests/Kits/ModuleTestKit/Outside/`, with the page of the quickstart for development only
 - [ ] T323 Write the manifests of the five modules in `src/Modules/*/settings.json`: permissions, menu, record kinds, events of order-flow §6, option lists for cancel and stock reasons
 
-**Checkpoint**: the 39 cases pass on tables made by migrations. Two companies cannot see each other's orders.
+**Checkpoint**: the 42 cases pass on tables made by migrations. Two companies cannot see each other's orders.
 
 ---
 
@@ -94,16 +94,16 @@
 
 ## Phase 5: User Story 3 - Confirm or cancel on WhatsApp (P1) (stage D)
 
-**Goal**: an answer confirms the order. **Independent test**: quickstart 7 to 12.
+**Goal**: an answer confirms the order. **Independent test**: quickstart 7 to 12, and 25.
 
 - [ ] T343 [P] [US3] Integration tests in `tests/Ordering.IntegrationTests/ConfirmTests.cs`: order-flow §2 whole or not at all, the same answer twice, shopper and merchant together, the last piece, a deadlock that runs again
-- [ ] T344 [P] [US3] Integration tests in `tests/Ordering.IntegrationTests/TimerTests.cs`: each step of order-flow §4 with a moved clock, a worker that was off, a held order with no timer, restore at 29 and 31 minutes
+- [ ] T344 [P] [US3] Integration tests in `tests/Ordering.IntegrationTests/TimerTests.cs`: each step of order-flow §4 with a moved clock, a worker that was off, an order held for the balance with no timer, an order over the limits that ends after ST-019 and one released before that, restore at 29 and 31 minutes
 - [ ] T345 [P] [US3] Integration tests in `tests/Messaging.IntegrationTests/WhatsAppTests.cs`: notices twice and out of order, read without delivered, delivered after failed, a wrong signature, a break between sending and saving
 - [ ] T346 [US3] Build sending in `src/Modules/Messaging/Messaging/WhatsApp/` as order-flow §9, with ST-028, and the answers and states from the inbox
 - [ ] T347 [US3] Build the confirmation in `src/Modules/Ordering/Ordering/Confirming/ConfirmOrder.cs` as order-flow §2, used by every way of confirming
 - [ ] T348 [US3] Find or make the customer in `src/Modules/Customers/Customers/CustomerService.cs`, with its export and search kinds
 - [ ] T349 [US3] Build the timers in `src/Modules/Ordering/Ordering/Confirming/ConfirmationTimers.cs`, with ST-016 to ST-020, ST-200 and ST-201, and the question "which companies have a due step" in `src/Platform/Data/RowSecurity/CrossCompanyReader.cs`
-- [ ] T350 [US3] Build holding and releasing in `src/Modules/Ordering/Ordering/Confirming/Holds.cs`, with ST-025, ST-032 and ST-043 (FR-018)
+- [ ] T350 [US3] Build holding and releasing in `src/Modules/Ordering/Ordering/Confirming/Holds.cs`, with ST-025, ST-032 and ST-043 (FR-018), and the end of an order over the limits after ST-019 (order-flow §1)
 - [ ] T351 [US3] Stop and open the shared number in `web/projects/admin/`, with the reason and an alert to the admins (001 FR-080, without the standby number)
 - [ ] T352 [P] [US3] Show the steps, the held reason and the times on the order page of the dashboard
 
@@ -164,7 +164,7 @@
 
 - [ ] T370 [P] Measure SC-003 and SC-004 in `tests/Ordering.IntegrationTests/RaceTests.cs`, and write the time that a wallet row is locked
 - [ ] T371 [P] Measure SC-002 on a slow phone profile, and SC-005
-- [ ] T372 [P] Browser tests of quickstart 1 to 21 in `tests/e2e/slice/`, in both languages, on a phone and a computer, with the accessibility check
+- [ ] T372 [P] Browser tests of quickstart 1 to 21 and 25 in `tests/e2e/slice/`, in both languages, on a phone and a computer, with the accessibility check
 - [ ] T373 Security review: public endpoints, webhooks, the private link, uploads, limits, and what each answer says about other people
 - [ ] T374 Run the module test kit on the five modules: on, off, on again, locked, and open work when the store service closes
 - [ ] T375 Run the whole quickstart by a person who did not build it, and write the result in it

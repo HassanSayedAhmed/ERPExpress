@@ -45,7 +45,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-016 | تأكيد واتساب لطلبات الدفع عند الاستلام | switch | on | market → company | الأدمن بس | 001 FR-010 |
 | ST-017 | وقت التذكير | limit | 2 hours | market → company | الأدمن بس | 001 FR-011 |
 | ST-018 | وقت «من غير رد» | limit | 6 hours | market → company | الأدمن بس | 001 FR-011 |
-| ST-019 | الإلغاء التلقائي | limit | 3 days | market → company | الأدمن بس | 001 FR-011 |
+| ST-019 | الإلغاء التلقائي | limit | 3 days | market → company | الأدمن بس | 001 FR-011، FR-066 |
 | ST-020 | استرجاع الطلب الملغي | limit | 30 minutes | market → company | الأدمن بس | 001 FR-015 |
 | ST-021 | كشف البيانات | switch | on | market → company | الأدمن بس | 001 FR-014 |
 | ST-022 | تأكيد الطلب اليدوي لما الرقم ظاهر | switch | on | company | الأدمن بس | 010 FR-072 |

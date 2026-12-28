@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "A dynamic reporting, statistics and charts module."
-**Constitution**: v2.1.0, Principles XV, XIII, XI, III, XVI
+**Constitution**: v2.2.0, Principles XV, XIII, XI, III, XVI
 
 ---
 

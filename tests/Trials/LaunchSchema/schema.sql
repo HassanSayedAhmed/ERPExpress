@@ -83,7 +83,7 @@ alter table ord.[Order] add IsTest bit not null constraint DF_Order_IsTest defau
 go
 alter table ord.[Order] add constraint CK_Order_Test check (ChargeMoment is null or (IsTest = 1 and ChargeMoment = 'Test') or (IsTest = 0 and ChargeMoment <> 'Test'));
 alter table ord.OrderConfirmation drop constraint CK_OrderConfirmation_NoTimerWhileHeld;
-alter table ord.OrderConfirmation add constraint CK_OrderConfirmation_NoTimerWhileHeld check (State <> 'Held' or NextStepAt is null or (HoldReason = 'BlockedNumber' and NextStep = 'Cancel'));
+alter table ord.OrderConfirmation add constraint CK_OrderConfirmation_NoTimerWhileHeld check (State <> 'Held' or (HoldReason in ('BlockedNumber', 'OrderReview') and NextStep is not null and NextStep = 'Cancel') or (HoldReason not in ('BlockedNumber', 'OrderReview') and NextStepAt is null));
 create table ord.OrderDiscount (TenantId int not null, OrderId bigint not null, DiscountId bigint not null, Code nvarchar(40) null, Kind varchar(40) not null, Value decimal(19,4) not null, Minimum decimal(19,4) null, Amount decimal(19,4) not null, RowVersion rowversion,
   constraint PK_OrderDiscount primary key (TenantId, OrderId, DiscountId), constraint FK_OrderDiscount_Order foreign key (TenantId, OrderId) references ord.[Order] (TenantId, Id), constraint CK_OrderDiscount check (Amount >= 0));
 create table ord.CardPayment (TenantId int not null, Id bigint not null, OrderId bigint not null, ConnectionId bigint not null, Gateway varchar(40) not null, IsTest bit not null, Amount decimal(19,4) not null, Currency char(3) not null, GatewayOrderRef varchar(100) null, GatewayPaymentRef varchar(100) null,

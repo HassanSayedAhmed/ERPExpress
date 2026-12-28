@@ -243,7 +243,7 @@ VariantId, StorefrontId, Phone? 🔒, PhoneHash, Language, AgreedAt, State (wait
 | IsTest | copied from the connection (N-14). A test order has the charge moment `test`, and only a test order has it |
 | New values | `ChargeMoment`: card · converted · test. `PaymentMethod`: card. `PaymentState`: waiting · paid · partly_returned · returned · failed |
 
-**OrderConfirmation** (013): new `HoldReason` value `blocked_number`. `CK_OrderConfirmation_NoTimerWhileHeld` becomes: no timer while held, except the step `cancel` for `blocked_number` (and for `order_review` if G-6 is approved).
+**OrderConfirmation** (013): new `HoldReason` value `blocked_number`. `CK_OrderConfirmation_NoTimerWhileHeld` becomes: no timer while held, except `blocked_number` and `order_review` (013), which always have the step `cancel`.
 
 More labels, worked out and never stored:
 

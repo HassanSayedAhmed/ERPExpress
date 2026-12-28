@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "I want my system to become a customizable ERP: I can hire implementers or functional business people to set it up for clients. Put vendors, sales, stores and agents in the admin. UI/UX must be easy, simple and self-explanatory."
-**Constitution**: v2.1.0, Principles XI, XIII, XV, XVI (plus I–X for e-commerce)
+**Constitution**: v2.2.0, Principles XI, XIII, XV, XVI (plus I–X for e-commerce)
 
 **Decisions (2026-12-21)**:
 - Modules are per tenant, and the platform's own books are one tenant.

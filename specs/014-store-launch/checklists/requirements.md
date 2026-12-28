@@ -33,6 +33,6 @@
 
 - The owner has not read this spec yet. The defaults are suggestions.
 - FR-020 (shipping by hand) proposes a change to 001 FR-030 and 009 FR-080. Until the owner answers F-24, its setting is closed and neither changes.
-- The place in the build order (release A before 005) is a proposal. The owner approves it with the plan.
+- The place in the build order (release A before 005) was approved on 28 December 2026 (constitution v2.2.0).
 - Before release A is used by a real merchant: L-01, L-03, L-04, L-10, L-13 and F-12 in [open-items.md](../../open-items.md). None of them stops the plan.
 - 13 screens or groups of screens are not drawn yet. The list is at the end of the spec.

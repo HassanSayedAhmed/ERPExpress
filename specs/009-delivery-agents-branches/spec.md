@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "Agents = delivery agents (Android courier app, like Accurate) and sales agents. Delivery = the client's own couriers on our app + external carriers, with COD collection and settlement inside the system." Research: `specs/research/accurate-web-system.md` (ACC-01…ACC-60), `specs/research/accurate-courier-app.md` (CA-01…CA-20).
-**Constitution**: v2.1.0. Principles I, III, IV, VIII, IX, X, XI, XII, XIII, XIV, XV, XVI.
+**Constitution**: v2.2.0. Principles I, III, IV, VIII, IX, X, XI, XII, XIII, XIV, XV, XVI.
 **Depends on**: 001 (orders, confirmation, D17), 002 (tenants, branches, roles, numbering, workflows, notifications), 003 (carrier adapters, SMS/WhatsApp), 005 (custody sub-ledger, posting rules), 006 (charges, invoices), 007 (locations, stock), 008 (channels, sales-agent custody pattern).
 
 ## Scope in one paragraph

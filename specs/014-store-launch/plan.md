@@ -34,16 +34,16 @@ No open technical question stops the plan. Two things are read from search resul
 
 ## Constitution Check
 
-*Checked before research and again after the design. Constitution v2.1.0.*
+*Checked before research and again after the design. Constitution v2.2.0.*
 
 | Principle | Result | How this plan meets it |
 |---|---|---|
 | I Pay for confirmed orders | ✅ | A card order is charged once, at the payment. Test orders, exchanges and blocked orders have no fee. A return does not give the fee back |
 | II Prepaid wallet | ✅ | Adjustments and gifts are lines. Nothing else changes a balance |
 | III Customer data | ✅ | Hashes for blocks and codes, one eraser for each 🔒 field, 30 minutes for the admin with a reason, no digits in any admin list |
-| IV WhatsApp confirmation | ⚠️ F-26 | Standby number. A blocked order ends by itself. One order of 013 can still stay forever (G-6). The answer is with the owner (F-26) |
+| IV WhatsApp confirmation | ✅ | Standby number. A blocked order ends by itself, and so does an order over the limits (013) |
 | V Card orders | ✅ | In the merchant's own gateway. Confirmed only by the gateway's answer. The first real card needs 003 US2 |
-| VI Store status | ⚠️ F-27 | «قيد المراجعة» stays the action of 002. No case changes a company by itself. Closing a store stops new orders only, and the principle says no messages at all. The owner decides the wording |
+| VI Store status | ✅ | «قيد المراجعة» stays the action of 002. No case changes a company by itself. Closing a store stops new orders only |
 | VII Arabic first | ✅ | Eight steps, one question each, on a phone first, in both languages |
 | VIII Accountability | ✅ | One admin dialog, a reason for each action, two people for money, every view of data in the audit log |
 | IX One source of truth | ✅ | One shipment record for hand, carrier and courier. The order state follows it. The numbers inside pages come from the settings |
@@ -55,7 +55,7 @@ No open technical question stops the plan. Two things are read from search resul
 | XV Data and reporting | ✅ | `TenantDay` for the platform's numbers, scope columns on every new record |
 | XVI Everything is configured | ✅ | ST-205 to ST-244. A feature that is not decided starts closed: sign-up, shipping by hand, platform block |
 
-**After the design**: passes, except two points that wait for the owner: orders over the limits that never end (F-26), and the messages of a closed store (F-27). The build order also differs from the constitution (F-28). One more needs the owner's word: shipping by hand (FR-020) changes 001 FR-030 and 009 FR-080. It is built closed (ST-218), so those rules hold until the owner opens it.
+**After the design**: passes, with no violation to justify. The owner decided F-26, F-27 and F-28 on 28 December, and the constitution has them (v2.2.0). One point still needs the owner's word: shipping by hand (FR-020) changes 001 FR-030 and 009 FR-080. It is built closed (ST-218), so those rules hold until the owner opens it.
 
 ## Project Structure
 
@@ -106,7 +106,7 @@ tests/
 
 ## Place in the build order
 
-**Proposed (F-28)**: 013 → release A → 005 → the rest as the constitution says. Release B and C run beside 005 and 006.
+013 → release A → 005 → the rest, as the constitution says (v2.2.0). Release B and C run beside the ERP features.
 
 - Release A needs all of 013. It also needs these parts of 002: creating a company (T058), its status (T059), the company pages (T062, T067), notifications (T100).
 - The first real merchant needs a way to send a parcel. The suggestion of F-24 is the first carrier (003 US1) right after release A, with shipping by hand open until then.

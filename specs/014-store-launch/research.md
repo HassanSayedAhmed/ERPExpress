@@ -275,7 +275,7 @@ What we read changes the picture of 001 FR-080:
 
 What it changed in the design:
 
-- **A blocked order could not end by itself.** The rule of 013 "no timer while held" refused it. It is now widened for this one reason (N-10).
+- **A blocked order could not end by itself.** The rule of 013 "no timer while held" refused it. It is now widened for this reason (N-10), and in 013 for an order over the limits (F-26).
 - **A condition with `NOT IN` is not allowed on an index in SQL Server.** The migrations have to write `State <> 'Refused' and State <> 'Finished'`.
 
 What it does not show: the time of a move with all tables of a real company, over two databases and on the real server. A task measures it with 100,000 orders (SC-009).
@@ -292,7 +292,7 @@ Nothing here is built yet, except `StorefrontHost`. Each change is additive.
 | 008 FR-002, row «waiting for confirmation» | also a card order that is not paid yet | N-14 |
 | 002 `StorefrontHost` | states `reserved`, `redirect`, `released`, and more fields | N-04. The code has pending, active and failed today |
 | 002 `StoreSession` | reads the gate at the start of each write | N-19 |
-| 013 `OrderConfirmation` | reason `blocked_number`, which may have a timer | N-10 |
+| 013 `OrderConfirmation` | reason `blocked_number`, which always has the step `cancel`, like `order_review` | N-10 |
 | 013 `WebhookInbox` | `kashier`, the company and the connection | N-14 |
 | 013 `TopUpRoute` | `Reference`, for the search of the admin | N-08 |
 | 002 `User` | `CompanyLimit` | N-02 |
@@ -303,7 +303,7 @@ Nothing here is built yet, except `StorefrontHost`. Each change is additive.
 | # | Gap | What this plan does | Where |
 |---|---|---|---|
 | G-5 | The whole platform can write to 250 people a day at the start, and two numbers in one portfolio share it | A standby number in its own portfolio, and both businesses verified before launch | **F-25**, new |
-| G-6 | An order over the limits (`order_review`, 013) waits for a person with no end. If nobody opens it, it stays forever, against Principle IV | Proposal: it ends after ST-019 from the order, like a blocked one. The change is one line in the same rule | **F-26**, new |
+| G-6 | An order over the limits (`order_review`, 013) waits for a person with no end. If nobody opens it, it stays forever, against Principle IV | **Decided on 28 December**: it ends after ST-019 from the order, like a blocked one. Built in 013 (T350) | F-26 |
 | G-7 | The states of a return (FR-080) have no way for the shopper to change their mind | The merchant closes it as refused, with the reason «العميل غيّر رأيه» in ST-232 | catalogue |
 | G-8 | 001 FR-086 compares the card of two companies. The gateway pages show no fixed mark for a card | Phone, device and domain first | N-16 |
 | G-9 | Moving a company while its implementer has the sandbox open: the sandbox is in the same database (T-21) | Both move together | N-19 |

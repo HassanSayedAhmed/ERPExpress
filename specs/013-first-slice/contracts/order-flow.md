@@ -21,11 +21,13 @@ Limits (ST-023, ST-024) are counted before step 3. The limit is an alarm and not
 
 | Reason to hold | When | It ends |
 |---|---|---|
-| order_review | over the limits of phone, connection or device | a person releases it |
+| order_review | over the limits of phone, connection or device | a person releases or cancels it, or it is cancelled by itself (§4) |
 | store_review | the storefront is «قيد المراجعة», and ST-032 has the messages | the admin lifts it |
 | balance | the wallet is under ST-043 | a paid top-up |
 | number_down | the shared number is stopped | the admin opens it |
 | budget | the day is over ST-025 | the next day, or the admin raises it |
+
+An order held for `order_review` is saved with the step `cancel`, at the order + ST-019. If the hold starts at a correction of the number, it counts from the correction. The other reasons have no step.
 
 When a reason ends, the oldest orders go first. Each one is checked again for the other reasons.
 
@@ -64,7 +66,7 @@ The worker asks each minute which companies have a due step, and then does one o
 | check_delivery | no «delivered» after ST-201 → `not_delivered`, opens the reveal | cancel, at sending + ST-019 |
 | remind | one WhatsAppMessage `remind` | no_reply, at arrival + ST-018 |
 | no_reply | opens the reveal | cancel, at arrival + ST-019 |
-| cancel | cancels with no fee, by `system` | — |
+| cancel | cancels with no fee, by `system`. It is also the only step of an order held for `order_review` (§1) | — |
 
 It locks the order first and reads the step again. If a later step is due too, the earlier ones are skipped.
 
@@ -76,7 +78,7 @@ It locks the order first and reads the step again. If a later step is due too, t
 | Restore | the shopper, until `RestoreUntil`, for an order cancelled by the shopper before confirmation | waiting again. `CancelAt` and the other times count from the first arrival. If one passed, it is done at the next run |
 | Correct the number | the shopper on the order page, while waiting and under ST-200 | new hash, limits checked again, a new message. The old one no longer counts |
 | Change items or address | the team, from waiting (only what they may see) to before shipped | lines, totals and reservations change. `OrderFee` does not |
-| Release | the team, for `order_review` | the reasons of §1 are checked again |
+| Release | the team, for `order_review` | its step is emptied, and the other reasons of §1 are checked again |
 
 ## 6. Events
 

@@ -55,6 +55,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 - The 6-hour no-reply timer starts when the message is **delivered**. Reminder after 2 hours. Auto-cancel after 3 days with no reply and no reveal. A cancelled order can be restored from WhatsApp within 30 minutes.
 - After 6 hours without a reply, the merchant may **reveal** the customer's details and pay the fee ("كشف").
 - Undeliverable message (number not on WhatsApp): see Clarification C1 in the spec. It MUST NOT leave an order stuck forever.
+- An order held for review («محتاج مراجعة») ends by itself, with no fee, when nobody releases or cancels it in the auto-cancel time, counted from the order.
 
 ### V. Card Orders
 
@@ -70,7 +71,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 | شغال | system | open | sent | accepted | – |
 | في فترة السماح | system (balance 0 to −50) | open | sent | accepted | top-up |
 | التأكيد متوقف | system (below −50) | open | NOT sent, orders wait | accepted | top-up |
-| المتجر مقفول | ONLY the merchant | closed page | none | none | merchant reopens |
+| المتجر مقفول | ONLY the merchant | closed page | none for new orders. Orders already made go on, with their messages and timers | none for new orders | merchant reopens |
 | قيد المراجعة | admin, required reason | open | NOT sent | accepted | admin lifts it |
 
 The platform never closes a store through a status. Leaving the store module out of a contract is a setting (Principle XVI): orders already made are finished first. The debt floor (Principle II) blocks only what the admin chose; it is shown as a banner, not as a store status. A module «موقوف لعدم الرصيد» is a module state, not a store status.
@@ -223,8 +224,11 @@ Company data isolation and sign-in security are how the platform is built, not o
   - 008 sales channels & sales agents
   - 009 delivery agents & branches (from the Accurate research)
   - 010 configuration and feature control (Principle XVI; every other module registers its settings here)
+- E-commerce features, built from 001:
+  - 013 first slice (product → order → WhatsApp confirmation → fee)
+  - 014 store launch, in three releases (A before the first real merchant, B a complete store, C more sales)
 
-  Build order: 002 with 010 → 005 → 006 → 003 → 004 → 007 → 008 → 009. E-commerce (001) runs on top of 002 from the start.
+  Build order: 002 with 010 → 013 → release A of 014 → 005 → 006 → 003 → 004 → 007 → 008 → 009. Releases B and C of 014 run beside the ERP features. Real card payment waits for the gateway connection of 003.
 
 ## Governance
 
@@ -247,5 +251,6 @@ Implementer rule: a tenant requirement is met by configuration first. If configu
 | 1.3.0 | 2026-12-22 | Principle XVI: the admin controls the options; delivery-code channels and offline check; payment methods at the door |
 | 2.0.0 | 2026-12-22 | Principle III redefined: hiding customer data is an admin setting per company. Principle XVI widened to «Everything Is Configured», with contract profiles, levels and four fixed rules |
 | 2.1.0 | 2026-12-28 | One wallet per company and currency (II). A fifth fee moment, only where the admin turns it on (I). A standby WhatsApp number (IV). The debt floor can cover every channel, and does by default (II). The admin may give manual orders their own fee table (I). Wording: «the moments above» (I), and Support & Complaints in the module list (XI). Synced: 001 FR-012, FR-080, FR-060, FR-063, FR-069, FR-083 and A2, 008 FR-040, FR-042 and US6, 009 FR-067, ST-034, ST-044, ST-180, ST-181 |
+| 2.2.0 | 2026-12-28 | A store closed by its merchant takes no new orders, and the orders already made keep their messages and timers (VI, F-27). An order held for review ends by itself (IV, F-26). The build order starts with 013 and release A of 014, before 005 (F-28). Synced: 001 FR-042, FR-066 and First build slice, 013 US3, FR-018 and its data model, 014 FR-055, plan and tasks |
 
-**Version**: 2.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-28
+**Version**: 2.2.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-28

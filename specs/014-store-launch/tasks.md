@@ -113,7 +113,7 @@
 - [ ] T449 [US3] Build adjustments in `src/Modules/Operations/Operations/Adjustments/`, with ST-045, the key `adjustment:{id}` and the worker that finishes an approved one (N-09)
 - [ ] T450 [US3] Create BlockedNumber, and block, find and end it, in `src/Modules/Customers/Customers/Blocking/` with ST-030 and ST-222. Load ST-223 closed, with rule R-11. Limits: data-model.md `BlockedNumber.PhoneHash`
 - [ ] T451 [US3] Hold an order from a blocked number, and end it after ST-019, in `src/Modules/Ordering/Ordering/Confirming/Holds.cs` (launch-flows §5), and warn before a manual order for that number is saved, in `src/Modules/Ordering/Ordering/Manual/`
-- [ ] T452 [US3] End an order over the limits by itself in `src/Modules/Ordering/Ordering/Confirming/Holds.cs`, **only if F-26 is answered yes** (G-6), and widen its rule in the database
+- [ ] T452 [US3] Show the reason «رقم محظور» on a held order, and the time a held order ends by itself, for a blocked number and for an order over the limits (013 T350), in `web/projects/dashboard/src/app/orders/`
 - [ ] T453 [P] [US3] Build «بلّغ عن مشكلة», its result, «احظر الرقم ده» and the list of blocked numbers in `web/projects/dashboard/src/app/orders/`
 - [ ] T454 [P] [US3] Build the reports and the adjustments in `web/projects/admin/src/app/reports/` and `web/projects/admin/src/app/adjustments/`
 
@@ -320,7 +320,7 @@
 | FR-023 | T419, T421, T425 |
 | FR-024 | T418, T422, T423 |
 | FR-030, FR-031 | T445, T447 to T449, T453, T454 |
-| FR-032, FR-033 | T446, T450, T451, T453 |
+| FR-032, FR-033 | T446, T450 to T453 |
 | FR-040 | T413, T455, T457, T459, T463 |
 | FR-041 | T409, T412 |
 | FR-042 | T456, T457, T460, T463 |
@@ -401,7 +401,7 @@ US6 to US12 can also start before the checks of A end. They are drawn after them
 1. **First thing to show**: the end of phase 3. A real order goes from a phone to «اتسلّم», for a company that the admin made.
 2. **The smallest launch**: phases 1 to 8. Everything in release A is needed before a real merchant.
 3. Then release B, one story at a time. Each one can be shown and opened alone, because each has its settings.
-4. 005 (accounting) starts after release A, as the plan proposes. The owner has not approved this order yet (F-28).
+4. 005 (accounting) starts after release A, as the constitution says (v2.2.0).
 
 ## Waiting for the owner
 
@@ -409,8 +409,5 @@ US6 to US12 can also start before the checks of A end. They are drawn after them
 |---|---|
 | Sending by hand (built closed) | F-24, to open it |
 | The standby number and its portfolio | F-25 |
-| An order over the limits that ends by itself | F-26 |
-| The messages of a store that is closed for a time (T489) | F-27 |
-| The start of the build, and card payment before 005 and 006 | F-28 |
 | The terms, the forbidden goods, the time to keep data | L-10, L-04. Sign-up stays closed until the terms are there |
 | The certificate for free links | S-02 |

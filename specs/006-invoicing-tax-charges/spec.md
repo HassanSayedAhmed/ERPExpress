@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Founder: "A payment invoice with a customized logo, and a tax and service fee that can vary or not exist, set by the admin."
 **Decision (2026-12-21)**: Both invoice families: (A) store → its customer, with the store's logo; (B) platform → merchant, with the platform's logo.
-**Constitution**: v2.1.0, Principles XII, XI, VIII, XIII, XVI
+**Constitution**: v2.2.0, Principles XII, XI, VIII, XIII, XVI
 
 ---
 
