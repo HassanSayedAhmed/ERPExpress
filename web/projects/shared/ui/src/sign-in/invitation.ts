@@ -40,7 +40,7 @@ import { NewPassword } from './new-password';
   styles: `
     form {
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
   `,
 })

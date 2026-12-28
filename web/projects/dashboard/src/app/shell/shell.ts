@@ -37,8 +37,10 @@ import { foot, groups } from './nav';
       color: var(--on-accent);
       font: 700 16px/1 var(--font-ui);
     }
+    /* The mark of the company is over the icons of the menu. */
     .btn-ghost {
-      padding-inline: 8px;
+      margin-inline-start: -8px;
+      padding-inline: 7px;
     }
     .banners {
       display: grid;

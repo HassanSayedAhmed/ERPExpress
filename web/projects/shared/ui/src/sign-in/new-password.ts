@@ -30,7 +30,7 @@ import { Field } from '../field';
   styles: `
     :host {
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
   `,
 })

@@ -82,6 +82,7 @@ export class RowActions {
               <th
                 scope="col"
                 [class.first]="first"
+                [class.figure]="isFigure(column)"
                 [attr.aria-sort]="
                   sort() === column.key
                     ? 'ascending'
@@ -141,7 +142,7 @@ export class RowActions {
                     }
                   </th>
                 } @else {
-                  <td>
+                  <td [class.figure]="isFigure(column)">
                     <ng-container
                       [ngTemplateOutlet]="cell"
                       [ngTemplateOutletContext]="{ column, row }"
@@ -215,8 +216,21 @@ export class RowActions {
     thead .first {
       background: var(--surface);
     }
+    @media (hover: hover) {
+      tbody tr:not(.sel):hover > * {
+        background: var(--surface);
+      }
+    }
     .sel > * {
       background: var(--accent-soft);
+    }
+    /* The amber mark has the colour of a chosen row, so there every mark is on white. */
+    .sel .badge {
+      background: var(--bg);
+    }
+    /* Digits are written from the left in both languages. In Arabic the start already lines up their units. */
+    :host-context([dir='ltr']) .tbl .figure {
+      text-align: end;
     }
     .tbl .pick {
       width: 44px;
@@ -279,6 +293,10 @@ export class Table {
   protected readonly all = computed(
     () => this.rows().length > 0 && this.rows().every((r) => this.picked().has(r.id)),
   );
+
+  protected isFigure({ kind }: TableColumn): boolean {
+    return kind === 'number' || kind === 'money';
+  }
 
   protected show(column: TableColumn, row: Row): string {
     return this.formats.show(column.kind, row[column.key], column.choices);

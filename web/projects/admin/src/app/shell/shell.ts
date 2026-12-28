@@ -16,7 +16,7 @@ import { foot, groups } from './nav';
       align-items: center;
       gap: 8px;
       min-height: 32px;
-      padding: 4px 16px;
+      padding: 4px 20px;
       border-block-end: 1px solid var(--inverse-line);
       background: var(--chrome-admin);
       color: var(--chrome-admin-ink);

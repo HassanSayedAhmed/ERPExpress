@@ -7,7 +7,7 @@ import { State } from '../state';
   selector: 'erp-not-built',
   imports: [State, TranslocoPipe],
   template: `
-    <h1 class="t-h2">{{ name() | transloco }}</h1>
+    <h1 class="t-h1">{{ name() | transloco }}</h1>
     <erp-state
       kind="empty"
       [title]="'not_built.title' | transloco"

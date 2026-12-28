@@ -43,6 +43,12 @@ import { Icon } from '../icon';
       </div>
     </ng-template>
   `,
+  // The icon ends where the page ends, not the empty edge of its button.
+  styles: `
+    :host {
+      margin-inline-end: -8px;
+    }
+  `,
 })
 export class AccountMenu {
   private readonly session = inject(Session);

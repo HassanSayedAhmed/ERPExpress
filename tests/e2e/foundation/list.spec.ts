@@ -36,6 +36,17 @@ test.describe('the shared list', () => {
     await expect(first(page).getByRole('link')).toHaveAttribute('href', /\/c\/volt\/sales\/.+/);
   });
 
+  test('keeps the menu beside a long list, and the mark of a chosen row can be seen', async ({ page, words }) => {
+    const row = rows(page).filter({ has: page.locator('.badge.warn') }).first();
+    await row.getByRole('checkbox').check();
+    // Its own amber is almost the colour of a chosen row.
+    await expect(row.locator('.badge')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect(page.getByRole('navigation', { name: words('shell.menu') }).getByRole('link').first()).toBeInViewport();
+    await expect(page.getByRole('navigation', { name: words('shell.foot') }).getByRole('link').last()).toBeInViewport();
+  });
+
   test('filters, says which filters are on, and keeps them after a reload', async ({ page, words, lang }) => {
     const state = lang === 'ar' ? 'الحالة' : 'State';
     await page.locator('.tools').getByRole('button', { name: state }).click();

@@ -13,8 +13,7 @@ import { Icon } from '../icon';
         <erp-icon name="warning" />
         <span>
           {{
-            fault.title ||
-              ('state.' + (fault.code === 'offline' ? 'offline' : 'error') + '_text' | transloco)
+            fault.title || ('fault.' + (fault.code === 'offline' ? 'offline' : 'error') | transloco)
           }}
           <ng-content />
         </span>

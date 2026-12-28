@@ -103,7 +103,7 @@ const Wait = 60_000;
     form,
     .again {
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
     .again {
       gap: 8px;

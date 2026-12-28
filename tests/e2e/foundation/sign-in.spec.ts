@@ -41,7 +41,7 @@ test('without a connection the page says so', async ({ page, words }) => {
   await page.getByRole('textbox', { name: words('sign_in.phone') }).fill('01012345678');
   await page.getByLabel(words('sign_in.password')).fill('some password');
   await page.getByRole('button', { name: words('sign_in.enter') }).click();
-  await expect(page.getByRole('alert')).toHaveText(words('state.offline_text'));
+  await expect(page.getByRole('alert')).toHaveText(words('fault.offline'));
 });
 
 // The server side of these two is in Access.IntegrationTests. No route makes an invitation until stage 3.

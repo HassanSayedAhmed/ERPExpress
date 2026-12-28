@@ -31,11 +31,15 @@
     "empty_title": "Nothing here yet",
     "empty_text": "",
     "error_title": "Something went wrong on our side",
-    "error_text": "Something went wrong on our side. Try again.",
+    "error_text": "Try again in a moment.",
     "offline_title": "We cannot reach the server",
-    "offline_text": "We cannot reach the server. Check your connection and try again.",
+    "offline_text": "Check your connection and try again.",
     "denied_title": "Not available to you",
     "denied_text": "Your role cannot see this. Ask the account owner to change your permissions."
+  },
+  "fault": {
+    "error": "Something went wrong on our side. Try again.",
+    "offline": "We cannot reach the server. Check your connection and try again."
   },
   "not_built": {
     "title": "This screen is not built yet",

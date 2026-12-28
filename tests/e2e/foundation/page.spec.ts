@@ -104,7 +104,7 @@ test.describe('the question before a step that costs money or cannot come back',
     await yes.click();
     await expect.poll(() => waiting.length).toBe(2);
     await waiting[1].abort();
-    await expect(question.getByRole('alert')).toContainText(words('state.offline_text'));
+    await expect(question.getByRole('alert')).toContainText(words('fault.offline'));
     await page.keyboard.press('Escape');
     await expect(question).toBeHidden();
     await expect(answer(page)).toHaveText('not done');

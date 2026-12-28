@@ -12,6 +12,13 @@ import { Language } from '@erp/texts';
   >
     {{ language.other() === 'en' ? 'English' : 'العربية' }}
   </button>`,
+  // The word ends where the page ends, not the empty edge of its button.
+  styles: `
+    .btn {
+      margin-inline-end: -8px;
+      padding-inline: 7px;
+    }
+  `,
 })
 export class LanguageButton {
   protected readonly language = inject(Language);

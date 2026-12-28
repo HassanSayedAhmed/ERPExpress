@@ -18,7 +18,7 @@ type Step = 'password' | 'code' | 'set_up';
   styles: `
     form {
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
     .forgot {
       display: inline-flex;
