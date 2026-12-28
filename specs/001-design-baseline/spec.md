@@ -280,7 +280,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-084**: A shopper asks for an exchange or a return.
   - The order page has «اطلب استبدال أو ترجيع», with the items, a reason and an optional photo. The company can close it (ST-186, on by default). Then the shopper contacts the store, and the merchant records the request by hand. Both ways make the same record.
   - The request is open for the days in ST-187 after delivery. The merchant accepts or refuses it. A refusal needs a reason, and the shopper sees it.
-  - An accepted request opens the shipment of the right type (009 FR-022). Who pays its shipping is ST-189.
+  - An accepted request opens the shipment of the right type (009 FR-022). Who pays its shipping is ST-189, one choice for an exchange and one for a return.
   - The money goes back in one of the ways in ST-188. A card payment goes back through the merchant's own gateway (FR-076). The platform never holds this money.
   - The order fee is kept (Principle I).
   - *From Z-14 (G-11), decided 2026-12-28.*

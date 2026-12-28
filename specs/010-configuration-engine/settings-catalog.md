@@ -110,7 +110,7 @@ A company with more than one storefront can give each one its own value in this 
 | ST-186 | طلب الاستبدال والترجيع من صفحة الأوردر | switch | on | market → company | الأدمن والحساب | 001 FR-084 |
 | ST-187 | مدة طلب الاستبدال والترجيع | limit | 14 days after delivery | market → company | الأدمن والحساب | 001 FR-084 |
 | ST-188 | طرق ترجيع الفلوس للعميل | list | تحويل بنكي، محفظة موبايل | market → company | الأدمن والحساب | 001 FR-084 |
-| ST-189 | مين يدفع شحن الاستبدال أو الترجيع | choice | العميل | company | الأدمن والحساب | 001 FR-084 |
+| ST-189 | مين يدفع شحن الاستبدال، ومين يدفع شحن الترجيع | choice لكل نوع | العميل في الاتنين | company | الأدمن والحساب | 001 FR-084 |
 | ST-195 | منع أرقام التليفون واللينكات في كلام المنتجات والصفحات | switch | on | market → company | الأدمن بس | 001 FR-086 |
 | ST-144 | الوضع الليلي: فاتح بس، المستخدم يختار، زي الجهاز | choice | فاتح بس | platform → company | الأدمن بس | 001 FR-077 |
 
