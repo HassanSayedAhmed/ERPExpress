@@ -25,7 +25,7 @@ The record scope (own, branch, company, all) is added to every query by the base
 
 | Operation | Rules |
 |---|---|
-| Publish(event) | in the transaction. The type must be in the manifest. A personal field in it fails the build |
+| Publish(event) | in the transaction. The type must be in the manifest. A personal field in it, at any depth, fails the build. A text is refused until it is marked `NotPersonal`: a code or a document number |
 | Listen(type, handler) | at least once, in order for each record. The handler must accept a repeat |
 | Read from the start(types) | for a feature that ships later, such as 005 |
 
