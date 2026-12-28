@@ -37,7 +37,7 @@ Release A alone is not enough. These must be true too:
 | The documents asked from a merchant, or the decision to ask for none | L-03 |
 | How long customer data is kept | L-04 |
 | The days and cost of an exchange or a return | L-13 |
-| The platform's WhatsApp number, and a standby number | FR-046 |
+| The platform's WhatsApp number, and a standby number in its own Meta portfolio. Meta has verified both businesses | FR-046, F-25 |
 | The server, and one tested restore of a backup | S-02, 002 T144 |
 
 ---
@@ -401,43 +401,43 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 
 ## Settings this feature adds
 
-The numbers (ST-xxx) are given when the plan is written (010 FR-090). Settings that exist already are named in the text above and are not repeated.
+They are ST-205 to ST-237 in the [catalogue](../010-configuration-engine/settings-catalog.md). Settings that exist already are named in the text above and are not repeated.
 
-| Setting | Default | Levels | Who may change it |
-|---|---|---|---|
-| فتح حساب جديد: مفتوح، بموافقة الأدمن، مقفول | مقفول | market | الأدمن بس |
-| ملف التعاقد للي بيفتح حسابه بنفسه | الافتراضي بتاع السوق (ST-138) | market | الأدمن بس |
-| طرق إرسال كود التسجيل وترتيبها | واتساب، ثم SMS، ثم إيميل. الطريقة اللي مش جاهزة بتتخطى | platform → market | الأدمن بس |
-| حد أكواد التسجيل في اليوم: للرقم، للـ IP | 5، 20 | platform → market | الأدمن بس |
-| كام شركة الشخص يفتحها بنفسه | 1 | market | الأدمن بس |
-| نص الشروط، ونسخته، وتاريخ بدايته | فاضي لحد L-10 | market | الأدمن بس |
-| كلمات ممنوعة في رابط المتجر | قايمة مبدئية | platform → market | الأدمن بس |
-| الرابط القديم بيحوّل على الجديد لمدة | 90 days | platform | الأدمن بس |
-| المستندات المطلوبة من التاجر، وإمتى | مفيش (L-03) | market → profile | الأدمن بس |
-| البضاعة الممنوعة | قايمة مبدئية (L-10) | market | الأدمن بس |
-| المطلوب قبل النشر | منتج واحد على الأقل | market → profile | الأدمن بس |
-| أسعار الشحن المبدئية للمتجر الجديد | قالب السوق | market | الأدمن بس |
-| تذكير المتجر اللي ما كملش، وإمتى رابطه يتفك | مرة بعد يوم، 90 + 14 days | market | الأدمن بس |
-| الشحن بإيدك | off (F-24) | market → company | الأدمن بس |
-| أسماء شركات الشحن في الشحن بإيدك | قايمة السوق | market → company | الأدمن والحساب |
-| رسايل العميل: اتشحن، اتسلّم، رجع | on | market → company | الأدمن والحساب |
-| مدة البلاغ عن مشكلة، ومدة الرد | 30 days، يومين شغل | market | الأدمن بس |
-| أسباب حظر الرقم | رفض الشحنة على الباب، طلبات وهمية، غير كده | market → company | الأدمن والحساب |
-| حظر رقم على المنصة كلها | off (L-05) | platform | الأدمن بس |
-| مدة حفظ بيانات الطلب الملغي قبل التأكيد | 90 days (L-04) | market | الأدمن بس |
-| تنفيذ طلب مسح البيانات: الأدمن، لوحده | الأدمن | platform → market | الأدمن بس |
-| تصميم المتجر: الأجزاء اللي التاجر يقدر يغيّرها | كلها | profile → company | الأدمن بس |
-| عدد التصميمات المحفوظة | 10 | platform | الأدمن بس |
-| مواقع مسموح التاجر يحط لينك ليها | مفيش | market → company | الأدمن بس |
-| عدد الدومينات لكل متجر | 3 | profile → company | الأدمن بس |
-| أكتر من خصم على نفس الطلب | off | market → company | الأدمن بس |
-| تقريب خصم النسبة | أقرب جنيه | market → company | الأدمن والحساب |
-| أسباب الاستبدال والترجيع | قايمة مبدئية | market → company | الأدمن والحساب |
-| تذكير بطلب استبدال ما اتردش عليه | 2 days | market → company | الأدمن والحساب |
-| أنواع حالات المراقبة وحدودها | كلها شغالة | platform → market | الأدمن بس |
-| أقصى هدية يديها شخص واحد من غير موافقة تانية | 100 ج.م (sample) | market | الأدمن بس |
-| «نبّهني لما يرجع»، ومدة حفظ الرقم، وحد الرسايل في اليوم | on, 90 days, 100 | market → company | الأدمن بس |
-| بيانات آخر طلب على نفس الجهاز | on | market → company | الأدمن بس |
+| ID | Setting | Default | Levels | Who may change it |
+|---|---|---|---|---|
+| ST-205 | فتح حساب جديد: مفتوح، بموافقة الأدمن، مقفول | مقفول | market | الأدمن بس |
+| ST-206 | ملف التعاقد للي بيفتح حسابه بنفسه | الافتراضي بتاع السوق (ST-138) | market | الأدمن بس |
+| ST-207 | طرق إرسال كود التسجيل وترتيبها | واتساب، ثم SMS، ثم إيميل. الطريقة اللي مش جاهزة بتتخطى | platform → market | الأدمن بس |
+| ST-208 | حد أكواد التسجيل في اليوم: للرقم، للـ IP | 5، 20 | platform → market | الأدمن بس |
+| ST-209 | كام شركة الشخص يفتحها بنفسه | 1 | market | الأدمن بس |
+| ST-210 | نص الشروط، ونسخته، وتاريخ بدايته | فاضي لحد L-10 | market | الأدمن بس |
+| ST-211 | كلمات ممنوعة في رابط المتجر | قايمة مبدئية | platform → market | الأدمن بس |
+| ST-212 | الرابط القديم بيحوّل على الجديد لمدة | 90 days | platform | الأدمن بس |
+| ST-213 | المستندات المطلوبة من التاجر، وإمتى | مفيش (L-03) | market → profile | الأدمن بس |
+| ST-214 | البضاعة الممنوعة | قايمة مبدئية (L-10) | market | الأدمن بس |
+| ST-215 | المطلوب قبل النشر | منتج واحد على الأقل | market → profile | الأدمن بس |
+| ST-216 | أسعار الشحن المبدئية للمتجر الجديد | قالب السوق | market | الأدمن بس |
+| ST-217 | تذكير المتجر اللي ما كملش، وإمتى رابطه يتفك | مرة بعد يوم، 90 + 14 days | market | الأدمن بس |
+| ST-218 | الشحن بإيدك | off (F-24) | market → company | الأدمن بس |
+| ST-219 | أسماء شركات الشحن في الشحن بإيدك | قايمة السوق | market → company | الأدمن والحساب |
+| ST-220 | رسايل العميل: اتشحن، اتسلّم، رجع | on | market → company | الأدمن والحساب |
+| ST-221 | مدة البلاغ عن مشكلة، ومدة الرد | 30 days، يومين شغل | market | الأدمن بس |
+| ST-222 | أسباب حظر الرقم | رفض الشحنة على الباب، طلبات وهمية، غير كده | market → company | الأدمن والحساب |
+| ST-223 | حظر رقم على المنصة كلها | off (L-05) | platform | الأدمن بس |
+| ST-224 | مدة حفظ بيانات الطلب الملغي قبل التأكيد | 90 days (L-04) | market | الأدمن بس |
+| ST-225 | تنفيذ طلب مسح البيانات: الأدمن، لوحده | الأدمن | platform → market | الأدمن بس |
+| ST-226 | تصميم المتجر: الأجزاء اللي التاجر يقدر يغيّرها | كلها | profile → company | الأدمن بس |
+| ST-227 | عدد التصميمات المحفوظة | 10 | platform | الأدمن بس |
+| ST-228 | مواقع مسموح التاجر يحط لينك ليها | مفيش | market → company | الأدمن بس |
+| ST-229 | عدد الدومينات لكل متجر | 3 | profile → company | الأدمن بس |
+| ST-230 | أكتر من خصم على نفس الطلب | off | market → company | الأدمن بس |
+| ST-231 | تقريب خصم النسبة | أقرب جنيه | market → company | الأدمن والحساب |
+| ST-232 | أسباب الاستبدال والترجيع | قايمة مبدئية، فيها «العميل غيّر رأيه» | market → company | الأدمن والحساب |
+| ST-233 | تذكير بطلب استبدال ما اتردش عليه | 2 days | market → company | الأدمن والحساب |
+| ST-234 | أنواع حالات المراقبة وحدودها | كلها شغالة | platform → market | الأدمن بس |
+| ST-235 | أقصى هدية يديها شخص واحد من غير موافقة تانية | 100 ج.م (sample) | market | الأدمن بس |
+| ST-236 | «نبّهني لما يرجع»، ومدة حفظ الرقم، وحد الرسايل في اليوم | on, 90 days, 100 | market → company | الأدمن بس |
+| ST-237 | بيانات آخر طلب على نفس الجهاز | on | market → company | الأدمن بس |
 
 ### Key Entities
 

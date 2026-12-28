@@ -6,7 +6,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 204 is the last one) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 237 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -35,6 +35,8 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-014 | قفل بيانات العميل عند المندوب بعد الشحنة | limit | 7 days | market → company | الأدمن والحساب | 009 FR-067 |
 | ST-015 | تكرار رقم الموبايل: مدة التنبيه | limit | off until set | company | الأدمن والحساب | 009 FR-025 |
 | ST-183 | مهلة مسح بيانات العميل لما يطلب | limit | 30 days | platform → market | الأدمن بس | 001 FR-081 |
+| ST-224 | مدة حفظ بيانات الطلب الملغي قبل التأكيد | limit | 90 days (L-04) | market | الأدمن بس | 014 FR-044 |
+| ST-225 | تنفيذ طلب مسح البيانات: الأدمن، لوحده | choice | الأدمن | platform → market | الأدمن بس | 014 FR-045 |
 
 ## تأكيد الطلبات · Order confirmation
 
@@ -67,6 +69,10 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-192 | تنبيه كذا حساب لنفس الشخص | switch | on | platform → market | الأدمن بس | 001 FR-086 |
 | ST-193 | تنبيه الكشف وبعده إلغاء | switch + limit | on, 30% in 30 days | market → company | الأدمن بس | 001 FR-086 |
 | ST-196 | تنبيه بوليصة شحن من غير طلب | switch | on | market → company | الأدمن بس | 001 FR-086 |
+| ST-221 | مدة البلاغ عن مشكلة، ومدة الرد | limit | 30 days، يومين شغل | market | الأدمن بس | 014 FR-030 |
+| ST-222 | أسباب حظر الرقم | list | رفض الشحنة على الباب، طلبات وهمية، غير كده | market → company | الأدمن والحساب | 014 FR-032 |
+| ST-223 | حظر رقم على المنصة كلها | switch | off (L-05) | platform | الأدمن بس | 014 FR-033 |
+| ST-234 | أنواع حالات المراقبة وحدودها | switch each + limit | كلها شغالة | platform → market | الأدمن بس | 014 FR-090 |
 
 ## الرسوم والمحفظة · Fees and wallet
 
@@ -93,6 +99,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-179 | شحن محفظة رجّعه البنك: بعد كام مرة الشركة تروح للمراجعة | limit | 2 | market | الأدمن بس | 001 FR-079 |
 | ST-184 | يتصرف الأول: الهدية، المدفوع | choice | الهدية | market | الأدمن بس | 001 FR-082 |
 | ST-185 | مدة الرصيد الهدية | limit | من غير انتهاء | market → company | الأدمن بس | 001 FR-082 |
+| ST-235 | أقصى هدية يديها شخص واحد من غير موافقة تانية | limit | 100 ج.م (sample) | market | الأدمن بس | 014 FR-092 |
 
 ## المتجر · Store
 
@@ -120,6 +127,21 @@ A company with more than one storefront can give each one its own value in this 
 | ST-189 | مين يدفع شحن الاستبدال، ومين يدفع شحن الترجيع | choice لكل نوع | العميل في الاتنين | company | الأدمن والحساب | 001 FR-084 |
 | ST-195 | منع أرقام التليفون واللينكات في كلام المنتجات والصفحات | switch | on | market → company | الأدمن بس | 001 FR-086 |
 | ST-144 | الوضع الليلي: فاتح بس، المستخدم يختار، زي الجهاز | choice | فاتح بس | platform → company | الأدمن بس | 001 FR-077 |
+| ST-211 | كلمات ممنوعة في رابط المتجر | list | قايمة مبدئية | platform → market | الأدمن بس | 014 FR-006 |
+| ST-212 | الرابط القديم بيحوّل على الجديد لمدة | limit | 90 days | platform | الأدمن بس | 014 FR-006 |
+| ST-215 | المطلوب قبل النشر | list | منتج واحد على الأقل | market → profile | الأدمن بس | 014 FR-012 |
+| ST-216 | أسعار الشحن المبدئية للمتجر الجديد | template | قالب السوق | market | الأدمن بس | 014 FR-012 |
+| ST-217 | تذكير المتجر اللي ما كملش، وإمتى رابطه يتفك | limit | مرة بعد يوم، 90 + 14 days | market | الأدمن بس | 014 FR-014 |
+| ST-226 | تصميم المتجر: الأجزاء اللي التاجر يقدر يغيّرها | switch each | كلها | profile → company | الأدمن بس | 014 FR-050 |
+| ST-227 | عدد التصميمات المحفوظة | limit | 10 | platform | الأدمن بس | 014 FR-051 |
+| ST-228 | مواقع مسموح التاجر يحط لينك ليها | list | مفيش | market → company | الأدمن بس | 014 FR-053 |
+| ST-229 | عدد الدومينات لكل متجر | limit | 3 | profile → company | الأدمن بس | 014 FR-054 |
+| ST-230 | أكتر من خصم على نفس الطلب | switch | off | market → company | الأدمن بس | 014 FR-062 |
+| ST-231 | تقريب خصم النسبة | choice | أقرب جنيه | market → company | الأدمن والحساب | 014 FR-061 |
+| ST-232 | أسباب الاستبدال والترجيع | list | قايمة مبدئية، فيها «العميل غيّر رأيه» | market → company | الأدمن والحساب | 014 FR-081 |
+| ST-233 | تذكير بطلب استبدال ما اتردش عليه | limit | 2 days | market → company | الأدمن والحساب | 014 FR-081 |
+| ST-236 | «نبّهني لما يرجع»، ومدة حفظ الرقم، وحد الرسايل في اليوم | switch + limit | on, 90 days, 100 | market → company | الأدمن بس | 014 FR-101 |
+| ST-237 | بيانات آخر طلب على نفس الجهاز | switch | on | market → company | الأدمن بس | 014 FR-102 |
 
 ## التوصيل والدفع عند الباب · Delivery and payment at the door
 
@@ -155,6 +177,9 @@ A company with more than one storefront can give each one its own value in this 
 | ST-168 | موافقة المندوب على التوصيل | switch | off | company | الأدمن والحساب | 009 US1 |
 | ST-169 | فصل الفروع | switch | off | company | الأدمن والمنفّذ | 009 FR-001 |
 | ST-170 | تحديث إجباري وإيقاف أبليكيشن المندوب | switch | off | platform → company | الأدمن بس | 009 FR-050 |
+| ST-218 | الشحن بإيدك | switch | off (F-24) | market → company | الأدمن بس | 014 FR-020 |
+| ST-219 | أسماء شركات الشحن في الشحن بإيدك | list | قايمة السوق | market → company | الأدمن والحساب | 014 FR-020 |
+| ST-220 | رسايل العميل: اتشحن، اتسلّم، رجع | switch each | on | market → company | الأدمن والحساب | 014 FR-022 |
 
 ## المبيعات والمناديب · Sales and agents
 
@@ -273,6 +298,14 @@ A company with more than one storefront can give each one its own value in this 
 | ST-137 | اللغات | list | عربي، إنجليزي | market → company | الأدمن والحساب | 002 FR-050 |
 | ST-138 | ملف التعاقد الافتراضي | choice | المتجر الأساسي | market | الأدمن بس | 010 FR-032 |
 | ST-139 | تنبيه نهاية التعاقد | limit | 30 days | platform | الأدمن بس | 010 US2 |
+| ST-205 | فتح حساب جديد: مفتوح، بموافقة الأدمن، مقفول | choice | مقفول | market | الأدمن بس | 014 FR-001 |
+| ST-206 | ملف التعاقد للي بيفتح حسابه بنفسه | choice | الافتراضي بتاع السوق (ST-138) | market | الأدمن بس | 014 FR-002 |
+| ST-207 | طرق إرسال كود التسجيل وترتيبها | ordered list | واتساب، ثم SMS، ثم إيميل. الطريقة اللي مش جاهزة بتتخطى | platform → market | الأدمن بس | 014 FR-003 |
+| ST-208 | حد أكواد التسجيل في اليوم: للرقم، للـ IP | limit | 5، 20 | platform → market | الأدمن بس | 014 FR-003 |
+| ST-209 | كام شركة الشخص يفتحها بنفسه | limit | 1 | market | الأدمن بس | 014 FR-005 |
+| ST-210 | نص الشروط، ونسخته، وتاريخ بدايته | text | فاضي لحد L-10 | market | الأدمن بس | 014 FR-004 |
+| ST-213 | المستندات المطلوبة من التاجر، وإمتى | list | مفيش (L-03) | market → profile | الأدمن بس | 014 FR-007 |
+| ST-214 | البضاعة الممنوعة | list | قايمة مبدئية (L-10) | market | الأدمن بس | 014 FR-008 |
 
 ## Fixed rules · قواعد ثابتة
 
