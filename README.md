@@ -50,4 +50,6 @@ Across features: [open decisions](specs/open-items.md) · [answer to the GLM rev
 
 ## Design exports
 
+**In Figma:** [E-commerce platform design](https://www.figma.com/design/TYpXt38ED06BhvM17W3zJI/E-commerce-platform-design) has the same 468 screens as editable layers (copied on 28 December 2026; private, in Hassan's drafts). The files below stay the source of truth. To copy them again after a design round: [tools/figma-import](tools/figma-import/README.md).
+
 Files `1`–`14` in the root are the Claude Duet HTML exports (round 11 with retest fixes, 22 December 2026; 468 screens), saved as `.txt`; rename to `.html` to open in a browser. Files `8`–`14` are new in round 6: 8 App shell and navigation, 9 Delivery ops and courier app, 10 Accounting, invoices and tax, 11 Integrations and marketplaces, 12 Reports and dashboards, 13 Purchasing, inventory, sales and agents, 14 ERP setup and implementer console. For files 5 and 6 the `.bin` and `.txt` copies are identical. What each round changed is in [Round 5 report.md](Round%205%20report.md), [Round 6 report.md](Round%206%20report.md), [Round 6 retest fixes.md](Round%206%20retest%20fixes.md), [Round 7 retest and fixes.md](Round%207%20retest%20and%20fixes.md) and [Round 10 fixes report.md](Round%2010%20fixes%20report.md), and the spec is in `E-commerce platform design spec.docx` / `.pdf`.
