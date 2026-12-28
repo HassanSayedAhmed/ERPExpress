@@ -72,7 +72,7 @@ specs/014-store-launch/
 │   ├── launch-api.yaml        # sign-up, store, dashboard, admin, webhooks
 │   └── launch-flows.md        # what is saved together, events, services between modules
 ├── checklists/requirements.md
-└── tasks.md                   # T401 onward, from /speckit-tasks
+└── tasks.md                   # T401 to T539
 ```
 
 ### Source Code (repository root)
@@ -117,15 +117,15 @@ tests/
 
 | Stage | Contents | Shown at the end |
 |---|---|---|
-| **A1. Base** | the new tables and changed columns, the gate, the eraser interface and its build check, stand-ins | The 80 cases of the trial pass on tables made by migrations |
+| **A1. Base** | the new tables and changed columns, the gate, the eraser interface and its build check, the admin dialog, stand-ins | The 80 cases of the trial pass on tables made by migrations |
 | **A2. Send and close** (US2) | shipments, steps, messages, stock back, many orders | **An order goes from «مؤكد» to «اتسلّم»** |
-| **A3. Open a store** (US1) | sign-up, terms, eight steps, look maker, publishing, links | A new phone number has a store in 10 minutes |
-| **A4. Problems and the platform** (US3, US4) | reports, adjustments, blocks, admin dialog, finding, fee simulation, documents | A wrong fee comes back with two people |
+| **A3. Open a store** (US1) | sign-up, terms, documents, eight steps, look maker, publishing, links | A new phone number has a store in 10 minutes |
+| **A4. Problems and the platform** (US3, US4) | reports, adjustments, blocks, finding, fee simulation, the first list of cases | A wrong fee comes back with two people |
 | **A5. Data and number** (US5) | erasing, cleaning cancelled orders, two numbers | The privacy search finds nothing |
 | **A6. Checks of A** | races, privacy, accessibility, quickstart 1 to 35 | **Ready for the first real merchant**, with the [other needs](spec.md#before-the-first-real-merchant) |
 | **B1. Brand** (US6) | look editor, pages, menus, domains, closing | A store on its own domain |
 | **B2. Sell more safely** (US7, US8, US9) | discounts, card, exchange and return | Quickstart 42 to 57 |
-| **B3. Watch** (US10) | cases, cost, gifts, health, moving a company | SC-009 is measured |
+| **B3. Watch** (US10) | the other cases, cost, gifts, health, moving a company | SC-009 is measured |
 | **C1. Reviews and alerts** (US11) | reviews, «نبّهني لما يرجع» | Quickstart 63 to 65 |
 | **C2. Many products** (US12) | import, changes to many | Quickstart 66 and 67 |
 
@@ -142,7 +142,7 @@ A2 comes before A3 on purpose. The platform admin can create the first companies
 | FR-005 | N-02 (lock on the user); ST-209 |
 | FR-006 | N-04; `StorefrontHost`; ST-211, ST-212 |
 | FR-007 | `MerchantDocument`; ST-213 |
-| FR-008 | ST-214; a detector of N-16 |
+| FR-008 | ST-214; the first list of cases, in release A (N-16) |
 | FR-010 | `SetupTask` of 002; launch-flows §2 |
 | FR-011 | N-06; `StoreLook`; `ILookMaker` |
 | FR-012 | launch-flows §2; ST-215, ST-216 |

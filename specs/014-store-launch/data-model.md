@@ -78,7 +78,7 @@ TenantId, KindItemId (ST-213), StorageKey, State (waiting · accepted · refused
 | CertificateEndsAt?, CertificateCheckedAt? | measured by us (N-05). Own domains only |
 | ToldAt? | when the merchant was last told about a problem |
 
-- One primary active host for each store.
+- One primary active host for each store (`IsPrimary`, 002).
 - A `released` row can be taken by any store. The rest cannot.
 - The ask of Caddy reads the row by its host: `own` and `active` → yes.
 
@@ -134,7 +134,9 @@ One open report for each order, held by the database.
 
 `CK_WalletAdjustment_TwoPeople`: when `NeedsSecond` is on and the state is approved or done, `DecidedBy` is filled and is not `RequestedBy`.
 
-### Case, CaseEvent · B (N-16)
+### Case, CaseEvent · A (N-16)
+
+Release A makes the tables and a first list with two kinds: forbidden goods, and a name to look at (FR-008). Release B adds the rest.
 
 - **Case**: TenantId, Kind (item of ST-234), State (open · warned · under_review · closed), Score (0 to 100), Evidence (numbers and ids, JSON), AssignedTo?, OpenedAt, ClosedAt?, CloseReason?. One case that is not closed for each company and kind. Closing needs a reason.
 - **CaseEvent** (once): CaseId, Kind (opened · evidence · note · warned · review · closed), ActorId?, Text?, At.
@@ -339,7 +341,7 @@ A piece that comes back good is a stock movement of the type `return`. A damaged
 
 ## Other · A to C
 
-- **StoreGate** (schema `cfg`, B): one row for each company, State (open · paused · moved). Read with a shared lock by each write transaction (N-19).
+- **StoreGate** (schema `cfg`, A): one row for each company, State (open · paused · moved). Read with a shared lock by each write transaction (N-19).
 - **ImportMap** (schema `doc`, C): Kind, HeadingsHash (unique together), Map.
 
 ---

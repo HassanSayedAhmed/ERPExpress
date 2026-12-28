@@ -23,7 +23,7 @@ The base choices (T-01 to T-29 in [002](../002-erp-foundation/research.md), C-01
 | N-13 | Discounts | A counter with a guarded update, and one line for each use | B | medium |
 | N-14 | Card orders | The order waits for its charge moment. A notice is a signal, the gateway's answer decides | B | medium |
 | N-15 | Exchange and return | One request record. The parcel is a shipment of N-07 | B | easy |
-| N-16 | Cases | One table, one open case for each company and kind | B | easy |
+| N-16 | Cases | One table, one open case for each company and kind | A for two kinds, B | easy |
 | N-17 | Cost of WhatsApp | Meta's daily cost, shared by the number of messages of each store | B | easy |
 | N-18 | Gift balance | Grants with what is left of each, spent by end date | B | medium |
 | N-19 | Moving a company | Copy while it works, then a short pause behind a gate in the database | B | **hard** |
@@ -205,6 +205,8 @@ What we read changes the picture of 001 FR-080:
 - The number of pieces asked for can never be more than the number delivered. The check runs under the lock on the order.
 
 ### N-16 Cases
+
+*FR-008 belongs to release A and sends a product to the review list. So the tables, the list and closing come in A. The other kinds and actions come in B.*
 
 - **Decision**: a detector for each kind of alert reads `TenantDay`, `OwnerMark` or an event, and opens a `Case` or adds evidence to the open one. One open case for each company and kind, held by the database.
 - The evidence is numbers and ids. The score is from 0 to 100, from how far the number is past its limit, so the list has an order. It decides nothing.
