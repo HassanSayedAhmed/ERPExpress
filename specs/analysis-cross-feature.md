@@ -568,3 +568,33 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 | V-05 | MEDIUM | «الدعم والشكاوى» can be turned on for 200 ج.م a month in ER-01, as customer complaints for a store. Its only requirement (009 FR-091) and its only screen (OP-24) are P3 and for a shipping company | Keep it closed until it is built. Decide if a store needs it, and write that requirement |
 | V-06 | MEDIUM | Round 12 was delivered and retested, but the reports are not committed: two worktrees have a different `retest-round12.md`. `main` still says that message 14 was not sent | Keep the newer one (`reverent-kepler-97d410`), fix R12G-01 to R12G-04, and merge |
 | V-07 | LOW | README and the plans of 002 and 010 name constitution v2.0.0. It is v2.1.0. `design-quality.md` still has the failures of round 4 | Update them with the next change |
+
+## 19. Analysis of the store launch, 014 (2026-12-28)
+
+`/speckit-analyze` on [014](014-store-launch/spec.md), at `f03b23e`. 64 requirements and 139 tasks. Every requirement had a task, and 23 findings came out: 2 critical, 7 high, 10 medium, 4 low. 20 are fixed the same day. Three wait for the owner.
+
+| ID | Severity | Finding | State |
+|---|---|---|---|
+| D1 | CRITICAL | Numbers of the business with no setting | Fixed: ST-238 to ST-242 |
+| D2 | CRITICAL | FR-055 keeps the messages of a closed store. Principle VI says none | **Open: F-27** |
+| D3 | HIGH | An order over the limits can stay forever, and the plan marked Principle IV as passed | The plan says it now. **Open: F-26** |
+| I1 | HIGH | The deletion of a blocked shopper could never end | Fixed: launch-flows §6 |
+| I2 | HIGH | Cleaning one cancelled order by the phone would empty the other orders of the shopper | Fixed: an eraser works for a shopper or for one order |
+| I3 | HIGH | The plan said that all screens are drawn. 13 are missing, and no task waited for them | Fixed: plan, and a table in the tasks |
+| U1 | HIGH | A person with an account could not open a company | Fixed: `/api/me/companies`, `User.CompanyLimit` |
+| U2 | HIGH | The merchant could edit the list of tracking sites that protects shoppers | Fixed: ST-219 |
+| E1 | HIGH | 10 fields added to older tables were in no task | Fixed: T414, T424, T489, T502, T517 |
+| D4 | MEDIUM | The build order differs from the constitution | **Open: F-28** |
+| I4 | MEDIUM | Release A used ST-234 before it was loaded | Fixed: T462 |
+| I5 | MEDIUM | The 80 trial cases had no place in most stories | Fixed: a rule in the tasks, and T538 |
+| I6 | MEDIUM | SC-004 did not agree with ST-045 | Fixed: SC-004 |
+| U3 | MEDIUM | A late card payment, when the code has no use left | Fixed: ST-244 |
+| U4 | MEDIUM | What stops while a document is missing | Fixed: ST-243, launch-flows §2 |
+| E2 | MEDIUM | Changing the country had no flow | Fixed: launch-flows §2, T437 |
+| E3 | MEDIUM | The warning on a manual order was tested and never built | Fixed: T451 |
+| E4 | MEDIUM | No test for a new version of the terms, documents, forbidden goods and export limits | Fixed: scenarios 68, 71, 72, 78, and their tests |
+| A1 | MEDIUM | The number at its limit for the day | Fixed: ST-240, launch-flows §7 |
+| I7 | LOW | FR-053 named the wrong setting | Fixed: ST-228 |
+| I8 | LOW | The wording of 008 waited for F-24 with no reason | Fixed: T539, T481 |
+| U5 | LOW | Nobody told the people who left a phone for a closed market | Fixed: T432 |
+| U6 | LOW | The list of new permissions was not complete | Fixed: FR-111 |

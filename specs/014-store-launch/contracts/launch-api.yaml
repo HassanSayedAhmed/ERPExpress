@@ -83,6 +83,17 @@ paths:
         '202': { description: Done }
         '422': { $ref: '#/components/responses/Problem' }
         '429': { $ref: '#/components/responses/Problem' }
+  /api/me/companies:
+    post:
+      tags: [sign-up]
+      summary: 'Another company for the signed-in person, with no code (flows §1). 409 `company_limit`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewCompany' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /api/app/setup/store:
     get:
       tags: [sign-up]
@@ -147,6 +158,7 @@ paths:
   /api/app/terms:
     get:
       tags: [sign-up]
+      x-permission: account.owner
       summary: 'The terms this owner has to agree to, if any'
       responses:
         '200': { description: Done }
@@ -386,7 +398,7 @@ paths:
     post:
       tags: [orders]
       x-permission: orders.ship
-      summary: 'Delivered, partly delivered, not delivered, returned, or a correction'
+      summary: 'Delivered, partly delivered, not delivered, returned, or a correction, which also needs `orders.correct_step`'
       parameters:
         - { $ref: '#/components/parameters/IdempotencyKey' }
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Step' } } } }
@@ -731,6 +743,17 @@ paths:
       responses:
         '200': { description: Done }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/users/{id}/company-limit:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [admin]
+      x-permission: platform.sign_ups
+      summary: 'How many companies this person may own, with a reason. Empty = ST-209'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyLimit' } } } }
+      responses:
+        '200': { description: Done }
         '422': { $ref: '#/components/responses/Problem' }
   /api/admin/documents:
     get:
@@ -1100,6 +1123,8 @@ components:
     Record: { type: object, description: 'The fields of data-model.md, with `version` when it is a change' }
     SignUp: { type: object, required: [market, name, phone, email, password, termsVersion], properties: { market: { type: string }, name: { type: string }, phone: { type: string }, email: { type: string }, password: { type: string }, termsVersion: { type: string } } }
     Code: { type: object, required: [code], properties: { code: { type: string, minLength: 6, maxLength: 6 } } }
+    NewCompany: { type: object, required: [market, termsVersion], properties: { market: { type: string }, termsVersion: { type: string } } }
+    CompanyLimit: { type: object, required: [reason], properties: { limit: { type: [integer, 'null'], minimum: 1 }, reason: { type: string, minLength: 3, maxLength: 500 } } }
     Interest: { type: object, required: [market, phone, agreed], properties: { market: { type: string }, phone: { type: string }, agreed: { type: boolean, const: true } } }
     Link: { type: object, required: [name], properties: { name: { type: string, minLength: 3, maxLength: 30, pattern: '^[a-z0-9]([a-z0-9-]*[a-z0-9])$' } } }
     Agree: { type: object, required: [termsVersion], properties: { termsVersion: { type: string } } }

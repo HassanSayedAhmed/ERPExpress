@@ -44,7 +44,7 @@ The technical approach in five lines:
 
 **Constraints**: a promotion or a closing is all or nothing inside one company; no number typed in a business rule; the engine must answer from memory when the platform store is slow
 
-**Scale/Scope**: 1,400 companies, 237 settings, 20 profiles at launch, and 10 times as many later. 9 admin screens and the company settings hub
+**Scale/Scope**: 1,400 companies, 244 settings, 20 profiles at launch, and 10 times as many later. 9 admin screens and the company settings hub
 
 **NEEDS CLARIFICATION**: none. Open legal points stay in their safe state (L-06: «جزئي» and «ظاهر» off; L-07: nothing is deleted)
 
@@ -115,7 +115,7 @@ web/projects/shared/config/                  # settings client, feature check, l
 
 ## What works with this build
 
-237 rows are in the catalogue. 40 have 002 or 010 as their source. 35 of them work at the end of this build. The other five need a later feature: ST-012, ST-022 and ST-141 (the first slice), ST-108 (006), ST-145 (009). The rows of the other modules load when each module ships (C-01).
+244 rows are in the catalogue. 40 have 002 or 010 as their source. 35 of them work at the end of this build. The other five need a later feature: ST-012, ST-022 and ST-141 (the first slice), ST-108 (006), ST-145 (009). The rows of the other modules load when each module ships (C-01).
 
 ## Requirement coverage
 

@@ -53,9 +53,13 @@ The [rules for every table](../002-erp-foundation/data-model.md#rules-for-every-
      └──(24 hours)──> ended, then deleted
 ```
 
-After `done`, the contact fields and the hash of the password are emptied. The user has them.
+The 24 hours are ST-238. After `done`, the contact fields and the hash of the password are emptied. The user has them.
 
-**SignUpInterest** · A: MarketCode, Phone 🔒, AgreedAt, State (waiting · told). For a market that is closed (US1.9). The phone is emptied after the message.
+A signed-in person who opens another company gets a row that starts at `proved`, with `UserId` and no contact fields.
+
+**User** (002) gets `CompanyLimit?`: the number for this person. Empty = ST-209. Only an admin changes it, with a reason. The companies counted are the ones with this person in `Tenant.OwnerUserId`.
+
+**SignUpInterest** · A: MarketCode, Phone 🔒, AgreedAt, State (waiting · told). For a market that is closed (US1.9). When ST-205 opens, each one gets one message, and then the phone is emptied.
 
 **SendCount** · A: Kind (code_phone · code_ip), KeyHash, Day (key together), Count. Counted with a guarded update against ST-208. Deleted after 2 days.
 
@@ -92,11 +96,11 @@ Host, TenantId, StorefrontId, Token (random), PointsToUs, HasToken (yes · no ·
     └──> dropped
 ```
 
-`own` hosts are checked again each day. When the records are gone for 3 days, the host becomes `failed`, the free link is the primary one, and the merchant is told.
+`own` hosts are checked again each day. The 7 days and the 3 days here are ST-239. When the records are gone for 3 days, the host becomes `failed`, the free link is the primary one, and the merchant is told.
 
 ### SenderNumber · A (N-12)
 
-PhoneNumberRef, AccountRef, PortfolioRef (names at Meta), Role (main · standby), State (active · stopped · closed), IsSending, StoppedAt?, StoppedReason?, StoppedBy? (empty = by itself), DailyLimit?, LimitCheckedAt?. **One row only has `IsSending`.** A stopped number cannot be the one that sends.
+PhoneNumberRef, AccountRef, PortfolioRef (names at Meta), Role (main · standby), State (active · stopped · closed), IsSending, StoppedAt?, StoppedReason?, StoppedBy? (empty = by itself), DailyLimit?, LimitCheckedAt?. **One row only has `IsSending`.** A stopped number cannot be the one that sends. A number at its limit for the day is `stopped` with the reason `limit`, and `active` again when Meta accepts (ST-240).
 
 **MetaCostDay** · B: SenderNumberId, Day, Country, Category (key together), Messages, Cost, Currency, ReadAt.
 
@@ -177,7 +181,7 @@ Release A makes the tables and a first list with two kinds: forbidden goods, and
 ### Additions to tables of 013
 
 - **TopUpRoute**: Reference (index, not unique).
-- **WebhookInbox**: TenantId?, ConnectionId?. New source `kashier`, and `paymob_store` for the gateway of a merchant. `ProviderEventId` for these = connection + payment + kind + state.
+- **WebhookInbox**: TenantId?, ConnectionId?. New values of `Source`: `kashier`, and `paymob_store` for the gateway of a merchant. `ProviderEventId` for these = connection + payment + kind + state.
 
 ---
 
@@ -330,13 +334,13 @@ A piece that comes back good is a stock movement of the type `return`. A damaged
 
 ## Messages (schema `msg`)
 
-`WhatsAppMessage` (013) gets **SenderNumberId?** and more purposes: code · shipped · delivered · returned · erasure · rate · back_in_stock. A sign-up code has no company, so it is a row of the platform's own company.
+`WhatsAppMessage` (013) gets **SenderNumberId?** and new values of `Purpose`: code · shipped · delivered · returned · erasure · market_open · rate · back_in_stock. A sign-up code has no company, so it is a row of the platform's own company.
 
 ## Wallet (schema `bil`) · B
 
 - **GiftGrant**: WalletId, Amount, *Left*, Currency, Reason, GivenBy, StartsAt, EndsAt?, State (open · used · ended), WalletEntryId, AdjustmentId?. `Left` is from 0 to the amount.
 - **GiftUse** (once): GrantId, WalletEntryId (key together), Amount (over 0 = spent, under 0 = came back).
-- **WalletEntry** (013): new types `gift` and `gift_ended`.
+- **WalletEntry** (013): new values of `Type`: `gift` and `gift_ended`.
 - `Wallet.GiftBalance` = the sum of `Left`. A daily check says so if it is not.
 
 ## Other · A to C
@@ -357,23 +361,23 @@ A piece that comes back good is a stock movement of the type `return`. A damaged
 | Review.FirstName | everyone, after it is shown |
 | ReturnRequest note and photo | the permission to see customer data |
 
-**Each 🔒 field has an eraser** (N-11). The list for one phone in one company: OrderContact, OrderOrigin and the phone hash of orders (013); Customer and CustomerAddress (013); RecordHistory (002); custom fields marked personal (002); DiscountUse hash; StockAlert; Review name; ReturnRequest note and photo. BlockedNumber stays.
+**Each 🔒 field has an eraser** (N-11). The list for one phone in one company: OrderContact, OrderOrigin and the phone hash of orders (013); Customer and CustomerAddress (013); RecordHistory (002); custom fields marked personal (002); DiscountUse hash; StockAlert; Review name; ReturnRequest note and photo. BlockedNumber stays, and the check after the deletion does not look at it.
 
 ## Settings that this feature reads
 
-New: ST-205 to ST-237 ([catalogue](../010-configuration-engine/settings-catalog.md), and the table in the [spec](spec.md#settings-this-feature-adds)).
+New: ST-205 to ST-244 ([catalogue](../010-configuration-engine/settings-catalog.md), and the table in the [spec](spec.md#settings-this-feature-adds)).
 
 | For | New | From before |
 |---|---|---|
-| Sign-up and steps | ST-205 to ST-217 | ST-047, ST-048, ST-049, ST-057, ST-134, ST-138 |
+| Sign-up and steps | ST-205 to ST-217, ST-238, ST-243 | ST-047, ST-048, ST-049, ST-057, ST-134, ST-138 |
 | Sending | ST-218 to ST-220 | ST-054, ST-064, ST-065 |
 | Problems and blocks | ST-221 to ST-223 | ST-019, ST-030, ST-031, ST-045 |
-| Shopper data and number | ST-224, ST-225 | ST-013, ST-181 to ST-183 |
-| Look, pages, domains | ST-226 to ST-229 | ST-055, ST-056, ST-195 |
+| Shopper data and number | ST-224, ST-225, ST-240 | ST-013, ST-181 to ST-183 |
+| Look, pages, domains | ST-226 to ST-229, ST-239 | ST-055, ST-056, ST-195 |
 | Discounts | ST-230, ST-231 | ST-052 |
-| Card | | ST-044, ST-142, ST-180 |
+| Card | ST-244 | ST-044, ST-142, ST-180 |
 | Exchange and return | ST-232, ST-233 | ST-154, ST-186 to ST-189 |
-| Misuse, cost, gift | ST-234, ST-235 | ST-012, ST-023 to ST-027, ST-046, ST-152, ST-179, ST-184, ST-185, ST-192 to ST-194, ST-196 |
+| Misuse, cost, gift, moving, similar companies | ST-234, ST-235, ST-241, ST-242 | ST-012, ST-023 to ST-027, ST-046, ST-152, ST-179, ST-184, ST-185, ST-192 to ST-194, ST-196 |
 | Reviews, alerts, files | ST-236, ST-237 | ST-053, ST-127, ST-172 |
 
 Rules when a setting is saved, beside R-01 to R-09:

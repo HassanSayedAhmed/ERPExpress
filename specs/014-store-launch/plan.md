@@ -28,7 +28,7 @@ The tables were tried on a real SQL Server before this plan was written: 80 of 8
 **Project Type**: web application, added to the existing repository
 **Performance Goals**: SC-003, SC-006 to SC-009, and Caddy's question under 10 ms at the server
 **Constraints**: 10 GB for one Express database. No personal data in logs, events or messages to others. 250 people a day on WhatsApp until Meta verifies the business (N-12)
-**Scale/Scope**: 1,400 companies, 64 requirements, 87 API paths, 33 new settings. The screens are already drawn (files 2, 4, 5 and 6)
+**Scale/Scope**: 1,400 companies, 64 requirements, 89 API paths, 40 new settings. Most screens are drawn (files 3 to 7). 13 screens or groups of screens are not ([list](spec.md#screens-to-design)), and their tasks wait for T402
 
 No open technical question stops the plan. Two things are read from search results only and are checked by the first task that uses them ([sources](research.md#sources)).
 
@@ -41,9 +41,9 @@ No open technical question stops the plan. Two things are read from search resul
 | I Pay for confirmed orders | ✅ | A card order is charged once, at the payment. Test orders, exchanges and blocked orders have no fee. A return does not give the fee back |
 | II Prepaid wallet | ✅ | Adjustments and gifts are lines. Nothing else changes a balance |
 | III Customer data | ✅ | Hashes for blocks and codes, one eraser for each 🔒 field, 30 minutes for the admin with a reason, no digits in any admin list |
-| IV WhatsApp confirmation | ✅ | Standby number. A blocked order ends by itself. One order of 013 can still stay forever (G-6). The answer is with the owner (F-26) |
+| IV WhatsApp confirmation | ⚠️ F-26 | Standby number. A blocked order ends by itself. One order of 013 can still stay forever (G-6). The answer is with the owner (F-26) |
 | V Card orders | ✅ | In the merchant's own gateway. Confirmed only by the gateway's answer. The first real card needs 003 US2 |
-| VI Store status | ✅ | «قيد المراجعة» stays the action of 002. No case changes a company by itself. Closing a store stops new orders only |
+| VI Store status | ⚠️ F-27 | «قيد المراجعة» stays the action of 002. No case changes a company by itself. Closing a store stops new orders only, and the principle says no messages at all. The owner decides the wording |
 | VII Arabic first | ✅ | Eight steps, one question each, on a phone first, in both languages |
 | VIII Accountability | ✅ | One admin dialog, a reason for each action, two people for money, every view of data in the audit log |
 | IX One source of truth | ✅ | One shipment record for hand, carrier and courier. The order state follows it. The numbers inside pages come from the settings |
@@ -53,9 +53,9 @@ No open technical question stops the plan. Two things are read from search resul
 | XIII Self-explanatory | ✅ | Each refusal says how to fix it, such as the missing record of a domain |
 | XIV Integration first | ✅ | Named events, one notification matrix, carriers and gateways behind the interfaces of 003 |
 | XV Data and reporting | ✅ | `TenantDay` for the platform's numbers, scope columns on every new record |
-| XVI Everything is configured | ✅ | ST-205 to ST-237. A feature that is not decided starts closed: sign-up, shipping by hand, platform block |
+| XVI Everything is configured | ✅ | ST-205 to ST-244. A feature that is not decided starts closed: sign-up, shipping by hand, platform block |
 
-**After the design**: passes, with no violation to justify. One point needs the owner's word: shipping by hand (FR-020) changes 001 FR-030 and 009 FR-080. It is built closed (ST-218), so those rules hold until the owner opens it.
+**After the design**: passes, except two points that wait for the owner: orders over the limits that never end (F-26), and the messages of a closed store (F-27). The build order also differs from the constitution (F-28). One more needs the owner's word: shipping by hand (FR-020) changes 001 FR-030 and 009 FR-080. It is built closed (ST-218), so those rules hold until the owner opens it.
 
 ## Project Structure
 
@@ -106,7 +106,7 @@ tests/
 
 ## Place in the build order
 
-**Proposed**: 013 → release A → 005 → the rest as the constitution says. Release B and C run beside 005 and 006.
+**Proposed (F-28)**: 013 → release A → 005 → the rest as the constitution says. Release B and C run beside 005 and 006.
 
 - Release A needs all of 013. It also needs these parts of 002: creating a company (T058), its status (T059), the company pages (T062, T067), notifications (T100).
 - The first real merchant needs a way to send a parcel. The suggestion of F-24 is the first carrier (003 US1) right after release A, with shipping by hand open until then.
@@ -117,14 +117,14 @@ tests/
 
 | Stage | Contents | Shown at the end |
 |---|---|---|
-| **A1. Base** | the new tables and changed columns, the gate, the eraser interface and its build check, the admin dialog, stand-ins | The 80 cases of the trial pass on tables made by migrations |
+| **A1. Base** | the shared tables and changed columns, the gate, the eraser interface and its build check, the admin dialog, stand-ins | Their cases of the trial pass on tables made by migrations. Each story then brings its own tables and cases |
 | **A2. Send and close** (US2) | shipments, steps, messages, stock back, many orders | **An order goes from «مؤكد» to «اتسلّم»** |
 | **A3. Open a store** (US1) | sign-up, terms, documents, eight steps, look maker, publishing, links | A new phone number has a store in 10 minutes |
 | **A4. Problems and the platform** (US3, US4) | reports, adjustments, blocks, finding, fee simulation, the first list of cases | A wrong fee comes back with two people |
 | **A5. Data and number** (US5) | erasing, cleaning cancelled orders, two numbers | The privacy search finds nothing |
-| **A6. Checks of A** | races, privacy, accessibility, quickstart 1 to 35 | **Ready for the first real merchant**, with the [other needs](spec.md#before-the-first-real-merchant) |
+| **A6. Checks of A** | races, privacy, accessibility, quickstart 1 to 35 and 68 to 76 | **Ready for the first real merchant**, with the [other needs](spec.md#before-the-first-real-merchant) |
 | **B1. Brand** (US6) | look editor, pages, menus, domains, closing | A store on its own domain |
-| **B2. Sell more safely** (US7, US8, US9) | discounts, card, exchange and return | Quickstart 42 to 57 |
+| **B2. Sell more safely** (US7, US8, US9) | discounts, card, exchange and return | Quickstart 42 to 57, and 77 |
 | **B3. Watch** (US10) | the other cases, cost, gifts, health, moving a company | SC-009 is measured |
 | **C1. Reviews and alerts** (US11) | reviews, «نبّهني لما يرجع» | Quickstart 63 to 65 |
 | **C2. Many products** (US12) | import, changes to many | Quickstart 66 and 67 |
@@ -139,9 +139,9 @@ A2 comes before A3 on purpose. The platform admin can create the first companies
 | FR-002 | N-02; `SignUp`; ST-206 |
 | FR-003 | launch-flows §1; `SendCount`; ST-207, ST-208 |
 | FR-004 | N-03; `TermsAcceptance`; ST-210 |
-| FR-005 | N-02 (lock on the user); ST-209 |
+| FR-005 | N-02 (lock on the user); ST-209; `User.CompanyLimit`; launch-api `/me/companies` |
 | FR-006 | N-04; `StorefrontHost`; ST-211, ST-212 |
-| FR-007 | `MerchantDocument`; ST-213 |
+| FR-007 | `MerchantDocument`; ST-213, ST-243; launch-flows §2 |
 | FR-008 | ST-214; the first list of cases, in release A (N-16) |
 | FR-010 | `SetupTask` of 002; launch-flows §2 |
 | FR-011 | N-06; `StoreLook`; `ILookMaker` |
@@ -197,7 +197,7 @@ A2 comes before A3 on purpose. The platform admin can create the first companies
 | FR-104 | the list actions of 002; N-21 |
 | FR-110 | launch-flows §14; the matrix of 002 |
 | FR-111 | `x-permission` on each operation of launch-api |
-| FR-112 | ST-205 to ST-237 in the catalogue |
+| FR-112 | ST-205 to ST-244 in the catalogue |
 | FR-113 | the list, page and form parts of 002; the e2e check of stages A6, B and C |
 
 ## Risks

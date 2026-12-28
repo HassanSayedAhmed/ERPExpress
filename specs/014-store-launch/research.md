@@ -59,11 +59,11 @@ The base choices (T-01 to T-29 in [002](../002-erp-foundation/research.md), C-01
   - `SignUp` holds what the person typed and the code, before there is a user or a company. The password is hashed at once.
   - After the right code: the phone has a user → the answer is «عندك حساب» and the sign-in page. Otherwise the user is made, and the company with the steps of 002 (T058).
   - `Tenant.SignUpId` is unique, so a repeated step finds the same company.
-  - The number of companies of one person (ST-209) is counted under a lock on the user row.
+  - The number of companies of one person (ST-209) is counted under a lock on the user row. A person who has an account opens another company after signing in, with no code. Without this, the limit could never be more than one, and a team member of one store could not open their own.
   - What the merchant types in the eight steps is saved in the real records of the company. The state of each step is a `SetupTask` of 002. There is no second copy.
 - **Why**: a company made before the code would let anyone fill the database with empty companies. The code comes first, and the phone is known only to the one who holds it.
 - **Limits of ST-208** are one counter row for each phone and day, and for each connection and day, with a guarded update. Two requests at once cannot both take the last one.
-- An unproved sign-up is deleted after 24 hours. It is personal data of someone who never became a customer.
+- An unproved sign-up is deleted after 24 hours (ST-238). It is personal data of someone who never became a customer.
 - **The code on WhatsApp** uses Meta's authentication template. Its text is fixed by Meta, and we choose only the language and the end time [1]. So the drawn message text cannot be used, and the store voice does not apply to it.
 - **Rejected**: making the user first with a "not proved" state. Every other query on users would have to remember it.
 
@@ -110,13 +110,13 @@ The base choices (T-01 to T-29 in [002](../002-erp-foundation/research.md), C-01
 - **Why**: 003 and 009 then add carriers and not a second history. The order page, the messages and the reports read one table.
 - The order moves because the shipment says so (008 FR-002). Delivery calls the owner of the source in the same transaction (`IShipmentSource`), so it does not know orders. `shipment.moved` is published for the others.
 - A correction is a new event that points to the wrong one. Nothing is edited.
-- The link for the shopper must be on the site written on the carrier's item in ST-219, or on a site of ST-228. Otherwise a fake store could send its shoppers to any page.
+- The link for the shopper must be on the site written on the carrier's item in ST-219, or on a site of ST-228. Otherwise a fake store could send its shoppers to any page. So only the admin writes the site of a carrier. A name that the merchant adds has no site.
 
 ### N-08 Work of the platform team
 
 - **Decision**: what the platform team works on is in the platform store: problem reports, documents, cases, deletion requests, adjustments. Numbers of companies come from `TenantDay`, a read copy fed by events, one row for each company and day.
 - **Why**: the companies are in several databases. A list that asks each one is slow, and stops when one is down.
-- "Similar companies" = the same market and business type, in the same band of confirmed orders. With fewer than 5, the page says «مفيش شركات كفاية للمقارنة» and shows no number.
+- "Similar companies" = the same market and business type, in the same band of confirmed orders. With fewer than 5 (ST-242), the page says «مفيش شركات كفاية للمقارنة» and shows no number.
 - A problem report is written by the merchant and read by the platform, so it is in the platform store too, with the company on each row. The API filters it like the invitation of 002.
 - **Finding an order** needs the company and the number, because numbers repeat between stores. One query on that company's store. **Finding a top-up** by its reference reads `TopUpRoute`. The reference is unique in a company only, so the answer can be a short list.
 - **The customer data of one order** (001 FR-052): `OrderViewGrant` has the person, the order, the reason and the end. The gate of 010 reads it (line 6 of its table). A support grant of 002 opens a company, and never this data.
@@ -145,7 +145,8 @@ The base choices (T-01 to T-29 in [002](../002-erp-foundation/research.md), C-01
 - **Whose request is it** (FR-047, F-23): the notice has the phone → use it. It has none, but answers one of our messages → `WhatsAppRoute` gives the message, its order and the phone. Neither → the shopper gets a link, types the order number and the phone, and we send a message with one button **to that phone**. The request starts when it is pressed.
 - The last step is stricter than the spec asks. The merchant's team also knows the number and the phone of an order, and could delete a customer's data without them.
 - The mark of a blocked number stays (spec, Assumptions, L-04). The hash on orders and customers goes.
-- **Cancelled orders** (FR-044) use the same erasers, run each night for the orders older than ST-224.
+- **Cancelled orders** (FR-044) use the same erasers each night for the orders older than ST-224, but for **one order**, not for the phone. By the phone they would also empty the other orders of the same shopper.
+- The check after a deletion does not look at `BlockedNumber`. Its mark stays on purpose, and the request of a blocked shopper would never end.
 
 ### N-12 Standby number
 
@@ -158,7 +159,7 @@ What we read changes the picture of 001 FR-080:
 | The ban notice names the WhatsApp account, and has no phone number in it [7] | We read this as: a ban stops every number of the account |
 
 - **Decision**: the standby number has its own WhatsApp account in its own portfolio, verified and with its templates approved before the first real merchant. This is work outside the code, and it is in the open items (F-25).
-- `SenderNumber` keeps both numbers, their state and why. A number goes `stopped` from Meta's notice, from a run of errors, or by hand. After ST-181 the next one takes over.
+- `SenderNumber` keeps both numbers, their state and why. A number goes `stopped` from Meta's notice, from a run of errors, at its limit for the day (ST-240), or by hand. After ST-181 the next one takes over.
 - **Only a message that never left can move**: rows in `waiting` get the new number. A row in `sending` or `sent` stays with the old one, because nobody knows if the shopper has it. This is how "no order gets two messages" (SC-006) holds.
 - The waiting messages go out oldest first, and slower at the start, because the standby number is new for Meta.
 - An answer to the old number still works: it is matched by the message id (P-08), not by the number.
@@ -193,7 +194,7 @@ What we read changes the picture of 001 FR-080:
 
 - So the refunded amount is always asked from the gateway. A dispute is recorded by the merchant, from what the gateway told them, until a test account shows a reliable notice.
 - The address of the notice has a random key for each connection. It says which company it is, with no route table.
-- **A payment that comes after the order ended**: if the pieces are there, the order is confirmed and charged. If not, it gets the label «اتدفع بعد ما الطلب اتلغى» and no fee. If the order became cash on delivery meanwhile, it is marked paid, the WhatsApp question is closed, and the one fee stays one.
+- **A payment that comes after the order ended**: if the pieces are there, the order is confirmed and charged. If not, it gets the label «اتدفع بعد ما الطلب اتلغى» and no fee. Its discount was given back when it ended, so it is used again. If the code has no use left, ST-244 decides. If the order became cash on delivery meanwhile, it is marked paid, the WhatsApp question is closed, and the one fee stays one.
 - **Test mode**: the order has `IsTest`, copied from the connection. Its charge moment is `test`, with no fee line. Reports, `TenantDay` and the simulation leave it out.
 - The card is not offered when the connection is failing (003 FR-007), or when the debt floor blocks it (ST-044).
 
@@ -233,7 +234,7 @@ What we read changes the picture of 001 FR-080:
 - **Decision**:
   1. **Copy** all tables of the company while it works, in batches by key.
   2. **Catch up**: copy the rows whose row version is newer than the start of the last round, until a round is short.
-  3. **Pause**: close the gate. New writes of this company wait, up to 30 seconds. Copy the last rows. Compare for each table the number of rows, and for the wallet, the fees and the stock the sums too.
+  3. **Pause**: close the gate. New writes of this company wait, up to 30 seconds (ST-241). Copy the last rows. Compare for each table the number of rows, and for the wallet, the fees and the stock the sums too.
   4. **Switch** `Tenant.DataStoreId`, open the gate as `moved`. The waiting requests look up the place again and go on in the new database.
   5. If anything fails before step 4: open the gate, delete the copy, and nothing happened.
 - **The gate** is one row for each company in its own store. Each write transaction reads it with a shared lock that it keeps to the end. The lock has to be asked for (`HOLDLOCK`): the database reads old row versions by default, and a plain read takes no lock. Without it the two places differed in the trial. The move takes the row for itself, so it waits for the transactions that are running, and stops the new ones. All write transactions already go through one class (`StoreSession`), so it is one place in the code.
@@ -294,6 +295,7 @@ Nothing here is built yet, except `StorefrontHost`. Each change is additive.
 | 013 `OrderConfirmation` | reason `blocked_number`, which may have a timer | N-10 |
 | 013 `WebhookInbox` | `kashier`, the company and the connection | N-14 |
 | 013 `TopUpRoute` | `Reference`, for the search of the admin | N-08 |
+| 002 `User` | `CompanyLimit` | N-02 |
 | 013 `WhatsAppMessage` | more purposes, and the number that sent it | N-12, N-20 |
 
 ## Gaps found

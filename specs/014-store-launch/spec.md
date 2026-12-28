@@ -269,14 +269,15 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 - **The phone already has an account**: the person learns it only after typing the right code. Then they sign in to it. Before the code, the page never says if a number is known.
 - **Two people take the same link at the same moment**: one gets it, and the other is asked to choose again.
 - **A name that copies a known brand or the platform**: the link words in FR-006 are refused. A store name is not refused by itself. It goes to the review list.
-- **The merchant changes the country after step 3**: allowed until the first top-up or the first order. After that, the currency cannot change (002).
+- **A person who works in another store signs up**: they have an account already, so they sign in and open their own company (FR-005).
+- **The merchant changes the country after step 3**: allowed until the first top-up or the first order, if sign-up is open in the new country. The wallet is still empty, so it takes the new currency. The merchant agrees to the terms of the new country and sees its shipping prices. After that, the currency cannot change (002).
 - **No brand description and no logo**: the store is still complete, with a ready look for its category and the name as text.
 - **The shipping prices were never opened**: the store starts with the prices of the market. The merchant must see them before publishing (FR-012), so a shopper never pays a price that the merchant did not know.
 - **The example products in the preview**: they are never in the published store.
 
 **Orders and problems**
 - **A shipment is marked delivered by mistake**: it can be corrected with a reason, and both lines stay. An order that was sent never goes back to a step before «اتشحن» (008 FR-002).
-- **An order from a blocked number that nobody opens**: it ends by itself after ST-019, counted from the order, because no message was sent. No order stays forever (Principle IV).
+- **An order from a blocked number that nobody opens**: it ends by itself after ST-019, counted from the order, because no message was sent. No order may stay forever (Principle IV). An order over the limits in 013 still can, and the owner decides about it (F-26).
 - **A blocked shopper orders with another phone**: it is a normal order.
 - **The customer of a delivered order asks for deletion while a return is open**: the return is finished first.
 - **A report on an order with a gift balance fee**: the money goes back to the gift line, not the paid one.
@@ -300,11 +301,11 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 
 - **FR-001**: The admin MUST choose, for each market, how a company is opened: «مفتوح» (anyone), «بموافقة الأدمن», or «مقفول» (the admin creates it, 002 US1). It is «مقفول» until the admin opens it, and it cannot be opened before the terms of that market are published (L-10).
 - **FR-002**: Sign-up MUST ask for the name, phone, email, password and agreement to the terms, and nothing else. A new company starts on the contract profile that the admin chose for sign-ups. If none is chosen, it is the default of the market (ST-138).
-- **FR-003**: The phone MUST be proved with a code before a company is created. The admin sets the ways and their order: WhatsApp, SMS and email. The code follows the sign-in rules (002 FR-008). The number of codes for one phone and for one connection in a day has a limit.
+- **FR-003**: The phone MUST be proved with a code before a company is created. The admin sets the ways and their order: WhatsApp, SMS and email. The code follows the sign-in rules (002 FR-008). The number of codes for one phone and for one connection in a day has a limit. A sign-up that was not proved is deleted after a time (24 hours by default, ST-238).
 - **FR-004**: The agreement MUST be saved with the version of the text, the time and the person. When the admin publishes a new version, each owner is asked at the next sign-in, from the date the admin sets. The store does not stop.
-- **FR-005**: One person MUST be able to sign up for a limited number of companies (1 by default). The admin can open more for them. A second brand of the same company is a second store (002 FR-005).
+- **FR-005**: One person MUST be able to sign up for a limited number of companies (1 by default, ST-209). It counts the companies they own, not the ones where they are team members. A person who has an account signs in and opens the company from there, with no new code. The admin can set another number for one person, with a reason. A second brand of the same company is a second store (002 FR-005).
 - **FR-006**: The link of a store MUST be 3 to 30 small English letters, digits and dashes, and unique. The admin keeps a list of words that are not allowed. After a change, the old link goes to the new one for a time (90 days by default), and nobody else can take it.
-- **FR-007**: The admin MAY ask for documents from a merchant (L-03): the list, and when: before publishing, before the first top-up, or after a number of orders. None is asked by default. The admin accepts or refuses each one with a reason. Only the platform roles with this permission see them.
+- **FR-007**: The admin MAY ask for documents from a merchant (L-03): the list, and when: before publishing, before the first top-up, or after a number of orders. None is asked by default. While a document is missing or refused: publishing is refused if it is asked before publishing, the first top-up is refused if it is asked before the top-up, and after a number of orders ST-243 says what happens (only a reminder by default). It never closes a store. The admin accepts or refuses each one with a reason. Only the platform roles with this permission see them.
 - **FR-008**: The admin MUST keep a list of forbidden goods for each market (L-10). A product with one of its words is saved, goes to the review list, and stops nothing by itself.
 
 **The eight steps (Release A)**
@@ -327,12 +328,12 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 
 - **FR-030**: A merchant MUST be able to report a problem on an order (001 FR-032), with a reason from the admin's list (ST-031), for a time after the charge (30 days by default). The page shows the time of the answer (2 working days by default) and the result.
 - **FR-031**: Support MUST see the report beside the messages and the fee of the order, with no hidden customer data. The end is a refusal with a reason, or an adjustment. An adjustment follows ST-045.
-- **FR-032**: Blocking MUST follow 001 FR-073. The list shows the order, the date, the reason and who blocked. A manual order for a blocked number shows a warning and is allowed.
+- **FR-032**: Blocking MUST follow 001 FR-073. The list shows the order, the date, the reason and who blocked. A manual order for a blocked number shows a warning before saving, and is allowed.
 - **FR-033**: The admin's own block of a phone for all companies («احظر الرقم على المنصة») MUST stay closed until L-05 is answered.
 
 **The platform team (Release A)**
 
-- **FR-040**: The admin MUST have a list of companies with search and filters by status, category, balance and database, and a page for each one with its numbers beside similar companies, its wallet, its history and internal notes. It adds to the pages of 002 (T062, T067) and does not replace them.
+- **FR-040**: The admin MUST have a list of companies with search and filters by status, category, balance and database, and a page for each one with its numbers beside similar companies (5 or more, ST-242), its wallet, its history and internal notes. It adds to the pages of 002 (T062, T067) and does not replace them.
 - **FR-041**: Every action that affects a merchant MUST use one dialog with the parts of 001 FR-050. An action without a reason cannot be sent. The merchant's message shows in the text that will be sent.
 - **FR-042**: The admin MUST be able to find an order by company and number, and a top-up by its reference, and see the steps, the messages, the fee and its base. Customer data follows 001 FR-052. Each view is in the audit log, with its reason.
 - **FR-043**: Changing the fee MUST follow 001 FR-056 and the change path of 010 (FR-050 to FR-054). The simulation uses the real orders of the last 30 days. If there are none, it says so and shows no number. The platform roles (owner, finance, support, monitoring) are ready roles that the owner can edit, and a second sign-in step is always needed for them.
@@ -341,7 +342,7 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 
 - **FR-044**: The name, phone and address of an order cancelled before confirmation MUST be deleted after a time that the admin sets for each market (90 days by default, L-04). The order, its products and its amounts stay.
 - **FR-045**: Deleting data on request MUST follow 001 FR-081. The admin sees the requests with the days left and presses to run each one, or lets it run by itself (setting, by hand by default). Deleting reaches the orders, the customer, the waiting alerts, the name on reviews, the reports and the message log. Files that a merchant downloaded before are outside the system, and the merchant is told to delete the customer from them, with the order number only.
-- **FR-046**: The standby number MUST follow 001 FR-080, with ST-181 and ST-182. The admin page shows which number sends now, how many messages wait, and the oldest one. A shopper who answers the old number still gets the right result.
+- **FR-046**: The standby number MUST follow 001 FR-080, with ST-181 and ST-182. The admin page shows which number sends now, how many messages wait, and the oldest one. A shopper who answers the old number still gets the right result. A number stops by itself when Meta says so, after many failures in a row that are our fault, or when it reaches its limit for the day (ST-240).
 - **FR-047**: When Meta does not send the phone with «امسح بياناتي», the shopper MUST be known from the message they answer. If there is none, they get a link to prove it with the order number and the phone (F-23).
 
 **The look, the pages and the domain (Release B)**
@@ -349,9 +350,9 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 - **FR-050**: The merchant MUST be able to change the logo, colours, fonts, the sections of the home page (order, show, hide, text and picture), the category, the voice and the fields of the address, with a live preview on a phone and a computer, in both languages. Nothing shows to shoppers before «احفظ».
 - **FR-051**: Saved looks MUST be kept (the last 10 by default), and any of them can come back. Changing the category shows first what changes in the product pages, and deletes nothing that was typed.
 - **FR-052**: The merchant MUST be able to write pages in Arabic and English, with text and pictures, as a draft or published. The platform gives a first text for «من إحنا», shipping and returns, privacy, terms, contact and questions. The numbers inside them (days, prices, who pays) come from the settings, so a page never says something else (001 FR-006).
-- **FR-053**: The top and bottom menus MUST be ordered by the merchant, from categories, pages and ready pages. A link to something hidden disappears by itself. A link to another site is allowed only for the sites on the admin's list (ST-195).
-- **FR-054**: Domains MUST follow 001 FR-044, with a number of domains for each store (3 by default). The page says which record is missing and the most probable cause. The merchant is told when a domain works, when it stops, and when its certificate is not renewed.
-- **FR-055**: Closing the store MUST follow 001 FR-042 and ST-056, with an optional text and an optional time to open again. New orders stop at once. Orders already made go on, with their messages and timers. This is what «none» means for this status in Principle VI: no **new** order, so no new message.
+- **FR-053**: The top and bottom menus MUST be ordered by the merchant, from categories, pages and ready pages. A link to something hidden disappears by itself. A link to another site is allowed only for the sites on the admin's list (ST-228).
+- **FR-054**: Domains MUST follow 001 FR-044, with a number of domains for each store (3 by default). The page says which record is missing and the most probable cause. The times of the checks are in ST-239. The merchant is told when a domain works, when it stops, and when its certificate is not renewed.
+- **FR-055**: Closing the store MUST follow 001 FR-042 and ST-056, with an optional text and an optional time to open again. New orders stop at once. Orders already made go on, with their messages and timers. Principle VI says «none» for the messages of a closed store. This file reads it as no **new** order, so no new message. The owner decides the wording (F-27).
 
 **Discounts (Release B)**
 
@@ -364,7 +365,7 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 **Card payment (Release B)**
 
 - **FR-070**: The merchant connects their own gateway in 003 (FR-002, FR-003). Here, the order side MUST follow the rules of 001 (A2, 001 FR-040 and 001 FR-069), with ST-142 and ST-180: waiting for payment, paid, failed, ended, and changed to cash on delivery.
-- **FR-071**: While the shopper pays, the pieces MUST be held for them until ST-142 ends. An order is never confirmed from the page the shopper comes back to. Only the notice or an answer from the gateway confirms it.
+- **FR-071**: While the shopper pays, the pieces MUST be held for them until ST-142 ends. An order is never confirmed from the page the shopper comes back to. Only the notice or an answer from the gateway confirms it. If a payment arrives after the order ended and its code has no use left, ST-244 decides (the order stays cancelled by default, and the merchant returns the money).
 - **FR-072**: Test mode MUST be clear on every test order, with no fee, and test orders are not in the reports.
 - **FR-073**: Money returned (001 FR-076) and disputes (001 FR-085) MUST show on the order and in a filter of the orders list.
 
@@ -395,13 +396,13 @@ The admin opens one list of cases with evidence, sees what WhatsApp costs, and k
 **For everything**
 
 - **FR-110**: Every new event here MUST be in the one notification matrix (002 FR-025, ST-122). No feature sends a merchant message by another way.
-- **FR-111**: The seven permissions of 001 FR-041 MUST be checked on every new screen. New ones are: change the look and pages, manage discounts, accept exchange and return, and approve reviews.
+- **FR-111**: The seven permissions of 001 FR-041 MUST be checked on every new screen. New ones are: set up the store, change the look and pages, manage domains, close the store, send orders, correct a shipment step, report a problem, block a number, record a card dispute, manage discounts, accept exchange and return, and approve reviews. The terms and the documents are for the owner of the company only.
 - **FR-112**: Every number, list, text and rule above MUST be a setting (Principle XVI), with the settings below as a start. A company that has a feature closed sees no trace of it, and its data stays (010 FR-011, FR-012).
 - **FR-113**: Every list and page MUST have its empty, loading, error and offline states, in Arabic and English (Principle X).
 
 ## Settings this feature adds
 
-They are ST-205 to ST-237 in the [catalogue](../010-configuration-engine/settings-catalog.md). Settings that exist already are named in the text above and are not repeated.
+They are ST-205 to ST-244 in the [catalogue](../010-configuration-engine/settings-catalog.md). Settings that exist already are named in the text above and are not repeated.
 
 | ID | Setting | Default | Levels | Who may change it |
 |---|---|---|---|---|
@@ -419,7 +420,7 @@ They are ST-205 to ST-237 in the [catalogue](../010-configuration-engine/setting
 | ST-216 | أسعار الشحن المبدئية للمتجر الجديد | قالب السوق | market | الأدمن بس |
 | ST-217 | تذكير المتجر اللي ما كملش، وإمتى رابطه يتفك | مرة بعد يوم، 90 + 14 days | market | الأدمن بس |
 | ST-218 | الشحن بإيدك | off (F-24) | market → company | الأدمن بس |
-| ST-219 | أسماء شركات الشحن في الشحن بإيدك | قايمة السوق | market → company | الأدمن والحساب |
+| ST-219 | شركات الشحن في الشحن بإيدك: الاسم، وموقع التتبع بتاعها | قايمة السوق | market → company | الأسماء: الأدمن والحساب. موقع التتبع: الأدمن بس |
 | ST-220 | رسايل العميل: اتشحن، اتسلّم، رجع | on | market → company | الأدمن والحساب |
 | ST-221 | مدة البلاغ عن مشكلة، ومدة الرد | 30 days، يومين شغل | market | الأدمن بس |
 | ST-222 | أسباب حظر الرقم | رفض الشحنة على الباب، طلبات وهمية، غير كده | market → company | الأدمن والحساب |
@@ -438,6 +439,13 @@ They are ST-205 to ST-237 in the [catalogue](../010-configuration-engine/setting
 | ST-235 | أقصى هدية يديها شخص واحد من غير موافقة تانية | 100 ج.م (sample) | market | الأدمن بس |
 | ST-236 | «نبّهني لما يرجع»، ومدة حفظ الرقم، وحد الرسايل في اليوم | on, 90 days, 100 | market → company | الأدمن بس |
 | ST-237 | بيانات آخر طلب على نفس الجهاز | on | market → company | الأدمن بس |
+| ST-238 | مهلة إكمال التسجيل قبل ما يتمسح | 24 hours | platform → market | الأدمن بس |
+| ST-239 | فحص الدومين: ندوّر على السجلات قد إيه، والدومين يقف بعد ما تختفي بقد إيه | 7 days، 3 days | platform | الأدمن بس |
+| ST-240 | رقم واتساب يقف لوحده: بعد كام رسالة فشلت ورا بعض بسببنا، ولما يوصل حد اليوم | 20، on | platform | الأدمن بس |
+| ST-241 | أقصى انتظار لحفظ أي حاجة وقت نقل الشركة | 30 seconds | platform | الأدمن بس |
+| ST-242 | أقل عدد شركات علشان نقارن بيها | 5 | platform → market | الأدمن بس |
+| ST-243 | المستندات اللي ميعادها بعد عدد طلبات واتأخرت: تنبيه بس، شحن المحفظة يقف | تنبيه بس | market → profile | الأدمن بس |
+| ST-244 | كارت اتدفع متأخر وكود الخصم خلص: الطلب يفضل ملغي، يتأكد بالخصم | الطلب يفضل ملغي | market → company | الأدمن بس |
 
 ### Key Entities
 
@@ -465,7 +473,7 @@ They are ST-205 to ST-237 in the [catalogue](../010-configuration-engine/setting
 - **SC-001**: 8 of 10 people who never saw the system open a store and publish it with one product in under 10 minutes, on a phone, with no help (001 SC-006).
 - **SC-002**: A merchant who stops at any of the eight steps finds everything typed, on another device, in 100% of tries.
 - **SC-003**: In a test where 200 people sign up at once and 20 ask for the same link, one gets the link, and no company is made twice or in part.
-- **SC-004**: Every adjustment has two different people, a reason and a line in the wallet. A search finds 0 without.
+- **SC-004**: While ST-045 is on (the default), every adjustment has two different people, a reason and a line in the wallet. A search finds 0 without.
 - **SC-005**: After a deletion request is done, a search of the lists, exports, reports, messages and logs finds 0 results for the name, the phone and the address.
 - **SC-006**: When the main number stops, the first waiting message leaves from the standby number within 5 minutes of the time in ST-181, and no order gets two confirmation messages.
 - **SC-007**: With 100 shoppers using a code that has 50 uses, exactly 50 orders have the discount.
@@ -557,7 +565,7 @@ Checked in files 3 to 7 of `origin/duet/round-12-fixes`.
 
 | Screen | For |
 |---|---|
-| Sign-up closed, and waiting for approval | FR-001 |
+| Sign-up closed, waiting for approval, and opening another company | FR-001, FR-005 |
 | A new version of the terms | FR-004 |
 | Shipping prices to check before publishing, and the list of what is missing | FR-012 |
 | Merchant documents: upload, and the admin's review | FR-007 |

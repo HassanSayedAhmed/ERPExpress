@@ -6,7 +6,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 237 is the last one) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 244 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -73,6 +73,8 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-222 | أسباب حظر الرقم | list | رفض الشحنة على الباب، طلبات وهمية، غير كده | market → company | الأدمن والحساب | 014 FR-032 |
 | ST-223 | حظر رقم على المنصة كلها | switch | off (L-05) | platform | الأدمن بس | 014 FR-033 |
 | ST-234 | أنواع حالات المراقبة وحدودها | switch each + limit | كلها شغالة | platform → market | الأدمن بس | 014 FR-090 |
+| ST-240 | رقم واتساب يقف لوحده: بعد كام رسالة فشلت ورا بعض بسببنا، ولما يوصل حد اليوم | limit + switch | 20، on | platform | الأدمن بس | 014 FR-046 |
+| ST-241 | أقصى انتظار لحفظ أي حاجة وقت نقل الشركة | limit | 30 seconds | platform | الأدمن بس | 014 FR-094 |
 
 ## الرسوم والمحفظة · Fees and wallet
 
@@ -142,6 +144,8 @@ A company with more than one storefront can give each one its own value in this 
 | ST-233 | تذكير بطلب استبدال ما اتردش عليه | limit | 2 days | market → company | الأدمن والحساب | 014 FR-081 |
 | ST-236 | «نبّهني لما يرجع»، ومدة حفظ الرقم، وحد الرسايل في اليوم | switch + limit | on, 90 days, 100 | market → company | الأدمن بس | 014 FR-101 |
 | ST-237 | بيانات آخر طلب على نفس الجهاز | switch | on | market → company | الأدمن بس | 014 FR-102 |
+| ST-239 | فحص الدومين: ندوّر على السجلات قد إيه، والدومين يقف بعد ما تختفي بقد إيه | limit | 7 days، 3 days | platform | الأدمن بس | 014 FR-054 |
+| ST-244 | كارت اتدفع متأخر وكود الخصم خلص: الطلب يفضل ملغي، يتأكد بالخصم | choice | الطلب يفضل ملغي | market → company | الأدمن بس | 014 FR-071 |
 
 ## التوصيل والدفع عند الباب · Delivery and payment at the door
 
@@ -178,7 +182,7 @@ A company with more than one storefront can give each one its own value in this 
 | ST-169 | فصل الفروع | switch | off | company | الأدمن والمنفّذ | 009 FR-001 |
 | ST-170 | تحديث إجباري وإيقاف أبليكيشن المندوب | switch | off | platform → company | الأدمن بس | 009 FR-050 |
 | ST-218 | الشحن بإيدك | switch | off (F-24) | market → company | الأدمن بس | 014 FR-020 |
-| ST-219 | أسماء شركات الشحن في الشحن بإيدك | list | قايمة السوق | market → company | الأدمن والحساب | 014 FR-020 |
+| ST-219 | شركات الشحن في الشحن بإيدك: الاسم، وموقع التتبع بتاعها | list | قايمة السوق | market → company | الأسماء: الأدمن والحساب. موقع التتبع: الأدمن بس | 014 FR-020 |
 | ST-220 | رسايل العميل: اتشحن، اتسلّم، رجع | switch each | on | market → company | الأدمن والحساب | 014 FR-022 |
 
 ## المبيعات والمناديب · Sales and agents
@@ -306,6 +310,9 @@ A company with more than one storefront can give each one its own value in this 
 | ST-210 | نص الشروط، ونسخته، وتاريخ بدايته | text | فاضي لحد L-10 | market | الأدمن بس | 014 FR-004 |
 | ST-213 | المستندات المطلوبة من التاجر، وإمتى | list | مفيش (L-03) | market → profile | الأدمن بس | 014 FR-007 |
 | ST-214 | البضاعة الممنوعة | list | قايمة مبدئية (L-10) | market | الأدمن بس | 014 FR-008 |
+| ST-238 | مهلة إكمال التسجيل قبل ما يتمسح | limit | 24 hours | platform → market | الأدمن بس | 014 FR-003 |
+| ST-242 | أقل عدد شركات علشان نقارن بيها | limit | 5 | platform → market | الأدمن بس | 014 FR-040 |
+| ST-243 | المستندات اللي ميعادها بعد عدد طلبات واتأخرت: تنبيه بس، شحن المحفظة يقف | choice | تنبيه بس | market → profile | الأدمن بس | 014 FR-007 |
 
 ## Fixed rules · قواعد ثابتة
 

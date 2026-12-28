@@ -17,6 +17,8 @@ The order of locks (P-02) gets one more at the end: **order → wallet → stock
 
 - The answer of block 2 is the same for a phone that has an account and one that does not.
 - «ما وصلش؟» is block 2 again with the next way. The old code stops.
+- **Another company for a signed-in person** (`/api/me/companies`): steps 1, 5 and 6, with no code and no password. The limit is `User.CompanyLimit`, or ST-209 when it is empty.
+- **A market opens** (ST-205): each SignUpInterest of it gets one message, `market_open`, and its phone is emptied.
 - Step 6 crosses the two stores, so it is several transactions that can be repeated, as in 002.
 
 ## 2. The link, the steps and publishing
@@ -27,6 +29,18 @@ The order of locks (P-02) gets one more at the end: **order → wallet → stock
 | Save a step | The real record, and its SetupTask |
 | Change the link later | The new row is `active` and primary, and the old one is `redirect` until ST-212 |
 | Publish | All the needs of ST-215 are read again. Something is missing → 409 `not_ready` with the list. Approval is on → `waiting`. Otherwise the storefront is open, the host is `active`, and `store.published` |
+
+**Change the country** (one transaction in each store, that can be repeated): only while the wallet has no line and the company has no order → otherwise 409 `market_fixed`. The new market is open (ST-205) → otherwise 409 `sign_up_closed`. Then the market, the country, the base currency and the currency of the empty wallet change, the shipping prices come from the new market, `ShippingSeenAt` is emptied, and the terms of the new market are asked.
+
+**Documents** (ST-213) that are not all accepted:
+
+| Asked | What is refused |
+|---|---|
+| before publishing | publishing, 409 `not_ready` with the list |
+| before the first top-up | that top-up, 409 `documents_needed` |
+| after a number of orders | by ST-243: nothing, with a reminder to the merchant and a line for the admin, or a new top-up |
+
+Orders, messages and the store go on in each case.
 
 The step "shipping" is done when the page of prices was opened with the prices of today (`ShippingSeenAt`).
 
@@ -39,7 +53,7 @@ The step "shipping" is done when the page of prices was opened with the prices o
 | # | Step | If not |
 |---|---|---|
 | 1 | The source locks its row (the Order), then Delivery locks the Shipment. For the first step: the order is confirmed or preparing, and the way is open (ST-218 for by hand) | 409 `not_confirmed`, `way_closed` |
-| 2 | The step is allowed from where it is (009 FR-041), or it is a correction with a reason and the permission | 409 `step_not_allowed` |
+| 2 | The step is allowed from where it is (009 FR-041), or it is a correction with a reason and the permission `orders.correct_step` | 409 `step_not_allowed` |
 | 3 | Save ShipmentEvent and the Shipment. A delivery saves the quantities, and works out the cash to collect again | |
 | 4 | The source moves its own state by the table of N-07 | |
 | 5 | The source changes the stock: at the first «اتشحن», the reservation is `used` and the pieces leave with a movement `sale`. At «رجع», the good pieces come back with a movement `return` | |
@@ -62,6 +76,7 @@ Steps 3 to 5 can stop anywhere and go on. The worker looks for `approved` ones t
 
 - **Block**: only from an order whose phone the person can see now. Save BlockedNumber. Orders of that phone that still wait are held in the same transaction.
 - **A new order** (013 §1 step 5): a match gives the reason `blocked_number`, first in the order of reasons, with `cancel` at the order time + ST-019.
+- **A manual order**: a match gives a warning in the answer of the check before saving. The person can go on. Nothing is held.
 - **Unblock**: orders still held for it are checked for the other reasons, and go on.
 
 ## 6. Deleting a shopper's data
@@ -74,15 +89,18 @@ Steps 3 to 5 can stop anywhere and go on. The worker looks for `approved` ones t
 | 4 | A blocked step is tried again when its order ends (`order.delivered`, `order.returned`, `order.cancelled`, `return.finished`) |
 | 5 | All steps are done → the phone is emptied, `done`. Each merchant is told about its own orders by number |
 
-**An eraser** gets the company, the phone hash and the customer id, and gives back how many rows it emptied. It empties, and does not delete the row. A second run finds nothing and is not an error. After step 3 a check looks for the phone hash in the company. If it finds one, the step is not done, and the admin is told which table.
+**An eraser** gets the company and what to erase, and gives back how many rows it emptied. What to erase is one of two: **a shopper** (the phone hash and the customer id), or **one order**. The second is for the nightly cleaning of cancelled orders (FR-044). It touches the rows of that order only, and never the other orders of the same phone.
+
+It empties, and does not delete the row. A second run finds nothing and is not an error. After step 3 a check looks for the phone hash in every table of the company except BlockedNumber, whose mark stays (N-11). If it finds one, the step is not done, and the admin is told which table.
 
 An order made after the request is a new order, with its own data.
 
 ## 7. The WhatsApp number
 
-- **Stop**: by Meta's notice, by 20 failures in a row that are about our number and not the shopper, or by hand. `StoppedAt` starts the clock of ST-181.
+- **Stop**: by Meta's notice, by 20 failures in a row that are about our number and not the shopper, by the limit of the day (both in ST-240), or by hand. `StoppedAt` starts the clock of ST-181.
 - **Switch** (one transaction): the old one loses `IsSending`, and the new one gets it. It is refused when the new one is not `active`.
 - **Send** (013 §9 step 1): the worker takes a `waiting` row and writes the number that sends now on it. From here the row never changes its number.
+- **The limit of the day**: Meta refuses because of it, or our count reaches `DailyLimit` → `stopped` with the reason `limit`. When Meta accepts again the number is `active`, but it does not send until someone goes back to it.
 - **Go back**: by hand, with a reason.
 
 ## 8. Discounts
@@ -107,7 +125,8 @@ An order made after the request is a new order, with its own data.
 
 | The order is | Then |
 |---|---|
-| cancelled by the time, and the pieces are there | confirmed as in step 4, with `IsLate` |
+| cancelled by the time, and the pieces are there | the discount is used again as in §8, then confirmed as in step 4, with `IsLate` |
+| cancelled by the time, the pieces are there, and its code has no use left | ST-244: stays cancelled like the line below, or confirmed with OrderDiscount as it was. Then the DiscountUse stays `given_back` and the counter does not move |
 | cancelled by the time, and a piece is missing | stays cancelled. The payment is `paid`, the merchant is told to return the money |
 | cancelled by a person | the same as the line above |
 | cash on delivery, not confirmed yet | confirmed as in step 4. The WhatsApp question is closed |
@@ -137,7 +156,7 @@ A detector runs after its event, or once a day on `TenantDay`. It opens a case, 
 
 ## 13. Moving a company
 
-As N-19. During the pause a write waits up to 30 seconds, and then answers 503 with `Retry-After`. The store app tries again by itself with the same `Idempotency-Key`, so the shopper sees only a slower button.
+As N-19. During the pause a write waits up to ST-241 (30 seconds), and then answers 503 with `Retry-After`. The store app tries again by itself with the same `Idempotency-Key`, so the shopper sees only a slower button.
 
 | Compared before the switch | |
 |---|---|
@@ -176,7 +195,7 @@ Each has the base fields of 013 §6. None has a personal field.
 | **Payments** (003, with a stand-in until then) | `Start(order, amount)` · `Ask(reference)` · `IsHealthy(connection)` | never says "paid" from a notice |
 | **Blocks** (Customers) | `IsBlocked(hash)` · `Block` · `End` | |
 | **Gifts** (inside Wallet) | none to call. `Charge` and `Add` do it | |
-| **IErasePersonalData** | `Erase(company, hash, customer) → counts` | one for each module that has a 🔒 field. Without it the build fails |
+| **IErasePersonalData** | `Erase(company, shopper or order) → counts` | one for each module that has a 🔒 field. Without it the build fails |
 | **ILookMaker** (Storefront) | `Make(category, style, words, logo colour, turn) → look` | the same input gives the same look |
 
 ## 16. Limits on taking data out (FR-095)

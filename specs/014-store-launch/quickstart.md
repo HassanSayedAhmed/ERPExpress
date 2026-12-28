@@ -15,6 +15,8 @@ npm --prefix web run e2e
 
 The table rules can be tried alone, on a LocalDB instance of its own (SQL Server 2025). From Git Bash, with `sqlcmd` in the path: `bash tests/Trials/LaunchSchema/run.sh '(localdb)\LaunchTrial'`. It drops and makes the database `ErpTrial_Launch` only.
 
+Scenarios 68 to 78 were added after the analysis of 28 December. They sit in the table of their release, so the earlier numbers did not change.
+
 ## Release A
 
 | # | Do | Expect | Proves |
@@ -54,6 +56,15 @@ The table rules can be tried alone, on a LocalDB instance of its own (SQL Server
 | 33 | Search the lists, exports, messages, logs and events for the name, phone and address of the last deletion | Nothing | SC-005 |
 | 34 | Stop the main number with 20 messages waiting and one in `sending`. Move 30 minutes | 20 leave from the standby number, oldest first. The one in `sending` does not go twice | US5.3 |
 | 35 | Cancel an order before confirmation and move 90 days | The contact is empty, and the counts are the same | US5.4 |
+| 68 | Publish a new version of the terms with a date, and sign in as an old owner after it | The question comes at the sign-in. The store stays open | FR-004 |
+| 69 | Sign in with an account that owns a company, open another, then let the admin allow two | Refused, then opened with no new code | FR-005 |
+| 70 | Change the country before the first wallet line, then after it | The currency, prices and terms change. Then it is refused | Edge case |
+| 71 | Ask for a document before publishing, before the first top-up, and after 10 orders | Publishing is refused. The top-up is refused. A reminder only, and the store stays open | FR-007, ST-243 |
+| 72 | Save a product with a forbidden word, twice | Saved both times. One open case, which closes only with a reason | FR-008 |
+| 73 | One phone has an old cancelled order and a delivered one. Move 90 days | Only the cancelled one is empty | FR-044 |
+| 74 | Delete the data of a shopper whose number is blocked | The request ends, and the number is still blocked | FR-045, N-11 |
+| 75 | Type a manual order for a blocked number | A warning, and it can be saved | FR-032 |
+| 76 | Let the main number reach its limit for the day | It stops with the reason `limit`, and the standby one sends after ST-181 | FR-046, ST-240 |
 
 ## Release B
 
@@ -86,6 +97,8 @@ The table rules can be tried alone, on a LocalDB instance of its own (SQL Server
 | 60 | Take back two top-ups of one company | It is in the review list with both lines | US10.4 |
 | 61 | Give 50, then 60 more on the same day by the same person | The first is there. The second waits for another person | US10.5, FR-092 |
 | 62 | Stop the worker in each step of a move | The company is where it was, or in the new place. Never both | US10.6 |
+| 77 | Pay late for an order whose code has no use left, with both values of ST-244 | Stays cancelled, and the merchant is told. Then: confirmed with its discount, and the counter does not move | FR-071 |
+| 78 | Export more rows than ST-194, then a small file | Refused. The small one has the name and the time, and the owner gets one summary | FR-095 |
 
 ## Release C
 
@@ -108,6 +121,6 @@ The table rules can be tried alone, on a LocalDB instance of its own (SQL Server
 | Moving 100,000 orders while shoppers order | the same count and balance. The pause is under 30 seconds | SC-009 |
 | Caddy's question | under 10 ms at the server for 95% | N-05 |
 
-Four more are checked by tests on every run: everything typed is there on another device (SC-002), no adjustment without two people and a wallet line (SC-004), each of ST-205 to ST-237 on and off in a test company (SC-011), and all scenarios in both languages, on both sizes, with the AA check (SC-012).
+Four more are checked by tests on every run: everything typed is there on another device (SC-002), no adjustment without two people and a wallet line while ST-045 is on (SC-004), each of ST-205 to ST-244 on and off in a test company (SC-011), and all scenarios in both languages, on both sizes, with the AA check (SC-012).
 
 SC-001 and SC-010 need people, not a script: 10 merchants who never saw the system, and one support person.
