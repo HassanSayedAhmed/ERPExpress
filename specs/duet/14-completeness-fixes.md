@@ -1,6 +1,6 @@
 # Round 12 · fixes from the completeness review · message for Claude Duet
 
-One box, 16 items (R12-01 to R12-16). **Written on 23 December 2026, ready to send, not sent yet.**
+One box, 16 items (R12-01 to R12-16). **Written on 23 December 2026, updated on 28 December (the numbers of R12-07, and ST-178). Not carried out yet: on 27 December the old texts were still in the drawings, and there is no branch after round 11.**
 
 Where each item comes from: [analysis-cross-feature.md](../analysis-cross-feature.md) §17, findings Z-01 to Z-12 and Z-25.
 
@@ -17,7 +17,7 @@ Start from main. It has round 11 and its fixes. Do not start from your own older
 Read on GitHub, main:
 - .specify/memory/constitution.md
 - specs/analysis-cross-feature.md: section 17
-- specs/002-erp-foundation/spec.md: FR-005, FR-007, FR-011, FR-011a, FR-011b
+- specs/002-erp-foundation/spec.md: FR-005, FR-007, FR-010, FR-011, FR-011a, FR-011b
 - specs/004-reporting-analytics/spec.md: FR-030, FR-037
 - specs/007-purchasing-inventory-vendors/spec.md and specs/009-delivery-agents-branches/spec.md: Edge Cases
 - specs/008-sales-channels-agents/spec.md: FR-040, FR-042
@@ -45,13 +45,14 @@ R12-04  File 6, "WhatsApp messages": "المدة دي ثابتة لكل المت
 R12-05  File 7, SL-16, card "المتجر":
   - Remove the choice "شرايح ثابتة / نسبة بحد أدنى وأقصى / مجاني". Show "شرايح ثابتة" as plain text with "النوع ده ثابت للمتجر". Adding, removing and editing tiers stays.
   - The charge text gets the fourth moment: "بتتخصم مرة واحدة: لما العميل يأكد على واتساب، أو تكشف البيانات، أو يدفع بالكارت، أو تأكد الطلب بنفسك والرقم ظاهر".
-  - Do not change the card "يدوي". It waits for the owner's decision.
+  - Do not change the card "يدوي". It is right: the admin may give manual orders their own fees.
 R12-06  File 12, RP-08:
   - تكلفة البضاعة المباعة: "إزاي بنحسبها: مجموع اللي اتسجّل في حساب تكلفة البضاعة المباعة في الفترة".
   - هامش الربح: "إزاي بنحسبها: (صافي المبيعات − تكلفة البضاعة المباعة) ÷ صافي المبيعات × 100".
   - نسبة التأكيد: "من الطلبات اللي كان ممكن تتأكد، كام اتأكد". "إزاي بنحسبها: الطلبات اللي اتأكدت ÷ الطلبات اللي رسالتها وصلت، أو اتدفعت بالكارت، أو اتكشفت أو اتأكدت بإيدك من غير رسالة". Add "الطلبات اليدوي والمناديب والجملة والماركت بليس اللي من غير تأكيد واتساب مش محسوبة".
   - Check the same three texts in every «؟» in files 6, 7, 8, 10 and 12, and correct them if they show the old formula.
-R12-07  File 7, PA-07: the number next to each group equals its rows in settings-catalog.md on main. On 23 December: الخدمات والمميزات 10 · بيانات العملاء 7 · تأكيد الطلبات 18 · الرسوم والمحفظة 16 · المتجر 12 · التوصيل والدفع عند الباب 30 · المبيعات والمناديب 12 · المخزون والمشتريات 13 · الحسابات والفواتير 21 · الفريق والموافقات 11 · الرسايل والتقارير والربط 21 · السوق والنشاط والكلام 6. Total 177. PA-12 shows the same group numbers.
+R12-07  File 7, PA-07: the number next to each group equals its rows in settings-catalog.md on main. On 28 December: الخدمات والمميزات 10 · بيانات العملاء 8 · تأكيد الطلبات 24 · الرسوم والمحفظة 19 · المتجر 18 · التوصيل والدفع عند الباب 30 · المبيعات والمناديب 12 · المخزون والمشتريات 13 · الحسابات والفواتير 21 · الفريق والموافقات 11 · الرسايل والتقارير والربط 25 · السوق والنشاط والكلام 6. Total 197. PA-12 shows the same group numbers.
+  Add the new row to the group المتجر (ST-178): "متابعة كمية المنتجات", a switch, on by default, with the effect in one line: "لو مقفولة، المنتج بيفضل متاح لحد ما التاجر يخفيه، ومفيش كمية بتتحجز". Levels: السوق → الشركة. الأدمن بس. When the company has «المخزون والمشتريات» on, the switch is on and disabled, with the reason "خدمة المخزون شغالة، والكمية لازم تتابع".
 R12-08  The numbers on the vertical axis are cut in FN-01 and FN-14 (file 10) and RP-03 (file 12). Give the axis enough width, as in the corrected RP-02. Then look at every other chart in files 8, 10 and 12 for the same fault.
 
 C · STATES THAT ARE NOT DRAWN

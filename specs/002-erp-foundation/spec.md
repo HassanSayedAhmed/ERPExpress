@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "I want my system to become a customizable ERP: I can hire implementers or functional business people to set it up for clients. Put vendors, sales, stores and agents in the admin. UI/UX must be easy, simple and self-explanatory."
-**Constitution**: v2.0.0, Principles XI, XIII, XV, XVI (plus I–X for e-commerce)
+**Constitution**: v2.1.0, Principles XI, XIII, XV, XVI (plus I–X for e-commerce)
 
 **Decisions (2026-12-21)**:
 - Modules are per tenant, and the platform's own books are one tenant.
@@ -141,7 +141,7 @@ The platform admin registers implementation partners, assigns them to tenants, s
   - Each storefront is linked to one legal entity, one selling branch and one stock source (a warehouse, or the rule in ST-166). A storefront sells from a branch; it is not a branch.
   - It has its own name, links and domains, look, languages, storefront status (Principle VI) and order numbers.
   - Every online order stores its storefront. Reports and lists can filter by it.
-  - The wallet and the customer-data mode belong to the tenant, and all its storefronts share them. One wallet per currency waits for F-01 in [open-items.md](../open-items.md).
+  - The wallet and the customer-data mode belong to the tenant, and all its storefronts share them. There is one wallet for each currency (001 FR-083).
   - A new company starts with one storefront. With only one, the storefront picker is hidden. The number allowed is a limit (ST-004). *Founder decision 2026-12-22 (X-07, B-22).*
 - **FR-006**: An agent MUST be one record per person in a tenant, with one role or more: delivery, sales or both («الاتنين»).
   - The record holds: user, branch, phone, devices, active, and one custody account (005 FR-021).
@@ -172,7 +172,9 @@ The platform admin registers implementation partners, assigns them to tenants, s
   | الدعم والشكاوى (P3) | support desk (009 FR-091) | المتجر الإلكتروني |
 
   The order pipeline (008 FR-002) is shared: it works when the store, sales or delivery service is on. Accounting works in one of two modes: our books, or outside books in a connected system (003 US5). With outside books, the money events are exported to that system and are not posted here.
-- **FR-011**: Module pricing MUST be configured by the platform admin per market and currency with effective dates: a monthly price per enabled module and/or per active user (a user who signed in during the month), optional bundles («باقة» = a named set of modules with a combined monthly price, no contract), and limits per module (branches, agents, warehouses). There is **no separate subscription and no card on file**: charges are taken monthly **from the same prepaid wallet** and listed on the one platform invoice (006). *Founder decision 2026-12-21.* The charge is for the month that ended: the days each module was on, and the users who signed in during that month. *Founder decision 2026-12-22.*
+
+  Stock quantities work in the store without the service «المخزون والمشتريات»: on hand, reserved and available, in one warehouse. That service adds purchasing, transfers, counts and more warehouses. The platform admin can turn the quantities off for a company that has only the store (ST-178). Then a product stays available until the merchant hides it, and nothing is reserved. While «المخزون والمشتريات» is on, quantities are always tracked. *Founder decision 2026-12-27 (F-11).*
+- **FR-011**: Module pricing MUST be configured by the platform admin per market and currency with effective dates: a monthly price per enabled module and/or per active user (a user who signed in during the month), optional bundles («باقة» = a named set of modules with a combined monthly price, no contract), and limits per module (branches, agents, warehouses). There is **no separate subscription and no card on file**: charges are taken monthly **from the same prepaid wallet** and listed on the one platform invoice (006). *Founder decision 2026-12-21.* The charge is for the month that ended: the days each module was on, and the users who signed in during that month. *Founder decision 2026-12-22.* An agent with both roles (FR-006) is counted in both services, because each service has its own price. *Founder decision 2026-12-28 (F-09).*
 - **FR-011a**: Before enabling a module, the tenant owner and the implementer MUST see its monthly price, the expected charge for the current month (pro-rated by day, from the day it is enabled) and the current wallet balance. The charge for a month is taken on the 1st of the next month (default, ST-038), and the screen shows that date.
 - **FR-011b**: 7 days and 1 day (defaults, ST-143) before the monthly charge, if the balance will not cover it, the owner MUST get «رصيدك مش هيكفي رسوم الموديولات يوم 1» with the exact amount. If unpaid after the grace limit, each unpaid module enters «موقوف لعدم الرصيد» (read-only, export allowed) until a top-up; the charge is retried automatically on top-up. Order fees always have priority over module charges. The platform admin chooses if the days a module is «موقوف لعدم الرصيد» are charged (ST-176): «متتحسبش» (default) charges only the days it was open, and «تتحسب» charges them like any other day. Each day uses the value that was in force on that day. *Founder decision 2026-12-22.* A module that the admin turned off is different: its days off are never charged (FR-011).
 - **FR-012**: Enabling a module MUST start its guided setup checklist. Disabling it MUST keep its data (read-only by default, ST-003) and close its screens. Accounting entries continue in the background, so the books stay complete (010 Edge Cases).

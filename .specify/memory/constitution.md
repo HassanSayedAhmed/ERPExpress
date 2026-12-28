@@ -8,11 +8,11 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 
 - The platform charges a fixed **order fee** ("رسوم الطلب") per order, picked from a cart-value tier table. The table is fully configurable by the platform admin per market, currency and channel: any number of tiers, any boundaries, any amounts, with effective dates. The default example is: under 500 = 5, 500 to 2,000 = 15, over 2,000 = 30 (EGP). Every number in specs and designs is an example of the tier system, never a fixed rule (founder, 2026-12-21). The same applies to product quantity-break prices (e.g. 1–5 pieces, 6–15 pieces …).
 - The tier is computed on **products after discount, excluding shipping**. Every screen that shows a tier MUST show its base ("الشريحة محسوبة على 749 ج.م").
-- The fee is charged **once per order**, at exactly one moment: the shopper confirms on WhatsApp, the merchant reveals a no-reply order, a card payment succeeds, or the merchant confirms the order by hand in a company where the customer's phone is visible (Principle III).
+- The fee is charged **once per order**, at exactly one moment: the shopper confirms on WhatsApp, the merchant reveals a no-reply order, a card payment succeeds, the merchant confirms the order by hand in a company where the customer's phone is visible (Principle III), or the shopper turns an unpaid card order into cash on delivery, in a company where the admin set this to count as confirmation.
 - The fee is kept on returned, refused and reveal-then-cancel orders. It is refunded only through an admin adjustment (for example a duplicate message). Cancelling before confirmation is free.
 - **Charge moments by channel:**
-  - **Storefront:** the three moments above.
-  - **Manual orders** (entered by the merchant or staff): the **same storefront tier table**, charged **at creation** (founder decision 2026-12-21). A storefront order cancelled before confirmation and re-entered (manually or in any channel) with the same phone hash within 7 days is auto-flagged to the merchant and the admin.
+  - **Storefront:** the moments above.
+  - **Manual orders** (entered by the merchant or staff): the **same storefront tier table** by default, charged **at creation**. The platform admin may set another table. A storefront order cancelled before confirmation and re-entered (manually or in any channel) with the same phone hash within 7 days is auto-flagged to the merchant and the admin.
   - **Sales agent, B2B portal, marketplace import:** their own fee schedule and charge moment, configured by the platform admin per market and currency with effective dates (008 FR-040). Amounts are placeholders until the founder sets them.
   - **Any order of any channel that is sent for WhatsApp confirmation** uses the storefront moments.
 - The fee base rule (products after discount, excluding shipping) and "never changes after charge" apply to every channel.
@@ -22,10 +22,11 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 ### II. Prepaid Wallet
 
 - Merchants top up through **one gateway (Paymob)**, which carries bank card, mobile wallet and Fawry reference code. Fawry and Vodafone Cash are never separate providers.
+- One wallet per company and currency. All the storefronts of a company with the same currency share it. Money never moves between wallets by itself.
 - Low-balance alert at 150. Grace limit −50.
 - Below −50 the store enters **"التأكيد متوقف"**: orders are still received, but no WhatsApp message is sent and no timer runs until the merchant tops up. After a top-up, the waiting messages go out and the shopper still has to confirm.
 - The grace limit is checked when a message is sent. Card-paid orders are charged even while confirmations are paused, so the balance may go below −50.
-- **Debt floor** (admin setting per market, default ON) for orders charged without the grace check: warning at −250; at **−500** the floor blocks what the admin chose: card payment and manual orders (default), card payment only, or manual orders only. The admin can also turn the floor off, change both amounts, and override it per company with a logged reason. Blocked card payment means the card option is simply not offered at checkout (cash on delivery stays); blocked manual orders means the merchant cannot save a new manual order until a top-up brings the balance above the floor. Orders already paid or saved are never affected.
+- **Debt floor** (admin setting per market, default ON) for orders charged without the grace check: warning at −250; at **−500** the floor blocks what the admin chose from: card payment, manual, sales-agent, B2B and marketplace orders (default: all of them). The admin can also turn the floor off, change both amounts, and override it per company with a logged reason. Blocked card payment means the card option is simply not offered at checkout (cash on delivery stays); blocked manual orders means the merchant cannot save a new manual order until a top-up brings the balance above the floor. Orders already paid or saved are never affected.
 - **Reveal needs room:** a reveal is allowed only when balance − fee ≥ −50. Otherwise the action shows «اشحن عشان تكشف» with the exact amount needed.
 - **Top-up fee:** the Paymob fee is paid by the merchant and shown as a «رسوم الدفع» line with the net amount credited before paying. Minimum top-up 200 ج.م (per market).
 - **ERP module billing:** enabled modules and active users are charged monthly from the same wallet and listed on the platform invoice. If the balance cannot cover a module charge (after the grace limit), that module becomes **«موقوف لعدم الرصيد»**: read-only, all data kept and exportable, back to normal on top-up. Store orders and accounting postings already made are never blocked or lost.
@@ -49,7 +50,7 @@ Multi-tenant e-commerce SaaS (store builder) for Egypt first, then Saudi Arabia 
 
 ### IV. WhatsApp Confirmation From the Platform
 
-- Cash-on-delivery orders are confirmed through ONE shared platform WhatsApp Business number. Every message starts with the store name.
+- Cash-on-delivery orders are confirmed through ONE shared platform WhatsApp Business number. Every message starts with the store name. The platform keeps a standby number and uses it only when the shared number is stopped, limited or down.
 - There is one canonical template set, gender-neutral, in Arabic and English. It is sent in the language the shopper used at checkout.
 - The 6-hour no-reply timer starts when the message is **delivered**. Reminder after 2 hours. Auto-cancel after 3 days with no reply and no reveal. A cancelled order can be restored from WhatsApp within 30 minutes.
 - After 6 hours without a reply, the merchant may **reveal** the customer's details and pay the fee ("كشف").
@@ -117,6 +118,7 @@ The platform never closes a store through a status. Leaving the store module out
   - Invoicing
   - Reporting
   - Integrations
+  - Support & Complaints
 - The platform's own books are one tenant running the same modules ("we use what we sell").
 - Customers' variations are **configuration, never code**. That covers custom fields, forms and layouts, numbering series, workflows and approval rules, roles and permissions (module, action, field, record scope), document templates, notification rules, tax and charge rules, and report and dashboard definitions.
 - Implementers and functional consultants configure tenants in an **Implementer Console**. It provides:
@@ -244,5 +246,6 @@ Implementer rule: a tenant requirement is met by configuration first. If configu
 | 1.2.2 | 2026-12-21 | Debt floor became an admin setting |
 | 1.3.0 | 2026-12-22 | Principle XVI: the admin controls the options; delivery-code channels and offline check; payment methods at the door |
 | 2.0.0 | 2026-12-22 | Principle III redefined: hiding customer data is an admin setting per company. Principle XVI widened to «Everything Is Configured», with contract profiles, levels and four fixed rules |
+| 2.1.0 | 2026-12-28 | One wallet per company and currency (II). A fifth fee moment, only where the admin turns it on (I). A standby WhatsApp number (IV). The debt floor can cover every channel, and does by default (II). The admin may give manual orders their own fee table (I). Wording: «the moments above» (I), and Support & Complaints in the module list (XI). Synced: 001 FR-012, FR-080, FR-060, FR-063, FR-069, FR-083 and A2, 008 FR-040, FR-042 and US6, 009 FR-067, ST-034, ST-044, ST-180, ST-181 |
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-22
+**Version**: 2.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-28

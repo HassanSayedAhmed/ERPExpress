@@ -229,8 +229,7 @@ This file answers the technical questions the specs leave open. T-01 to T-29 are
 ### T-28 Wallet record and service charges
 
 - **Decision**: the wallet table has the company **and** the currency, and one wallet for each pair. The rule "how many wallets a company may have" is in one place in the code. Today it opens one, in the base currency.
-  - If the owner answers F-01 "one for each company", nothing changes.
-  - If the answer is "one for each currency", the same table takes more rows.
+  - The owner decided on 2026-12-28 (F-01): one for each currency. The same table takes more rows, and no column changes. The service charge uses the wallet of the base currency.
 - Every line has a unique key, for example `module:accounting:2027-01`, so nothing is charged twice, even after a retry.
 - The balance is changed under a lock on the wallet row, and each line keeps the balance after it.
 - A service charge never takes the balance below the grace limit (ST-043), so order fees come first (FR-011b). When the balance covers only some services, they are paid in catalogue order.
@@ -252,7 +251,7 @@ Found while planning. The owner answered them on 22 December 2026, and the specs
 | ID | What we found | Decided rule | State |
 |---|---|---|---|
 | S-01 | 002 US1 scenario 3 said "no posting rule fires" when a service closes. FR-012 and 010 Edge Cases say the accounting entries continue | The entries continue in the background | fixed in 002 US1.3 |
-| S-02 | The constitution, 001 FR-054 and ST-152 say Express has 10 GB per database. SQL Server 2025 Express has 50 GB (T-03) | No text changes now. The limit is read from the server. It is tested on the chosen server in the first week, and the result goes back to the owner | waits for the test |
+| S-02 | The constitution, 001 FR-054 and ST-152 say Express has 10 GB per database. SQL Server 2025 Express has 50 GB (T-03) | No text changes now. The limit is read from the server. It is tested on the chosen server in the first week, and the result goes back to the owner | waits for the test. On 2026-12-27 the owner said the server is chosen later |
 | S-03 | «الأدمن والحساب» did not say if the implementer is included | The implementer may prepare these settings in the **sandbox only**. They reach production only with the company owner's approval, also when the implementer has production access | *Founder decision 2026-12-22*, in 010 FR-040 and 002 FR-033 |
 | S-04 | The specs did not say where the read-only data of a closed service can be read | Where an open screen links to it, and in the company's data export | *Founder decision 2026-12-22*, in 010 FR-012 |
 | S-05 | The monthly charge on the 1st: for the month that ended, or the one that starts? | The month that ended, by day. The known downside is in the [plan risks](plan.md#risks) | *Founder decision 2026-12-22*, in 002 FR-011 and FR-011a |
