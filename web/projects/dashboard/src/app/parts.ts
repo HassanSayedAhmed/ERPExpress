@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
+import { Problem, problemOf } from '@erp/api';
 import { firstValueFrom } from 'rxjs';
 import {
   Chips,
@@ -7,10 +8,13 @@ import {
   Confirm,
   Confirmation,
   DateField,
+  Difference,
+  Fault,
   Field,
   List,
   OtherReason,
   PageHead,
+  Picked,
   Row,
   SelectField,
   State,
@@ -24,7 +28,7 @@ import {
  */
 @Component({
   selector: 'app-parts',
-  imports: [Chips, CheckField, DateField, Field, List, PageHead, SelectField, State],
+  imports: [Chips, CheckField, DateField, Fault, Field, List, PageHead, SelectField, State],
   template: `
     <erp-page-head
       [title]="'Shared parts'"
@@ -43,6 +47,14 @@ import {
         <button type="button" class="btn btn-secondary" (click)="review()">Ask for a reason</button>
       </div>
       <output data-testid="answer">{{ answer() }}</output>
+    </section>
+    <section aria-label="Saving">
+      <erp-fault [problem]="late()" [compare]="compare" (picked)="pick($event)" />
+      <erp-field name="note" label="Note" [(value)]="note" />
+      <div class="chips">
+        <button type="button" class="btn btn-secondary" (click)="save()">Save the note</button>
+      </div>
+      <output data-testid="saved">{{ saved() }}</output>
     </section>
     <section aria-label="Fields">
       <erp-field name="text" label="Text" help="A line of help" [(value)]="text" />
@@ -110,6 +122,11 @@ export class Parts {
     { value: 'a', name: 'First' },
     { value: 'b', name: 'Second' },
   ];
+  protected readonly note = signal('');
+  protected readonly late = signal<Problem | null>(null);
+  protected readonly saved = signal('');
+  private version = 'first';
+  private stored = '';
   protected readonly text = signal('');
   protected readonly one = signal('');
   protected readonly many = signal<readonly string[]>([]);
@@ -187,6 +204,36 @@ export class Parts {
       run: (reason) => firstValueFrom(this.http.post('/api/app/test-confirm', { reason })),
     });
     this.answer.set(isDone ? 'done' : 'not done');
+  }
+
+  protected async save(): Promise<void> {
+    try {
+      const body = { note: this.note(), version: this.version };
+      await firstValueFrom(this.http.post('/api/app/test-note', body));
+      this.late.set(null);
+      this.saved.set(`saved: ${this.note()}`);
+    } catch (error) {
+      this.late.set(problemOf(error));
+    }
+  }
+
+  /** The way of each edit screen: read again, keep the new version, and show both. */
+  protected readonly compare = async (): Promise<readonly Difference[]> => {
+    const now = await firstValueFrom(
+      this.http.get<{ note: string; version: string }>('/api/app/test-note'),
+    );
+    this.version = now.version;
+    this.stored = now.note;
+    return [{ name: 'Note', saved: now.note, yours: this.note() }];
+  };
+
+  protected async pick(picked: Picked): Promise<void> {
+    if (picked === 'yours') {
+      return this.save();
+    }
+
+    this.note.set(this.stored);
+    this.late.set(null);
   }
 
   protected toast(): void {

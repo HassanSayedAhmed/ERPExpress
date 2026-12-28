@@ -120,6 +120,27 @@ export class Formats {
     return `${this.date(this.dayOf(moment))} · ${this.clock().format(moment)}`;
   }
 
+  /** من دقيقتين. After a day, the date and the time say more. */
+  ago(at: string): string {
+    const minutes = Math.floor((Date.now() - new Date(at).getTime()) / 60_000);
+    const isArabic = this.language.current() === 'ar';
+    if (minutes < 1) {
+      return isArabic ? 'دلوقتي' : 'just now';
+    }
+
+    if (minutes >= 24 * 60) {
+      return this.time(at);
+    }
+
+    const words = new Intl.RelativeTimeFormat(this.locale());
+    const text =
+      minutes < 60
+        ? words.format(-minutes, 'minute')
+        : words.format(-Math.floor(minutes / 60), 'hour');
+    // The browser writes «قبل دقيقتين», and the design writes «من دقيقتين».
+    return isArabic ? text.replace(/^قبل /, 'من ') : text;
+  }
+
   today(): string {
     return this.dayOf(new Date());
   }

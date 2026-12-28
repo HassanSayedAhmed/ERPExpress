@@ -61,7 +61,7 @@ preparing ──> active <──> paused_by_tenant
 
 ### DataStore
 
-Id, Kind (shared · dedicated), connection name (the secret is outside the database), State (active · updating · failed), SizeLimit (read from the server), LastBackupAt. Used by 001 FR-054 and FR-055.
+Id, Kind (shared · dedicated), connection name (the secret is outside the database), State (active · updating · failed; the Migrator writes it at each update), SizeLimit (read from the server), LastBackupAt. Used by 001 FR-054 and FR-055.
 
 ### StorefrontHost
 

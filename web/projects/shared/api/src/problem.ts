@@ -6,6 +6,9 @@ export type Problem = Pick<components['schemas']['Problem'], 'code'> & {
   status: number;
   detail?: string | null;
   fields?: Record<string, string> | null;
+  /** Who saved first, and when, for `changed_by_other`. */
+  changedBy?: string | null;
+  changedAt?: string | null;
 };
 
 /** One shape for every fault, also when the server cannot be reached. The title is in the language of the person. */

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
 import { TOTP } from 'otpauth';
+import { set } from '../playwright.config';
 
 export { expect, type Page, type Route } from '@playwright/test';
 export { admin, adminSession, dashboard, ownerSession } from '../playwright.config';
@@ -45,7 +46,7 @@ export const test = base.extend<{ lang: Lang; words: Words; look: void }>({
 });
 
 export function userOf(company: string): TestUser {
-  const user = (read('.local/e2e/test-users.json') as TestUser[]).find((u) => u.Company === company);
+  const user = (read(`.local/${set}/test-users.json`) as TestUser[]).find((u) => u.Company === company);
   if (!user) {
     throw new Error(`There is no test user for ${company}.`);
   }

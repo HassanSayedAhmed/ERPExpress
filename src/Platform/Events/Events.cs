@@ -1,9 +1,9 @@
-using System.Reflection;
 using Erp.Kernel.Events;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Time;
 using Erp.Platform.Context;
 using Erp.Platform.Data;
+using Erp.Platform.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace Erp.Platform.Events;
@@ -40,9 +40,12 @@ public sealed class EventCatalogue
     public EventCatalogue(IEnumerable<EventType> types, IEnumerable<ListenerTypes> listeners)
     {
         _types = types.ToDictionary(t => t.Name, StringComparer.Ordinal);
-        if (_types.Values.FirstOrDefault(t => PersonalFields(t.Data).Any()) is { } personal)
+        foreach (var type in _types.Values)
         {
-            throw new InvalidOperationException($"The event {personal.Name} holds a personal field (T-14).");
+            if (SavedAnswer.FirstRefused(type.Data) is { } refused)
+            {
+                throw new InvalidOperationException($"The event {type.Name} may not hold {refused} (T-14). Give an id, or mark a code with NotPersonal.");
+            }
         }
 
         _listeners = listeners.SelectMany(l => l.Types.Select(type => (type, l.Name))).ToLookup(x => x.type, x => x.Name, StringComparer.Ordinal);
@@ -72,9 +75,6 @@ public sealed class EventCatalogue
     }
 
     public IEnumerable<string> ListenersOf(string name) => _listeners[name];
-
-    private static IEnumerable<PropertyInfo> PersonalFields(Type data) =>
-        data.GetProperties().Where(p => p.GetCustomAttribute<PersonalAttribute>() is not null);
 }
 
 /// <summary>A listener as data, so that publishing does not build it. Never change a name: the deliveries are saved with it.</summary>
