@@ -236,7 +236,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-050**: Every admin action affecting a merchant MUST open a confirmation with a required reason, the impact on the merchant and on shoppers, and the notification text, and MUST be written to an immutable audit log.
 - **FR-051**: Adjustments MUST be approved by a different admin than the requester.
 - **FR-052**: Admin access to customer data MUST be tied to a reason, one order and a time limit (default 30 minutes, ST-013), and MUST never show a field that is still hidden for that company.
-- **FR-053**: Admins MUST be able to set and lift "قيد المراجعة". By default (ST-032) it pauses confirmations, keeps the storefront open and accepts card orders.
+- **FR-053**: Admins MUST be able to set and lift "قيد المراجعة". By default (ST-032) it pauses the confirmation messages, the reveal and the hand confirmation, keeps the storefront open and accepts card orders.
 - **FR-054**: System health MUST show the shared and dedicated databases against the size limit of the database edition (10 GB each on Express) with an alert the admin sets (default 7 GB, ST-152), the last backup per database, SSL certificate status, and a failed-webhook queue with retry.
 - **FR-055**: Admins MUST be able to move a company, with all its storefronts, to a dedicated database and back, with progress, success and rolled-back states. The storefront keeps accepting orders during a move.
 - **FR-056**: Fee changes MUST show the old and new tiers, an effective date, the merchant notification and a simulation, and MUST require a reason.
@@ -347,7 +347,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 
 ## First build slice
 
-*Founder decision 2026-12-22 (Y-12).* After 002 and 010, the first thing built is a small working slice: a shopper orders a product, the order is confirmed, and the fee leaves the wallet. It is planned as one Spec Kit feature. It takes the requirements below as they are, and changes none of them.
+*Founder decision 2026-12-22 (Y-12).* After 002 and 010, the first thing built is a small working slice: a shopper orders a product, the order is confirmed, and the fee leaves the wallet. It is planned as one Spec Kit feature. It takes the requirements below as they are, and changes none of them. The feature is [013](../013-first-slice/spec.md): spec, plan, database design and tasks.
 
 | Part | Owner of the model | In the slice | Later, with its own feature |
 |---|---|---|---|

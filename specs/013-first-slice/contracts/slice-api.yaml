@@ -1,0 +1,590 @@
+openapi: 3.1.0
+info:
+  title: First slice API (feature 013)
+  version: 1.0.0
+  description: |
+    The common rules of foundation-api.yaml (002) hold here: errors, lists, versions, ids, times and amounts.
+
+    - `/api/store` is public. The store is found from the header `X-Store-Host`, which our own proxy always sets.
+      Nothing here says that a phone or an order exists.
+    - `/api/app` is the dashboard, with `X-Tenant` and the permission in `x-permission`.
+    - `/api/webhooks` is for Meta and Paymob. No session. The signature is checked on the raw body or on the fields the sender signs.
+    - A hidden field comes as `{ "hidden": true, "until": "confirmation" }`.
+security:
+  - session: []
+tags:
+  - { name: store }
+  - { name: catalog }
+  - { name: stock }
+  - { name: orders }
+  - { name: wallet }
+  - { name: outside }
+  - { name: admin }
+paths:
+  /api/store:
+    get:
+      tags: [store]
+      security: []
+      summary: 'The storefront of this host: name, look, languages, voice, status, payment ways, fields of the form, privacy line'
+      responses:
+        '200': { description: Done }
+  /api/store/home:
+    get:
+      tags: [store]
+      security: []
+      summary: 'Sections of the home page'
+      responses:
+        '200': { description: Done }
+  /api/store/categories/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [store]
+      security: []
+      summary: 'A category and a page of its products'
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: sort, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/store/search:
+    get:
+      tags: [store]
+      security: []
+      summary: 'Search of visible products'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+  /api/store/products/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [store]
+      security: []
+      summary: 'A product with its options, variants and what is available. A draft gives 404'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/store/places:
+    get:
+      tags: [store]
+      security: []
+      summary: 'Governorates that are served, with price and days, or the cities of one'
+      parameters:
+        - { name: parent, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+  /api/store/cart/price:
+    post:
+      tags: [store]
+      security: []
+      summary: 'Price the lines again. It answers with changes, missing quantities and the total for a governorate'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/store/orders:
+    post:
+      tags: [store]
+      security: []
+      summary: 'Send an order (order-flow §1). 409 `cart_changed`, `possible_duplicate`, `store_closed`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Checkout' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [store]
+      security: []
+      summary: 'The order page of the shopper'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/find:
+    post:
+      tags: [store]
+      security: []
+      summary: 'Find by number and phone. The answer is the same for a wrong number and a wrong phone (ST-204)'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Find' } } } }
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/phone:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: 'Correct the number and send again'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Phone' } } } }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/resend:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: 'Send the message again (ST-200)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/cancel:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: 'The shopper cancels a waiting order'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/categories:
+    get:
+      tags: [catalog]
+      summary: 'Categories, as a shared list'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Add to: Categories'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/categories/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [catalog]
+      summary: 'One of: Categories'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Change one of: Categories. Needs `version`'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/categories/{id}/archive:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Archive one of: Categories'
+      responses:
+        '204': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/products:
+    get:
+      tags: [catalog]
+      summary: 'Products, as a shared list'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Add to: Products'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/products/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [catalog]
+      summary: 'One of: Products'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Change one of: Products. Needs `version`'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/products/{id}/archive:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Archive one of: Products'
+      responses:
+        '204': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/size-guides:
+    get:
+      tags: [catalog]
+      summary: 'Size guides, as a shared list'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Add to: Size guides'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/size-guides/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [catalog]
+      summary: 'One of: Size guides'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Change one of: Size guides. Needs `version`'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/size-guides/{id}/archive:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Archive one of: Size guides'
+      responses:
+        '204': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/shipping-zones:
+    get:
+      tags: [catalog]
+      summary: 'Shipping zones with their governorates, as a shared list'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [catalog]
+      x-permission: store.shipping
+      summary: 'Add to: Shipping zones with their governorates'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/shipping-zones/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [catalog]
+      summary: 'One of: Shipping zones with their governorates'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [catalog]
+      x-permission: store.shipping
+      summary: 'Change one of: Shipping zones with their governorates. Needs `version`'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/shipping-zones/{id}/archive:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [catalog]
+      x-permission: store.shipping
+      summary: 'Archive one of: Shipping zones with their governorates'
+      responses:
+        '204': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/products/{id}/images:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [catalog]
+      x-permission: catalog.edit
+      summary: 'Upload a picture. It is resized'
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, required: [file], properties: { file: { type: string, format: binary } } } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/stock:
+    get:
+      tags: [stock]
+      x-permission: stock.see
+      summary: 'On hand, reserved and available of each variant'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+  /api/app/stock/adjustments:
+    post:
+      tags: [stock]
+      x-permission: stock.edit
+      summary: 'Set or change a quantity, with a reason'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Adjustment' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/stock/{variantId}/movements:
+    parameters:
+      - { name: variantId, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [stock]
+      x-permission: stock.see
+      summary: 'History of one variant'
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+  /api/app/orders:
+    get:
+      tags: [orders]
+      x-permission: orders.see
+      summary: 'Orders, as a shared list with the count of each label. Hidden fields come as `hidden`, never as a part of the value'
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: label, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [orders]
+      x-permission: orders.create
+      summary: 'Save a manual order, or a draft of it (order-flow §3)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Manual' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [orders]
+      x-permission: orders.see
+      summary: 'One order with its lines, steps, fee and what may be done now'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [orders]
+      x-permission: orders.edit
+      summary: 'Change items, address or shipping before shipping. Needs `version`'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Manual' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/fee:
+    post:
+      tags: [orders]
+      x-permission: orders.see
+      summary: 'The fee before saving or revealing: base, band, amount, balance after'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Fee' } } } }
+      responses:
+        '200': { description: Done }
+  /api/app/orders/{id}/reveal:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.reveal
+      summary: 'Reveal for the fee that was shown. 409 `needs_top_up`, `already_confirmed`, `fee_changed`, `closed_by_review`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AgreedFee' } } } }
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}/confirm:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.reveal
+      summary: 'Confirm by hand while the phone is visible. The same answers as reveal'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AgreedFee' } } } }
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}/cancel:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.cancel
+      summary: 'Cancel with a reason'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Reason' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}/release:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.release
+      summary: 'Release an order that waits for a review'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/wallet:
+    get:
+      tags: [wallet]
+      x-permission: wallet.see
+      summary: 'Balance, limits, state and the fees on the way'
+      responses:
+        '200': { description: Done }
+  /api/app/wallet/entries:
+    get:
+      tags: [wallet]
+      x-permission: wallet.see
+      summary: 'The ledger (001 FR-022)'
+      parameters:
+        - { name: type, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+  /api/app/wallet/top-ups/review:
+    post:
+      tags: [wallet]
+      x-permission: wallet.top_up
+      summary: 'The payment fee, what the wallet gets, and the total'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TopUp' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/wallet/top-ups:
+    post:
+      tags: [wallet]
+      x-permission: wallet.top_up
+      summary: 'Start a top-up. It answers with the page of Paymob or the Fawry code'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TopUp' } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /api/app/wallet/top-ups/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [wallet]
+      x-permission: wallet.see
+      summary: 'State of a top-up'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/webhooks/whatsapp:
+    get:
+      tags: [outside]
+      security: []
+      summary: 'Meta checks that the address is ours'
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [outside]
+      security: []
+      summary: 'Notices of Meta. Signature checked, saved, answered at once'
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+  /api/webhooks/paymob:
+    post:
+      tags: [outside]
+      security: []
+      summary: 'Notices of Paymob. Signature checked, saved, answered at once'
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+  /api/admin/whatsapp/number:
+    post:
+      tags: [admin]
+      x-permission: platform.whatsapp
+      summary: 'Stop or open the shared number, with a reason'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NumberState' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: sid }
+  parameters:
+    IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 100 } }
+  responses:
+    Problem: { description: 'A stable `code`, and a text that says how to fix it', content: { application/problem+json: { schema: { type: object, required: [code, title], properties: { code: { type: string }, title: { type: string }, fields: { type: object } } } } } }
+  schemas:
+    Money: { type: object, required: [amount, currency], properties: { amount: { type: string }, currency: { type: string } } }
+    Line: { type: object, required: [variantId, quantity], properties: { variantId: { type: string }, quantity: { type: number, exclusiveMinimum: 0 }, unitPrice: { $ref: '#/components/schemas/Money' } }, description: 'unitPrice is for manual orders only. A store call that sends it gets 422' }
+    Cart: { type: object, required: [lines], properties: { lines: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Line' } }, placeCode: { type: string } } }
+    Checkout: { type: object, required: [lines, name, phone, placeCode, street, expectedTotal], properties: { lines: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Line' } }, name: { type: string }, phone: { type: string }, secondPhone: { type: string }, email: { type: string }, placeCode: { type: string }, cityCode: { type: string }, cityName: { type: string }, district: { type: string }, street: { type: string }, landmark: { type: string }, shortAddress: { type: string }, note: { type: string }, custom: { type: object }, expectedTotal: { $ref: '#/components/schemas/Money' }, duplicateAgreed: { type: boolean } } }
+    Find: { type: object, required: [number, phone], properties: { number: { type: integer }, phone: { type: string } } }
+    Phone: { type: object, required: [phone], properties: { phone: { type: string } } }
+    Record: { type: object, description: 'The fields of data-model.md, with `version` when it is a change' }
+    Adjustment: { type: object, required: [variantId, reasonId], properties: { variantId: { type: string }, setTo: { type: number }, changeBy: { type: number }, reasonId: { type: string }, version: { type: string } }, description: 'Exactly one of setTo and changeBy' }
+    Fee: { type: object, properties: { orderId: { type: string }, lines: { type: array, items: { $ref: '#/components/schemas/Line' } } } }
+    Manual: { type: object, required: [lines], properties: { storefrontId: { type: string }, lines: { type: array, items: { $ref: '#/components/schemas/Line' } }, contact: { type: object }, placeCode: { type: string }, shippingPrice: { $ref: '#/components/schemas/Money' }, sendWhatsApp: { type: boolean }, asDraft: { type: boolean }, agreedFee: { $ref: '#/components/schemas/Money' }, version: { type: string } } }
+    AgreedFee: { type: object, required: [agreedFee], properties: { agreedFee: { $ref: '#/components/schemas/Money' } } }
+    Reason: { type: object, required: [reasonId], properties: { reasonId: { type: string }, note: { type: string }, tellShopper: { type: boolean } } }
+    TopUp: { type: object, required: [amount, method], properties: { amount: { $ref: '#/components/schemas/Money' }, method: { type: string, enum: [card, mobile_wallet, fawry_code] }, returnToKind: { type: string }, returnToId: { type: string } } }
+    NumberState: { type: object, required: [open, reason], properties: { open: { type: boolean }, reason: { type: string } } }

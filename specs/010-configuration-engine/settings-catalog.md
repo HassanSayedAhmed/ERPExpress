@@ -6,7 +6,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 - **Levels** go from general to specific: platform → market → business type → profile (التعاقد) → company → branch. «market → company» means any level between the two.
 - **Who** is the default. The platform admin can always change a setting, and can open it to the implementer or the company.
 - A new feature adds its rows here before release (FR-090).
-- IDs never change. New rows take the next number (now 197 is the last one) and sit in their group, so numbers inside a group can jump.
+- IDs never change. New rows take the next number (now 204 is the last one) and sit in their group, so numbers inside a group can jump.
 
 ## الخدمات والمميزات · Modules and features
 
@@ -56,11 +56,14 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-029 | اكتشاف الطلب المكرر | switch | on | market → company | الأدمن بس | 001 FR-005 |
 | ST-030 | حظر رقم عميل | switch | on | market → company | الأدمن بس | 001 FR-073 |
 | ST-031 | بلاغ عن مشكلة في طلب وأسبابه | switch + list | on | market → company | الأدمن بس | 001 FR-032 |
-| ST-032 | قيد المراجعة: بيوقف إيه | list | رسايل التأكيد | platform → market | الأدمن بس | 001 FR-053 |
+| ST-032 | قيد المراجعة: بيوقف إيه: رسايل التأكيد، الكشف والتأكيد اليدوي | list | الاتنين | platform → market | الأدمن بس | 001 FR-053 |
 | ST-142 | مهلة دفع طلب الكارت | limit | 30 minutes | market → company | الأدمن بس | 001 A2 |
 | ST-180 | طلب كارت اتحوّل لدفع عند الاستلام: يحتاج تأكيد، يتحسب متأكد | choice | يحتاج تأكيد | market → company | الأدمن بس | 001 A2 |
 | ST-181 | التحويل لرقم الواتساب الاحتياطي بعد | limit | 30 minutes | platform | الأدمن بس | 001 FR-080 |
 | ST-182 | التأكيد اليدوي المؤقت لما رقم الواتساب يقف | switch + limit | off, 24 hours | platform → company | الأدمن بس | 001 FR-080 |
+| ST-200 | إعادة إرسال رسالة التأكيد: كام مرة، والانتظار بين كل مرة | limit | 3 مرات، 45 ثانية | market → company | الأدمن بس | 001 FR-016, 013 FR-017 |
+| ST-201 | الرسالة تتحسب «ما وصلتش» بعد | limit | 30 minutes | market → company | الأدمن بس | 001 FR-016 |
+| ST-203 | مدة حفظ بصمة الـ IP والجهاز ومسار رسايل واتساب | limit | 30 days | platform → market | الأدمن بس | 001 FR-066, 013 |
 | ST-192 | تنبيه كذا حساب لنفس الشخص | switch | on | platform → market | الأدمن بس | 001 FR-086 |
 | ST-193 | تنبيه الكشف وبعده إلغاء | switch + limit | on, 30% in 30 days | market → company | الأدمن بس | 001 FR-086 |
 | ST-196 | تنبيه بوليصة شحن من غير طلب | switch | on | market → company | الأدمن بس | 001 FR-086 |
@@ -70,6 +73,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ID | Setting | Kind | Default | Levels | Who may change it | Source |
 |---|---|---|---|---|---|---|
 | ST-033 | شرايح رسوم الطلب: عددها وحدودها ومبالغها | schedule | 5 / 15 / 30 (sample) | market → profile | الأدمن بس | 008 FR-040 |
+| ST-199 | تقريب المبلغ قبل اختيار الشريحة: من غير تقريب، أقرب جنيه، لتحت | choice | من غير تقريب (الشريحة بتبدأ بعد نهاية اللي قبلها على طول) | market → profile | الأدمن بس | 013 FR-020 |
 | ST-034 | رسوم كل قناة ووقت خصمها | schedule | sample values | market → profile | الأدمن بس | 008 FR-040–FR-042 |
 | ST-035 | أقل رسوم للقناة | switch + limit | off | market | الأدمن بس | 008 FR-047 |
 | ST-036 | إعلان تغيير السعر قبلها بـ | limit | 7 days | market | الأدمن بس | 008 FR-043 |
@@ -78,6 +82,7 @@ The starting list of settings, collected from specs 001–010. It belongs to [sp
 | ST-039 | طرق شحن المحفظة | list | كارت، محفظة موبايل، كود فوري | market | الأدمن بس | 001 FR-020 |
 | ST-040 | مين يدفع رسوم الشحن | choice | التاجر | market → profile | الأدمن بس | 001 FR-071 |
 | ST-041 | أقل مبلغ شحن | limit | 200 ج.م | market → profile | الأدمن بس | 001 FR-071 |
+| ST-202 | مدة صلاحية طلب شحن المحفظة وكود فوري | limit | 24 hours | market | الأدمن بس | 001 FR-020 |
 | ST-042 | تنبيه الرصيد القليل | limit | 150 ج.م | market → company | الأدمن والحساب | 001 US4 |
 | ST-043 | حد السماح | limit | −50 ج.م | market → company | الأدمن بس | 001 FR-021 |
 | ST-044 | حد المديونية: شغال، تنبيه، قفل، بيقفل إيه | switch + limit | on, −250 / −500, كل القنوات | market → company | الأدمن بس | 001 FR-069 |
@@ -96,7 +101,7 @@ A company with more than one storefront can give each one its own value in this 
 | ID | Setting | Kind | Default | Levels | Who may change it | Source |
 |---|---|---|---|---|---|---|
 | ST-047 | طرق الدفع في المتجر | list | الدفع عند الاستلام، كارت | market → company | الأدمن والحساب | 001 FR-040 |
-| ST-048 | حقول الفورم: موجودة، إجبارية، ترتيبها | list | at most 6 fields | market → company | الأدمن والحساب | 001 FR-001 |
+| ST-048 | حقول الفورم: موجودة، إجبارية، ترتيبها | list | at most 6 required fields. Optional ones are not counted | market → company | الأدمن والحساب | 001 FR-001 |
 | ST-049 | طريقة مخاطبة العميل | choice | محايد | company | الأدمن والحساب | 001 FR-008 |
 | ST-050 | لغات المتجر | list | عربي، إنجليزي | market → company | الأدمن والحساب | 001 FR-007 |
 | ST-051 | الشحن المجاني | switch + limit | off | company | الأدمن والحساب | 001 FR-043 |
@@ -107,6 +112,8 @@ A company with more than one storefront can give each one its own value in this 
 | ST-056 | المتجر يتقفل مؤقتًا من التاجر | switch | on | profile → company | الأدمن بس | 001 FR-042 |
 | ST-057 | شكل المتجر حسب النشاط | choice | from business type | business type → company | الأدمن والحساب | 001 FR-003 |
 | ST-178 | متابعة كمية المنتجات (لما خدمة «المخزون والمشتريات» مقفولة) | switch | on | market → company | الأدمن بس | 007 FR-003 |
+| ST-198 | «ممكن يتطلب لما يخلص» متاح للمنتجات (وكل منتج مقفول لحد ما التاجر يفتحه) | switch | on | market → company | الأدمن بس | 013 FR-004 |
+| ST-204 | محاولات البحث عن طلب بالرقم والموبايل | limit | 5 in 15 minutes | platform → market | الأدمن بس | 013 FR-016 |
 | ST-186 | طلب الاستبدال والترجيع من صفحة الأوردر | switch | on | market → company | الأدمن والحساب | 001 FR-084 |
 | ST-187 | مدة طلب الاستبدال والترجيع | limit | 14 days after delivery | market → company | الأدمن والحساب | 001 FR-084 |
 | ST-188 | طرق ترجيع الفلوس للعميل | list | تحويل بنكي، محفظة موبايل | market → company | الأدمن والحساب | 001 FR-084 |

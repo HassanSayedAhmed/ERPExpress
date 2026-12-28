@@ -3,3 +3,4 @@
 /tests/e2e/** text=auto eol=lf
 /deploy/** text=auto eol=lf
 /.github/** text=auto eol=lf
+/tests/Trials/**/*.sh text=auto eol=lf
