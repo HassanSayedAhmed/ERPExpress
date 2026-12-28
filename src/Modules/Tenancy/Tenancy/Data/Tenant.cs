@@ -68,8 +68,12 @@ public enum DataStoreKind
 public enum DataStoreState
 {
     Active,
+
+    /// <summary>The Migrator is changing its tables now, or it was stopped in the middle.</summary>
+    Updating,
+
+    /// <summary>The last update stopped with a fault. The Migrator says which one.</summary>
     Failed,
-    Retired,
 }
 
 [Audited("data_store", Label = nameof(Name))]
@@ -81,7 +85,9 @@ public sealed class DataStore : Row
     public required string Name { get; init; }
 
     public DataStoreKind Kind { get; init; }
-    public DataStoreState State { get; set; }
+
+    /// <summary>The Migrator writes it at each update.</summary>
+    [NotAudited] public DataStoreState State { get; set; }
 
     /// <summary>In bytes, as the server itself says. No code holds the number (T-03). Null until it is read, or when there is no limit.</summary>
     [NotAudited] public long? SizeLimit { get; set; }
