@@ -536,3 +536,65 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 - F-10 was needed before card payment is planned. It was decided on 2026-12-27 (ST-180). The slice does not have card payment.
 - 009 needed G-11 as well, for the exchange and the return that a shopper asks for. It was decided on 2026-12-28 (001 FR-084).
 - Before the first real merchant: L-09, L-10 and F-12, with the items already listed as «أول تاجر حقيقي».
+
+## 18. Completeness review (2026-12-28)
+
+**Question from the owner:** is all the business written, and are the UI/UX and database designs done?
+
+**Answer: no.** Every feature has a spec. The screens are drawn, but fixes are still open. The database is designed for 3 of the 13 features.
+
+**Base:** `main` at `b182898`. The drawings are from `origin/duet/round-12-fixes` (`14af5e0`), which is not merged.
+
+### 18a. What was checked
+
+| Check | Result | How |
+|---|---|---|
+| Requirements and settings | 441 requirements in 13 specs, 204 settings. No duplicate ID. No broken reference of the form "NNN FR-xxx" | Script |
+| Plans, tasks and data models | 002, 010 and 013 only (120 of the 441 requirements) | Script |
+| Tables of the first slice | 33 trial tables. Every column is in the written models. 39 of 39 rules pass, and 100 of 100 pieces are sold in the race | Run on a new LocalDB instance |
+| All 474 boards | 1 is cut (R12G-02). No icon button without a name, no image without alt text | Measured in Chromium |
+| Text contrast on the boards | One button cannot be seen (V-04). The blue links in file 1 are already in R15-11 | Measured, text on plain colours only |
+
+**Not checked:** the 100 scenarios were not scored again, the messages 15 to 17 were not compared with the drawings item by item, and the contrast of text on pictures was not measured.
+
+### 18b. New findings
+
+| ID | Severity | Finding | What to do |
+|---|---|---|---|
+| V-01 | HIGH | The rest of 001 has no plan and no tasks. After the slice, the build order goes to 005. No task names 001 FR-004, FR-032, FR-033, FR-042, FR-044, FR-050, FR-052, FR-056, FR-073, FR-076, FR-078, FR-081, FR-084, FR-085 or FR-086. FR-080 has only a part, T351. FR-032, FR-073, FR-080 and FR-081 are needed before the first real merchant | Make a feature for "the rest of the store and the platform admin", and put it in the build order before the first real merchant. **Spec and [plan](014-store-launch/plan.md) and [tasks](014-store-launch/tasks.md) written the same day (014).** The build is still missing |
+| V-02 | HIGH | A merchant who signs up alone: 001 User Story 6 has the eight steps, and file 4 has the screens. There is no numbered requirement and no task. In 002 a company is created by the admin | Write the requirements, with a setting that opens and closes self sign-up. Then add it to the feature of V-01. **Written: 014 FR-001 to FR-014** |
+| V-03 | MEDIUM | ST-198 to ST-204 were added with 013. They are in no Duet message. R12-07 and message 15 still say 197, and the total is 204: confirmation 27, fees 21, store 20 | Add them to message 15 before it is sent. **Written in message 18 instead (R16-30), with ST-205 to ST-244. The total is 244** |
+| V-04 | MEDIUM | IN-06 (file 11): in the bar of the selected rows, «تجاهل» is black on black. It is in no message | Add it to message 17 |
+| V-05 | MEDIUM | «الدعم والشكاوى» can be turned on for 200 ج.م a month in ER-01, as customer complaints for a store. Its only requirement (009 FR-091) and its only screen (OP-24) are P3 and for a shipping company | Keep it closed until it is built. Decide if a store needs it, and write that requirement |
+| V-06 | MEDIUM | Round 12 was delivered and retested, but the reports are not committed: two worktrees have a different `retest-round12.md`. `main` still says that message 14 was not sent | Keep the newer one (`reverent-kepler-97d410`), fix R12G-01 to R12G-04, and merge |
+| V-07 | LOW | README and the plans of 002 and 010 name constitution v2.0.0. It is v2.1.0. `design-quality.md` still has the failures of round 4 | The version was updated with v2.2.0. `design-quality.md` is still open |
+
+## 19. Analysis of the store launch, 014 (2026-12-28)
+
+`/speckit-analyze` on [014](014-store-launch/spec.md), at `f03b23e`. 64 requirements and 139 tasks. Every requirement had a task, and 23 findings came out: 2 critical, 7 high, 10 medium, 4 low. 20 were fixed the same day. The owner decided the other three on 28 December, and took each suggestion.
+
+| ID | Severity | Finding | State |
+|---|---|---|---|
+| D1 | CRITICAL | Numbers of the business with no setting | Fixed: ST-238 to ST-242 |
+| D2 | CRITICAL | FR-055 keeps the messages of a closed store. Principle VI says none | **Decided** (F-27): constitution v2.2.0, 001 FR-042 |
+| D3 | HIGH | An order over the limits can stay forever, and the plan marked Principle IV as passed | **Decided** (F-26): 013 US3.8, FR-018 and T350 |
+| I1 | HIGH | The deletion of a blocked shopper could never end | Fixed: launch-flows §6 |
+| I2 | HIGH | Cleaning one cancelled order by the phone would empty the other orders of the shopper | Fixed: an eraser works for a shopper or for one order |
+| I3 | HIGH | The plan said that all screens are drawn. 13 are missing, and no task waited for them | Fixed: plan, and a table in the tasks |
+| U1 | HIGH | A person with an account could not open a company | Fixed: `/api/me/companies`, `User.CompanyLimit` |
+| U2 | HIGH | The merchant could edit the list of tracking sites that protects shoppers | Fixed: ST-219 |
+| E1 | HIGH | 10 fields added to older tables were in no task | Fixed: T414, T424, T489, T502, T517 |
+| D4 | MEDIUM | The build order differs from the constitution | **Decided** (F-28): constitution v2.2.0 |
+| I4 | MEDIUM | Release A used ST-234 before it was loaded | Fixed: T462 |
+| I5 | MEDIUM | The 80 trial cases had no place in most stories | Fixed: a rule in the tasks, and T538 |
+| I6 | MEDIUM | SC-004 did not agree with ST-045 | Fixed: SC-004 |
+| U3 | MEDIUM | A late card payment, when the code has no use left | Fixed: ST-244 |
+| U4 | MEDIUM | What stops while a document is missing | Fixed: ST-243, launch-flows §2 |
+| E2 | MEDIUM | Changing the country had no flow | Fixed: launch-flows §2, T437 |
+| E3 | MEDIUM | The warning on a manual order was tested and never built | Fixed: T451 |
+| E4 | MEDIUM | No test for a new version of the terms, documents, forbidden goods and export limits | Fixed: scenarios 68, 71, 72, 78, and their tests |
+| A1 | MEDIUM | The number at its limit for the day | Fixed: ST-240, launch-flows §7 |
+| I7 | LOW | FR-053 named the wrong setting | Fixed: ST-228 |
+| I8 | LOW | The wording of 008 waited for F-24 with no reason | Fixed: T539, T481 |
+| U5 | LOW | Nobody told the people who left a phone for a closed market | Fixed: T432 |
+| U6 | LOW | The list of new permissions was not complete | Fixed: FR-111 |

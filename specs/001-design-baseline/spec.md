@@ -228,7 +228,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 **Merchant settings and team**
 - **FR-040**: The COD switch MUST NOT be turned off unless a card gateway is connected ("متجرك محتاج طريقة دفع واحدة على الأقل").
 - **FR-041**: Team permissions MUST separate seeing orders, seeing customer data, reveal, cancel, export, seeing the wallet and fees, and top-up. A daily reveal limit per staff member is optional (no limit by default, ST-026).
-- **FR-042**: Only the merchant can close the store ("اقفل المتجر مؤقتًا"). The storefront then shows the closed page.
+- **FR-042**: Only the merchant can close the store ("اقفل المتجر مؤقتًا"). The storefront then shows the closed page and takes no new orders. Orders already made go on, with their messages and timers.
 - **FR-043**: Free shipping MUST be configured in one place only (Shipping settings).
 - **FR-044**: Custom domains MUST go through verification and automatic SSL, with pending, active and failed states, and a primary domain.
 
@@ -246,7 +246,7 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - **FR-063**: The manual-order form MUST show the fee and its tier base before saving («رسوم الطلب 15 ج.م · الشريحة محسوبة على 749 ج.م»), and MUST follow the wallet rules: like a card order, a manual order is charged even in «التأكيد متوقف», and it counts toward the same debt floor (FR-069): when the floor covers manual orders (the default), new ones are blocked at the block amount (default −500, ST-044) until a top-up, so manual entry does not grow the debt without limit.
 - **FR-064**: A storefront order cancelled before confirmation and re-entered (manual or any channel) with the same phone hash within 7 days (default, ST-027) MUST be auto-flagged «اتلغى واتدخّل تاني» on the order and in the admin abuse report. The flag never shows phone digits.
 - **FR-065**: Unconfirmed orders MUST never cost the merchant anything beyond the existing rules. No "cost-recovery" fee exists.
-- **FR-066**: Checkout MUST enforce automatic velocity limits per phone hash, IP and device (defaults, per market: 3 COD orders per phone hash per hour, ST-023; 10 per IP per hour, ST-024). Orders over the limit are saved as «محتاج مراجعة», no WhatsApp message is sent and no fee is charged; the merchant can release them (then the normal flow starts) or cancel them.
+- **FR-066**: Checkout MUST enforce automatic velocity limits per phone hash, IP and device (defaults, per market: 3 COD orders per phone hash per hour, ST-023; 10 per IP per hour, ST-024). Orders over the limit are saved as «محتاج مراجعة», no WhatsApp message is sent and no fee is charged; the merchant can release them (then the normal flow starts) or cancel them. One that nobody opens ends by itself after ST-019, counted from the order, with no fee.
 - **FR-067**: Each store MUST have a daily budget of unconfirmed WhatsApp messages (default: max(30, 3 × the store's 30-day average confirmed orders per day), ST-025). Over budget, new messages wait in «في الانتظار» and the admin is alerted; the merchant sees a plain explanation, not an error.
 - **FR-068**: Platform admin MUST show the KPI «تكلفة واتساب لكل طلب مؤكد» per store and platform-wide, with an alert when a store's cost is above 25% of its average fee for 7 days (defaults, ST-046).
 - **FR-069**: Debt floor for orders charged without the grace check. It MUST be a platform-admin setting per market (ST-044): on/off (default on), warning amount (default −250), block amount (default −500), and scope: any of card payment, manual, sales-agent, B2B and marketplace orders (default: all of them; *founder decision 2026-12-28, F-06*). The admin MAY override it per company with a required reason (audited). At the warning amount the merchant sees a warning banner. At the block amount, depending on scope: the card option is not offered at checkout (cash on delivery stays; the shopper sees nothing about the merchant's balance), a new manual order can't be saved («لازم تشحن المحفظة علشان تسجّل طلبات يدوي»), sales-agent and B2B orders wait for a top-up before they reach «مؤكد», and marketplace orders are received and held, until a top-up brings the balance above the block amount. Already paid or saved orders are never affected. This is a banner, not a store status.
@@ -360,7 +360,8 @@ A Saudi checkout in SAR with +966, Region → City → District and an optional 
 - The wallet record carries the company and the currency from the start (FR-083). The slice opens the wallet of the base currency only.
 - Every wallet movement is saved as an event with the data 005 needs. When 005 is built, it posts the old events too.
 - The slice is a build step, not a launch. Real merchants also need shipping (FR-030, 009 or 003), onboarding, team permissions and the platform admin screens (FR-050 to FR-056).
-- After the slice, the build order in the constitution continues: 005 → 006 → 003 → 004 → 007 → 008 → 009.
+- What is left of this file after the slice, with sign-up, is in feature [014](../014-store-launch/spec.md). Its release A comes before the first real merchant, and so before 005 (constitution v2.2.0).
+- After that, the build order in the constitution continues: 005 → 006 → 003 → 004 → 007 → 008 → 009.
 
 ## Assumptions
 

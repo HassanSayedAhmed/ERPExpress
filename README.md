@@ -4,7 +4,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 
 ## For Claude Duet: what to read, in order
 
-1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v2.0.0). Every design must follow it.
+1. **Rules:** [.specify/memory/constitution.md](.specify/memory/constitution.md) (v2.2.0). Every design must follow it.
 2. **Send order and how to check replies:** [specs/duet/00-README.md](specs/duet/00-README.md).
 3. **Design messages, one at a time:**
    1. [specs/001-design-baseline/duet-master-message.md](specs/001-design-baseline/duet-master-message.md): round 5 fixes to the existing 187 screens.
@@ -44,8 +44,9 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 | 009 | Delivery agents, branches, courier app | [spec](specs/009-delivery-agents-branches/spec.md) |
 | 010 | Everything is configured: settings, contract profiles, opening and closing features | [spec](specs/010-configuration-engine/spec.md) · [settings catalogue](specs/010-configuration-engine/settings-catalog.md) |
 | 013 | First build slice: product → order → WhatsApp confirmation → fee | [spec](specs/013-first-slice/spec.md) · [plan](specs/013-first-slice/plan.md) · [database design](specs/013-first-slice/data-model.md) · [tasks](specs/013-first-slice/tasks.md) |
+| 014 | Store launch: merchant sign-up, sending orders, store tools and the platform admin | [spec](specs/014-store-launch/spec.md) · [plan](specs/014-store-launch/plan.md) · [database design](specs/014-store-launch/data-model.md) · [tasks](specs/014-store-launch/tasks.md) |
 
-**Status on 28 December 2026:** 002 and 010 have a plan and tasks. The first build slice (013) has a spec, a plan, a database design and tasks. 003–009 have a spec only. Stage 1 of the build: 44 of 46 tasks are done ([what is open](specs/002-erp-foundation/tasks.md#what-is-still-open-in-stage-1)). What is complete and what is missing: [completeness review](specs/analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23).
+**Status on 28 December 2026:** 002 and 010 have a plan and tasks. The first build slice (013) has a spec, a plan, a database design and tasks. The store launch (014) has a spec, a plan, a database design and tasks. 003–009, 011 and 012 have a spec only. Stage 1 of the build: 44 of 46 tasks are done ([what is open](specs/002-erp-foundation/tasks.md#what-is-still-open-in-stage-1)). What is complete and what is missing: [completeness review](specs/analysis-cross-feature.md#17-completeness-review-of-specs-and-designs-2026-12-23).
 
 Across features: [open decisions](specs/open-items.md) · [answer to the GLM review](specs/review-glm-2026-12-22.md) · [screen review with unslop](specs/review-unslop-2026-12-28.md) · [design review with unslop](specs/duet/review-unslop-design-2026-12-28.md) · [cross-feature analysis](specs/analysis-cross-feature.md) · [UX information architecture](specs/ux-information-architecture.md) · research: [courier app](specs/research/accurate-courier-app.md), [shipping web system](specs/research/accurate-web-system.md).
 

@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Founder: "I want dynamic integration screens."
 **Clarified (2026-12-21)**: Marketplaces at launch are 5 open-source platforms (WooCommerce, Magento Open Source, PrestaShop, Bagisto, Odoo Community). Founder: "you pick 5 open-source marketplaces that are easy to integrate and that you can integrate without needing me." Amazon.eg, Noon and Jumia are phase 2.
-**Constitution**: v2.1.0, Principles XIV, XI, VIII, III, XVI
+**Constitution**: v2.2.0, Principles XIV, XI, VIII, III, XVI
 
 Integrations exist at two levels:
 - **Platform integrations**, run by the platform admin: the shared WhatsApp number, Paymob for wallet top-ups, the platform's email/SMS, and the e-invoice authority for platform invoices.

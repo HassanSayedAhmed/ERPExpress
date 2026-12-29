@@ -51,7 +51,7 @@ The technical approach in six lines:
 
 ## Constitution Check
 
-*Checked before research and again after the design. Constitution v2.0.0.*
+*Checked before research and again after the design. Constitution v2.2.0.*
 
 | Principle | Result | How this plan meets it |
 |---|---|---|

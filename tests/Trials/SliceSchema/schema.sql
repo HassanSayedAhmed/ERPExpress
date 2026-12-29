@@ -189,7 +189,7 @@ create table ord.OrderConfirmation (
   RestoredAt datetime2(3) null, CreatedAt datetime2(3) not null, RowVersion rowversion,
   constraint PK_OrderConfirmation primary key (TenantId, OrderId), constraint FK_OrderConfirmation_Order foreign key (TenantId, OrderId) references ord.[Order] (TenantId, Id),
   constraint CK_OrderConfirmation_Held check ((State = 'Held' and HoldReason is not null) or (State <> 'Held' and HoldReason is null)),
-  constraint CK_OrderConfirmation_NoTimerWhileHeld check (State <> 'Held' or NextStepAt is null),
+  constraint CK_OrderConfirmation_NoTimerWhileHeld check (State <> 'Held' or (HoldReason = 'OrderReview' and NextStep is not null and NextStep = 'Cancel') or (HoldReason <> 'OrderReview' and NextStepAt is null)),
   constraint CK_OrderConfirmation_TimerFromDelivery check (RevealFrom is null or DeliveredAt is not null or State not in ('Waiting', 'Held', 'Sent')),
   constraint CK_OrderConfirmation_Next check ((NextStep is null and NextStepAt is null) or (NextStep is not null and NextStepAt is not null)));
 create index IX_OrderConfirmation_Next on ord.OrderConfirmation (TenantId, NextStepAt) where NextStepAt is not null;

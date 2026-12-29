@@ -1,0 +1,1160 @@
+openapi: 3.1.0
+info:
+  title: Store launch API (feature 014)
+  version: 1.0.0
+  description: |
+    The common rules of foundation-api.yaml (002) and slice-api.yaml (013) hold here: errors, lists, versions, ids, times, amounts and hidden fields.
+
+    - `/api/sign-up` and `/api/store` are public. Their answers do not say that a phone or an order exists.
+    - `/api/app` is the dashboard, with `X-Tenant` and the permission in `x-permission`.
+    - `/api/admin` is for the platform's own company, after the second sign-in step.
+    - The fields of a record are in data-model.md. What an action does is in launch-flows.md.
+    - A POST that changes something takes `Idempotency-Key`. A closed feature answers as in 010 §4.
+security:
+  - session: []
+tags:
+  - { name: sign-up }
+  - { name: look }
+  - { name: orders }
+  - { name: returns }
+  - { name: discounts }
+  - { name: products }
+  - { name: store }
+  - { name: admin }
+  - { name: outside }
+paths:
+  /api/sign-up/options:
+    get:
+      tags: [sign-up]
+      security: []
+      summary: 'Is sign-up open here, the terms in force, the ways of the code, and the categories'
+      responses:
+        '200': { description: Done }
+  /api/sign-up:
+    post:
+      tags: [sign-up]
+      security: []
+      summary: 'Start: name, phone, email, password and the terms (flows §1). The answer never says if the phone is known'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SignUp' } } } }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/sign-up/{key}/resend:
+    parameters:
+      - { name: key, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [sign-up]
+      security: []
+      summary: 'A new code by the next open way. The old one stops'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/sign-up/{key}/code:
+    parameters:
+      - { name: key, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [sign-up]
+      security: []
+      summary: 'Check the code. `done` opens a session, `has_account` leads to sign-in'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Code' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/sign-up/interest:
+    post:
+      tags: [sign-up]
+      security: []
+      summary: 'Leave a phone for a market that is closed'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Interest' } } } }
+      responses:
+        '202': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/me/companies:
+    post:
+      tags: [sign-up]
+      summary: 'Another company for the signed-in person, with no code (flows §1). 409 `company_limit`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewCompany' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/setup/store:
+    get:
+      tags: [sign-up]
+      x-permission: store.setup
+      summary: 'The eight steps with what was typed, the last one, and what is left after publishing'
+      responses:
+        '200': { description: Done }
+  /api/app/setup/store/{step}:
+    parameters:
+      - { name: step, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [sign-up]
+      x-permission: store.setup
+      summary: 'Save one step'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Record' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/setup/store/hide:
+    post:
+      tags: [sign-up]
+      x-permission: store.setup
+      summary: 'Hide the list after publishing'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '204': { description: Done }
+  /api/app/storefronts/{id}/link:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [sign-up]
+      x-permission: store.setup
+      summary: 'Is this link free. If not, three free ones (`name` in the query)'
+      parameters:
+        - { name: name, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [sign-up]
+      x-permission: store.setup
+      summary: 'Take a link. 409 `link_taken`'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Link' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/publish:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [sign-up]
+      x-permission: store.setup
+      summary: 'Publish, or 409 `not_ready` with the list of what is missing'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/terms:
+    get:
+      tags: [sign-up]
+      x-permission: account.owner
+      summary: 'The terms this owner has to agree to, if any'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [sign-up]
+      x-permission: account.owner
+      summary: 'Agree to a version'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Agree' } } } }
+      responses:
+        '204': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/documents:
+    get:
+      tags: [sign-up]
+      x-permission: account.owner
+      summary: 'What is asked, and the state of each'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [sign-up]
+      x-permission: account.owner
+      summary: 'Send a file for one kind (multipart)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { multipart/form-data: { schema: { $ref: '#/components/schemas/File' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/look/make:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.design
+      summary: 'Make a look. Nothing is saved. `turn` gives another one'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/MakeLook' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/looks:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [look]
+      x-permission: store.design
+      summary: 'The live look and the earlier ones'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [look]
+      x-permission: store.design
+      summary: 'Save and show it. 422 `contrast` with the pair and the nearest colour that passes'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Look' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/looks/{lookId}/restore:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: lookId, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.design
+      summary: 'Bring one back'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '201': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/category/preview:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.design
+      summary: 'What changes in the product pages with another category'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Category' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/pages:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [look]
+      x-permission: store.design
+      summary: 'The pages'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [look]
+      x-permission: store.design
+      summary: 'A new page'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Page' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/pages/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [look]
+      x-permission: store.design
+      summary: 'Save the draft. 422 `phone_or_link` with the place (ST-195)'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Page' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/pages/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.design
+      summary: '`publish`, `unpublish` or `archive`. The privacy page is always published'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/menus:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [look]
+      x-permission: store.design
+      summary: 'Both menus'
+      responses:
+        '200': { description: Done }
+    put:
+      tags: [look]
+      x-permission: store.design
+      summary: 'Save both menus in their order'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Menus' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/domains:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [look]
+      x-permission: store.domains
+      summary: 'Domains with their records, state and certificate'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [look]
+      x-permission: store.domains
+      summary: 'Add one. The answer has the two records'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Domain' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/domains/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.domains
+      summary: '`check`, `make_primary` or `remove`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/close:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.close
+      summary: 'Close it for shoppers, with a text and a time to open'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Close' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/storefronts/{id}/open:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [look]
+      x-permission: store.close
+      summary: 'Open it again'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}/shipment:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.ship
+      summary: 'Send by hand or by a carrier (flows §3)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Ship' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/ship:
+    post:
+      tags: [orders]
+      x-permission: orders.ship
+      summary: 'Send many. One result for each order'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ShipMany' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/shipments/{id}/steps:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.ship
+      summary: 'Delivered, partly delivered, not delivered, returned, or a correction, which also needs `orders.correct_step`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Step' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/packing-slips:
+    get:
+      tags: [orders]
+      x-permission: orders.ship
+      summary: 'A PDF of the packing slips (`ids`). Through the customer data gate'
+      parameters:
+        - { name: ids, in: query, required: true, schema: { type: array, items: { type: string } } }
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}/report:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.report
+      summary: 'Report a problem. 409 `report_open`, `report_late`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Report' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/reports:
+    get:
+      tags: [orders]
+      x-permission: orders.report
+      summary: 'The reports of this company'
+      responses:
+        '200': { description: Done }
+  /api/app/orders/{id}/block:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: customers.block
+      summary: 'Block the number of this order. 403 when the phone is hidden from this person'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Reason' } } } }
+      responses:
+        '201': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/blocked-numbers:
+    get:
+      tags: [orders]
+      x-permission: customers.block
+      summary: 'Order, date, reason and person. Never a digit'
+      responses:
+        '200': { description: Done }
+  /api/app/blocked-numbers/{id}/end:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: customers.block
+      summary: 'Unblock'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/orders/{id}/dispute:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [orders]
+      x-permission: orders.payment
+      summary: 'Record a dispute that the bank opened or ended'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Dispute' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/returns:
+    get:
+      tags: [returns]
+      x-permission: returns.manage
+      summary: 'Requests with the days left'
+      responses:
+        '200': { description: Done }
+  /api/app/orders/{id}/returns:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [returns]
+      x-permission: returns.manage
+      summary: 'Record a request by hand'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReturnRequest' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/returns/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [returns]
+      x-permission: returns.manage
+      summary: 'One request'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/app/returns/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [returns]
+      x-permission: returns.manage
+      summary: '`accept`, `refuse`, `receive` or `finish` (flows §10)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReturnStep' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/discounts:
+    get:
+      tags: [discounts]
+      x-permission: discounts.manage
+      summary: 'Discounts with uses, confirmed orders and the total given'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [discounts]
+      x-permission: discounts.manage
+      summary: 'A new one'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Discount' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/discounts/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [discounts]
+      x-permission: discounts.manage
+      summary: 'Change one. After a use, only the end, the number of uses and the state'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Discount' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/app/discounts/{id}/stop:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [discounts]
+      x-permission: discounts.manage
+      summary: 'Stop it'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/reviews:
+    get:
+      tags: [products]
+      x-permission: reviews.manage
+      summary: 'Reviews by state'
+      responses:
+        '200': { description: Done }
+  /api/app/reviews/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [products]
+      x-permission: reviews.manage
+      summary: '`show` or `hide`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/app/products/{id}/stock-alerts:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [products]
+      x-permission: catalog.view
+      summary: 'How many people wait for each variant. Numbers only'
+      responses:
+        '200': { description: Done }
+  /api/store/cart/discount:
+    post:
+      tags: [store]
+      security: []
+      summary: 'Check a code with the cart (flows §8)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CartCode' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/store/pages/{slug}:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [store]
+      security: []
+      summary: 'A published page, with the numbers from the settings'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/pay:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: 'Start the card payment, or again after a failure. The answer has the address of the gateway'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/payment:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [store]
+      security: []
+      summary: 'The state, asked from the gateway when it is still waiting'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/pay-on-delivery:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: '«خليها دفع عند الاستلام» (ST-180)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/returns:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [store]
+      security: []
+      summary: 'What can be asked, until when, who pays, and the open request'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [store]
+      security: []
+      summary: 'Ask for an exchange or a return (multipart, for the photo)'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { multipart/form-data: { schema: { $ref: '#/components/schemas/ReturnRequest' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/store/orders/{trackingKey}/reviews:
+    parameters:
+      - { name: trackingKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: 'Rate the products of a delivered order, once each'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Reviews' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/store/variants/{id}/alert:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: '«نبّهني لما يرجع». The same answer if the phone is there already'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Alert' } } } }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/store/data-request/{token}:
+    parameters:
+      - { name: token, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [store]
+      security: []
+      summary: 'Prove a deletion request with the order number and the phone. The answer is always the same'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Find' } } } }
+      responses:
+        '202': { description: Done }
+        '429': { $ref: '#/components/responses/Problem' }
+  /api/admin/sign-ups:
+    get:
+      tags: [admin]
+      x-permission: platform.sign_ups
+      summary: 'Sign-ups, and the ones that wait for approval'
+      responses:
+        '200': { description: Done }
+  /api/admin/sign-ups/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.sign_ups
+      summary: '`approve` or `refuse`, with a reason'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdminReason' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/users/{id}/company-limit:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [admin]
+      x-permission: platform.sign_ups
+      summary: 'How many companies this person may own, with a reason. Empty = ST-209'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyLimit' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/documents:
+    get:
+      tags: [admin]
+      x-permission: platform.documents
+      summary: 'Documents that wait'
+      responses:
+        '200': { description: Done }
+  /api/admin/documents/{id}/file:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.documents
+      summary: 'Open the file. It is logged'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/documents/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.documents
+      summary: '`accept` or `refuse`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdminReason' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}/numbers:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.companies
+      summary: 'The numbers beside similar companies, the wallet and the history'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}/notes:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.companies
+      summary: 'Internal notes'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [admin]
+      x-permission: platform.companies
+      summary: 'Add a note'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Note' } } } }
+      responses:
+        '201': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/actions/preview:
+    post:
+      tags: [admin]
+      x-permission: platform.companies
+      summary: 'What an action changes for the merchant and the shopper, and the text of the message'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdminAction' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/find:
+    get:
+      tags: [admin]
+      x-permission: platform.support
+      summary: 'An order by company and number, or a top-up by its reference'
+      parameters:
+        - { name: tenantId, in: query, schema: { type: string } }
+        - { name: orderNumber, in: query, schema: { type: integer } }
+        - { name: topUpReference, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}/orders/{orderId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: orderId, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.support
+      summary: 'The steps, the messages, the fee and its base. No customer data'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}/orders/{orderId}/customer:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: orderId, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.customer_data
+      summary: 'See the customer data of this order for the time of ST-013. 409 `still_hidden`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdminReason' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/reports:
+    get:
+      tags: [admin]
+      x-permission: platform.support
+      summary: 'Problem reports, the nearest time first'
+      responses:
+        '200': { description: Done }
+  /api/admin/reports/{id}/answer:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.support
+      summary: 'Refuse with a reason, or ask for an adjustment'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Answer' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/adjustments:
+    get:
+      tags: [admin]
+      x-permission: platform.wallets
+      summary: 'Adjustments and gifts'
+      responses:
+        '200': { description: Done }
+    post:
+      tags: [admin]
+      x-permission: platform.adjust.ask
+      summary: 'Ask for one, or give a gift to one company or a group'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Adjustment' } } } }
+      responses:
+        '201': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/adjustments/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.adjust.approve
+      summary: '`approve` or `refuse`. 403 `same_person`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdminReason' } } } }
+      responses:
+        '200': { description: Done }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/top-ups/returned:
+    get:
+      tags: [admin]
+      x-permission: platform.wallets
+      summary: 'Companies with top-ups that the bank took back (ST-179)'
+      responses:
+        '200': { description: Done }
+  /api/admin/fees/simulate:
+    post:
+      tags: [admin]
+      x-permission: platform.fees
+      summary: 'Work out the orders of the last 30 days with both schedules. A job, with progress'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Fees' } } } }
+      responses:
+        '202': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/fees/simulate/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.fees
+      summary: 'The result, or `no_orders`'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/erasure-requests:
+    get:
+      tags: [admin]
+      x-permission: platform.privacy
+      summary: 'Requests with the days left. No digits'
+      responses:
+        '200': { description: Done }
+  /api/admin/erasure-requests/{id}/run:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.privacy
+      summary: 'Run it now'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/admin/whatsapp:
+    get:
+      tags: [admin]
+      x-permission: platform.whatsapp
+      summary: 'Both numbers, which one sends, how many wait, the oldest, and the daily limit'
+      responses:
+        '200': { description: Done }
+  /api/admin/whatsapp/switch:
+    post:
+      tags: [admin]
+      x-permission: platform.whatsapp
+      summary: 'Send from the other number, with a reason'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Switch' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/whatsapp/cost:
+    get:
+      tags: [admin]
+      x-permission: platform.whatsapp
+      summary: 'The cost for each confirmed order, for the platform and each store'
+      responses:
+        '200': { description: Done }
+  /api/admin/cases:
+    get:
+      tags: [admin]
+      x-permission: platform.cases
+      summary: 'Cases by kind, score and person'
+      responses:
+        '200': { description: Done }
+  /api/admin/cases/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.cases
+      summary: 'One case with its evidence and history'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/cases/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.cases
+      summary: '`assign`, `note`, `warn`, `review` or `close`'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CaseStep' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/notices/failed:
+    get:
+      tags: [admin]
+      x-permission: platform.health
+      summary: 'Notices that failed'
+      responses:
+        '200': { description: Done }
+  /api/admin/notices/{id}/retry:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.health
+      summary: '«جرّب تاني»'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}/move/check:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.moves
+      summary: 'The size, the free space, and the time if it is known'
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Move' } } } }
+      responses:
+        '200': { description: Done }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/tenants/{id}/move:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.moves
+      summary: 'Start the move'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Move' } } } }
+      responses:
+        '202': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/admin/moves/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      x-permission: platform.moves
+      summary: 'Progress, the comparison and the end'
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/moves/{id}/{action}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: action, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      x-permission: platform.moves
+      summary: '`stop` before the switch, or `delete_old_copy` after it'
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AdminReason' } } } }
+      responses:
+        '200': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /api/webhooks/payments/{connectionKey}:
+    parameters:
+      - { name: connectionKey, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [outside]
+      security: []
+      summary: 'Notices of a merchant''s own gateway. Signature, save, answer'
+      responses:
+        '200': { description: Done }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /internal/caddy/may-have-certificate:
+    get:
+      tags: [outside]
+      security: []
+      summary: 'One read by host (`domain` in the query). Reached from the server itself only'
+      parameters:
+        - { name: domain, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: sid }
+  parameters:
+    IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 100 } }
+  responses:
+    Problem: { description: 'A stable `code`, and a text that says how to fix it', content: { application/problem+json: { schema: { type: object, required: [code, title], properties: { code: { type: string }, title: { type: string }, fields: { type: object } } } } } }
+  schemas:
+    Money: { type: object, required: [amount, currency], properties: { amount: { type: string }, currency: { type: string } } }
+    Record: { type: object, description: 'The fields of data-model.md, with `version` when it is a change' }
+    SignUp: { type: object, required: [market, name, phone, email, password, termsVersion], properties: { market: { type: string }, name: { type: string }, phone: { type: string }, email: { type: string }, password: { type: string }, termsVersion: { type: string } } }
+    Code: { type: object, required: [code], properties: { code: { type: string, minLength: 6, maxLength: 6 } } }
+    NewCompany: { type: object, required: [market, termsVersion], properties: { market: { type: string }, termsVersion: { type: string } } }
+    CompanyLimit: { type: object, required: [reason], properties: { limit: { type: [integer, 'null'], minimum: 1 }, reason: { type: string, minLength: 3, maxLength: 500 } } }
+    Interest: { type: object, required: [market, phone, agreed], properties: { market: { type: string }, phone: { type: string }, agreed: { type: boolean, const: true } } }
+    Link: { type: object, required: [name], properties: { name: { type: string, minLength: 3, maxLength: 30, pattern: '^[a-z0-9]([a-z0-9-]*[a-z0-9])$' } } }
+    Agree: { type: object, required: [termsVersion], properties: { termsVersion: { type: string } } }
+    File: { type: object, required: [kindId], properties: { kindId: { type: string } } }
+    MakeLook: { type: object, required: [category], properties: { category: { type: string }, style: { type: string }, description: { type: string, maxLength: 500 }, logoKey: { type: string }, turn: { type: integer, minimum: 0 } } }
+    Look: { type: object, required: [body, version], properties: { body: { type: object }, version: { type: string } } }
+    Category: { type: object, required: [category], properties: { category: { type: string } } }
+    Page: { type: object, required: [texts], properties: { slug: { type: string }, texts: { type: object }, version: { type: string } } }
+    Menus: { type: object, required: [top, bottom, version], properties: { top: { type: array, items: { type: object } }, bottom: { type: array, items: { type: object } }, version: { type: string } } }
+    Domain: { type: object, required: [host], properties: { host: { type: string, maxLength: 253 } } }
+    Close: { type: object, properties: { textAr: { type: string }, textEn: { type: string }, reopenAt: { type: string, format: date-time } } }
+    Ship: { type: object, required: [carrier], properties: { carrier: { type: string, enum: [by_hand, own_couriers, connected] }, carrierId: { type: string }, waybill: { type: string }, trackingUrl: { type: string }, lines: { type: array, items: { type: object } } } }
+    ShipMany: { type: object, required: [orderIds, ship], properties: { orderIds: { type: array, minItems: 1, items: { type: string } }, ship: { $ref: '#/components/schemas/Ship' } } }
+    Step: { type: object, required: [to, version], properties: { to: { type: string, enum: [sent, delivered, partly_delivered, not_delivered, try_again, returned] }, reasonId: { type: string }, lines: { type: array, items: { type: object } }, returnCost: { $ref: '#/components/schemas/Money' }, corrects: { type: string }, note: { type: string }, version: { type: string } } }
+    Report: { type: object, required: [reasonId], properties: { reasonId: { type: string }, text: { type: string, maxLength: 1000 } } }
+    Reason: { type: object, required: [reasonId], properties: { reasonId: { type: string }, note: { type: string } } }
+    Dispute: { type: object, required: [state, reference], properties: { state: { type: string, enum: [opened, ended] }, reference: { type: string }, amount: { $ref: '#/components/schemas/Money' } } }
+    ReturnRequest: { type: object, required: [kind, reasonId, lines], properties: { kind: { type: string, enum: [exchange, return] }, reasonId: { type: string }, note: { type: string }, lines: { type: array, minItems: 1, items: { type: object } } } }
+    ReturnStep: { type: object, properties: { reason: { type: string }, lines: { type: array, items: { type: object } }, refundWayId: { type: string }, refundAmount: { $ref: '#/components/schemas/Money' }, version: { type: string } } }
+    Discount: { type: object, required: [kind, value, startsAt], properties: { storefrontId: { type: string }, code: { type: string, maxLength: 40 }, kind: { type: string, enum: [percent, amount] }, value: { type: string }, minimum: { type: string }, startsAt: { type: string, format: date-time }, endsAt: { type: string, format: date-time }, maxUses: { type: integer, minimum: 1 }, oncePerPhone: { type: boolean }, version: { type: string } } }
+    CartCode: { type: object, required: [code, lines], properties: { code: { type: string }, lines: { type: array, minItems: 1, items: { type: object } }, phone: { type: string } } }
+    Reviews: { type: object, required: [reviews], properties: { reviews: { type: array, minItems: 1, items: { type: object, required: [productId, stars], properties: { productId: { type: string }, stars: { type: integer, minimum: 1, maximum: 5 }, text: { type: string, maxLength: 1000 } } } } } }
+    Alert: { type: object, required: [phone, agreed], properties: { phone: { type: string }, agreed: { type: boolean, const: true } } }
+    Find: { type: object, required: [number, phone], properties: { number: { type: integer }, phone: { type: string } } }
+    AdminReason: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3, maxLength: 500 }, tellMerchant: { type: boolean }, previewToken: { type: string } } }
+    AdminAction: { type: object, required: [action, target], properties: { action: { type: string }, target: { type: object } } }
+    Note: { type: object, required: [text], properties: { text: { type: string, maxLength: 2000 } } }
+    Answer: { type: object, required: [result, text], properties: { result: { type: string, enum: [refused, adjustment] }, text: { type: string }, amount: { $ref: '#/components/schemas/Money' } } }
+    Adjustment: { type: object, required: [kind, tenantIds, amount, reason], properties: { kind: { type: string, enum: [adjustment, gift] }, tenantIds: { type: array, minItems: 1, items: { type: string } }, amount: { $ref: '#/components/schemas/Money' }, reason: { type: string }, orderId: { type: string }, reportId: { type: string }, giftEndsAt: { type: string, format: date-time } } }
+    Fees: { type: object, required: [market, bands, startsAt], properties: { market: { type: string }, bands: { type: array, minItems: 1, items: { type: object } }, startsAt: { type: string, format: date-time } } }
+    Switch: { type: object, required: [toNumberId, reason], properties: { toNumberId: { type: string }, reason: { type: string } } }
+    CaseStep: { type: object, properties: { personId: { type: string }, text: { type: string }, reason: { type: string } } }
+    Move: { type: object, required: [toStoreId], properties: { toStoreId: { type: string }, reason: { type: string } } }

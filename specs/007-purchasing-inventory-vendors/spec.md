@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "Put vendors in the admin… become an ERP."
-**Constitution**: v2.1.0, Principles XI, XII, XIII, XV, XVI
+**Constitution**: v2.2.0, Principles XI, XII, XIII, XV, XVI
 
 ---
 

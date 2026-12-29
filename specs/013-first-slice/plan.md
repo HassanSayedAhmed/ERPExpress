@@ -32,14 +32,14 @@ No open technical question stops the plan.
 
 ## Constitution Check
 
-*Checked before research and again after the design. Constitution v2.1.0.*
+*Checked before research and again after the design. Constitution v2.2.0.*
 
 | Principle | Result | How this plan meets it |
 |---|---|---|
 | I Pay for confirmed orders | ✅ | One transaction, a unique fee for each order. An order cancelled before confirmation has no line |
 | II Prepaid wallet | ✅ | Top-up through Paymob only. Grace limit and debt floor are checked by the wallet, not by the caller |
 | III Customer data | ✅ | `OrderContact` encrypted, mode saved on the order, one gate. Governorate and city always show |
-| IV WhatsApp confirmation | ✅ | One neutral template in two languages. Every path ends by an answer, a person or a timer |
+| IV WhatsApp confirmation | ✅ | One neutral template in two languages. Every path ends by an answer, a person or a timer, also an order over the limits (F-26) |
 | V Card orders | ✅ | Not in the slice. Cash cannot be closed. The columns for payment exist |
 | VI Store status | ✅ | Read from 002. A held message has a reason and does not close the store |
 | VII Arabic first | ✅ | Server-rendered pages, right to left first, 6 required fields at most |
@@ -102,7 +102,7 @@ tests/
 
 | Stage | Contents | Shown at the end |
 |---|---|---|
-| **A. Base** | modules, tables, places, phone hash, encrypted contact, stand-ins for WhatsApp and Paymob | The tables of the data model come from migrations, and the 39 cases of the trial pass on them |
+| **A. Base** | modules, tables, places, phone hash, encrypted contact, stand-ins for WhatsApp and Paymob | The tables of the data model come from migrations, and the 42 cases of the trial pass on them |
 | **B. Products** (US1) | products, stock, shipping prices | A product page opens on the phone |
 | **C. Order** (US2) | store, cart, checkout, limits, list of orders with hidden data | An order arrives |
 | **D. Confirm and charge** (US3, US4) | message, answers, timers, reservation, fee, top-up, ledger | **The slice works from end to end** |

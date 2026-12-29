@@ -132,7 +132,7 @@ The base choices (T-01 to T-29 in [002](../002-erp-foundation/research.md), C-01
 
 | Test | Result |
 |---|---|
-| 39 cases, right and wrong data | 39 as expected |
+| 42 cases, right and wrong data | 42 as expected |
 | 320 requests from 8 sessions for 100 pieces | 100 given, reserved 100 of 100 |
 | 40 orders, each charged by 8 sessions at once | 40 lines, balance equals the sum |
 | Size of an order with 2 lines, contact and confirmation | 2.55 KB, so 1 million orders take about 2.5 GB, without events and audit |
@@ -142,6 +142,7 @@ The base choices (T-01 to T-29 in [002](../002-erp-foundation/research.md), C-01
 
 What it changed in the design:
 
+- **An order over the limits ends by itself** (F-26, decided on 28 December). The rule of the held message now asks for its end, and three cases check it.
 - **The base of the fee**: the first draft kept it on the order with a rule that it fits the totals. An edit after the confirmation would have been refused. Now it is worked out, and the charged base is on `OrderFee` (P-11).
 - **An order whose message never arrived**: the first draft allowed a reveal time only after an arrival. Closing such an order would have been refused.
 - **Two businesses with one phone** (008) are allowed. Two persons are not.

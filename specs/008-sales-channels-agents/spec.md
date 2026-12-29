@@ -8,7 +8,7 @@
 **Decision (2026-12-21, founder)**: Sales-agent and B2B orders have a different platform price from storefront orders. Some products have quantity price segments. Founder's example: "from 1 to 5 pieces the unit price is X, from 5 to 15 it is Y, and so on". This becomes:
 - a platform fee schedule per channel (US6);
 - quantity-break pricing per product/variant and per price list (US7).
-**Constitution**: v2.1.0, Principles I–III (for the online channel), XI, XII, XIII, XV, XVI
+**Constitution**: v2.2.0, Principles I–III (for the online channel), XI, XII, XIII, XV, XVI
 
 ---
 

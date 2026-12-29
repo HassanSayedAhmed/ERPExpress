@@ -281,11 +281,13 @@ One row for each order that needs an answer. A manual order without WhatsApp has
           │          │         └────────── answer ─────────────┴──> answered
           │          └─30 min─> not_delivered ─3 days from sending─> ended (cancelled)
           └── number corrected ──┘
+
+ held (order_review) ─3 days from the order, nobody opened it─> ended (cancelled)
 ```
 
 | Rule | Held by |
 |---|---|
-| No timer while the message is held | `CK_OrderConfirmation_NoTimerWhileHeld` |
+| No timer while the message is held, except `order_review`, which always has the step `cancel` | `CK_OrderConfirmation_NoTimerWhileHeld` |
 | No reveal time before the message arrived, unless it could not | `CK_OrderConfirmation_TimerFromDelivery` |
 | A reveal or a hand confirmation sets `ended`, and empties the next step | code, in the same transaction |
 | Several reasons at once: the one that needs a person comes first (order_review, store_review), then balance, number_down, budget | code. When one ends, the others are checked again |

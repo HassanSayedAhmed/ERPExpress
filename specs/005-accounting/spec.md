@@ -4,7 +4,7 @@
 **Created**: 2026-12-21
 **Status**: Draft
 **Input**: Founder: "A complete accounting module."
-**Constitution**: v2.1.0, Principles XII (non-negotiable), VIII, XI, XV, XVI
+**Constitution**: v2.2.0, Principles XII (non-negotiable), VIII, XI, XV, XVI
 
 Accounting is a module per tenant. The **platform itself is a tenant**: its fees, wallet liabilities, Paymob receipts and platform invoices post to the platform's books through the same engine.
 

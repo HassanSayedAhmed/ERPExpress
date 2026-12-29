@@ -4,7 +4,7 @@
 **Created**: 2026-12-28
 **Status**: Draft
 **Input**: Owner, 2026-12-28: "Start the first slice." The scope is the owner's decision of 2026-12-22 (Y-12) in [001 "First build slice"](../001-design-baseline/spec.md#first-build-slice).
-**Constitution**: v2.1.0, Principles I to X, XI, XII, XVI
+**Constitution**: v2.2.0, Principles I to X, XI, XII, XVI
 
 **In short**: the smallest part of the product that works from end to end. A shopper opens a store, orders with cash on delivery, and answers one WhatsApp message. The order becomes confirmed, stock is reserved, and one fee leaves the merchant's wallet.
 
@@ -70,6 +70,7 @@ The shopper gets one message with the order and two buttons. «تأكيد» conf
 5. **Given** the message did not arrive in 30 minutes, or the number is not on WhatsApp, **When** the merchant opens the order, **Then** it says «الرسالة ما وصلتش» and can be revealed at once at the normal fee. The shopper is asked on the order page to fix the number.
 6. **Given** two shoppers confirm the last piece at the same moment, **When** both answers arrive, **Then** both orders are confirmed, one has the piece, and the other says «مفيش مخزون كفاية» and waits for the merchant's decision.
 7. **Given** the shared WhatsApp number is down or the store passed its daily budget, **When** a new order arrives, **Then** the order is saved, its message waits in «في الانتظار», no timer runs, and the merchant sees why in plain words.
+8. **Given** an order that is «محتاج مراجعة» and nobody released or cancelled it, **When** 3 days pass from the order, **Then** it is cancelled by itself, with no message and no fee.
 
 ---
 
@@ -153,10 +154,10 @@ The shopper follows the order from a private link. The team corrects or cancels 
 - **The merchant closes the WhatsApp confirmation (ST-016) while the phone is hidden**: the change is refused with the reason, because orders could never be confirmed (R-01).
 - **The company changes its data mode**: orders already made keep the mode they had.
 - **The clock moves for summer time**: timers count real hours. A day of the budget is a day of the company.
-- **A message is held for a long time**: no timer runs. The shopper can still cancel from the order page, and the merchant can cancel from the list.
+- **A message is held for a long time**: no timer runs, except for an order over the limits. That one ends by itself after ST-019 from the order. The shopper can still cancel from the order page, and the merchant can cancel from the list.
 - **The answer comes after the order was cancelled by the timer**: no fee, and the reply has a link to order again.
 - **The shopper resends the message while the reminder is due**: only one of them goes out.
-- **The number of a held order is corrected**: the limits of the new number are checked too.
+- **The number of a held order is corrected**: the limits of the new number are checked too. If the order is held for them, ST-019 counts from the correction.
 - **A product is archived while it waits in a cart**: the line is marked, and the rest can still be ordered.
 - **The store service is closed for a company**: new orders stop. Waiting orders are finished first (Principle XVI).
 
@@ -192,7 +193,7 @@ The shopper follows the order from a private link. The team corrects or cancels 
 **Confirmation**
 
 - **FR-017**: Every cash order MUST get one WhatsApp message from the platform's number, in the language of the checkout (001 FR-010), with its reminder, waiting, automatic end, restore and correction of the number (001 FR-011, FR-015, FR-016).
-- **FR-018**: A message MUST wait, with a reason that the merchant can read, when the balance is under the grace limit, the store is under review, the daily budget is used, the order needs a review, or the number is down (001 FR-021, FR-053, FR-066, FR-067, FR-080). It goes out by itself when the reason ends.
+- **FR-018**: A message MUST wait, with a reason that the merchant can read, when the balance is under the grace limit, the store is under review, the daily budget is used, the order needs a review, or the number is down (001 FR-021, FR-053, FR-066, FR-067, FR-080). It goes out by itself when the reason ends. An order that needs a review and is not opened ends by itself after ST-019, counted from the order, with no fee.
 - **FR-019**: Reveal and hand confirmation MUST follow 001 FR-014, FR-070 and 010 FR-072, FR-073, with the same permission, the same fee and an audit line. Under review stops them by default, and the admin chooses in ST-032 (F-19).
 
 **Fee and wallet**
@@ -240,12 +241,13 @@ The shopper follows the order from a private link. The team corrects or cancels 
 
 | What | Comes with |
 |---|---|
-| Coupons, own domain, reviews, back-in-stock alerts, pixels | 001, after the slice |
-| Card payment by the shopper | 001 A2 and 003 |
-| Shipping, tracking of the parcel, returns, exchanges, money back | 009 and 001 FR-030, FR-076, FR-084 |
-| Report a problem, blocked numbers, delete my data, moving to the standby number | 001 FR-032, FR-073, FR-080, FR-081, before the first real merchant |
-| Alerts of misuse and the cost of WhatsApp for each order | 001 FR-068, FR-086 |
-| Gift balance: giving and ending it | 001 FR-082. The wallet already keeps it apart |
+| Coupons, own domain, reviews, back-in-stock alerts | [014](../014-store-launch/spec.md) |
+| Ad pixels | 003 US6 |
+| Card payment by the shopper | 014 (the order side, 001 A2) and 003 (the connection) |
+| Shipping, tracking of the parcel, returns, exchanges, money back | 014 (001 FR-030, FR-076, FR-084), with 003 and 009 for the carriers |
+| Report a problem, blocked numbers, delete my data, moving to the standby number | 014 release A (001 FR-032, FR-073, FR-080, FR-081), before the first real merchant |
+| Alerts of misuse and the cost of WhatsApp for each order | 014 (001 FR-068, FR-086) |
+| Gift balance: giving and ending it | 014 (001 FR-082). The wallet already keeps it apart |
 | Purchasing, transfers, counts, batches, cost | 007 |
 | Quantity tiers, price lists, agents, B2B, marketplaces | 008 and 003 |
 | Entries in the books, tax lines, invoices | 005 and 006. They read the saved events |

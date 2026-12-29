@@ -5,7 +5,7 @@
 **Status**: Draft
 **Input**: Owner, answering F-05: "Write a spec for it now." The question was about marketing and customer follow-up: campaigns, points and the abandoned cart. Today there is only the customer record (008).
 **Decision (2026-12-28)**: The spec is written now. Building it is not planned yet, so no client is promised it before the plan is approved.
-**Constitution**: v2.1.0, Principles I to IV, VIII, X, XI, XII, XV, XVI
+**Constitution**: v2.2.0, Principles I to IV, VIII, X, XI, XII, XV, XVI
 
 **In short**: a company brings its customers back. It chooses a group of customers, sends them a message they agreed to get, gives points, and reminds people of a cart they left. Two rules lead everything here: **no marketing message without consent**, and **no marketing message ever from the shared confirmation number**.
 
