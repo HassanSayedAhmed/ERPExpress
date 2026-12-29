@@ -210,7 +210,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -788,7 +788,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -1349,7 +1349,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -2042,7 +2042,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -2581,7 +2581,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -3143,7 +3143,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -3696,7 +3696,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -4244,7 +4244,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -4780,7 +4780,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -5337,7 +5337,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -5907,7 +5907,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -6438,7 +6438,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -6994,7 +6994,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -7544,7 +7544,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -8074,7 +8074,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -8604,7 +8604,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -9179,7 +9179,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -9708,7 +9708,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -10228,7 +10228,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -10748,7 +10748,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -11268,7 +11268,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -11788,7 +11788,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -12308,7 +12308,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -12828,7 +12828,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -13348,7 +13348,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -13868,7 +13868,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -14388,7 +14388,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -14908,7 +14908,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -15428,7 +15428,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -15948,7 +15948,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -16468,7 +16468,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -16988,7 +16988,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -17508,7 +17508,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -18040,7 +18040,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -18560,7 +18560,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -19231,7 +19231,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -19796,7 +19796,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -20387,7 +20387,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -20959,7 +20959,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -21539,7 +21539,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -22103,7 +22103,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -22675,7 +22675,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -23066,7 +23066,7 @@ class Component extends DCLogic {
 })();
 &lt;/script&gt;&lt;script&gt;document.addEventListener(&#x27;click&#x27;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#x27;a[href]&#x27;);if(!a)return;var h=a.getAttribute(&#x27;href&#x27;);if(/\.dc\.html(#.*)?$/.test(h)){e.preventDefault();parent.postMessage({go:h.split(&#x27;#&#x27;)[0]},&#x27;*&#x27;);}else if(h.charAt(0)===&#x27;#&#x27;){}else if(!/^https?:/.test(h)){e.preventDefault();}});&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe></div></figure></div></section><section class="grp" id="g13"><h2>Round 12 · اتأكد والمخزون خلص</h2><div class="row"><figure id="b-R12OutOfStock.dc.html"><figcaption>سيناريو: اتأكد والمخزون خلص</figcaption><div class="frame" style="width:5020px"><iframe title="سيناريو: اتأكد والمخزون خلص" width="5020" height="3200" loading="lazy" srcdoc="&lt;!doctype html&gt;
+"></iframe></div></figure></div></section><section class="grp" id="g13"><h2>Round 12 · اتأكد والمخزون خلص</h2><div class="row"><figure id="b-R12OutOfStock.dc.html"><figcaption>سيناريو: اتأكد والمخزون خلص</figcaption><div class="frame" style="width:5020px"><iframe title="سيناريو: اتأكد والمخزون خلص" width="5020" height="2760" loading="lazy" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -23254,7 +23254,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -23489,7 +23489,7 @@ a.btn{text-decoration:none}
 
 &lt;/style&gt;
 &lt;/helmet&gt;&lt;div id=&quot;dc-root&quot;&gt;&lt;/div&gt;&lt;/x-dc&gt;&lt;template id=&quot;dc-tpl&quot;&gt;
-&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:5020px;min-height:3200px;box-sizing:border-box;background:#efece6;padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
+&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:5020px;min-height:2760px;box-sizing:border-box;background:#efece6;padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
 &lt;p style=&quot;margin:0;max-width:1100px;font:400 14px/22px var(--font-ui);color:#4a463f&quot;&gt;العميل أكد بعد ما الكمية خلصت. الرسوم اتخصمت زي أي طلب مؤكد، ومفيش كمية محجوزة. «إلغاء وإبلاغ العميل» بيفتح نافذة الإلغاء العادية.&lt;/p&gt;
 &lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:390px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · الطلب&lt;/figcaption&gt;&lt;div style=&quot;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:390px;min-height:2300px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column;position:relative&quot;&gt;&lt;header style=&quot;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;gap:4px;padding:0 8px&quot;&gt;
 &lt;a class=&quot;btn btn-ghost btn-icon&quot; href=&quot;Main.dc.html&quot; aria-label=&quot;رجوع&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;
@@ -23563,7 +23563,7 @@ a.btn{text-decoration:none}
 &lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;h2 style=&quot;font:600 16px/24px var(--font-ui)&quot;&gt;سجل الطلب&lt;/h2&gt;
 &lt;ol style=&quot;list-style:none;margin:0;padding:0;display:flex;flex-direction:column&quot;&gt;&lt;li style=&quot;display:flex;gap:12px;padding:8px 0;&quot;&gt;&lt;time style=&quot;flex:0 0 76px;font:400 13px/22px var(--font-ui);color:var(--ink-3)&quot;&gt;1:05 م&lt;/time&gt;&lt;span style=&quot;flex:1;font:400 14px/22px var(--font-ui)&quot;&gt;اتخصم &lt;bdi class=&quot;num&quot;&gt;15&lt;/bdi&gt; ج.م رسوم الطلب&lt;span style=&quot;display:block;font-size:13px;color:var(--ink-2)&quot;&gt;من المحفظة&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)&quot;&gt;&lt;time style=&quot;flex:0 0 76px;font:400 13px/22px var(--font-ui);color:var(--ink-3)&quot;&gt;1:05 م&lt;/time&gt;&lt;span style=&quot;flex:1;font:400 14px/22px var(--font-ui)&quot;&gt;العميل أكد على واتساب&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)&quot;&gt;&lt;time style=&quot;flex:0 0 76px;font:400 13px/22px var(--font-ui);color:var(--ink-3)&quot;&gt;12:40 م&lt;/time&gt;&lt;span style=&quot;flex:1;font:400 14px/22px var(--font-ui)&quot;&gt;رسالة التأكيد اتسلّمت&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)&quot;&gt;&lt;time style=&quot;flex:0 0 76px;font:400 13px/22px var(--font-ui);color:var(--ink-3)&quot;&gt;12:40 م&lt;/time&gt;&lt;span style=&quot;flex:1;font:400 14px/22px var(--font-ui)&quot;&gt;اتعمل الطلب من صفحة المنتج&lt;span style=&quot;display:block;font-size:13px;color:var(--ink-2)&quot;&gt;دفع عند الاستلام&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/section&gt;
 &lt;/main&gt;
-&lt;div style=&quot;position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-lg btn-block&quot; disabled aria-disabled=&quot;true&quot; aria-describedby=&quot;ship-why2&quot;&gt;اعمل الشحنة مع بوسطة&lt;/button&gt;&lt;span id=&quot;ship-why2&quot; style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2);text-align:center&quot;&gt;مستني توريد · الكمية لسه مجتش&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1280px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · الطلب على الكمبيوتر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;background:var(--surface);color:var(--ink);font-family:var(--font-ui);min-height:100vh;display:flex;flex-wrap:wrap;align-items:stretch&quot;&gt;&lt;aside style=&quot;flex:1 1 220px;max-width:100%;background:var(--ink);color:var(--bg);padding:20px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;
+&lt;div style=&quot;position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-lg btn-block&quot; disabled aria-disabled=&quot;true&quot; aria-describedby=&quot;ship-why2&quot;&gt;اعمل الشحنة مع بوسطة&lt;/button&gt;&lt;span id=&quot;ship-why2&quot; style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2);text-align:center&quot;&gt;مستني توريد · الكمية لسه مجتش&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1280px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · الطلب على الكمبيوتر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;background:var(--surface);color:var(--ink);font-family:var(--font-ui);min-height:900px;display:flex;flex-wrap:wrap;align-items:stretch&quot;&gt;&lt;aside style=&quot;flex:1 1 220px;max-width:100%;background:var(--ink);color:var(--bg);padding:20px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;
 &lt;div style=&quot;display:flex;align-items:center;gap:8px;padding:4px 8px 16px&quot;&gt;
 &lt;span style=&quot;width:36px;height:36px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 18px/1 var(--font-fashion)&quot;&gt;ل&lt;/span&gt;
 &lt;span style=&quot;display:flex;flex-direction:column&quot;&gt;&lt;b style=&quot;font:700 16px/24px var(--font-ui)&quot;&gt;لمسة&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-en);opacity:.85&quot;&gt;lamsa.com&lt;/span&gt;&lt;/span&gt;
@@ -23581,7 +23581,7 @@ a.btn{text-decoration:none}
 &lt;a href=&quot;#gear&quot; class=&quot;t-ui&quot; style=&quot;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;text-decoration:none;color:var(--bg)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;opacity:.85&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span style=&quot;flex:1&quot;&gt;الإعدادات&lt;/span&gt;&lt;/a&gt;
 &lt;/nav&gt;
 &lt;a href=&quot;WalletDesktop.dc.html&quot; style=&quot;margin-top:24px;display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);text-decoration:none;color:var(--bg)&quot;&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);opacity:.85&quot;&gt;رصيد المحفظة&lt;/span&gt;&lt;b style=&quot;font:700 18px/28px var(--font-ui)&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;1,240&lt;/bdi&gt; ج.م&lt;/b&gt;&lt;/a&gt;
-&lt;/aside&gt;&lt;main style=&quot;flex:999 1 640px;min-width:0;padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px&quot;&gt;&lt;a href=&quot;OrdersDesktop.dc.html&quot; style=&quot;display:inline-flex;align-items:center;gap:4px;min-height:44px;font:500 14px/22px var(--font-ui);text-decoration:none;color:var(--ink-2)&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:18px;height:18px&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;الطلبات&lt;/a&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;h1 class=&quot;t-h1&quot; style=&quot;margin:0&quot;&gt;طلب &lt;bdi class=&quot;num&quot;&gt;#10541&lt;/bdi&gt;&lt;/h1&gt;&lt;span class=&quot;badge ok&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;مؤكد&lt;/span&gt;&lt;span class=&quot;badge warn&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3.5l9.5 16.5h-19z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 10v4.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;17.3&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;مفيش مخزون كفاية&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-3)&quot;&gt;اتعمل النهارده 12:40 م · اتأكد 1:05 م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start&quot;&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section role=&quot;status&quot; style=&quot;background:var(--warning-soft);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3.5l9.5 16.5h-19z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 10v4.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;17.3&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt; مفيش مخزون كفاية&lt;/b&gt;&lt;span style=&quot;font:400 15px/24px var(--font-ui)&quot;&gt;العميل أكد الطلب بعد ما الكمية خلصت. مفيش حاجة محجوزة للطلب ده.&lt;/span&gt;&lt;div style=&quot;display:flex;gap:8px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot;&gt;استنى توريد&lt;/button&gt;&lt;a class=&quot;btn btn-secondary&quot; href=&quot;OrderDialogs.dc.html&quot;&gt;إلغاء وإبلاغ العميل&lt;/a&gt;&lt;/div&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 17px/26px var(--font-ui)&quot;&gt;المنتجات&lt;/h2&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;فستان كتان ميدي · بيج · M · الكمية &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;span class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;749&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;في المخزن: &lt;bdi class=&quot;num&quot;&gt;0&lt;/bdi&gt; · محتاج &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;div style=&quot;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;الشحن&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;50&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;font-weight:700&quot;&gt;&lt;span&gt;يتحصّل عند الاستلام&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;799&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px&quot;&gt;&lt;span&gt;رسوم الطلب · شريحة 500–2,000&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;15&lt;/bdi&gt; ج.م اتخصمت&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; disabled aria-disabled=&quot;true&quot; aria-describedby=&quot;dship-oos&quot;&gt;اعمل الشحنة&lt;/button&gt;&lt;span id=&quot;dship-oos&quot; style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مفيش مخزون كفاية للطلب ده&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section class=&quot;cust&quot; style=&quot;background:var(--bg)&quot;&gt;&lt;h3&gt;بيانات العميل&lt;/h3&gt;&lt;dl&gt;&lt;dt&gt;الاسم&lt;/dt&gt;&lt;dd&gt;هالة يسري&lt;/dd&gt;&lt;dt&gt;الموبايل&lt;/dt&gt;&lt;dd&gt;&lt;bdi dir=&quot;ltr&quot; class=&quot;num&quot;&gt;015 5566 7788&lt;/bdi&gt;&lt;/dd&gt;&lt;dt&gt;العنوان&lt;/dt&gt;&lt;dd&gt;شارع النصر، عمارة 7، الدور 3، المعادي، القاهرة&lt;/dd&gt;&lt;/dl&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;العميل أكد الطلب على واتساب الساعة 1:05 م.&lt;/span&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1280px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · بعد «استنى توريد» على الكمبيوتر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;background:var(--surface);color:var(--ink);font-family:var(--font-ui);min-height:100vh;display:flex;flex-wrap:wrap;align-items:stretch&quot;&gt;&lt;aside style=&quot;flex:1 1 220px;max-width:100%;background:var(--ink);color:var(--bg);padding:20px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;
+&lt;/aside&gt;&lt;main style=&quot;flex:999 1 640px;min-width:0;padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px&quot;&gt;&lt;a href=&quot;OrdersDesktop.dc.html&quot; style=&quot;display:inline-flex;align-items:center;gap:4px;min-height:44px;font:500 14px/22px var(--font-ui);text-decoration:none;color:var(--ink-2)&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:18px;height:18px&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;الطلبات&lt;/a&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;h1 class=&quot;t-h1&quot; style=&quot;margin:0&quot;&gt;طلب &lt;bdi class=&quot;num&quot;&gt;#10541&lt;/bdi&gt;&lt;/h1&gt;&lt;span class=&quot;badge ok&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;مؤكد&lt;/span&gt;&lt;span class=&quot;badge warn&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3.5l9.5 16.5h-19z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 10v4.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;17.3&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;مفيش مخزون كفاية&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-3)&quot;&gt;اتعمل النهارده 12:40 م · اتأكد 1:05 م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start&quot;&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section role=&quot;status&quot; style=&quot;background:var(--warning-soft);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3.5l9.5 16.5h-19z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 10v4.5&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;17.3&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;&gt;&lt;/circle&gt;&lt;/svg&gt; مفيش مخزون كفاية&lt;/b&gt;&lt;span style=&quot;font:400 15px/24px var(--font-ui)&quot;&gt;العميل أكد الطلب بعد ما الكمية خلصت. مفيش حاجة محجوزة للطلب ده.&lt;/span&gt;&lt;div style=&quot;display:flex;gap:8px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot;&gt;استنى توريد&lt;/button&gt;&lt;a class=&quot;btn btn-secondary&quot; href=&quot;OrderDialogs.dc.html&quot;&gt;إلغاء وإبلاغ العميل&lt;/a&gt;&lt;/div&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 17px/26px var(--font-ui)&quot;&gt;المنتجات&lt;/h2&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;فستان كتان ميدي · بيج · M · الكمية &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;span class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;749&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;في المخزن: &lt;bdi class=&quot;num&quot;&gt;0&lt;/bdi&gt; · محتاج &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;div style=&quot;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;الشحن&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;50&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;font-weight:700&quot;&gt;&lt;span&gt;يتحصّل عند الاستلام&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;799&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px&quot;&gt;&lt;span&gt;رسوم الطلب · شريحة 500–2,000&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;15&lt;/bdi&gt; ج.م اتخصمت&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; disabled aria-disabled=&quot;true&quot; aria-describedby=&quot;dship-oos&quot;&gt;اعمل الشحنة&lt;/button&gt;&lt;span id=&quot;dship-oos&quot; style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مفيش مخزون كفاية للطلب ده&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section class=&quot;cust&quot; style=&quot;background:var(--bg)&quot;&gt;&lt;h3&gt;بيانات العميل&lt;/h3&gt;&lt;dl&gt;&lt;dt&gt;الاسم&lt;/dt&gt;&lt;dd&gt;هالة يسري&lt;/dd&gt;&lt;dt&gt;الموبايل&lt;/dt&gt;&lt;dd&gt;&lt;bdi dir=&quot;ltr&quot; class=&quot;num&quot;&gt;015 5566 7788&lt;/bdi&gt;&lt;/dd&gt;&lt;dt&gt;العنوان&lt;/dt&gt;&lt;dd&gt;شارع النصر، عمارة 7، الدور 3، المعادي، القاهرة&lt;/dd&gt;&lt;/dl&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;العميل أكد الطلب على واتساب الساعة 1:05 م.&lt;/span&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1280px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · بعد «استنى توريد» على الكمبيوتر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;background:var(--surface);color:var(--ink);font-family:var(--font-ui);min-height:900px;display:flex;flex-wrap:wrap;align-items:stretch&quot;&gt;&lt;aside style=&quot;flex:1 1 220px;max-width:100%;background:var(--ink);color:var(--bg);padding:20px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;
 &lt;div style=&quot;display:flex;align-items:center;gap:8px;padding:4px 8px 16px&quot;&gt;
 &lt;span style=&quot;width:36px;height:36px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 18px/1 var(--font-fashion)&quot;&gt;ل&lt;/span&gt;
 &lt;span style=&quot;display:flex;flex-direction:column&quot;&gt;&lt;b style=&quot;font:700 16px/24px var(--font-ui)&quot;&gt;لمسة&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-en);opacity:.85&quot;&gt;lamsa.com&lt;/span&gt;&lt;/span&gt;
@@ -23599,7 +23599,7 @@ a.btn{text-decoration:none}
 &lt;a href=&quot;#gear&quot; class=&quot;t-ui&quot; style=&quot;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;text-decoration:none;color:var(--bg)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;opacity:.85&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span style=&quot;flex:1&quot;&gt;الإعدادات&lt;/span&gt;&lt;/a&gt;
 &lt;/nav&gt;
 &lt;a href=&quot;WalletDesktop.dc.html&quot; style=&quot;margin-top:24px;display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);text-decoration:none;color:var(--bg)&quot;&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);opacity:.85&quot;&gt;رصيد المحفظة&lt;/span&gt;&lt;b style=&quot;font:700 18px/28px var(--font-ui)&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;1,240&lt;/bdi&gt; ج.م&lt;/b&gt;&lt;/a&gt;
-&lt;/aside&gt;&lt;main style=&quot;flex:999 1 640px;min-width:0;padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px&quot;&gt;&lt;a href=&quot;OrdersDesktop.dc.html&quot; style=&quot;display:inline-flex;align-items:center;gap:4px;min-height:44px;font:500 14px/22px var(--font-ui);text-decoration:none;color:var(--ink-2)&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:18px;height:18px&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;الطلبات&lt;/a&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;h1 class=&quot;t-h1&quot; style=&quot;margin:0&quot;&gt;طلب &lt;bdi class=&quot;num&quot;&gt;#10541&lt;/bdi&gt;&lt;/h1&gt;&lt;span class=&quot;badge ok&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;مؤكد&lt;/span&gt;&lt;span class=&quot;badge warn&quot;&gt;مستني توريد&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-3)&quot;&gt;اتعمل النهارده 12:40 م · اتأكد 1:05 م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start&quot;&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section role=&quot;status&quot; style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:8px&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;مستني توريد&lt;/b&gt;&lt;span style=&quot;font:400 15px/24px var(--font-ui)&quot;&gt;أول ما الكمية تيجي، الأقدم بياخد الأول.&lt;/span&gt;&lt;a class=&quot;btn btn-ghost&quot; href=&quot;OrderDialogs.dc.html&quot; style=&quot;align-self:flex-start&quot;&gt;إلغاء وإبلاغ العميل&lt;/a&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 17px/26px var(--font-ui)&quot;&gt;المنتجات&lt;/h2&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;فستان كتان ميدي · بيج · M · الكمية &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;span class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;749&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;في المخزن: &lt;bdi class=&quot;num&quot;&gt;0&lt;/bdi&gt; · محتاج &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;div style=&quot;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;الشحن&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;50&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;font-weight:700&quot;&gt;&lt;span&gt;يتحصّل عند الاستلام&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;799&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px&quot;&gt;&lt;span&gt;رسوم الطلب · شريحة 500–2,000&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;15&lt;/bdi&gt; ج.م اتخصمت&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; disabled aria-disabled=&quot;true&quot; aria-describedby=&quot;dship-wait&quot;&gt;اعمل الشحنة&lt;/button&gt;&lt;span id=&quot;dship-wait&quot; style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مستني توريد · الكمية لسه مجتش&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section class=&quot;cust&quot; style=&quot;background:var(--bg)&quot;&gt;&lt;h3&gt;بيانات العميل&lt;/h3&gt;&lt;dl&gt;&lt;dt&gt;الاسم&lt;/dt&gt;&lt;dd&gt;هالة يسري&lt;/dd&gt;&lt;dt&gt;الموبايل&lt;/dt&gt;&lt;dd&gt;&lt;bdi dir=&quot;ltr&quot; class=&quot;num&quot;&gt;015 5566 7788&lt;/bdi&gt;&lt;/dd&gt;&lt;dt&gt;العنوان&lt;/dt&gt;&lt;dd&gt;شارع النصر، عمارة 7، الدور 3، المعادي، القاهرة&lt;/dd&gt;&lt;/dl&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;العميل أكد الطلب على واتساب الساعة 1:05 م.&lt;/span&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1440px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · الطلبات على الكمبيوتر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;background:var(--surface);color:var(--ink);font-family:var(--font-ui);min-height:100vh;display:flex;flex-wrap:wrap;align-items:stretch&quot;&gt;&lt;aside style=&quot;flex:1 1 220px;max-width:100%;background:var(--ink);color:var(--bg);padding:20px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;
+&lt;/aside&gt;&lt;main style=&quot;flex:999 1 640px;min-width:0;padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px&quot;&gt;&lt;a href=&quot;OrdersDesktop.dc.html&quot; style=&quot;display:inline-flex;align-items:center;gap:4px;min-height:44px;font:500 14px/22px var(--font-ui);text-decoration:none;color:var(--ink-2)&quot;&gt;&lt;svg class=&quot;ic flip&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;width:18px;height:18px&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;الطلبات&lt;/a&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;h1 class=&quot;t-h1&quot; style=&quot;margin:0&quot;&gt;طلب &lt;bdi class=&quot;num&quot;&gt;#10541&lt;/bdi&gt;&lt;/h1&gt;&lt;span class=&quot;badge ok&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;مؤكد&lt;/span&gt;&lt;span class=&quot;badge warn&quot;&gt;مستني توريد&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-3)&quot;&gt;اتعمل النهارده 12:40 م · اتأكد 1:05 م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start&quot;&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section role=&quot;status&quot; style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:8px&quot;&gt;&lt;b class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;مستني توريد&lt;/b&gt;&lt;span style=&quot;font:400 15px/24px var(--font-ui)&quot;&gt;أول ما الكمية تيجي، الأقدم بياخد الأول.&lt;/span&gt;&lt;a class=&quot;btn btn-ghost&quot; href=&quot;OrderDialogs.dc.html&quot; style=&quot;align-self:flex-start&quot;&gt;إلغاء وإبلاغ العميل&lt;/a&gt;&lt;/section&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 17px/26px var(--font-ui)&quot;&gt;المنتجات&lt;/h2&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px&quot;&gt;&lt;span class=&quot;t-ui&quot;&gt;فستان كتان ميدي · بيج · M · الكمية &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;span class=&quot;t-ui&quot; style=&quot;font-weight:600&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;749&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;في المخزن: &lt;bdi class=&quot;num&quot;&gt;0&lt;/bdi&gt; · محتاج &lt;bdi class=&quot;num&quot;&gt;1&lt;/bdi&gt;&lt;/span&gt;&lt;div style=&quot;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;الشحن&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;50&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;font-weight:700&quot;&gt;&lt;span&gt;يتحصّل عند الاستلام&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;799&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px&quot;&gt;&lt;span&gt;رسوم الطلب · شريحة 500–2,000&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;15&lt;/bdi&gt; ج.م اتخصمت&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;&lt;div style=&quot;display:flex;align-items:center;gap:12px;flex-wrap:wrap&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; disabled aria-disabled=&quot;true&quot; aria-describedby=&quot;dship-wait&quot;&gt;اعمل الشحنة&lt;/button&gt;&lt;span id=&quot;dship-wait&quot; style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;مستني توريد · الكمية لسه مجتش&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;section class=&quot;cust&quot; style=&quot;background:var(--bg)&quot;&gt;&lt;h3&gt;بيانات العميل&lt;/h3&gt;&lt;dl&gt;&lt;dt&gt;الاسم&lt;/dt&gt;&lt;dd&gt;هالة يسري&lt;/dd&gt;&lt;dt&gt;الموبايل&lt;/dt&gt;&lt;dd&gt;&lt;bdi dir=&quot;ltr&quot; class=&quot;num&quot;&gt;015 5566 7788&lt;/bdi&gt;&lt;/dd&gt;&lt;dt&gt;العنوان&lt;/dt&gt;&lt;dd&gt;شارع النصر، عمارة 7، الدور 3، المعادي، القاهرة&lt;/dd&gt;&lt;/dl&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;العميل أكد الطلب على واتساب الساعة 1:05 م.&lt;/span&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1440px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: اتأكد والمخزون خلص · الطلبات على الكمبيوتر&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;background:var(--surface);color:var(--ink);font-family:var(--font-ui);min-height:900px;display:flex;flex-wrap:wrap;align-items:stretch&quot;&gt;&lt;aside style=&quot;flex:1 1 220px;max-width:100%;background:var(--ink);color:var(--bg);padding:20px 12px;display:flex;flex-direction:column;gap:4px&quot;&gt;
 &lt;div style=&quot;display:flex;align-items:center;gap:8px;padding:4px 8px 16px&quot;&gt;
 &lt;span style=&quot;width:36px;height:36px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 18px/1 var(--font-fashion)&quot;&gt;ل&lt;/span&gt;
 &lt;span style=&quot;display:flex;flex-direction:column&quot;&gt;&lt;b style=&quot;font:700 16px/24px var(--font-ui)&quot;&gt;لمسة&lt;/b&gt;&lt;span style=&quot;font:400 13px/20px var(--font-en);opacity:.85&quot;&gt;lamsa.com&lt;/span&gt;&lt;/span&gt;
@@ -23785,7 +23785,7 @@ a.btn{text-decoration:none}
 &lt;/table&gt;&lt;/div&gt;
 &lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;font:400 14px/22px var(--font-ui);color:var(--ink-2)&quot;&gt;&lt;span&gt;عرض 1 لـ 13 من 97 · آخر 7 أيام · الطلبات المؤكدة والمدفوعة بالكارت بس اللي ينفع تتحدد للشحن&lt;/span&gt;&lt;span style=&quot;display:flex;gap:8px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary btn-sm&quot; disabled&gt;السابق&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary btn-sm&quot;&gt;التالي&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/template&gt;
-&lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:5020,&quot;height&quot;:3200}}&#x27;&gt;
+&lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:5020,&quot;height&quot;:2760}}&#x27;&gt;
 class Component extends DCLogic {
   renderVals() { return {}; }
 }
@@ -24070,7 +24070,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -24648,7 +24648,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -25008,7 +25008,7 @@ class Component extends DCLogic {
 })();
 &lt;/script&gt;&lt;script&gt;document.addEventListener(&#x27;click&#x27;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#x27;a[href]&#x27;);if(!a)return;var h=a.getAttribute(&#x27;href&#x27;);if(/\.dc\.html(#.*)?$/.test(h)){e.preventDefault();parent.postMessage({go:h.split(&#x27;#&#x27;)[0]},&#x27;*&#x27;);}else if(h.charAt(0)===&#x27;#&#x27;){}else if(!/^https?:/.test(h)){e.preventDefault();}});&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe></div></figure></div></section><section class="grp" id="g15"><h2>Round 12 · شركة عندها متجرين</h2><div class="row"><figure id="b-R12TwoStores.dc.html"><figcaption>سيناريو: شركة عندها متجرين · الطلبات</figcaption><div class="frame" style="width:1520px"><iframe title="سيناريو: شركة عندها متجرين · الطلبات" width="1520" height="2530" loading="lazy" srcdoc="&lt;!doctype html&gt;
+"></iframe></div></figure></div></section><section class="grp" id="g15"><h2>Round 12 · شركة عندها متجرين</h2><div class="row"><figure id="b-R12TwoStores.dc.html"><figcaption>سيناريو: شركة عندها متجرين · الطلبات</figcaption><div class="frame" style="width:1520px"><iframe title="سيناريو: شركة عندها متجرين · الطلبات" width="1520" height="1500" loading="lazy" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -25196,7 +25196,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -25431,7 +25431,7 @@ a.btn{text-decoration:none}
 
 &lt;/style&gt;
 &lt;/helmet&gt;&lt;div id=&quot;dc-root&quot;&gt;&lt;/div&gt;&lt;/x-dc&gt;&lt;template id=&quot;dc-tpl&quot;&gt;
-&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:1520px;min-height:2530px;box-sizing:border-box;background:#efece6;padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
+&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:1520px;min-height:1500px;box-sizing:border-box;background:#efece6;padding:28px 40px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
 &lt;p style=&quot;margin:0;max-width:1100px;font:400 14px/22px var(--font-ui);color:#4a463f&quot;&gt;فولت عندها متجرين: «فولت» و«فولت أوتلت». الطلبات بتظهر مع بعض، واسم المتجر على كل طلب، وفيه فلتر بالمتجر. المحفظة واحدة.&lt;/p&gt;
 &lt;div style=&quot;display:flex;gap:40px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1440px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;سيناريو: شركة عندها متجرين · الطلبات&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:1440px;min-height:900px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column&quot;&gt;
 &lt;header style=&quot;display:flex;align-items:center;gap:8px;min-height:64px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line)&quot;&gt;
@@ -25512,7 +25512,7 @@ a.btn{text-decoration:none}
 &lt;td&gt;&lt;span style=&quot;color:var(--ink-3)&quot;&gt;لسه&lt;/span&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style=&quot;position:relative&quot;&gt;&lt;input type=&quot;checkbox&quot; aria-label=&quot;حدد طلب 3158&quot;&gt;&lt;/td&gt;
+&lt;td style=&quot;position:relative&quot;&gt;&lt;input type=&quot;checkbox&quot; aria-label=&quot;حدد طلب 3158&quot; aria-describedby=&quot;tip-ship&quot; disabled title=&quot;الطلبات المؤكدة بس اللي تتشحن&quot;&gt;&lt;/td&gt;
 &lt;th scope=&quot;row&quot;&gt;&lt;a href=&quot;OrderShipped.dc.html&quot; style=&quot;font-weight:700;text-decoration:none&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;#3158&lt;/bdi&gt;&lt;/a&gt;&lt;span class=&quot;sub&quot; style=&quot;font-weight:600;color:var(--ink)&quot;&gt;فولت&lt;/span&gt;&lt;span class=&quot;sub&quot;&gt;إمبارح 4:20 م&lt;/span&gt;&lt;/th&gt;
 &lt;td&gt;&lt;span class=&quot;thumbs&quot;&gt;&lt;span class=&quot;st&quot; aria-hidden=&quot;true&quot;&gt;&lt;span style=&quot;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2)&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:20px;height:20px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M3.5 7.5L12 12l8.5-4.5M12 12v9&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;موبايل نوفا 12 برو&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
 &lt;td&gt;&lt;span style=&quot;display:inline-flex;align-items:center;gap:4px;&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;3.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M5 20a7 7 0 0 1 14 0&quot;&gt;&lt;/path&gt;&lt;/svg&gt;وليد منصور&lt;/span&gt;&lt;/td&gt;
@@ -25523,7 +25523,7 @@ a.btn{text-decoration:none}
 &lt;td&gt;بوسطة&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style=&quot;position:relative&quot;&gt;&lt;input type=&quot;checkbox&quot; aria-label=&quot;حدد طلب 3149&quot;&gt;&lt;/td&gt;
+&lt;td style=&quot;position:relative&quot;&gt;&lt;input type=&quot;checkbox&quot; aria-label=&quot;حدد طلب 3149&quot; aria-describedby=&quot;tip-ship&quot; disabled title=&quot;الطلبات المؤكدة بس اللي تتشحن&quot;&gt;&lt;/td&gt;
 &lt;th scope=&quot;row&quot;&gt;&lt;a href=&quot;#o10452&quot; style=&quot;font-weight:700;text-decoration:none&quot;&gt;&lt;bdi class=&quot;num&quot;&gt;#3149&lt;/bdi&gt;&lt;/a&gt;&lt;span class=&quot;sub&quot; style=&quot;font-weight:600;color:var(--ink)&quot;&gt;فولت أوتلت&lt;/span&gt;&lt;span class=&quot;sub&quot;&gt;12 ديسمبر 1:20 م&lt;/span&gt;&lt;/th&gt;
 &lt;td&gt;&lt;span class=&quot;thumbs&quot;&gt;&lt;span class=&quot;st&quot; aria-hidden=&quot;true&quot;&gt;&lt;span style=&quot;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2)&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:20px;height:20px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M3.5 7.5L12 12l8.5-4.5M12 12v9&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;شاحن سريع 45 وات × 2&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
 &lt;td&gt;&lt;span style=&quot;display:inline-flex;align-items:center;gap:4px;&quot;&gt;&lt;svg class=&quot;ic&quot; style=&quot;width:16px;height:16px&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;3.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M5 20a7 7 0 0 1 14 0&quot;&gt;&lt;/path&gt;&lt;/svg&gt;ياسر عبده&lt;/span&gt;&lt;/td&gt;
@@ -25537,7 +25537,7 @@ a.btn{text-decoration:none}
 &lt;/table&gt;&lt;/div&gt;
 &lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;font:400 14px/22px var(--font-ui);color:var(--ink-2)&quot;&gt;&lt;span&gt;عرض 1 لـ 6 من 41 · آخر 7 أيام&lt;/span&gt;&lt;span style=&quot;display:flex;gap:8px&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary btn-sm&quot; disabled&gt;السابق&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-secondary btn-sm&quot;&gt;التالي&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/template&gt;
-&lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:1520,&quot;height&quot;:2530}}&#x27;&gt;
+&lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:1520,&quot;height&quot;:1500}}&#x27;&gt;
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

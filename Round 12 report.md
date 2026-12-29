@@ -60,3 +60,18 @@ Every check below was run on the exported files (the `.txt` pages and the spec),
 | R12F-10 | Done · not opened in a browser | Heights in the exported iframes: 3 · out-of-stock phone list 3300 · conflict order 2600 · out-of-stock board 3200 · two-storefront list 2530 · 7 · PA-12 2900 · SL-16 2140 · 9 · OP-03 2400. Each is above the height the retest measured, or at the height Hassan gave. They were not measured again. |
 
 Other checks in the exported files: 474 screens. Every figure in the changed boards has all its tags closed. Files 2, 4, 5, 6, 10, 11, 12 and 13 are unchanged. The `.bin` copies equal their `.txt`.
+
+## Round 12 last fixes · R12G-01 to R12G-06 (branch `duet/round-12-final`, from `duet/round-12-fixes` 14af5e0)
+
+Each check was run on the exported files (the `.txt` pages and their `.bin` copies), by reading the board HTML inside them. None of the boards was opened in a browser.
+
+| ID | Status | What I found in the exported file |
+|---|---|---|
+| R12G-01 | Done · not opened in a browser | File 1, ERPChartCard preview: 0 `<text x="416">` with text-anchor="end", 18 with text-anchor="start". x stays 416 and the grid is unchanged. The English samples are unchanged. |
+| R12G-02 | Done · not opened in a browser | File 3, "سيناريو: اتأكد والمخزون خلص": 0 results for "100vh". The 3 desktop frames have min-height:900px. The board's min-height is 2760 and the iframe height is 2760. |
+| R12G-03 | Done · not opened in a browser | File 3, "سيناريو: شركة عندها متجرين · الطلبات": 6 checkboxes, 4 disabled (#3198, #3163, #3158, #3149, each with the given markup) and 2 checked (#3197, #3196). |
+| R12G-04 | Done · not opened in a browser | File 7, PA-12: 0 results for "رجّع القيمة". In frame a, the WhatsApp confirmation switch is checked, the line "كانت: شغال · غيّرتها لـ: مقفول" stays, and its «مخفي» and «مقفول» badges are unchanged. In frame b, the row "بيانات العميل قبل التأكيد" under «بيانات العملاء» shows «جزئي» with no lock and no «مقفول» badge, so the frame has 0 badges «مخفي» or «مقفول». «احفظ» stays disabled in both. |
+| R12G-05 | Done · not opened in a browser | The shared stylesheet rule is now `.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}`. 0 results for "color:var(--ink-2);direction:ltr}" in all 14 pages and both `.bin` copies. |
+| R12G-06 | Done · not opened in a browser | File 9, OP-03: board min-height and iframe 1700. File 3, two-storefront list: 1500. |
+
+Other checks in the exported files: 474 screens. Apart from the stylesheet rule of R12G-05, only these boards differ from 14af5e0: ERPChartCard preview (file 1), "سيناريو: اتأكد والمخزون خلص" and "سيناريو: شركة عندها متجرين · الطلبات" (file 3), PA-12 (file 7) and OP-03 (file 9). The `.bin` copies of files 5 and 6 equal their `.txt`. The settings group counts in PA-07 and PA-12 are unchanged.

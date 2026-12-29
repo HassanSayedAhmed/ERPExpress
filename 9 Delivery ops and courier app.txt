@@ -210,7 +210,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -770,7 +770,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -1153,7 +1153,7 @@ class Component extends DCLogic {
 })();
 &lt;/script&gt;&lt;script&gt;document.addEventListener(&#x27;click&#x27;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&#x27;a[href]&#x27;);if(!a)return;var h=a.getAttribute(&#x27;href&#x27;);if(/\.dc\.html(#.*)?$/.test(h)){e.preventDefault();parent.postMessage({go:h.split(&#x27;#&#x27;)[0]},&#x27;*&#x27;);}else if(h.charAt(0)===&#x27;#&#x27;){}else if(!/^https?:/.test(h)){e.preventDefault();}});&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe></div></figure><figure id="b-OP03Shipment.dc.html"><figcaption>OP-03 Shipment page VLT-5530127</figcaption><div class="frame" style="width:8960px"><iframe title="OP-03 Shipment page VLT-5530127" width="8960" height="2400" loading="lazy" srcdoc="&lt;!doctype html&gt;
+"></iframe></div></figure><figure id="b-OP03Shipment.dc.html"><figcaption>OP-03 Shipment page VLT-5530127</figcaption><div class="frame" style="width:8960px"><iframe title="OP-03 Shipment page VLT-5530127" width="8960" height="1700" loading="lazy" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ar&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -1341,7 +1341,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -1571,7 +1571,7 @@ a.btn{text-decoration:none}
 
 &lt;/style&gt;
 &lt;/helmet&gt;&lt;div id=&quot;dc-root&quot;&gt;&lt;/div&gt;&lt;/x-dc&gt;&lt;template id=&quot;dc-tpl&quot;&gt;
-&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:8960px;min-height:2400px;box-sizing:border-box;background:#efece6;padding:28px 48px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
+&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:8960px;min-height:1700px;box-sizing:border-box;background:#efece6;padding:28px 48px 40px;display:flex;flex-direction:column;gap:16px;font-family:var(--font-ui)&quot;&gt;
 &lt;p style=&quot;margin:0;max-width:1200px;font:400 14px/22px var(--font-ui);color:#4a463f&quot;&gt;تابات الشحنة: السجل الزمني · المحاولات والمكالمات · إثبات التسليم · الفلوس · سجل التعديلات · الربط.&lt;/p&gt;
 &lt;div style=&quot;display:flex;gap:48px;align-items:flex-start&quot;&gt;&lt;figure style=&quot;margin:0;display:flex;flex-direction:column;gap:8px;width:1440px&quot;&gt;&lt;figcaption style=&quot;font:600 14px/22px var(--font-ui);color:#2b2925&quot;&gt;شحنة اتسلمت&lt;/figcaption&gt;&lt;div style=&quot;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff&quot;&gt;&lt;div dir=&quot;rtl&quot; lang=&quot;ar&quot; style=&quot;width:1440px;min-height:1300px;background:var(--surface);color:var(--ink);font-family:var(--font-ui);display:flex;flex-direction:column&quot;&gt;
 &lt;header style=&quot;display:flex;align-items:center;gap:8px;min-height:64px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line)&quot;&gt;
@@ -1680,7 +1680,7 @@ a.btn{text-decoration:none}
 &lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;السجل الزمني&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;المحاولات والمكالمات&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;إثبات التسليم&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;الفلوس&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;سجل التعديلات&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;الربط&lt;/button&gt;&lt;/div&gt;
 &lt;div style=&quot;display:flex;gap:16px;align-items:flex-start&quot;&gt;&lt;div style=&quot;flex:1;min-width:0;display:flex;flex-direction:column;gap:16px&quot;&gt;&lt;ol aria-label=&quot;المرحلة&quot; style=&quot;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px&quot;&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;font:400 13px/20px var(--font-ui);color:var(--ink)&quot;&gt;&lt;span style=&quot;height:6px;border-radius:4px;background:var(--ink)&quot;&gt;&lt;/span&gt;عند التاجر&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;font:400 13px/20px var(--font-ui);color:var(--ink)&quot;&gt;&lt;span style=&quot;height:6px;border-radius:4px;background:var(--ink)&quot;&gt;&lt;/span&gt;في الطريق للفرع&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;font:400 13px/20px var(--font-ui);color:var(--ink)&quot;&gt;&lt;span style=&quot;height:6px;border-radius:4px;background:var(--ink)&quot;&gt;&lt;/span&gt;في المخزن&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;font:400 13px/20px var(--font-ui);color:var(--ink)&quot;&gt;&lt;span style=&quot;height:6px;border-radius:4px;background:var(--ink)&quot;&gt;&lt;/span&gt;مع المندوب&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;font:700 13px/20px var(--font-ui);color:var(--ink)&quot;&gt;&lt;span style=&quot;height:6px;border-radius:4px;background:var(--ink)&quot;&gt;&lt;/span&gt;اتسلمت&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;font:400 13px/20px var(--font-ui);color:var(--ink-3)&quot;&gt;&lt;span style=&quot;height:6px;border-radius:4px;background:var(--surface-2)&quot;&gt;&lt;/span&gt;مرتجع&lt;/li&gt;&lt;/ol&gt;&lt;ol style=&quot;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px&quot;&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--success-soft)&quot;&gt;&lt;span style=&quot;display:flex;align-items:center;gap:4px;font:600 14px/22px var(--font-ui)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;color:var(--success);width:18px;height:18px&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;اتطلبت&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;16 ديسمبر 9:20 ص&lt;/span&gt;&lt;a href=&quot;#&quot; style=&quot;font:500 14px/22px var(--font-ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px&quot;&gt;طلب #3172&lt;/a&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--success-soft)&quot;&gt;&lt;span style=&quot;display:flex;align-items:center;gap:4px;font:600 14px/22px var(--font-ui)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;color:var(--success);width:18px;height:18px&quot;&gt;&lt;path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;اتحصّلت كاش&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;16 ديسمبر 11:05 ص · حسن جمال&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--bg)&quot;&gt;&lt;span style=&quot;display:flex;align-items:center;gap:4px;font:600 14px/22px var(--font-ui)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;color:var(--ink-3);width:18px;height:18px&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 7.5V12l3 2&quot;&gt;&lt;/path&gt;&lt;/svg&gt;دخلت الخزنة&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;—&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--bg)&quot;&gt;&lt;span style=&quot;display:flex;align-items:center;gap:4px;font:600 14px/22px var(--font-ui)&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;color:var(--ink-3);width:18px;height:18px&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M12 7.5V12l3 2&quot;&gt;&lt;/path&gt;&lt;/svg&gt;عمولة المندوب اتصرفت&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;—&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;section style=&quot;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px;&quot;&gt;&lt;div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap&quot;&gt;&lt;h2 style=&quot;margin:0;font:600 17px/26px var(--font-ui)&quot;&gt;إثبات التسليم&lt;/h2&gt;&lt;/div&gt;&lt;dl style=&quot;margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font:400 14px/22px var(--font-ui)&quot;&gt;&lt;dt style=&quot;color:var(--ink-2)&quot;&gt;الكود&lt;/dt&gt;&lt;dd style=&quot;margin:0&quot;&gt;مش مطلوب · المبلغ أقل من 2,000 ج.م&lt;/dd&gt;&lt;dt style=&quot;color:var(--ink-2)&quot;&gt;الموقع&lt;/dt&gt;&lt;dd style=&quot;margin:0&quot;&gt;اتسجل وقت التسليم 11:05 ص · من غير نت&lt;/dd&gt;&lt;dt style=&quot;color:var(--ink-2)&quot;&gt;الدفع&lt;/dt&gt;&lt;dd style=&quot;margin:0&quot;&gt;كاش · &lt;bdi class=&quot;num&quot;&gt;1,290&lt;/bdi&gt; ج.م&lt;/dd&gt;&lt;/dl&gt;&lt;/section&gt;&lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;&lt;section style=&quot;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;h3 style=&quot;margin:0;font:600 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;النهارده&lt;/h3&gt;&lt;ol style=&quot;list-style:none;margin:0;padding:0;display:flex;flex-direction:column&quot;&gt;&lt;li style=&quot;display:flex;gap:12px;min-height:44px&quot;&gt;&lt;span style=&quot;display:flex;flex-direction:column;align-items:center&quot;&gt;&lt;span style=&quot;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ink)&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;width:2px;background:var(--line)&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column;padding-bottom:8px&quot;&gt;&lt;span style=&quot;font:500 14px/22px var(--font-ui)&quot;&gt;التعارض اتقفل · السبب: العميل استلم ودفع، والتاجر اتفق معاه يكمّل الطلب&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;إسلام ممدوح · 1:15 م&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;min-height:44px&quot;&gt;&lt;span style=&quot;display:flex;flex-direction:column;align-items:center&quot;&gt;&lt;span style=&quot;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ink)&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;width:2px;background:var(--line)&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column;padding-bottom:8px&quot;&gt;&lt;span style=&quot;font:500 14px/22px var(--font-ui)&quot;&gt;وصل للسيستم (كان من غير نت)&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;النظام · 12:10 م&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;min-height:44px&quot;&gt;&lt;span style=&quot;display:flex;flex-direction:column;align-items:center&quot;&gt;&lt;span style=&quot;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ink)&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;width:2px;background:var(--line)&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column;padding-bottom:8px&quot;&gt;&lt;span style=&quot;font:500 14px/22px var(--font-ui)&quot;&gt;الطلب اتلغى&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;التاجر · 11:20 ص&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;min-height:44px&quot;&gt;&lt;span style=&quot;display:flex;flex-direction:column;align-items:center&quot;&gt;&lt;span style=&quot;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ink)&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;width:2px;background:var(--line)&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column;padding-bottom:8px&quot;&gt;&lt;span style=&quot;font:500 14px/22px var(--font-ui)&quot;&gt;اتسلمت&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;حسن جمال · 11:05 ص&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;min-height:44px&quot;&gt;&lt;span style=&quot;display:flex;flex-direction:column;align-items:center&quot;&gt;&lt;span style=&quot;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ink)&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;width:2px;background:var(--line)&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column;padding-bottom:8px&quot;&gt;&lt;span style=&quot;font:500 14px/22px var(--font-ui)&quot;&gt;خرجت للتوصيل · KD-MAD-2026-01842&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;إسلام ممدوح · 10:05 ص&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;display:flex;gap:12px;min-height:44px&quot;&gt;&lt;span style=&quot;display:flex;flex-direction:column;align-items:center&quot;&gt;&lt;span style=&quot;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ink)&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&quot;flex:1;display:flex;flex-direction:column;padding-bottom:8px&quot;&gt;&lt;span style=&quot;font:500 14px/22px var(--font-ui)&quot;&gt;اتطلب شحنها بعد تأكيد الطلب&lt;/span&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;النظام · 9:20 ص&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/section&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;gap:16px;align-items:flex-start;justify-content:flex-end&quot;&gt;&lt;div style=&quot;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg);padding:12px 16px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;b style=&quot;font:600 14px/22px var(--font-ui)&quot;&gt;إزاي اتحسبت&lt;/b&gt;&lt;ol style=&quot;margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px;font:400 14px/22px var(--font-ui)&quot;&gt;&lt;li&gt;القاهرة ← القاهرة لحد 5 كجم = 45&lt;/li&gt;&lt;/ol&gt;&lt;div class=&quot;t-ui&quot; style=&quot;font-weight:700;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px&quot;&gt;&lt;span&gt;النتيجة&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;45&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;span style=&quot;font:400 13px/20px var(--font-ui);color:var(--ink-2)&quot;&gt;تكلفة التوصيل عليك · مش هي الشحن اللي العميل بيدفعه&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;min-width:300px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:4px&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;font:400 14px/22px var(--font-ui)&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;المنتج&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;1,240&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;font:400 14px/22px var(--font-ui)&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;الشحن اللي العميل بيدفعه&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;50&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;font:700 16px/24px var(--font-ui)&quot;&gt;&lt;span&gt;المطلوب تحصيله&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;1,290&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;font:400 14px/22px var(--font-ui)&quot;&gt;&lt;span style=&quot;color:var(--ink-2)&quot;&gt;تكلفة التوصيل عليك&lt;/span&gt;&lt;span&gt;&lt;bdi class=&quot;num&quot;&gt;45&lt;/bdi&gt; ج.م&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/template&gt;
-&lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:8960,&quot;height&quot;:2400}}&#x27;&gt;
+&lt;script type=&quot;text/x-dc&quot; data-dc-script data-props=&#x27;{&quot;$preview&quot;:{&quot;width&quot;:8960,&quot;height&quot;:1700}}&#x27;&gt;
 class Component extends DCLogic {
   renderVals() { return {}; }
 }
@@ -1965,7 +1965,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -2510,7 +2510,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -3055,7 +3055,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -3600,7 +3600,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -4184,7 +4184,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -4716,7 +4716,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -5303,7 +5303,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -5848,7 +5848,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -6380,7 +6380,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -6916,7 +6916,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -7448,7 +7448,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -8019,7 +8019,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -8564,7 +8564,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -9109,7 +9109,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -9641,7 +9641,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -10173,7 +10173,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -10705,7 +10705,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -11237,7 +11237,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -11782,7 +11782,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -12314,7 +12314,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -12833,7 +12833,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -13365,7 +13365,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -13884,7 +13884,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -14403,7 +14403,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -14922,7 +14922,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -15441,7 +15441,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -15960,7 +15960,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -16479,7 +16479,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -16998,7 +16998,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -17517,7 +17517,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -18036,7 +18036,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -18555,7 +18555,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -19074,7 +19074,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -19593,7 +19593,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -20112,7 +20112,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
@@ -20631,7 +20631,7 @@ textarea.input{height:auto;min-height:88px;padding:12px 12px;line-height:26px;re
 .tl li.bad .dot{background:var(--danger);color:var(--bg)}
 .tl b{font:600 15px/24px var(--font-ui)}
 .tl small{grid-column:2;font:400 13px/20px var(--font-ui);color:var(--ink-2)}
-.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2);direction:ltr}
+.tl time{font:500 13px/28px var(--font-en);color:var(--ink-2)}
 .tl li.todo b{color:var(--ink-3);font-weight:500}
 
 /* tabs */
