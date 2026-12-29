@@ -10,7 +10,7 @@ public sealed class PendingSessionAllowed;
 
 /// <summary>
 /// Answers "who and where" before any endpoint runs. It is closed by default: a route under /api needs a session,
-/// /api/app also needs a company the person may enter, and /api/admin needs a member of the platform's own company.
+/// /api/app and /api/live also need a company the person may enter, and /api/admin needs a member of the platform's own company.
 /// Only a route marked AllowAnonymous is open.
 /// </summary>
 public sealed class CallContextMiddleware(RequestDelegate next)
@@ -66,18 +66,26 @@ public sealed class CallContextMiddleware(RequestDelegate next)
         {
             Enter(call, session, await door.FindPlatformAsync(session.UserId, ct) ?? throw new DomainException(ErrorCode.NotAllowed));
         }
-        else if (http.Request.Headers.TryGetValue(CompanyHeader, out var code) && code is [{ Length: > 0 } company])
+        else if (CompanyOf(http.Request) is { } company)
         {
             // The same answer for "not yours" and "not there", so nobody can learn which companies exist.
             Enter(call, session, await door.FindAsync(session.UserId, company, ct) ?? throw new DomainException(ErrorCode.NotFound));
         }
-        else if (path.StartsWithSegments("/api/app", StringComparison.OrdinalIgnoreCase))
+        else if (path.StartsWithSegments("/api/app", StringComparison.OrdinalIgnoreCase) || IsLive(http.Request))
         {
             throw new DomainException(ErrorCode.CompanyNeeded);
         }
 
         await next(http);
     }
+
+    /// <summary>A page cannot put a header on a WebSocket, so a live connection has its company in the address.</summary>
+    private static string? CompanyOf(HttpRequest request) =>
+        request.Headers[CompanyHeader] is [{ Length: > 0 } code] ? code
+        : IsLive(request) && request.Query["company"] is [{ Length: > 0 } inAddress] ? inAddress
+        : null;
+
+    private static bool IsLive(HttpRequest request) => request.Path.StartsWithSegments("/api/live", StringComparison.OrdinalIgnoreCase);
 
     private static void Enter(CallContext call, SessionFound session, WayIn way)
     {
@@ -109,6 +117,13 @@ public sealed class CallContextMiddleware(RequestDelegate next)
     /// <summary>The cookie is SameSite=Strict. This is a second check for a change that another site starts.</summary>
     private static void RefuseOtherSites(HttpRequest request)
     {
+        // The browser lets any site open a WebSocket here and read it, and only says which site it is.
+        if (IsLive(request) && request.Headers.Origin is [{ Length: > 0 } origin]
+            && !(Uri.TryCreate(origin, UriKind.Absolute, out var from) && string.Equals(from.Authority, request.Host.Value, StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new DomainException(ErrorCode.NotAllowed);
+        }
+
         if (HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method) || HttpMethods.IsOptions(request.Method))
         {
             return;

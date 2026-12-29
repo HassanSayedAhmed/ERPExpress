@@ -59,6 +59,29 @@ public sealed class ItemStoreTests(TestDatabase database)
         Assert.NotNull(refusal.ChangedAt);
     }
 
+    /// <summary>A key sent as nvarchar locked every item of the company, and then two saves could stop each other (SqlCode).</summary>
+    [Fact]
+    public async Task A_person_who_saves_one_item_does_not_stop_the_others()
+    {
+        await using var scope = await database.InAsync(TestDatabase.Volt);
+        foreach (var key in new[] { "wait-1", "wait-2", "wait-3" })
+        {
+            await Items(scope).SaveDraftAsync(NoteType.Kind, key, NoteType.Body("1"), null);
+        }
+
+        await scope.ServiceProvider.GetRequiredService<CustomizationContext>().Session.InTransactionAsync(async ct =>
+        {
+            var seen = await Items(scope).FindDraftAsync(NoteType.Kind, "wait-2", ct);
+            await Items(scope).SaveDraftAsync(NoteType.Kind, "wait-2", NoteType.Body("2"), seen!.RowVersion, ct);
+            foreach (var key in new[] { "wait-1", "wait-3" })
+            {
+                await using var other = await database.InAsync(TestDatabase.Volt);
+                var before = await Items(other).FindDraftAsync(NoteType.Kind, key, ct);
+                await Items(other).SaveDraftAsync(NoteType.Kind, key, NoteType.Body("2"), before!.RowVersion, ct).WaitAsync(TimeSpan.FromSeconds(10), ct);
+            }
+        });
+    }
+
     [Fact]
     public async Task Wrong_data_an_unknown_type_an_archived_key_and_a_missing_reason_are_refused()
     {

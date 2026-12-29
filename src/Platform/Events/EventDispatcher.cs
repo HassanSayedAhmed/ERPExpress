@@ -66,7 +66,7 @@ public sealed partial class EventDispatcher(IServiceScopeFactory scopes, IEnumer
                 {
                     // The lock makes a second worker wait here, and then find the event done.
                     var delivery = await db.Deliveries.FromSql(
-                        $"select * from evt.EventDelivery with (updlock, rowlock) where EventId = {eventId.Value} and Listener = {listener}").SingleAsync(inner);
+                        $"select * from evt.EventDelivery with (updlock, rowlock) where EventId = {eventId.Value} and Listener = {SqlCode.Of(listener)}").SingleAsync(inner);
                     if (delivery.State != DeliveryState.Waiting)
                     {
                         return;

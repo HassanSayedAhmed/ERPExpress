@@ -82,5 +82,5 @@ The module does not know who approves.
 
 | Stand-in | Services |
 |---|---|
-| Ready | clock, ids, permissions, companies, names of people, audit log, events, email, sessions, access grants, config items, lists, settings version |
-| With its task | wallet (T056), company export and files (T065), search (T087), attachments (T089), approvals (T097), custom fields (T111), numbers (T114), import (T121), settings, access answers and the customer data gate (010) |
+| Ready | clock, ids, permissions, companies, names of people, audit log, events, email, sessions, access grants, config items, lists, settings version, settings and access answers (010) |
+| With its task | wallet (T056), company export and files (T065), search (T087), attachments (T089), approvals (T097), custom fields (T111), numbers (T114), import (T121), the customer data gate (010) |

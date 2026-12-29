@@ -65,7 +65,7 @@ A module never reads the settings tables itself.
 
 ## 4. Open, read only, locked or hidden
 
-The first line that applies decides. A role can only narrow the result (FR-024).
+The first line that applies decides. A role can only narrow the result (FR-024). So lines 5 and 6 are asked also when line 3 or 4 applies: a person whose role does not reach a feature does not see it in a closed account either.
 
 | # | Check | Result |
 |---|---|---|
@@ -79,7 +79,9 @@ The first line that applies decides. A role can only narrow the result (FR-024).
 
 - Line 4 never stops storefront orders, WhatsApp confirmation or automatic accounting entries (001 FR-072).
 - Closing Accounting closes its screens. The entries go on in the background (010 Edge Cases).
-- **A form that was already open** when the feature closed can be saved until ST-140 ends (default 15 minutes). The server gives each form a signed opening time to check this.
+- **A form that was already open** when the feature closed can be saved until ST-140 ends (default 15 minutes). The server gives each form a signed opening time to check this: the header `X-Form-Opened` on the answer of a read. The screen sends the same header back with its save. It is for one person and one company. A wrong one is ignored, and the save is then checked like any other.
+- **Which feature a call belongs to** comes from `routes` in the manifest. One gate asks before the endpoint runs, so no endpoint has to remember it.
+- **Until roles (002 phase 4) and service payments (T056) are built**, two small stand-ins answer lines 4, 5 and 6: every service is paid, and a role takes nothing away. The permission check of 002 still runs beside this one.
 - **Data of a closed feature** (ST-003): «للقراية بس» keeps it visible, without editing, where an open screen links to it, and in the company's data export (founder decision 2026-12-22, FR-012). «مخفية» removes it there too.
 
 API answers:
@@ -121,4 +123,8 @@ Input: order, field, person, purpose (screen, export, notification, report, docu
 | Agent app | the next sync |
 | A planned change | its exact time; screens within 1 minute |
 
-Each API answer carries `X-Config-Version`.
+Each API answer carries `X-Config-Version`. It has three parts: the number of the platform, the number of the company, and the last planned start. They only grow, so a screen knows which of two is newer. A call without a company carries the version of the platform only, and says nothing about a company.
+
+**The push**: `/api/live/config?company={code}` is a WebSocket (SignalR). It needs the session, the right to the company, and a page of our own site. It sends one message, `config_version`, with the same text as the header: once when the screen connects, and again when the version of its company moves. It never sends a setting.
+
+**What a screen does**: it asks `GET /api/app/config` when it opens, and again when it hears of a newer version, from the push or from any answer. After 45 seconds in which the server said nothing, it asks by itself. So a network that stops WebSocket delays a change, and does not lose it. A page in the background asks when the person comes back.

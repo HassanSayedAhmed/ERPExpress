@@ -2,10 +2,13 @@
   <PropertyGroup>
     <RootNamespace>Erp.TestKits</RootNamespace>
     <AssemblyName>Erp.TestKits.Database</AssemblyName>
+    <!-- ModuleManifestTests has tests, and their names say what must hold. -->
+    <NoWarn>$(NoWarn);CA1707;CA2007</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="xunit.v3.assert" />
     <PackageReference Include="xunit.v3.extensibility.core" />
     <ProjectReference Include="../../../src/Hosts/Api/Api.csproj" />
     <ProjectReference Include="../../../src/Hosts/Migrator/Migrator.csproj" />

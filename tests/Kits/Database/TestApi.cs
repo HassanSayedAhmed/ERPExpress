@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Net.WebSockets;
 using System.Text.Json;
 using Erp.Access.SignIn;
 using Erp.Migrator;
@@ -13,8 +14,27 @@ public sealed record Answer(int Status, JsonElement Body, HttpResponseMessage Ra
 
 public sealed class TestApi(TestServer server, TestClock clock)
 {
+    /// <summary>The services of this process. The API has a memory of its own, apart from the one of the test.</summary>
+    public IServiceProvider Services => server.Services;
+
     /// <summary>A browser that nobody signed in with.</summary>
     public Browser NewBrowser() => new(new HttpClient(server.CreateHandler()) { BaseAddress = new Uri("https://localhost") });
+
+    /// <summary>Opens a live connection as a page of the browser does: the cookie, the site of the page, and the company in the address.</summary>
+    public async Task<WebSocket> ConnectAsync(Browser browser, string path, string? origin = "https://localhost")
+    {
+        ArgumentNullException.ThrowIfNull(browser);
+        var client = server.CreateWebSocketClient();
+        client.ConfigureRequest = request =>
+        {
+            request.Headers.Cookie = $"sid={browser.Cookie}";
+            if (origin is not null)
+            {
+                request.Headers.Origin = origin;
+            }
+        };
+        return await client.ConnectAsync(new Uri($"wss://localhost{path}"), CancellationToken.None);
+    }
 
     /// <summary>Signs in like a person: the password, and then the code of the authenticator app.</summary>
     public async Task<Browser> SignInAsync(TestUser user)

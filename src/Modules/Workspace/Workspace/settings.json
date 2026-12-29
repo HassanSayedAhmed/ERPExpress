@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "workspace",
+    "nameAr": "مساحة الشغل",
+    "nameEn": "Workspace",
+    "purposeAr": "القوايم والبحث والعروض المحفوظة والصفحة الرئيسية",
+    "purposeEn": "Lists, search, saved views and the home page"
+  }
+}

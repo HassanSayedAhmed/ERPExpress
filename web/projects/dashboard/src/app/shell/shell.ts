@@ -1,7 +1,8 @@
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
-import { Component, computed, effect, inject, input, resource } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, input, resource } from '@angular/core';
 import { Router } from '@angular/router';
 import { CurrentCompany, Session, faultKind } from '@erp/api';
+import { Settings } from '@erp/config';
 import { Language, TranslocoPipe } from '@erp/texts';
 import { AccountMenu, Icon, Shell, State } from '@erp/ui';
 import { AccountState } from './account-state';
@@ -52,6 +53,7 @@ export class CompanyShell {
   private readonly session = inject(Session);
   private readonly current = inject(CurrentCompany);
   private readonly router = inject(Router);
+  private readonly settings = inject(Settings);
   protected readonly language = inject(Language);
 
   /** From the address. */
@@ -83,6 +85,9 @@ export class CompanyShell {
 
   constructor() {
     effect(() => this.current.code.set(this.company()));
+    // Only for a company of this person. Another one shows «مش شركتك», and has no settings to ask for.
+    effect(() => this.settings.open(this.mine()?.code ?? null));
+    inject(DestroyRef).onDestroy(() => this.settings.open(null));
     effect(() => {
       const company = this.mine();
       if (company) {

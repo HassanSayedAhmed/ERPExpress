@@ -1,0 +1,830 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "settings.json of a module (contracts/module-manifest.md)",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "module": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "nameAr": {
+          "type": "string"
+        },
+        "nameEn": {
+          "type": "string"
+        },
+        "purposeAr": {
+          "description": "One line: what the module is for.",
+          "type": "string"
+        },
+        "purposeEn": {
+          "type": "string"
+        },
+        "needs": {
+          "description": "Codes of the modules that must be on with it.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultRoles": {
+          "description": "Keys of the roles that a new company gets with it.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "setup": {
+          "description": "Steps of the setup checklist.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "nameAr": {
+                "type": "string"
+              },
+              "nameEn": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "nameAr",
+              "nameEn"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "code",
+        "nameAr",
+        "nameEn",
+        "purposeAr",
+        "purposeEn"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "description": "What can be open or closed. Everything below belongs to one of these.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "parent": {
+            "description": "The feature above it. If that one is off, this one is off.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "enum": [
+              "module",
+              "feature",
+              "screen",
+              "step",
+              "field"
+            ]
+          },
+          "switch": {
+            "description": "The key of the setting that turns it on. Without one, it follows its parent.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "needs": {
+            "description": "Features that must be on with it (R-03).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "protected": {
+            "description": "It has no switch and is always on: the settings screens of the platform admin and the four fixed rules.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "level"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "settings": {
+      "description": "Only settings that code of this release reads, so that no switch does nothing (C-01).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "switch",
+              "limit",
+              "number",
+              "amount",
+              "choice",
+              "multi_choice",
+              "list",
+              "text",
+              "schedule",
+              "object",
+              "definition"
+            ]
+          },
+          "default": true,
+          "value": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "unit": {
+                "description": "For a number: minutes, days, percent ...",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "nameAr": {
+                      "type": "string"
+                    },
+                    "nameEn": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "nameAr",
+                    "nameEn"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "fields": {
+                "description": "For an object: a few values that are changed as one.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "switch",
+                        "number",
+                        "limit",
+                        "amount",
+                        "text",
+                        "choice"
+                      ]
+                    },
+                    "nameAr": {
+                      "type": "string"
+                    },
+                    "nameEn": {
+                      "type": "string"
+                    },
+                    "needed": {
+                      "description": "Without it, the value is not complete.",
+                      "type": "boolean"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/settings/items/properties/value/properties/choices/items"
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "nameAr",
+                    "nameEn"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "mayBeEmpty": {
+                "description": "An empty text or an empty list is a real value here.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "range": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "min": {
+                "description": "The lowest number, or the shortest text.",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "description": "The highest number, or the longest text.",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "step": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "allowUnlimited": {
+                "description": "«من غير حد» is allowed.",
+                "type": "boolean"
+              },
+              "choices": {
+                "description": "Only these choices are allowed. Without it, all of them.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "recordTypes": {
+            "description": "Record kinds that can have their own value: product, warehouse, storefront, connection, customer, channel.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changeRule": {
+            "enum": [
+              "none",
+              "increase_only"
+            ]
+          },
+          "key": {
+            "description": "Never changes, for example wallet.debt_floor.",
+            "type": "string"
+          },
+          "catalogueId": {
+            "description": "The number in settings-catalog.md. Several keys can share one.",
+            "type": "string"
+          },
+          "group": {
+            "description": "The group of the catalogue that it shows under.",
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "effectAr": {
+            "description": "What happens when a person changes it. For a switch: what stops when it is off.",
+            "type": "string"
+          },
+          "effectEn": {
+            "type": "string"
+          },
+          "exampleAr": {
+            "type": "string"
+          },
+          "exampleEn": {
+            "type": "string"
+          },
+          "levels": {
+            "description": "From the most general to the most specific. The levels between them are allowed too. legal_entity is allowed only when it is written.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "default",
+                "platform",
+                "market",
+                "business_type",
+                "profile",
+                "company",
+                "legal_entity",
+                "branch",
+                "record"
+              ]
+            }
+          },
+          "changeableBy": {
+            "enum": [
+              "admin",
+              "admin_implementer",
+              "admin_account"
+            ]
+          },
+          "dependsOn": {
+            "description": "Keys that this one needs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forScreens": {
+            "description": "The screens get the value. Leave it out for anything that a company should not see.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "default",
+          "key",
+          "catalogueId",
+          "group",
+          "nameAr",
+          "nameEn",
+          "effectAr",
+          "effectEn",
+          "exampleAr",
+          "exampleEn",
+          "levels",
+          "changeableBy"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mustHaveActive": {
+            "description": "The last active item cannot be turned off (R-04).",
+            "type": "boolean"
+          },
+          "allowsAdding": {
+            "description": "The admin can add items.",
+            "type": "boolean"
+          },
+          "itemFields": {
+            "description": "How an item behaves. Code reads these and never the name of an item (C-07).",
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/settings/items/properties/value/properties/fields/items"
+            }
+          },
+          "items": {
+            "description": "The items that a new server starts with.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "nameAr": {
+                  "type": "string"
+                },
+                "nameEn": {
+                  "type": "string"
+                },
+                "fields": true,
+                "startsOff": {
+                  "description": "It starts off, and the admin turns it on.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "nameAr",
+                "nameEn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "key": {
+            "description": "Never changes, for example wallet.debt_floor.",
+            "type": "string"
+          },
+          "catalogueId": {
+            "description": "The number in settings-catalog.md. Several keys can share one.",
+            "type": "string"
+          },
+          "group": {
+            "description": "The group of the catalogue that it shows under.",
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "effectAr": {
+            "description": "What happens when a person changes it. For a switch: what stops when it is off.",
+            "type": "string"
+          },
+          "effectEn": {
+            "type": "string"
+          },
+          "exampleAr": {
+            "type": "string"
+          },
+          "exampleEn": {
+            "type": "string"
+          },
+          "levels": {
+            "description": "From the most general to the most specific. The levels between them are allowed too. legal_entity is allowed only when it is written.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "default",
+                "platform",
+                "market",
+                "business_type",
+                "profile",
+                "company",
+                "legal_entity",
+                "branch",
+                "record"
+              ]
+            }
+          },
+          "changeableBy": {
+            "enum": [
+              "admin",
+              "admin_implementer",
+              "admin_account"
+            ]
+          },
+          "dependsOn": {
+            "description": "Keys that this one needs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forScreens": {
+            "description": "The screens get the value. Leave it out for anything that a company should not see.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "catalogueId",
+          "group",
+          "nameAr",
+          "nameEn",
+          "effectAr",
+          "effectEn",
+          "exampleAr",
+          "exampleEn",
+          "levels",
+          "changeableBy"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "menu": {
+      "description": "Menu items and actions, for the menus and for Ctrl+K.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "wordsAr": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wordsEn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "route": {
+            "type": "string"
+          },
+          "permission": {
+            "description": "The code of a permission.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "nameAr",
+          "nameEn",
+          "route"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recordKinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "searchFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "personalFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowsCustomFields": {
+            "type": "boolean"
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "nameAr",
+          "nameEn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "receivers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "messageFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "nameAr",
+          "nameEn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reports": {
+      "description": "Reports and data sources.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "description": "Business events that the module publishes.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isMoney": {
+            "description": "It moves money, so accounting reads it.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "description": "GET, POST, PUT, PATCH or DELETE.",
+            "type": "string"
+          },
+          "path": {
+            "description": "As in the API contract, for example /api/app/orders/{id}.",
+            "type": "string"
+          },
+          "permission": {
+            "description": "The code of a permission.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "method",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "description": "A job with alwaysOn runs for every company.",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "feature": {
+            "description": "The key of the feature that it belongs to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alwaysOn": {
+            "description": "Only for the settings screens of the platform admin, sign-in, and the audit log.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "module"
+  ],
+  "additionalProperties": false
+}

@@ -37,6 +37,13 @@ public abstract class StoreSession(StoreGuard guard) : IAsyncDisposable, IDispos
         await PrepareAsync(Connection, ct);
     }
 
+    /// <summary>
+    /// Gives the connection back before the scope ends, for a call that lives for hours. The next question opens it again.
+    /// </summary>
+    public Task CloseAsync() => _transaction is not null
+        ? throw new InvalidOperationException("The transaction is still open.")
+        : _connection?.CloseAsync() ?? Task.CompletedTask;
+
     /// <summary>Everything inside succeeds or fails together. A call inside another one joins it.</summary>
     public async Task InTransactionAsync(Func<CancellationToken, Task> work, CancellationToken ct = default)
     {

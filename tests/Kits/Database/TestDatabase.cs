@@ -1,13 +1,17 @@
 using System.Security.Cryptography;
 using Erp.Api;
 using Erp.Audit.Jobs;
+using Erp.Configuration.Catalogue;
 using Erp.Customization.Contracts;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Time;
 using Erp.Migrator;
 using Erp.Platform;
 using Erp.Platform.Context;
+using Erp.Platform.Data;
+using Erp.Platform.Data.RowSecurity;
 using Erp.Tenancy.Data;
+using Erp.TestKits.SampleModule;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.TestHost;
@@ -75,15 +79,39 @@ public sealed class TestDatabase : IAsyncLifetime
             ["Email:Folder"] = MailFolder,
             ["Email:From"] = "erp@example.test",
         };
-        var services = NewServices();
-        await new DatabaseUpdater(services, new ConfigurationBuilder().AddInMemoryCollection(Settings).Build(), TextWriter.Null).UpdateAllAsync();
-        _services = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+        // The migrator does not know the sample module: its table is made by hand, and its settings load as those of a module.
+        await new DatabaseUpdater(ServicesWithoutSample(), new ConfigurationBuilder().AddInMemoryCollection(Settings).Build(), TextWriter.Null).UpdateAllAsync();
+        foreach (var store in _databases.CompanyDatabases.Keys)
+        {
+            await using var admin = await AsAdminAsync(store);
+            await admin.BuildTablesAsync((CompanyContext)StoreRegistration.ForMigration(typeof(SampleContext), "Server=none"));
+        }
+
+        _services = NewServices().BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+        await LoadManifestsAsync(_services);
         Users = await new Seeder(_services).SeedTestAsync();
-        await AddNeighbourAsync();
+        await AddCompanyAsync(Neighbour);
     }
 
     /// <summary>The services of the app. A test can replace some of them.</summary>
     public IServiceCollection NewServices(Action<IServiceCollection>? change = null)
+    {
+        var services = ServicesWithoutSample();
+        AddSample(services);
+        change?.Invoke(services);
+        return services;
+    }
+
+    /// <summary>A release: brings the settings.json of every module in these services to the catalogue.</summary>
+    public static async Task<LoadReport> LoadManifestsAsync(IServiceProvider services)
+    {
+        await using var scope = services.CreateAsyncScope();
+        return await scope.ServiceProvider.GetRequiredService<ManifestLoader>().LoadAsync();
+    }
+
+    private static void AddSample(IServiceCollection services) => new SampleModule.SampleModule().AddServices(services, new ConfigurationBuilder().Build());
+
+    private ServiceCollection ServicesWithoutSample()
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(Settings).Build();
         var services = new ServiceCollection();
@@ -92,7 +120,6 @@ public sealed class TestDatabase : IAsyncLifetime
         services.AddErp(configuration);
         services.AddSecretKeys(configuration);
         AddTestParts(services);
-        change?.Invoke(services);
         return services;
     }
 
@@ -131,9 +158,14 @@ public sealed class TestDatabase : IAsyncLifetime
                 builder.Logging.SetMinimumLevel(LogLevel.Critical);
                 builder.WebHost.UseTestServer();
                 AddTestParts(builder.Services);
+                AddSample(builder.Services);
                 change?.Invoke(builder.Services);
             },
-            more);
+            routes =>
+            {
+                new SampleModule.SampleModule().MapEndpoints(routes);
+                more?.Invoke(routes);
+            });
         await app.StartAsync();
         _open.Add(app);
         return new TestApi(app.GetTestServer(), Clock);
@@ -172,17 +204,20 @@ public sealed class TestDatabase : IAsyncLifetime
         services.AddScoped<IConfigItemType, NoteType>();
     }
 
-    private async Task AddNeighbourAsync()
+    /// <summary>One more company in the shared store, for a test that needs settings of its own.</summary>
+    public async Task<int> AddCompanyAsync(string code, string market = "eg")
     {
         await using var scope = Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<TenancyContext>();
-        await db.Tenants.AddAsync(new Tenant
+        var company = new Tenant
         {
-            Code = Neighbour, NameAr = "الجيران", NameEn = "Neighbour", MarketCode = "eg", Country = "EG", BaseCurrency = "EGP",
-            TimeZone = "Africa/Cairo", DefaultLanguage = "ar", Status = TenantStatus.Active,
+            Code = code, NameAr = code == Neighbour ? "الجيران" : code, NameEn = code == Neighbour ? "Neighbour" : code, MarketCode = market, Country = "EG",
+            BaseCurrency = "EGP", TimeZone = "Africa/Cairo", DefaultLanguage = "ar", Status = TenantStatus.Active,
             DataStoreId = (await db.DataStores.SingleAsync(s => s.Name == DatabaseSet.SharedStore)).Id,
-        });
+        };
+        await db.Tenants.AddAsync(company);
         await db.SaveChangesAsync();
+        return company.Id;
     }
 
     private static async Task<SqlConnection> OpenAsync(string connection)
@@ -195,6 +230,24 @@ public sealed class TestDatabase : IAsyncLifetime
 
 public static class SqlByHand
 {
+    /// <summary>Makes the tables of a test's own context, with the wall and the rights that the migrator gives.</summary>
+    public static async Task BuildTablesAsync(this SqlConnection admin, CompanyContext db)
+    {
+        ArgumentNullException.ThrowIfNull(db);
+        var first = db.Model.GetEntityTypes().First();
+        if (await admin.AskAsync($"select object_id('{first.GetSchema()}.{first.GetTableName()}')") is not DBNull)
+        {
+            return;
+        }
+
+        foreach (var part in db.Database.GenerateCreateScript().ReplaceLineEndings("\n").Split("GO\n", StringSplitOptions.RemoveEmptyEntries).Where(p => p.Trim().Length > 0))
+        {
+            await admin.AskAsync(part);
+        }
+
+        await CompanyWall.BuildAsync(admin, [db], isCompany: true, CancellationToken.None);
+    }
+
     public static async Task<object?> AskAsync(this SqlConnection db, string sql)
     {
         ArgumentNullException.ThrowIfNull(db);

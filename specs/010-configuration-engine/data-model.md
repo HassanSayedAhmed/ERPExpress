@@ -47,12 +47,16 @@ One key in the catalogue. Loaded from module manifests (C-01), or added by the a
 | DependsOn | keys this one needs |
 | Origin | module · admin |
 | Status | draft · published · archived |
+| AllowsLegalEntity | the legal entity may have its own value. Only for tax, invoices and numbering |
+| ForScreens | the value is sent to the screens of the company. Without it, a setting stays on the server |
+
+`ClosedStyle` is stored for a feature that needs its own style later. Today ST-002 decides for all.
 
 ### SettingPolicy
 
 Changes who may change a setting, its range, or whether companies see it (FR-040, FR-041), for the platform, a market, a profile or one company.
 
-Fields: Key, Level, ScopeId, ChangeableBy?, VisibleToCompany?, Range?, EffectiveFrom, ChangeId. An empty field inherits. A market or a profile may only narrow a range set above it.
+Fields: Key, Level, ScopeId, ChangeableBy?, VisibleToCompany?, Range?, EffectiveFrom, CancelledAt, ChangeId. An empty field inherits. A market or a profile may only narrow a range set above it.
 
 ### SettingValue
 
@@ -60,7 +64,7 @@ Fields: Key, Level, ScopeId, ChangeableBy?, VisibleToCompany?, Range?, Effective
 |---|---|
 | Id, Key | |
 | Level, ScopeId | here: platform, or market + market code. In the company store: company, legal_entity, branch + id |
-| Value | checked against `ValueSchema` and the range |
+| Value | checked against `ValueSchema` and the range. Stored as JSON text, because the json type of SQL Server does not take a single number or word |
 | IsInherit | true = «ارجع للموروث». The level has no value from this time |
 | IsLocked | lower levels only read |
 | IsRangeException | the admin kept a value outside a newer range |
@@ -75,7 +79,7 @@ Index: (Key, Level, ScopeId, EffectiveFrom, Id). In the company store `TenantId`
 
 - **OptionList**: Key (same as its SettingDefinition), ItemSchema (behaviour fields, C-07, and which are needed), MustHaveActive (yes/no), AllowsAdding.
 - **OptionItem**: Id, ListKey, Level, ScopeId, Code, NameAr, NameEn, Fields, IsBuiltIn, CreatedByChangeId. The id is unique across databases, so records can point to it.
-- **OptionState**: ItemId, Level, ScopeId, State (on · off · archived), SortOrder?, NameAr?, NameEn?, IsLocked, EffectiveFrom, ChangeId. Same "never edited" rule as SettingValue.
+- **OptionState**: Id, ItemId, Level, ScopeId, State? (on · off · archived), SortOrder?, NameAr?, NameEn?, IsLocked, EffectiveFrom, CancelledAt, ChangeId. An empty field inherits from the level above. Same "never edited" rule as SettingValue.
 
 Rules: an item cannot be `on` while a needed field is empty (FR-062). `archived` is allowed for a used item, and there is no delete (FR-063). An archived item keeps its name for old records.
 
@@ -98,7 +102,7 @@ Rules: a published version never changes. A set in use cannot be archived. The d
 
 Which profile and business type a company is on.
 
-Fields: Id, TenantId, Kind, VersionId, EffectiveFrom, ContractStart?, ContractEnd?, EndAction?, CancelledAt?, ChangeId.
+Fields: Id, TenantId, Kind, VersionId, EffectiveFrom, ContractStart?, ContractEnd?, EndAction?, IsFirst, CancelledAt?, ChangeId.
 
 Rules: a company gets one row of each kind when it is created, so it always has exactly one profile (FR-032). The row in force is found the same way as a value. The first row cannot be cancelled.
 
@@ -126,7 +130,7 @@ pending_approval ──> scheduled ──> applied
 
 `applied` is reached at once when the change starts now. `scheduled → applied` only marks the record and sends notices. The value itself starts by its time (C-04).
 
-**ChangeBatch**: one setting for many companies (FR-055), or a new profile version for many. It has one line for each company, with State (waiting · done · failed, with the reason). It can continue after a stop, and a line runs only once.
+**ChangeBatch**: one setting for many companies (FR-055), or a new profile version for many. It has one line for each company (table `ChangeBatchLine`), with State (waiting · done · failed, with the reason). It can continue after a stop, and a line runs only once.
 
 ### ChangeRequest
 
@@ -152,7 +156,7 @@ One row for the platform and one for each company: Scope, Version, ChangedAt. Ra
 ## Company store (schema cfg)
 
 - **SettingValue, OptionItem, OptionState, SettingChange, ConfigVersion**: as above, with `TenantId`.
-- **RecordSettingValue**: TenantId, Key, RecordType, RecordId, Value, IsInherit, EffectiveFrom, ChangeId. It is ignored when a level above is locked. It is read in groups of records, not one by one.
+- **RecordSettingValue**: Id, TenantId, Key, RecordType, RecordId, Value, IsInherit, EffectiveFrom, CancelledAt, ChangeId. It is ignored when a level above is locked. It is read in groups of records, not one by one.
 - **LabelOverride**: TenantId, TermKey, Language, Text, EffectiveFrom, ChangeId. The business type can hold the same rows on its version (FR-064). A label changes what people read. The internal meaning, the four fixed rules and the statuses used in reports stay the same.
 
 ## What records keep (C-09)

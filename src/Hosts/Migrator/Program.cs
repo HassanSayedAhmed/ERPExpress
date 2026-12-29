@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Erp.Access.SignIn;
+using Erp.Configuration.Catalogue;
 using Erp.Migrator;
 using Erp.Platform;
 using Microsoft.Extensions.Configuration;
@@ -24,6 +25,7 @@ try
     {
         var (services, configuration) = Services(null);
         await new DatabaseUpdater(services, configuration, Console.Out).UpdateAllAsync();
+        await LoadSettingsAsync(services);
         if (options["first-admin"] == "true")
         {
             await FirstAdminAsync(services);
@@ -57,6 +59,7 @@ async Task ResetAsync()
     await File.WriteAllTextAsync(Path.Combine(local, LocalSettings.FileName), JsonSerializer.Serialize(settings, json));
     var (services, configuration) = Services(settings);
     await new DatabaseUpdater(services, configuration, Console.Out).UpdateAllAsync();
+    await LoadSettingsAsync(services);
     if (options["seed"] is not { } seed)
     {
         return;
@@ -72,6 +75,18 @@ async Task ResetAsync()
     var file = Path.Combine(local, "test-users.json");
     await File.WriteAllTextAsync(file, JsonSerializer.Serialize(users, json));
     Console.WriteLine($"Test users and their passwords: {file}");
+}
+
+// The settings.json of every module goes to the catalogue. A changed default is written out, because it reaches companies (010 C-01).
+static async Task LoadSettingsAsync(IServiceCollection services)
+{
+    await using var provider = services.BuildServiceProvider();
+    await using var scope = provider.CreateAsyncScope();
+    var report = await scope.ServiceProvider.GetRequiredService<ManifestLoader>().LoadAsync();
+    Console.WriteLine($"Settings: {report.Added.Count} added, {report.ChangedDefaults.Count} with a new default, {report.Archived.Count} archived");
+    report.Added.ToList().ForEach(k => Console.WriteLine($"  added {k}"));
+    report.ChangedDefaults.ToList().ForEach(c => Console.WriteLine($"  new default of {c.Key}: {c.Old} is now {c.New}, for {c.Companies.Count} companies"));
+    report.Archived.ToList().ForEach(k => Console.WriteLine($"  archived {k}"));
 }
 
 async Task FirstAdminAsync(IServiceCollection services)
