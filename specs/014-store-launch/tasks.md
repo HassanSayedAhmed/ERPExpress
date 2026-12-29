@@ -26,7 +26,7 @@
 ## Phase 1: Setup (stage A1)
 
 - [ ] T401 [P] **now** Ask Meta for the standby number in its own portfolio, verify both businesses, and send the templates of both numbers for approval: code, shipped, delivered, returned, deletion, and a market that opens. Write the state in `deploy/whatsapp.md` (N-12, F-25)
-- [ ] T402 [P] **now** Write the message to Duet for the 13 missing screens and the 4 boards that differ from a rule, from the end of [spec.md](spec.md#screens-to-design), in `specs/duet/18-store-launch.md`. Put the drawings that come back in the table of the spec, and check them against the rules
+- [ ] T402 [P] **now** Write the message to Duet for the 13 missing screens and the 5 boards that differ from a rule, from the end of [spec.md](spec.md#screens-to-design), in `specs/duet/18-store-launch.md`. Put the drawings that come back in the table of the spec, and check them against the rules. *The message is written (28 December 2026, 30 items, R16-01 to R16-30). It is not sent. It goes after messages 14 to 17*
 - [ ] T403 [P] **now** Choose the DNS provider with the server (S-02): Caddy must support it. Read again the limit of Let's Encrypt and Caddy's wildcard page, and correct N-05 and its sources in `specs/014-store-launch/research.md`
 - [ ] T404 [P] Open a Kashier test account, and write in `specs/014-store-launch/research.md` N-14 how a payment is asked about, where the refunded amount is, and if a dispute is reported. The same for the Paymob account of a merchant
 - [ ] T405 Create the modules Delivery and Operations with their `Contracts` in `src/Modules/`, and add them in `src/Platform/Modules/ModuleList.cs` (Delivery after Ordering, Operations last) and to `tests/ArchitectureTests/`

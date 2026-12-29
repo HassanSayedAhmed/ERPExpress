@@ -561,29 +561,30 @@ Checked in files 3 to 7 of `origin/duet/round-12-fixes`.
 
 **Drawn**: sign-up and sign-in, the eight steps, save and resume, store design, pages and menus, domains, discounts, coupon states in the cart, card payment states, problem report, blocked numbers, closing the store, reviews, stock alert, import, the admin's companies, wallets, approvals, order search, cases, health, moving a database, and fee change.
 
-**Missing**:
+**Missing**. Nothing of it is drawn yet. The last column is the item that asks for it: R13 is [message 15](../duet/15-owner-decisions.md), R14 is [message 16](../duet/16-business-fixes.md) and R16 is [message 18](../duet/18-store-launch.md). None of the three was sent yet (28 December 2026).
 
-| Screen | For |
-|---|---|
-| Sign-up closed, waiting for approval, and opening another company | FR-001, FR-005 |
-| A new version of the terms | FR-004 |
-| Shipping prices to check before publishing, and the list of what is missing | FR-012 |
-| Merchant documents: upload, and the admin's review | FR-007 |
-| Admin: sign-up settings, terms, link words and forbidden goods | FR-001, FR-004, FR-006, FR-008 |
-| Sending by hand, and recording delivered, partly delivered and returned | FR-020 to FR-023 |
-| Admin: list of problem reports | FR-031 |
-| Admin: deletion requests, and proving the number to the shopper | FR-045, FR-047 |
-| Admin: the main and the standby number | FR-046 |
-| Exchange and return: the shopper's form, its states, and the merchant's list | FR-080 to FR-082 |
-| Gift balance: the admin's form, and the line in the wallet | FR-092 |
-| Admin: top-ups taken back | FR-092 |
-| Card paid after the order ended, and a dispute | FR-071, FR-073 |
+| Screen | For | Asked in |
+|---|---|---|
+| Sign-up closed, waiting for approval, and opening another company | FR-001, FR-005 | R16-01 to R16-03, R16-08 |
+| A new version of the terms | FR-004 | R16-04 |
+| Shipping prices to check before publishing, and the list of what is missing | FR-012 | R16-05 |
+| Merchant documents: upload, and the admin's review | FR-007 | R16-07, R16-09 |
+| Admin: sign-up settings, terms, link words and forbidden goods | FR-001, FR-004, FR-006, FR-008 | R16-08, R16-10, R16-11 |
+| Sending by hand, and recording delivered, partly delivered and returned | FR-020 to FR-023 | R16-12 to R16-16 |
+| Admin: list of problem reports | FR-031 | R16-17 |
+| Admin: deletion requests, and proving the number to the shopper | FR-045, FR-047 | R13-10, then R16-20 and R16-21 |
+| Admin: the main and the standby number | FR-046 | R13-07 to R13-09, then R16-22 |
+| Exchange and return: the shopper's form, its states, and the merchant's list | FR-080 to FR-082 | R13-11 to R13-13, then R16-26 |
+| Gift balance: the admin's form, and the line in the wallet | FR-092 | R13-02, then R16-27 |
+| Admin: top-ups taken back | FR-092 | R13-03 |
+| Card paid after the order ended, and a dispute | FR-071, FR-073 | R16-23 to R16-25 |
 
 **Drawings that differ from a rule**:
 
-| Board | Shows | The rule |
-|---|---|---|
-| File 7, Abuse cases | «احظر الرقم على المنصة» as an open button | closed until L-05 (FR-033) |
-| File 6, CSV import | «لحد 2,000 منتج» | the number of ST-172 |
-| File 7, Protection limits | a limit for each phone in a day, and at least 50 messages | 3 in an hour (ST-023), and 30 (ST-025) |
-| File 5, Shipping and returns | «اطلب استبدال على واتساب» | the request is on the order page when ST-186 is on |
+| Board | Shows | The rule | Asked in |
+|---|---|---|---|
+| File 7, Abuse cases | «احظر الرقم على المنصة» as an open button | closed until L-05 (FR-033) | R16-28 |
+| File 6, CSV import | «لحد 2,000 منتج» | the number of ST-172 | R16-29 |
+| File 7, Protection limits | a limit for each phone in a day, and at least 50 messages | 3 in an hour (ST-023), and 30 (ST-025) | R14-05 |
+| File 5, Shipping and returns | «اطلب استبدال على واتساب» | the request is on the order page when ST-186 is on | R13-11 |
+| File 3, Order detail: delivered, returned, partial | the merchant reads «والتسوية +15 ج.م مستنية موافقة» | the merchant sees nothing before the approval (User Story 3, scenario 2) | R16-18 |
