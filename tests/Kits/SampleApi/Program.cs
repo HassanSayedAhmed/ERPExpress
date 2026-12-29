@@ -1,4 +1,6 @@
 using Erp.Api;
+using Erp.Configuration.Changes;
+using Erp.Configuration.Contracts;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Lists;
 using Erp.Platform.Context;
@@ -31,14 +33,33 @@ var app = ApiHost.Create(
         ParcelList.AddTo(builder.Services);
         builder.Services.Replace(ServiceDescriptor.Scoped<IPermissions>(_ => new TestPermissions()));
     },
-    routes => routes.MapGet("/api/app/test-parcels", async (HttpRequest request, ILists lists, CancellationToken ct) =>
+    routes =>
     {
-        // The names of the fields are the keys of the columns. The shared list of the screens needs this.
-        var page = await lists.PageAsync<Parcel>(ParcelList.ListKey, request.ReadListQuery(), ct);
-        return new ListPage<object>(
-            [.. page.Items.Select(p => new { p.Id, p.Code, p.Note, p.Cod, p.Pieces, Due = p.DueOn, Booked = p.BookedAt, Fragile = p.IsFragile, p.State })],
-            page.Next, page.Total).ToAnswer(request.HttpContext.Response);
-    }));
+        // What the admin does on the settings screen, until there is one (010 T229). It changes how a closed service looks.
+        routes.MapPost("/api/app/test-closed-style/{style}", async (string style, CallContext call, IServiceScopeFactory scopes, ICompanyDirectory companies, CancellationToken ct) =>
+        {
+            var admin = (await companies.FindPlatformAsync(ct))!.Place;
+            async Task<T> AsAdminAsync<T>(Func<ChangeService, Task<T>> work)
+            {
+                await using var scope = scopes.CreateAsyncScope();
+                scope.ServiceProvider.GetRequiredService<CallContext>().SetPerson(call.SignedIn);
+                scope.ServiceProvider.GetRequiredService<CallContext>().Enter(admin, ActorKind.User);
+                return await work(scope.ServiceProvider.GetRequiredService<ChangeService>());
+            }
+
+            var item = ChangeItem.Set(new SettingKey<string>("feature.closed_style"), SettingLevel.Company, style);
+            var preview = await AsAdminAsync(c => c.PreviewAsync(new ChangeInput([item], call.Company.TenantId), ct));
+            return Results.Ok(await AsAdminAsync(c => c.SaveAsync(preview.PreviewToken, "تجربة من المتصفح", ct)));
+        });
+        routes.MapGet("/api/app/test-parcels", async (HttpRequest request, ILists lists, CancellationToken ct) =>
+        {
+            // The names of the fields are the keys of the columns. The shared list of the screens needs this.
+            var page = await lists.PageAsync<Parcel>(ParcelList.ListKey, request.ReadListQuery(), ct);
+            return new ListPage<object>(
+                [.. page.Items.Select(p => new { p.Id, p.Code, p.Note, p.Cod, p.Pieces, Due = p.DueOn, Booked = p.BookedAt, Fragile = p.IsFragile, p.State })],
+                page.Next, page.Total).ToAnswer(request.HttpContext.Response);
+        });
+    });
 
 await using (var scope = app.Services.CreateAsyncScope())
 {

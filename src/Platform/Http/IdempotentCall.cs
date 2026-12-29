@@ -69,7 +69,7 @@ public static class Idempotency
             async inner =>
             {
                 // The lock makes a second call with the same key wait for the first one, also when the row is not there yet.
-                var before = await db.Calls.FromSql($"select * from evt.IdempotentCall with (updlock, holdlock) where [Key] = {key}").SingleOrDefaultAsync(inner);
+                var before = await db.Calls.FromSql($"select * from evt.IdempotentCall with (updlock, holdlock) where [Key] = {SqlCode.Of(key)}").SingleOrDefaultAsync(inner);
                 if (before is not null)
                 {
                     answer = before.RequestHash == hash

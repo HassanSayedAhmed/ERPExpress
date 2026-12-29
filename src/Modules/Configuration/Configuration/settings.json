@@ -1,0 +1,83 @@
+{
+  "$schema": "../Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "configuration",
+    "nameAr": "الإعدادات",
+    "nameEn": "Settings",
+    "purposeAr": "كل اختيار وحد في النظام، وفين اتحدد، ومين يغيّره",
+    "purposeEn": "Every option and limit of the product, where it is set, and who may change it"
+  },
+  "features": [
+    {
+      "key": "configuration",
+      "level": "module",
+      "protected": true
+    }
+  ],
+  "settings": [
+    {
+      "key": "feature.closed_style",
+      "catalogueId": "ST-002",
+      "group": "الخدمات والمميزات",
+      "nameAr": "شكل الخدمة المقفولة",
+      "nameEn": "How a closed service looks",
+      "effectAr": "«تختفي»: الخدمة ماتظهرش خالص. «تبان ومقفولة»: تظهر بقفل ومعاها «اطلبها»، من غير بياناتها.",
+      "effectEn": "“Hidden”: the service does not show at all. “Shown and locked”: it shows with a lock and “Ask for it”, without its data.",
+      "exampleAr": "شركة عندها المتجر بس، وعايزها تشوف إن في «الحسابات» وتطلبها.",
+      "exampleEn": "A company has only the store, and you want it to see that Accounting exists and ask for it.",
+      "kind": "choice",
+      "default": "hidden",
+      "value": {
+        "choices": [
+          {
+            "value": "hidden",
+            "nameAr": "تختفي",
+            "nameEn": "Hidden"
+          },
+          {
+            "value": "shown_locked",
+            "nameAr": "تبان ومقفولة",
+            "nameEn": "Shown and locked"
+          }
+        ]
+      },
+      "levels": [
+        "platform",
+        "company"
+      ],
+      "changeableBy": "admin"
+    },
+    {
+      "key": "feature.late_save_minutes",
+      "catalogueId": "ST-140",
+      "group": "الخدمات والمميزات",
+      "nameAr": "مهلة حفظ الشغل المفتوح لما خدمة تتقفل",
+      "nameEn": "Time to save open work when a service closes",
+      "effectAr": "اللي فاتح شاشة قبل ما الخدمة تتقفل يقدر يحفظ شغله المدة دي. بعدها الحفظ يترفض.",
+      "effectEn": "A person who opened a screen before the service closed can still save for this long. After it, the save is refused.",
+      "exampleAr": "الخدمة اتقفلت الساعة 2:00. اللي كان بيكتب فاتورة يقدر يحفظها لحد 2:15.",
+      "exampleEn": "The service closed at 2:00. A person who was writing an invoice can save it until 2:15.",
+      "kind": "limit",
+      "default": 15,
+      "value": {
+        "unit": "minutes"
+      },
+      "range": {
+        "min": 0,
+        "step": 1,
+        "allowUnlimited": true
+      },
+      "levels": [
+        "platform"
+      ],
+      "changeableBy": "admin"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/app/config",
+      "alwaysOn": true
+    }
+  ]
+}

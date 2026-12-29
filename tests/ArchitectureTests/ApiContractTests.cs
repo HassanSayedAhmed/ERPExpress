@@ -57,6 +57,8 @@ public sealed partial class ApiContractTests
         }));
         return [.. ((IEndpointRouteBuilder)app).DataSources.SelectMany(s => s.Endpoints).OfType<RouteEndpoint>()
             .Where(e => e.RoutePattern.RawText!.StartsWith("/api/", StringComparison.Ordinal))
+            // A push connection has no method. ConfigHub is in settings-resolution §6.
+            .Where(e => e.Metadata.GetMetadata<IHttpMethodMetadata>() is not null)
             .SelectMany(e => e.Metadata.GetMetadata<IHttpMethodMetadata>()!.HttpMethods.Select(m => new Route(
                 m, Constraint().Replace(e.RoutePattern.RawText!, "{$1}"), e.Metadata.GetMetadata<IAllowAnonymous>() is not null, e.Metadata.GetMetadata<IdempotencyKeyNeeded>() is not null)))];
     }

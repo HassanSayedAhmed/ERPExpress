@@ -1,0 +1,129 @@
+{
+  "module": {
+    "code": "sample", "nameAr": "خدمة للتجربة", "nameEn": "Sample",
+    "purposeAr": "ملاحظات قصيرة للاختبارات بس", "purposeEn": "Short notes, for the tests only",
+    "defaultRoles": ["owner"], "setup": [{ "key": "first_note", "nameAr": "اكتب أول ملحوظة", "nameEn": "Write the first note" }]
+  },
+  "features": [
+    { "key": "sample", "level": "module", "switch": "module.sample.enabled" },
+    { "key": "sample.notes", "parent": "sample", "level": "feature", "switch": "sample.notes.enabled" },
+    { "key": "sample.colors", "parent": "sample", "level": "feature", "switch": "sample.colors.enabled", "needs": ["sample.notes"] }
+  ],
+  "settings": [
+    {
+      "key": "module.sample.enabled", "catalogueId": "ST-901", "group": "الخدمات والمميزات", "kind": "switch", "default": false,
+      "nameAr": "خدمة التجربة", "nameEn": "Sample module",
+      "effectAr": "لو قفلتها: الملاحظات تختفي، وبياناتها تفضل محفوظة.", "effectEn": "When it is off, the notes disappear. Their data stays.",
+      "exampleAr": "فولت شغّال بيها، ولمسة لأ.", "exampleEn": "Volt uses it and Lamsa does not.",
+      "levels": ["market", "company"], "changeableBy": "admin"
+    },
+    {
+      "key": "sample.notes.enabled", "catalogueId": "ST-902", "group": "الخدمات والمميزات", "kind": "switch", "default": true,
+      "nameAr": "الملاحظات", "nameEn": "Notes",
+      "effectAr": "لو قفلتها: محدش يقدر يفتح الملاحظات.", "effectEn": "When it is off, nobody can open the notes.",
+      "exampleAr": "شركة مش محتاجة ملاحظات.", "exampleEn": "A company that needs no notes.",
+      "levels": ["platform", "company"], "changeableBy": "admin"
+    },
+    {
+      "key": "sample.colors.enabled", "catalogueId": "ST-903", "group": "الخدمات والمميزات", "kind": "switch", "default": true,
+      "nameAr": "ألوان الملاحظات", "nameEn": "Note colours",
+      "effectAr": "لو قفلتها: كل الملاحظات من غير لون.", "effectEn": "When it is off, notes have no colour.",
+      "exampleAr": "شركة بتطبع أبيض وأسود.", "exampleEn": "A company that prints in black and white.",
+      "levels": ["platform", "company"], "changeableBy": "admin_implementer", "dependsOn": ["sample.notes.enabled"]
+    },
+    {
+      "key": "sample.max_notes", "catalogueId": "ST-904", "group": "حدود للتجربة", "kind": "limit", "default": 5,
+      "nameAr": "أقصى عدد ملاحظات", "nameEn": "Most notes",
+      "effectAr": "بعد الرقم ده، الملاحظة الجديدة بتترفض.", "effectEn": "After this number, a new note is refused.",
+      "exampleAr": "5 يعني السادسة تترفض.", "exampleEn": "With 5, the sixth is refused.",
+      "range": { "min": 1, "max": 1000, "step": 1, "allowUnlimited": true },
+      "levels": ["platform", "branch"], "changeableBy": "admin_account", "forScreens": true
+    },
+    {
+      "key": "sample.keep_days", "catalogueId": "ST-905", "group": "حدود للتجربة", "kind": "limit", "default": 30,
+      "nameAr": "مدة حفظ الملاحظات", "nameEn": "Days to keep notes",
+      "effectAr": "المدة تزيد وما تقلّش.", "effectEn": "The time can grow and never shrink.",
+      "exampleAr": "من 30 يوم لـ 60 يوم.", "exampleEn": "From 30 days to 60.",
+      "value": { "unit": "days" }, "range": { "min": 1, "allowUnlimited": true },
+      "levels": ["market", "company"], "changeableBy": "admin", "changeRule": "increase_only"
+    },
+    {
+      "key": "confirmation.whatsapp", "catalogueId": "ST-016", "group": "تأكيد الطلبات", "kind": "switch", "default": true,
+      "nameAr": "تأكيد واتساب لطلبات الدفع عند الاستلام", "nameEn": "WhatsApp confirmation for cash on delivery",
+      "effectAr": "لو قفلتها: الطلب مايتأكدش بالواتساب.", "effectEn": "When it is off, orders are not confirmed on WhatsApp.",
+      "exampleAr": "نسخة للاختبار.", "exampleEn": "A copy for the tests.",
+      "levels": ["market", "company"], "changeableBy": "admin"
+    },
+    {
+      "key": "confirmation.by_hand", "catalogueId": "ST-022", "group": "تأكيد الطلبات", "kind": "switch", "default": true,
+      "nameAr": "تأكيد الطلب اليدوي لما الرقم ظاهر", "nameEn": "Confirm by hand when the phone shows",
+      "effectAr": "لو قفلتها: التاجر مايقدرش يأكد بنفسه.", "effectEn": "When it is off, the merchant cannot confirm by hand.",
+      "exampleAr": "نسخة للاختبار.", "exampleEn": "A copy for the tests.",
+      "levels": ["company", "company"], "changeableBy": "admin"
+    },
+    {
+      "key": "delivery.max_attempts", "catalogueId": "ST-063", "group": "التوصيل", "kind": "limit", "default": 3,
+      "nameAr": "أقصى عدد محاولات توصيل", "nameEn": "Most delivery attempts",
+      "effectAr": "بعد آخر محاولة، الشحنة ترجع للمتجر.", "effectEn": "After the last attempt, the shipment goes back to the store.",
+      "exampleAr": "نسخة للاختبار.", "exampleEn": "A copy for the tests.",
+      "range": { "min": 1, "step": 1, "allowUnlimited": true },
+      "levels": ["market", "company"], "changeableBy": "admin_account"
+    },
+    {
+      "key": "product.tracking", "catalogueId": "ST-092", "group": "المخزون", "kind": "choice", "default": "none",
+      "nameAr": "تتبع الصنف", "nameEn": "Product tracking",
+      "effectAr": "كل قطعة بسيريال، أو كل دفعة لوحدها، أو من غير.", "effectEn": "By serial, by batch, or not at all.",
+      "exampleAr": "نسخة للاختبار.", "exampleEn": "A copy for the tests.",
+      "value": {
+        "choices": [
+          { "value": "none", "nameAr": "من غير", "nameEn": "None" },
+          { "value": "batches", "nameAr": "دفعات", "nameEn": "Batches" },
+          { "value": "serial", "nameAr": "سيريال", "nameEn": "Serial" }
+        ]
+      },
+      "levels": ["business_type", "record"], "recordTypes": ["product"], "changeableBy": "admin_account"
+    }
+  ],
+  "lists": [
+    {
+      "key": "sample.color_list", "catalogueId": "ST-906", "group": "حدود للتجربة",
+      "nameAr": "الألوان", "nameEn": "Colours",
+      "effectAr": "اللون اللي يتقفل مايظهرش في ملحوظة جديدة.", "effectEn": "A colour that is off does not show in a new note.",
+      "exampleAr": "أحمر للمهم.", "exampleEn": "Red for what matters.",
+      "levels": ["platform", "branch"], "changeableBy": "admin_account",
+      "mustHaveActive": true, "allowsAdding": true,
+      "itemFields": [
+        { "name": "hex", "type": "text", "nameAr": "كود اللون", "nameEn": "Colour code", "needed": true },
+        { "name": "isStrong", "type": "switch", "nameAr": "لون قوي", "nameEn": "Strong" }
+      ],
+      "items": [
+        { "code": "red", "nameAr": "أحمر", "nameEn": "Red", "fields": { "hex": "#c00", "isStrong": true } },
+        { "code": "blue", "nameAr": "أزرق", "nameEn": "Blue", "fields": { "hex": "#00c" } },
+        { "code": "new", "nameAr": "لون جديد", "nameEn": "New colour", "fields": {}, "startsOff": true }
+      ]
+    }
+  ],
+  "permissions": [
+    { "code": "sample_note", "action": "view", "feature": "sample.notes" },
+    { "code": "sample_note", "action": "create", "feature": "sample.notes" }
+  ],
+  "menu": [
+    {
+      "key": "sample.notes", "nameAr": "الملاحظات", "nameEn": "Notes", "wordsAr": ["ملحوظة"], "wordsEn": ["memo"],
+      "route": "/sample/notes", "permission": "sample_note.view", "feature": "sample.notes"
+    }
+  ],
+  "recordKinds": [
+    { "code": "sample_note", "nameAr": "ملحوظة", "nameEn": "Note", "searchFields": ["text"], "feature": "sample.notes" }
+  ],
+  "notifications": [
+    { "code": "sample.note_added", "nameAr": "ملحوظة جديدة", "nameEn": "New note", "receivers": ["owner"], "channels": ["screen"], "feature": "sample.notes" }
+  ],
+  "reports": [{ "code": "sample_notes", "feature": "sample.notes" }],
+  "events": [{ "name": "sample.note_added", "version": 1, "fields": ["id"] }],
+  "routes": [
+    { "method": "GET", "path": "/api/app/sample-notes", "permission": "sample_note.view", "feature": "sample.notes" },
+    { "method": "POST", "path": "/api/app/sample-notes", "permission": "sample_note.create", "feature": "sample.notes" }
+  ],
+  "jobs": [{ "name": "forget_sample_notes", "feature": "sample.notes" }]
+}

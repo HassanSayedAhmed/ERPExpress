@@ -1,0 +1,52 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "access",
+    "nameAr": "الدخول والصلاحيات",
+    "nameEn": "Sign-in and permissions",
+    "purposeAr": "مين يدخل، على أنهي شركة، ويقدر يعمل إيه",
+    "purposeEn": "Who comes in, to which company, and what they can do"
+  },
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-in",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/second-factor/setup",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/second-factor",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sign-out",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/invitations/{code}/accept",
+      "alwaysOn": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/companies",
+      "alwaysOn": true
+    }
+  ]
+}

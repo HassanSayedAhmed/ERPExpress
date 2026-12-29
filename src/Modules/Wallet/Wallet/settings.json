@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "wallet",
+    "nameAr": "المحفظة",
+    "nameEn": "Wallet",
+    "purposeAr": "رصيد الشركة على المنصة واللي بيتخصم منه",
+    "purposeEn": "The balance of the company on the platform and what is taken from it"
+  }
+}

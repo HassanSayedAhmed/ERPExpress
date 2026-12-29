@@ -215,6 +215,13 @@ paths:
         '201':
           description: Session
           content: { application/json: { schema: { type: object, required: [url, expiresAt], properties: { url: { type: string }, expiresAt: { type: string, format: date-time } } } } }
+  /api/app/config:
+    get:
+      tags: [company]
+      summary: >
+        What the screens of a company need from its settings. /api/me/start (002) gives the same parts with the same names at the
+        start. The screens ask here again when X-Config-Version moves or after a push (settings-resolution §6)
+      responses: { '200': { description: Settings for the screens, content: { application/json: { schema: { $ref: '#/components/schemas/ScreenConfig' } } } } }
   /api/app/settings:
     get:
       tags: [company]
@@ -284,7 +291,8 @@ components:
           type: string
           description: >
             value_out_of_range, level_not_allowed, level_locked, not_allowed_to_change, rule_broken, item_incomplete,
-            last_active_item, needs_other_feature, open_money_work, stale_preview, legal_review_missing, already_started, needs_sandbox
+            last_active_item, needs_other_feature, open_money_work, stale_preview, legal_review_missing, already_started, needs_sandbox,
+            effect_not_ready (503: a module did not say in time what the change does)
         title: { type: string }
         detail: { type: string }
         status: { type: integer }
@@ -491,6 +499,20 @@ components:
             id: { type: string }
             versionNo: { type: integer }
             status: { type: string, enum: [draft, pending_approval, published] }
+    ScreenConfig:
+      type: object
+      required: [configVersion, features, settings, lists, labels]
+      properties:
+        configVersion: { type: string, description: The same text as in X-Config-Version }
+        features: { type: object, description: Feature key to state. Hidden features are left out, additionalProperties: { type: string, enum: [open, read_only, shown_locked] } }
+        settings: { type: object, description: Only settings that their manifest marks forScreens, additionalProperties: true }
+        lists:
+          type: object
+          description: The same, with the items that are on, in order
+          additionalProperties:
+            type: array
+            items: { type: object, required: [id, code, name, fields], properties: { id: { type: string }, code: { type: string }, name: { $ref: '#/components/schemas/Text2' }, fields: { type: object } } }
+        labels: { type: object, description: Words that the company changed (FR-064). Empty until T263, additionalProperties: { $ref: '#/components/schemas/Text2' } }
     ChangeRequest:
       type: object
       required: [id, kind, key, state]

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../Configuration/Configuration.Contracts/Manifest/manifest.schema.json",
+  "module": {
+    "code": "tenancy",
+    "nameAr": "الشركات",
+    "nameEn": "Companies",
+    "purposeAr": "الشركات على المنصة وحالة كل حساب",
+    "purposeEn": "The companies on the platform and the state of each account"
+  }
+}

@@ -79,7 +79,9 @@ public sealed partial class ModuleRulesTests
             new Regex(@"new SqlConnection\("),
             "src/Platform/Data/StoreSession.cs", "src/Platform/Data/RowSecurity/CrossCompanyReader.cs",
             "src/Hosts/Migrator/DatabaseSet.cs", "src/Hosts/Migrator/DatabaseUpdater.cs"));
-        Assert.Empty(Source.With(new Regex(@"\bCrossCompanyReader\b"), "src/Platform/Data/RowSecurity/CrossCompanyReader.cs", "src/Platform/PlatformRegistration.cs", "src/Hosts/Worker/Jobs/Jobs.cs"));
+        Assert.Empty(Source.With(new Regex(@"\bCrossCompanyReader\b"), "src/Platform/Data/RowSecurity/CrossCompanyReader.cs", "src/Platform/PlatformRegistration.cs", "src/Hosts/Worker/Jobs/Jobs.cs",
+            // The settings of every company, for the effect of a change of the platform or a market, and for the versions (010 C-08, C-11).
+            "src/Modules/Configuration/Configuration/Resolution/SettingsReaders.cs"));
     }
 
     [Fact]
@@ -97,6 +99,15 @@ public sealed partial class ModuleRulesTests
 
         // A name with three parts reaches another database.
         Assert.Empty(Source.With(new Regex(@"(?i)\b(from|join|into|update)\s+\[?\w+\]?\.\[?\w+\]?\.\[?\w+")));
+    }
+
+    /// <summary>A plain string goes as nvarchar, and then a lock on one row becomes a lock on all of them.</summary>
+    [Fact]
+    public void A_query_that_locks_gives_its_keys_with_SqlCode()
+    {
+        var plain = new Regex(@"with \([a-z, ]*lock[a-z, ]*\)[^""]*= \{(?!SqlCode\.Of\()[^}]*(?<!\.Value)\}");
+        Assert.Matches(plain, """FromSql($"select * from cfg.X with (updlock, holdlock) where Id = {id.Value} and [Key] = {key}")""");
+        Assert.Empty(Source.With(plain));
     }
 
     [Fact]
@@ -126,6 +137,11 @@ public sealed partial class ModuleRulesTests
         ["ISessionReader"] = "the base calls it on each request",
         ["ICompanyDoor"] = "the base calls it on each request",
         ["IEmailTransport"] = "the worker calls it",
+        ["IModuleAnswers"] = "the module writes it",
+        ["ISettingRule"] = "the module writes it",
+        ["ISettingsView"] = "the shape of what ISettings and a rule give",
+        ["IRoleReach"] = "the access check calls it",
+        ["IServicePayments"] = "the access check calls it",
     };
 
     [Fact]

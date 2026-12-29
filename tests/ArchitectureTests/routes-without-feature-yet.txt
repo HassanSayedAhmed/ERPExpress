@@ -1,0 +1,13 @@
+# Routes that run and that no settings.json gives to a feature. They wait for the service that they belong to: a list belongs to
+# the module of its rows, and ST-008 opens the editors of config items. Remove a line in the change that gives the route its feature.
+DELETE /api/app/saved-views/{}/{}
+GET /api/app/config-items/{}
+GET /api/app/config-items/{}/{}
+GET /api/app/lists/{}
+GET /api/app/lists/{}/export
+GET /api/app/saved-views/{}
+POST /api/app/config-items/{}/{}/publish
+POST /api/app/lists/{}/actions/{}
+POST /api/app/saved-views/{}
+PUT /api/app/config-items/{}/{}
+PUT /api/app/saved-views/{}/{}

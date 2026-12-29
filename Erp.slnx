@@ -54,6 +54,8 @@
     <Project Path="tests/Access.UnitTests/Access.UnitTests.csproj" />
     <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
     <Project Path="tests/Audit.IntegrationTests/Audit.IntegrationTests.csproj" />
+    <Project Path="tests/Configuration.IntegrationTests/Configuration.IntegrationTests.csproj" />
+    <Project Path="tests/Configuration.UnitTests/Configuration.UnitTests.csproj" />
     <Project Path="tests/Customization.IntegrationTests/Customization.IntegrationTests.csproj" />
     <Project Path="tests/Kernel.UnitTests/Kernel.UnitTests.csproj" />
     <Project Path="tests/ModuleTestKit.IntegrationTests/ModuleTestKit.IntegrationTests.csproj" />

@@ -1,4 +1,5 @@
 using Erp.Access.Contracts;
+using Erp.Configuration.Contracts;
 using Erp.Customization.Contracts;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Time;
@@ -39,6 +40,8 @@ public sealed class StandIns
         [typeof(IAccessGrants)] = (_, all) => all.Grants,
         [typeof(IConfigItems)] = (p, all) => new StandInConfigItems(
             all, p.GetServices<IConfigItemType>(), p.GetRequiredService<CallContext>()),
+        [typeof(ISettings)] = (p, all) => new StandInSettings(all.Settings, p.GetRequiredService<CallContext>(), all.Clock),
+        [typeof(IFeatureAccess)] = (p, all) => new StandInFeatureAccess(all.Settings, p.GetRequiredService<CallContext>()),
         [typeof(ILists)] = (p, all) => new StandInLists(all.Lists, p.GetRequiredService<IPermissions>()),
     };
 
@@ -91,6 +94,8 @@ public sealed class StandIns
     public StoredItems Items { get; } = new();
 
     public GivenLists Lists { get; } = new();
+
+    public GivenSettings Settings { get; } = new();
 
     internal static object Make(Type service, IServiceProvider provider, StandIns all) => Makers[service](provider, all);
 }

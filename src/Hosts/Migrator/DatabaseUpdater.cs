@@ -91,7 +91,11 @@ public sealed class DatabaseUpdater(IServiceCollection services, IConfiguration 
     {
         await using var command = admin.CreateCommand();
         command.CommandText = isCompany
-            ? $"alter role {CompanyWall.AppRole} add member erp_app; grant select on schema::evt to {CompanyWall.ReaderUser};"
+            ? $"""
+              alter role {CompanyWall.AppRole} add member erp_app; grant select on schema::evt to {CompanyWall.ReaderUser};
+              grant select on cfg.ConfigVersion to {CompanyWall.ReaderUser}; grant select on cfg.SettingValue to {CompanyWall.ReaderUser};
+              grant select on cfg.OptionItem to {CompanyWall.ReaderUser}; grant select on cfg.OptionState to {CompanyWall.ReaderUser};
+              """
             : $"alter role {CompanyWall.AppRole} add member erp_app; grant select, insert, update, delete, execute on schema::{JobSchema} to {CompanyWall.AppRole};";
         await command.ExecuteNonQueryAsync(ct);
     }

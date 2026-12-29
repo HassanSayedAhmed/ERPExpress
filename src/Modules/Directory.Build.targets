@@ -1,0 +1,6 @@
+<Project>
+  <!-- The manifest of a module (010 module-manifest §1) travels inside its program. ManifestSource reads it. -->
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/settings.json')">
+    <EmbeddedResource Include="settings.json" LogicalName="settings.json" />
+  </ItemGroup>
+</Project>
