@@ -5,6 +5,7 @@ using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Time;
 using Erp.Platform.Context;
+using Erp.Platform.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Erp.Customization.Items;
@@ -158,7 +159,7 @@ public sealed partial class ItemStore(CustomizationContext db, IEnumerable<IConf
     private async Task<(ConfigItem Item, ConfigItemVersion? Draft)> OpenAsync(string type, string key, CancellationToken ct)
     {
         // The lock makes a second person wait, also when the item is not there yet. Then the second one sees the draft of the first.
-        var item = await db.Items.FromSql($"select * from cfg.ConfigItem with (updlock, holdlock) where Type = {type} and [Key] = {key}").SingleOrDefaultAsync(ct);
+        var item = await db.Items.FromSql($"select * from cfg.ConfigItem with (updlock, holdlock) where Type = {SqlCode.Of(type)} and [Key] = {SqlCode.Of(key)}").SingleOrDefaultAsync(ct);
         if (item is null)
         {
             item = new ConfigItem { Id = ids.Next(), Type = type, Key = key };

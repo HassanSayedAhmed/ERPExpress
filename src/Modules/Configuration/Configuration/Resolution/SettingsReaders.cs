@@ -11,6 +11,7 @@ using Erp.Configuration.Resolution.Data;
 using Erp.Configuration.SettingSets.Data;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Values;
+using Erp.Platform.Data;
 using Erp.Platform.Data.RowSecurity;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,7 @@ public sealed class PlatformSettingsReader(PlatformSettingsContext db)
     /// misses a change that has started already.
     /// </summary>
     public Task<long> VersionAsync(CancellationToken ct) => db.Versions
-        .FromSql($"select * from plat.ConfigVersion with (readcommittedlock) where Scope = {PlatformConfigVersion.OnlyScope}")
+        .FromSql($"select * from plat.ConfigVersion with (readcommittedlock) where Scope = {SqlCode.Of(PlatformConfigVersion.OnlyScope)}")
         .AsNoTracking().Select(v => v.Version).SingleOrDefaultAsync(ct);
 
     /// <param name="ct">To stop.</param>
@@ -84,7 +85,7 @@ public sealed class CompanySettingsReader(CompanySettingsContext db)
     {
         var version = withVersion
             ? await db.Versions
-                .FromSql($"select * from cfg.ConfigVersion with (readcommittedlock) where Scope = {CompanyConfigVersion.OnlyScope}")
+                .FromSql($"select * from cfg.ConfigVersion with (readcommittedlock) where Scope = {SqlCode.Of(CompanyConfigVersion.OnlyScope)}")
                 .AsNoTracking().Select(v => v.Version).SingleOrDefaultAsync(ct)
             : 0;
         var values = await db.Values.AsNoTracking().Where(v => v.CancelledAt == null).ToListAsync(ct);

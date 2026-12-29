@@ -105,6 +105,7 @@
 - A planned change starts at its time, but its row in `SettingChange` still says `scheduled` afterwards. **No task here writes `applied`** (data-model.md, SettingChange). T235 can read the time instead, or a small job can write it. It cannot be cancelled after its start in either case.
 - The targets with 1,400 companies were not measured. That is T278.
 - Every 10 seconds each process writes one log line for its version check, because every cross-company query is logged. This is about 8,600 lines a day for each process.
+- SQL written by hand that looks for a key or a code gives it with `SqlCode.Of(...)`. EF sends a plain string as nvarchar and the columns are varchar. Then a lock on one row becomes a lock on every row of the company, and two saves at the same moment can stop each other (SQL error 1205, a 500 for the user). This happened in the check of pull request 8. An architecture test now refuses a query with a lock hint that gives a plain string.
 
 ---
 

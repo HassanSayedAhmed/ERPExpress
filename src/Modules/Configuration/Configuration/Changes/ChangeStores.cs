@@ -47,7 +47,7 @@ public sealed class PlatformChangeStore(PlatformSettingsContext db) : IChangeSto
     /// change of its market and its own, each one right alone, cannot be saved at the same moment and be wrong together.
     /// </summary>
     public Task HoldAsync(CancellationToken ct) => db.Versions
-        .FromSql($"select * from plat.ConfigVersion with (holdlock) where Scope = {PlatformConfigVersion.OnlyScope}").AsNoTracking().ToListAsync(ct);
+        .FromSql($"select * from plat.ConfigVersion with (holdlock) where Scope = {SqlCode.Of(PlatformConfigVersion.OnlyScope)}").AsNoTracking().ToListAsync(ct);
 
     public async Task RaiseVersionAsync(CancellationToken ct)
     {

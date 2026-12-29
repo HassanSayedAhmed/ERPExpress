@@ -101,6 +101,15 @@ public sealed partial class ModuleRulesTests
         Assert.Empty(Source.With(new Regex(@"(?i)\b(from|join|into|update)\s+\[?\w+\]?\.\[?\w+\]?\.\[?\w+")));
     }
 
+    /// <summary>A plain string goes as nvarchar, and then a lock on one row becomes a lock on all of them.</summary>
+    [Fact]
+    public void A_query_that_locks_gives_its_keys_with_SqlCode()
+    {
+        var plain = new Regex(@"with \([a-z, ]*lock[a-z, ]*\)[^""]*= \{(?!SqlCode\.Of\()[^}]*(?<!\.Value)\}");
+        Assert.Matches(plain, """FromSql($"select * from cfg.X with (updlock, holdlock) where Id = {id.Value} and [Key] = {key}")""");
+        Assert.Empty(Source.With(plain));
+    }
+
     [Fact]
     public void Rule_4_only_the_clock_service_reads_the_time()
     {

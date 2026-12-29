@@ -1,4 +1,5 @@
 using Erp.Configuration.Changes.Data;
+using Erp.Platform.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Erp.Configuration.Changes;
@@ -12,7 +13,7 @@ internal static class VersionRows
     public static async Task<PlatformConfigVersion> LockAsync(DbSet<PlatformConfigVersion> rows, CancellationToken ct)
     {
         const string scope = PlatformConfigVersion.OnlyScope;
-        if (await rows.FromSql($"select * from plat.ConfigVersion with (updlock, holdlock) where Scope = {scope}").SingleOrDefaultAsync(ct) is { } row)
+        if (await rows.FromSql($"select * from plat.ConfigVersion with (updlock, holdlock) where Scope = {SqlCode.Of(scope)}").SingleOrDefaultAsync(ct) is { } row)
         {
             return row;
         }
@@ -23,7 +24,7 @@ internal static class VersionRows
     public static async Task<CompanyConfigVersion> LockAsync(DbSet<CompanyConfigVersion> rows, CancellationToken ct)
     {
         const string scope = CompanyConfigVersion.OnlyScope;
-        if (await rows.FromSql($"select * from cfg.ConfigVersion with (updlock, holdlock) where Scope = {scope}").SingleOrDefaultAsync(ct) is { } row)
+        if (await rows.FromSql($"select * from cfg.ConfigVersion with (updlock, holdlock) where Scope = {SqlCode.Of(scope)}").SingleOrDefaultAsync(ct) is { } row)
         {
             return row;
         }
