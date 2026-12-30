@@ -128,7 +128,11 @@ public sealed record PlannedValue(JsonElement? Value, DateTime From, RecordId Ch
 /// <param name="ChangeId">Who set it and why.</param>
 /// <param name="Planned">What starts later, the nearest first.</param>
 public sealed record LevelValue(
-    SettingLevel Level, string? ScopeId, JsonElement? Value, bool IsLocked, bool InForce, RecordId? ChangeId, IReadOnlyList<PlannedValue> Planned);
+    SettingLevel Level, string? ScopeId, JsonElement? Value, bool IsLocked, bool InForce, RecordId? ChangeId, IReadOnlyList<PlannedValue> Planned)
+{
+    /// <summary>The admin kept this value outside a newer range.</summary>
+    public bool IsRangeException { get; init; }
+}
 
 /// <summary>The answer of <see cref="ISettings.ExplainAsync"/>: the value in force, and every level that the key allows here (FR-022).</summary>
 public sealed record SettingExplained(string Key, ValueInForce<JsonElement> InForce, IReadOnlyList<LevelValue> Levels);

@@ -82,8 +82,14 @@ export class Chips {
   readonly choices = input.required<readonly Choice[]>();
   readonly value = model<readonly string[]>([]);
   readonly many = input(false);
+  /** One is always chosen, so pressing it again changes nothing. */
+  readonly needed = input(false);
 
   protected press(value: string): void {
+    if (this.needed() && this.value().includes(value) && this.value().length === 1) {
+      return;
+    }
+
     this.value.update((now) =>
       now.includes(value)
         ? now.filter((v) => v !== value)

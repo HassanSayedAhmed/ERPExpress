@@ -19,8 +19,8 @@ paths:
       parameters:
         - { name: q, in: query, schema: { type: string }, description: Arabic or English; name, effect or module }
         - { name: group, in: query, schema: { type: string } }
-        - { name: level, in: query, schema: { $ref: '#/components/schemas/Level' } }
-        - { name: scopeId, in: query, schema: { type: string } }
+        - { name: level, in: query, schema: { type: string, enum: [platform, market, company] }, description: 'The place whose values are shown. Without it, the platform. A business type and a contract are looked at in their own screens (T248, T277)' }
+        - { name: scopeId, in: query, schema: { type: string }, description: The market code or the number of the company }
         - { name: ownValuesOnly, in: query, schema: { type: boolean } }
         - $ref: '#/components/parameters/Cursor'
       responses:
@@ -30,9 +30,13 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required: [items, groups]
                 properties:
                   items: { type: array, items: { $ref: '#/components/schemas/SettingRow' } }
+                  groups:
+                    type: array
+                    description: Each group with the number of settings that the search found in it, whichever group is open
+                    items: { type: object, required: [group, name, count], properties: { group: { type: string }, name: { $ref: '#/components/schemas/Text2' }, count: { type: integer } } }
                   nextCursor: { type: [string, 'null'] }
   /api/admin/settings/{key}:
     get:
@@ -40,12 +44,40 @@ paths:
       summary: One setting with its value at every level
       parameters:
         - $ref: '#/components/parameters/Key'
-        - { name: tenantId, in: query, schema: { type: string } }
+        - { name: tenantId, in: query, schema: { type: string }, description: 'With neither this nor market, the platform' }
+        - { name: market, in: query, schema: { type: string } }
         - { name: legalEntityId, in: query, schema: { type: string } }
         - { name: branchId, in: query, schema: { type: string } }
       responses:
         '200': { description: Detail, content: { application/json: { schema: { $ref: '#/components/schemas/SettingDetail' } } } }
         '404': { $ref: '#/components/responses/Problem' }
+  /api/admin/setting-places:
+    get:
+      tags: [admin]
+      summary: The markets, and the companies that fit a search, to choose where a setting is looked at
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: The name or the code of a company }
+      responses:
+        '200':
+          description: At most 20 companies
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [markets, companies]
+                properties:
+                  markets: { type: array, items: { type: object, required: [code], properties: { code: { type: string }, name: { oneOf: [ { $ref: '#/components/schemas/Text2' }, { type: 'null' } ] } } } }
+                  companies:
+                    type: array
+                    items:
+                      type: object
+                      required: [tenantId, code, name, market, timeZone]
+                      properties:
+                        tenantId: { type: string }
+                        code: { type: string }
+                        name: { $ref: '#/components/schemas/Text2' }
+                        market: { type: string }
+                        timeZone: { type: string }
   /api/admin/settings/custom:
     post:
       tags: [admin]
@@ -88,24 +120,27 @@ paths:
       tags: [admin]
       summary: Save a previewed change, now or on a date, for one place or many companies (FR-051, FR-055)
       parameters:
-        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeSave' } } } }
       responses:
-        '201': { description: Applied or scheduled, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
-        '202': { description: Waits for a second approval (FR-054) or runs as a batch, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '201': { description: Applied or scheduled, content: { application/json: { schema: { $ref: '#/components/schemas/SavedChange' } } } }
+        '202': { description: Waits for a second approval (FR-054) or runs as a batch, content: { application/json: { schema: { $ref: '#/components/schemas/SavedChange' } } } }
         '409':
           description: >
-            stale_preview (someone changed the setting; the answer has the name and time), level_locked, or open_money_work
+            stale_preview (someone changed the setting; the answer has the name and time), level_locked, planned_change_first, or open_money_work
           content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
         '422': { $ref: '#/components/responses/Problem' }
   /api/admin/setting-changes/{id}/cancel:
     post:
       tags: [admin]
       summary: Cancel a change that has not started
-      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      description: A planned range is cancelled together with what it would do to companies
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: tenantId, in: query, schema: { type: string }, description: The company that the change is about. Without it, a change of the platform or of a market }
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReasonInput' } } } }
       responses:
-        '200': { description: Cancelled, content: { application/json: { schema: { $ref: '#/components/schemas/Change' } } } }
+        '200': { description: Cancelled, content: { application/json: { schema: { $ref: '#/components/schemas/SavedChange' } } } }
         '409': { $ref: '#/components/responses/Problem' }
   /api/admin/features/{key}/closing-check:
     get:
@@ -278,6 +313,7 @@ components:
     Key: { name: key, in: path, required: true, schema: { type: string } }
     Id: { name: id, in: path, required: true, schema: { type: string } }
     Cursor: { name: cursor, in: query, schema: { type: string } }
+    IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
   responses:
     Problem:
       description: Error in plain words, with how to fix it
@@ -292,6 +328,7 @@ components:
           description: >
             value_out_of_range, level_not_allowed, level_locked, not_allowed_to_change, rule_broken, item_incomplete,
             last_active_item, needs_other_feature, open_money_work, stale_preview, legal_review_missing, already_started, needs_sandbox,
+            planned_change_first (a planned change here must be cancelled before this one),
             effect_not_ready (503: a module did not say in time what the change does)
         title: { type: string }
         detail: { type: string }
@@ -321,29 +358,57 @@ components:
         lockedBy: { oneOf: [ { $ref: '#/components/schemas/Level' }, { type: 'null' } ] }
         changeableBy: { $ref: '#/components/schemas/Owner' }
         canChange: { type: boolean, description: For the person asking, at the place asked for }
-        nextChange: { type: [string, 'null'], format: date-time }
+        nextChange: { type: [string, 'null'], format: date-time, description: When the value in force changes next }
+        shape: { type: object, properties: { unit: { type: [string, 'null'] }, choices: { type: array, items: { type: object, properties: { value: { type: string }, name: { $ref: '#/components/schemas/Text2' } } } } } }
+        lastChange: { oneOf: [ { type: object, properties: { at: { type: string, format: date-time }, by: { type: [string, 'null'] } } }, { type: 'null' } ] }
     LevelValue:
       type: object
       required: [level]
       properties:
         level: { $ref: '#/components/schemas/Level' }
         scopeId: { type: [string, 'null'] }
-        scopeName: { type: string }
+        scopeName: { oneOf: [ { $ref: '#/components/schemas/Text2' }, { type: 'null' } ] }
         value: {}
         isLocked: { type: boolean }
+        isRangeException: { type: boolean, description: The admin kept this value outside a newer range }
         inForce: { type: boolean }
-        planned: { type: array, items: { type: object, properties: { value: {}, from: { type: string, format: date-time }, changeId: { type: string } } } }
+        setBy: { oneOf: [ { $ref: '#/components/schemas/SetBy' }, { type: 'null' } ] }
+        planned: { type: array, items: { type: object, properties: { value: {}, from: { type: string, format: date-time }, setBy: { oneOf: [ { $ref: '#/components/schemas/SetBy' }, { type: 'null' } ] } } } }
+    SetBy:
+      type: object
+      required: [id, at, reason]
+      properties:
+        id: { type: string, description: The change }
+        at: { type: string, format: date-time }
+        by: { type: [string, 'null'] }
+        reason: { type: string }
+    HistoryLine:
+      type: object
+      required: [op, level, effectiveFrom, state, setBy]
+      properties:
+        op: { type: string }
+        level: { $ref: '#/components/schemas/Level' }
+        scopeId: { type: [string, 'null'] }
+        scopeName: { oneOf: [ { $ref: '#/components/schemas/Text2' }, { type: 'null' } ] }
+        old: {}
+        new: {}
+        effectiveFrom: { type: string, format: date-time }
+        state: { $ref: '#/components/schemas/ChangeState' }
+        setBy: { $ref: '#/components/schemas/SetBy' }
     SettingDetail:
       allOf:
         - $ref: '#/components/schemas/SettingRow'
         - type: object
           properties:
             example: { $ref: '#/components/schemas/Text2' }
-            range: { type: object }
+            range: { type: object, description: What is allowed at this place now }
+            ownRange: { type: [object, 'null'], description: The narrower range that this place itself set. Null when it only follows the ones above }
             allowedLevels: { type: array, items: { $ref: '#/components/schemas/Level' } }
             recordTypes: { type: array, items: { type: string } }
             dependsOn: { type: array, items: { type: string } }
             levels: { type: array, items: { $ref: '#/components/schemas/LevelValue' } }
+            history: { type: array, items: { $ref: '#/components/schemas/HistoryLine' }, description: The last 10 changes at the places shown. A planned change whose day has come is an applied one }
+            timeZone: { type: [string, 'null'] }
             options: { type: array, items: { $ref: '#/components/schemas/Option' } }
     Option:
       type: object
@@ -372,7 +437,10 @@ components:
     ChangeItem:
       type: object
       required: [op]
-      description: One mechanism for every kind of change, so preview, reason, approval and log are the same for all
+      description: >
+        One mechanism for every kind of change, so preview, reason, approval and log are the same for all.
+        "lock" and "unlock" may carry a value: both then start together. "set_policy" carries only the range, for the
+        platform and for a market, until T267
       properties:
         op:
           type: string
@@ -408,8 +476,21 @@ components:
         users: { type: integer }
         stops: { type: array, items: { type: object, properties: { kind: { type: string }, name: { $ref: '#/components/schemas/Text2' }, count: { type: integer } } } }
         differences: { type: array, items: { $ref: '#/components/schemas/Difference' } }
-        brokenRules: { type: array, items: { type: object, properties: { rule: { type: string }, message: { $ref: '#/components/schemas/Text2' }, tenantIds: { type: array, items: { type: string } }, onDate: { type: string, format: date-time } } } }
-        outOfRangeCompanies: { type: array, items: { type: string } }
+        brokenRules: { type: array, items: { type: object, properties: { rule: { type: string }, message: { $ref: '#/components/schemas/Text2' }, howToFix: { $ref: '#/components/schemas/Text2' }, tenantIds: { type: array, items: { type: string } }, onDate: { type: string, format: date-time } } } }
+        outOfRangeCompanies:
+          type: array
+          description: Values of companies that the new range does not allow. The save then needs outOfRange
+          items:
+            type: object
+            required: [tenantId, name, key, level, scopeId, value]
+            properties:
+              tenantId: { type: string }
+              name: { $ref: '#/components/schemas/Text2' }
+              key: { type: string }
+              level: { $ref: '#/components/schemas/Level' }
+              scopeId: { type: string }
+              value: {}
+              nearest: { description: What a fix gives it. Null means the inherited value }
         needsApproval: { type: boolean }
     ChangeSave:
       type: object
@@ -425,9 +506,23 @@ components:
       properties:
         key: { type: string }
         name: { $ref: '#/components/schemas/Text2' }
+        op: { type: string }
+        level: { $ref: '#/components/schemas/Level' }
+        scopeId: { type: [string, 'null'] }
         left: {}
         right: {}
+        after:
+          description: What is then in force at the place. After "inherit" it is the value above
+          oneOf: [ { type: object, properties: { value: {}, source: { $ref: '#/components/schemas/Level' } } }, { type: 'null' } ]
         closes: { type: boolean, description: Shown in red; needs its own tick }
+    SavedChange:
+      type: object
+      description: Only what an answer that is kept for a repeated call may hold. The screen reads the setting again
+      required: [id, state, effectiveFrom]
+      properties:
+        id: { type: string }
+        state: { $ref: '#/components/schemas/ChangeState' }
+        effectiveFrom: { type: string, format: date-time }
     Change:
       type: object
       required: [id, state, reason, actor, at, items]

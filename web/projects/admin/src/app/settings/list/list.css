@@ -1,0 +1,142 @@
+:host {
+  display: grid;
+  gap: 20px;
+}
+.where,
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.space {
+  flex: 1;
+}
+.search {
+  position: relative;
+  flex: 0 1 380px;
+}
+.search erp-icon {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 12px;
+  color: var(--ink-2);
+}
+.search .input {
+  padding-inline-start: 44px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.groups {
+  display: grid;
+  gap: 2px;
+}
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: 400 14px/22px var(--font-ui);
+  text-align: start;
+  cursor: pointer;
+}
+.group:hover {
+  background: var(--surface-2);
+}
+.group[aria-current] {
+  background: var(--surface-2);
+  font-weight: 700;
+}
+.content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+h2,
+p,
+ul {
+  margin: 0;
+}
+.scroll {
+  overflow-x: auto;
+}
+.tbl th,
+.tbl td {
+  vertical-align: middle;
+}
+.name {
+  display: block;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.next {
+  display: block;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: 400 13px/20px var(--font-ui);
+}
+.lock {
+  margin-block-start: 4px;
+}
+.more {
+  justify-self: center;
+}
+.fixed {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+.fixed h2,
+.fixed li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.fixed ul {
+  padding: 0;
+  list-style: none;
+}
+.fixed li {
+  padding-block: 10px;
+  border-block-start: 1px solid var(--line);
+  font: 400 15px/24px var(--font-ui);
+}
+.fixed li erp-icon {
+  margin-block-start: 4px;
+}
+.fixed li .muted {
+  display: block;
+}
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .groups {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}

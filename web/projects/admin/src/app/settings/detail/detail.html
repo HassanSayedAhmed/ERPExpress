@@ -1,0 +1,370 @@
+<erp-dialog
+  [title]="
+    shown()
+      ? canType()
+        ? ('settings.edit' | transloco: { name: language.pick(shown()!.name) })
+        : language.pick(shown()!.name)
+      : ('settings.one' | transloco)
+  "
+  [isBusy]="busy()"
+>
+  @if (shown(); as setting) {
+    <p class="muted effect">{{ language.pick(setting.effect) }}</p>
+    <section aria-labelledby="levels-title">
+      <h3 class="t-ui" id="levels-title">{{ 'settings.each_level' | transloco }}</h3>
+      <ul class="levels">
+        @for (level of setting.levels; track level.level) {
+          <li [class.on]="level.inForce" [attr.data-level]="level.level">
+            <span class="where">
+              <erp-icon [name]="words.icon(level.level)" class="small" />
+              <span>
+                {{ words.level(level.level) }}
+                @if (scopeOf(level); as scope) {
+                  · <bdi>{{ scope }}</bdi>
+                }
+              </span>
+            </span>
+            <bdi class="value">{{ level.value === null ? '—' : show(level.value) }}</bdi>
+            @if (level.isLocked) {
+              <span class="badge">
+                <erp-icon name="lock" class="small" />{{ 'settings.locked' | transloco }}
+              </span>
+            }
+            @if (level.isRangeException) {
+              <span class="badge warn">{{ 'settings.exception' | transloco }}</span>
+            }
+            @if (level.inForce) {
+              <span class="badge ok">
+                <erp-icon name="check" class="small" />{{ 'settings.in_force' | transloco }}
+              </span>
+            }
+          </li>
+        }
+      </ul>
+      <p class="banner info" data-now>
+        <span>{{
+          'settings.now'
+            | transloco
+              : { value: show(setting.value), level: words.level(setting.source ?? 'default') }
+        }}</span>
+      </p>
+      @if (setting.kind === 'list') {
+        <ul class="options">
+          @for (option of setting.options; track option.id) {
+            <li>
+              {{ language.pick(option.name) }}
+              @if (option.status !== 'on') {
+                <span class="muted">· {{ 'settings.off' | transloco }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+    @if (planned().length > 0) {
+      <section aria-labelledby="planned-title">
+        <h3 class="t-ui" id="planned-title">{{ 'settings.planned' | transloco }}</h3>
+        <ul class="lines">
+          @for (change of planned(); track change.id + change.level) {
+            <li>
+              <span class="grow">
+                <b
+                  ><bdi>{{ change.text }}</bdi> · {{ words.level(change.level) }}</b
+                >
+                <span class="t-sm muted">{{
+                  'settings.starts' | transloco: { date: formats.time(change.from, zone()) }
+                }}</span>
+                <span class="t-sm muted"
+                  ><bdi>{{ change.by }}</bdi> · <bdi>{{ change.reason }}</bdi></span
+                >
+              </span>
+              @if (canCancel(change)) {
+                <button type="button" class="btn btn-secondary btn-sm" (click)="cancel(change)">
+                  {{ 'settings.cancel.yes' | transloco }}
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @if (why(); as why) {
+      <p class="banner" data-why>
+        <erp-icon [name]="why.icon" /><span>{{ why.text }}</span>
+      </p>
+    }
+    @if (canType()) {
+      <section>
+        @if (isBack()) {
+          <p class="banner">
+            <erp-icon name="cycle" /><span>{{ 'settings.going_back' | transloco }}</span>
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm start" (click)="goBack(false)">
+            {{ 'settings.keep_own' | transloco }}
+          </button>
+        } @else {
+          <app-value-editor
+            [label]="'settings.value_of.' + data.place.level | transloco"
+            [kind]="setting.kind"
+            [shape]="setting.shape"
+            [range]="setting.range"
+            [saved]="saved()"
+            [error]="valueError()"
+            [help]="rangeText()"
+            [(typed)]="typed"
+          />
+          @if (own()?.value !== null && own()?.value !== undefined) {
+            <button type="button" class="btn btn-secondary btn-sm start" (click)="goBack(true)">
+              {{ 'settings.back' | transloco }}
+            </button>
+          }
+          @if (canLock()) {
+            <erp-check
+              [label]="'settings.lock' | transloco"
+              [help]="'settings.lock_help' | transloco"
+              [value]="isLocked()"
+              (valueChange)="lock.set($event)"
+            />
+          }
+        }
+      </section>
+      @if (canNarrow()) {
+        <section role="group" aria-labelledby="range-title">
+          <h3 class="t-ui" id="range-title">{{ 'settings.allowed' | transloco }}</h3>
+          @if (isRangeBack()) {
+            <p class="banner">
+              <erp-icon name="cycle" /><span>{{ 'settings.range_going_back' | transloco }}</span>
+            </p>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm start"
+              (click)="goRangeBack(false)"
+            >
+              {{ 'settings.range_keep' | transloco }}
+            </button>
+          } @else {
+            @if (isChoice()) {
+              <erp-chips
+                [label]="'settings.allowed' | transloco"
+                [choices]="allChoices()"
+                [many]="true"
+                [value]="allowedChoices()"
+                (valueChange)="rangeChoices.set($event)"
+              />
+            } @else {
+              <div class="ends">
+                <erp-field
+                  name="min"
+                  inputmode="decimal"
+                  [label]="'settings.min' | transloco"
+                  [value]="min() ?? setting.range.min?.toString() ?? ''"
+                  (valueChange)="min.set($event)"
+                />
+                <erp-field
+                  name="max"
+                  inputmode="decimal"
+                  [label]="'settings.max' | transloco"
+                  [value]="max() ?? setting.range.max?.toString() ?? ''"
+                  (valueChange)="max.set($event)"
+                />
+              </div>
+              @if (setting.kind === 'limit' && (setting.range.allowUnlimited || setting.ownRange)) {
+                <erp-check
+                  [label]="'settings.allow_unlimited' | transloco"
+                  [value]="rangeUnlimited() ?? setting.range.allowUnlimited"
+                  (valueChange)="rangeUnlimited.set($event)"
+                />
+              }
+            }
+            @if (rangeError()) {
+              <p class="wrong" role="alert">
+                <erp-icon name="warning" class="small" />{{ rangeError() }}
+              </p>
+            }
+            @if (setting.ownRange) {
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm start"
+                (click)="goRangeBack(true)"
+              >
+                {{ 'settings.range_back' | transloco }}
+              </button>
+            }
+          }
+          <p class="t-sm muted">{{ 'settings.allowed_help' | transloco }}</p>
+        </section>
+      }
+    }
+    <section>
+      <h3 class="t-ui">{{ 'settings.columns.owner' | transloco }}</h3>
+      <p>{{ 'settings.owner.' + setting.changeableBy | transloco }}</p>
+    </section>
+    <section aria-labelledby="history-title">
+      <h3 class="t-ui" id="history-title">{{ 'settings.history' | transloco }}</h3>
+      <ul class="lines" data-history>
+        @for (line of history(); track $index) {
+          @let words2 = sides(line);
+          <li>
+            <span class="grow">
+              <b class="sides">
+                <span class="sr">{{ 'confirm.was' | transloco }}</span>
+                <bdi>{{ words2.old }}</bdi>
+                <erp-icon name="next" class="small flip" />
+                <span class="sr">{{ 'confirm.becomes' | transloco }}</span>
+                <bdi>{{ words2.new }}</bdi>
+                @if (line.op === 'lock' || line.op === 'unlock') {
+                  <span class="badge">{{ 'settings.op.' + line.op | transloco }}</span>
+                }
+                @if (isWaiting(line)) {
+                  <span class="badge info">{{ 'settings.state.scheduled' | transloco }}</span>
+                } @else if (line.state !== 'applied' && line.state !== 'scheduled') {
+                  <span class="badge">{{ 'settings.state.' + line.state | transloco }}</span>
+                }
+              </b>
+              <span class="t-sm muted"
+                >{{ words.level(line.level) }} · {{ formats.time(line.setBy.at) }}
+                @if (line.setBy.by) {
+                  · <bdi>{{ line.setBy.by }}</bdi>
+                }
+              </span>
+              <span class="t-sm muted"
+                ><bdi>{{ line.setBy.reason }}</bdi></span
+              >
+            </span>
+          </li>
+        } @empty {
+          <li class="muted">{{ 'settings.no_history' | transloco }}</li>
+        }
+      </ul>
+      @if (!isAll() && setting.history.length > 3) {
+        <button type="button" class="btn btn-ghost btn-sm start" (click)="isAll.set(true)">
+          {{ 'settings.all_history' | transloco }}
+        </button>
+      }
+    </section>
+    @if (isChanged()) {
+      <section class="box" aria-labelledby="effect-title" data-effect>
+        <h3 class="t-ui" id="effect-title">
+          <erp-icon name="info" />{{ 'settings.will_change' | transloco }}
+        </h3>
+        @if (effectOf(); as effect) {
+          <div role="status">
+            <ul class="bullets">
+              @if (after(); as after) {
+                <li>{{ 'settings.after' | transloco: after }}</li>
+              }
+              @if (data.place.level !== 'company') {
+                <li>{{ 'settings.reaches' | transloco: { count: effect.companies } }}</li>
+              }
+              @if (effect.users > 0) {
+                <li>{{ 'settings.users' | transloco: { count: effect.users } }}</li>
+              }
+              @if (effect.ordersInProgress > 0) {
+                <li>{{ 'settings.orders' | transloco: { count: effect.ordersInProgress } }}</li>
+              }
+              @for (stop of effect.stops; track stop.kind) {
+                <li>
+                  {{
+                    'settings.stops'
+                      | transloco: { name: language.pick(stop.name), count: stop.count }
+                  }}
+                </li>
+              }
+            </ul>
+          </div>
+          @for (broken of effect.brokenRules; track broken.rule) {
+            <div class="banner err" role="alert">
+              <erp-icon name="warning" />
+              <span>
+                <b>{{ language.pick(broken.message) }}</b> {{ language.pick(broken.howToFix) }}
+              </span>
+            </div>
+          }
+          @if (effect.outOfRangeCompanies.length > 0) {
+            <fieldset class="outside">
+              <legend class="t-ui">
+                {{ 'settings.outside' | transloco: { count: effect.outOfRangeCompanies.length } }}
+              </legend>
+              <ul class="bullets">
+                @for (company of effect.outOfRangeCompanies; track $index) {
+                  <li>
+                    <bdi>{{ language.pick(company.name) }}</bdi> · {{ show(company.value) }}
+                    <erp-icon name="next" class="small flip" />
+                    {{
+                      company.nearest === null
+                        ? ('settings.op.inherit' | transloco)
+                        : show(company.nearest)
+                    }}
+                  </li>
+                }
+              </ul>
+              @for (way of ['fix', 'keep_as_exception']; track way) {
+                <label class="check">
+                  <input
+                    type="radio"
+                    name="outside"
+                    [checked]="outside() === way"
+                    (change)="outside.set($any(way))"
+                  />
+                  <span>{{ 'settings.outside_way.' + way | transloco }}</span>
+                </label>
+              }
+            </fieldset>
+          }
+        } @else if (previewFault()) {
+          <erp-fault [problem]="previewFault()">
+            {{ detailOf(previewFault()) }}
+            <button type="button" class="btn btn-secondary btn-sm" (click)="preview.reload()">
+              {{ 'state.retry' | transloco }}
+            </button>
+          </erp-fault>
+        } @else {
+          <p class="muted" role="status">{{ 'settings.counting' | transloco }}</p>
+        }
+        <erp-date
+          [label]="'settings.from_day' | transloco"
+          [help]="
+            (day() && day() !== today() ? 'settings.from_midnight' : 'settings.from_now')
+              | transloco: { zone: words.zone(zone()) }
+          "
+          [min]="today()"
+          [(value)]="day"
+        />
+        <erp-field
+          name="reason"
+          [label]="'settings.reason' | transloco"
+          [placeholder]="'settings.why' | transloco"
+          [maxlength]="1000"
+          [(value)]="reason"
+        />
+      </section>
+    }
+    <erp-fault [problem]="saveFault()">
+      {{ detailOf(saveFault()) }}
+      @if (saveFault()?.changedBy) {
+        <bdi>{{ saveFault()?.changedBy }}</bdi> · {{ formats.ago(saveFault()!.changedAt!) }}
+      }
+    </erp-fault>
+  } @else if (fault(); as kind) {
+    <erp-state [kind]="kind" (retry)="retry()" />
+  } @else {
+    <erp-state kind="loading" />
+  }
+  <ng-container dialogActions>
+    @if (canType()) {
+      <button
+        type="button"
+        class="btn btn-primary"
+        [class.is-loading]="busy()"
+        [attr.aria-busy]="busy()"
+        [disabled]="!canSave() && !busy()"
+        (click)="save()"
+      >
+        {{ 'settings.save' | transloco }}
+      </button>
+    }
+    <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="close()">
+      {{ (canType() ? 'dialog.cancel' : 'dialog.close') | transloco }}
+    </button>
+  </ng-container>
+</erp-dialog>

@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using Erp.Configuration.Catalogue;
 using Erp.Configuration.Contracts;
+using Erp.Configuration.Contracts.Manifest;
 using Erp.Configuration.Resolution;
 using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
@@ -14,6 +15,14 @@ namespace Erp.Configuration.Changes;
 /// <summary>One item that passed its checks, with the row that it adds.</summary>
 public sealed record PlannedItem(ChangedItem Item, SettingRecord? Record, TimedValue? Value, TimedState? State)
 {
+    /// <summary>The range that starts, for <see cref="ChangeOp.SetPolicy"/>.</summary>
+    public TimedPolicy? Policy { get; init; }
+
+    /// <summary>The company of the place, or only its market.</summary>
+    public CompanyFacts Facts { get; init; } = CompanyFacts.Platform;
+
+    public SettingPlace Place { get; init; } = SettingPlace.Platform;
+
     public Slot Slot => Item.OptionId is { } option ? Slot.Of(option, Item.Level, Item.ScopeId) : new Slot(Item.Key, Item.Level, Item.ScopeId);
 }
 
@@ -23,6 +32,11 @@ public sealed record PlannedItem(ChangedItem Item, SettingRecord? Record, TimedV
 /// </summary>
 internal sealed class ItemPlanner(SituationReader reader, IRecordIdMaker ids)
 {
+    private static readonly Text2 NothingHere = new("المستوى ده مالوش قيمة خاصة بيه", "This level has no value of its own");
+    private static readonly Text2 NothingUnder = new("مفيش مستوى تحته يتقفل عليه", "No level under this one can change it");
+    private static readonly Text2 LockedAlready = new("مقفول من المستوى ده خلاص", "This level has locked it already");
+    private static readonly Text2 NotLocked = new("مش مقفول من المستوى ده", "This level has not locked it");
+
     public async Task<IReadOnlyList<PlannedItem>> PlanAsync(ChangeInput input, Situation now, DateTime at, RecordId changeId, CancellationToken ct)
     {
         var planned = new List<PlannedItem>();
@@ -32,17 +46,25 @@ internal sealed class ItemPlanner(SituationReader reader, IRecordIdMaker ids)
         }
 
         // Two values for one place at one time: nobody can say which one the person meant.
-        return planned.DistinctBy(p => (p.Slot, p.Item.RecordType)).Count() == planned.Count ? planned : throw new DomainException(ErrorCode.NotValid);
+        return planned.DistinctBy(p => (p.Slot, p.Item.RecordType, p.Policy is null)).Count() == planned.Count ? planned : throw new DomainException(ErrorCode.NotValid);
     }
+
+    /// <summary>The markets that a change can touch, or that can touch it. Null: all of them. Another market never makes a preview old.</summary>
+    public static IReadOnlyCollection<string>? Markets(ChangeInput input, Situation now) =>
+        input.TenantId is not null ? [now.Companies[0].Facts.MarketCode ?? ""]
+        : input.Items.All(i => i.Level == SettingLevel.Market) ? [.. input.Items.Select(i => i.ScopeId ?? "").Distinct()]
+        : null;
 
     /// <summary>The rows that say what these settings are, at any level and time that can reach this place. A new or cancelled one changes the text.</summary>
     public static string Fingerprint(ChangeInput input, Situation now, IReadOnlyList<TimedValue> ofRecords)
     {
+        var markets = Markets(input, now);
         var rows = new List<RecordId>(ofRecords.Select(r => r.Id));
         foreach (var name in input.Items.Select(i => i.OptionId?.ToString() ?? i.Key).Distinct())
         {
-            rows.AddRange(now.Platform.Values.OfName(name).Select(r => r.Id));
-            rows.AddRange(now.Platform.ItemStates.OfName(name).Select(r => r.Id));
+            rows.AddRange(now.Platform.Values.OfName(name, markets).Select(r => r.Id));
+            rows.AddRange(now.Platform.ItemStates.OfName(name, markets).Select(r => r.Id));
+            rows.AddRange(now.Platform.Policies.OfName(name, markets).Select(r => r.Id));
             if (input.TenantId is not null)
             {
                 rows.AddRange(now.Companies[0].Own.Values.OfName(name).Select(r => r.Id));
@@ -85,27 +107,105 @@ internal sealed class ItemPlanner(SituationReader reader, IRecordIdMaker ids)
         }
 
         var (facts, own, place, scope) = Where(item, tenantId, now);
-        if (item.Op != ChangeOp.SetValue)
+        if (item.Policy is not null && item.Op != ChangeOp.SetPolicy)
         {
-            return PlanOption(item, now, new Resolver(now.Platform, own, facts), own, place, scope, at, changeId);
+            throw Refuse(ErrorCode.NotValid, definition);
         }
 
-        var value = item.Value ?? throw Refuse(ErrorCode.NotValid, definition);
-        if (ValueCheck.Find(definition.Kind, definition.Shape, definition.Range, value) is { } fault)
+        var planned = item.Op switch
+        {
+            ChangeOp.OptionOn or ChangeOp.OptionOff => PlanOption(item, now, new Resolver(now.Platform, own, facts), own, place, scope, at, changeId),
+            ChangeOp.SetPolicy => PlanPolicy(item, definition, now, scope, at, changeId),
+            _ => PlanValue(
+                item, definition, now, facts, own, place, scope, at, changeId,
+                place.Record is { } record ? await reader.OfRecordAsync(tenantId!.Value, item.Key, record, ct) : null),
+        };
+        return planned with { Facts = facts, Place = place };
+    }
+
+    private PlannedItem PlanValue(
+        ChangeItem item, Definition definition, Situation now, CompanyFacts facts, CompanySettings own, SettingPlace place, string scope, DateTime at, RecordId changeId,
+        IReadOnlyList<TimedValue>? ofRecord)
+    {
+        if (definition.Kind == SettingKind.List || (item.Value is null && item.Op == ChangeOp.SetValue) || (item.Value is not null && item.Op == ChangeOp.Inherit))
+        {
+            throw Refuse(ErrorCode.NotValid, definition);
+        }
+
+        if (item.Value is { } asked && ValueCheck.Find(definition.Kind, definition.Shape, definition.Range, asked) is { } fault)
         {
             throw Refuse(fault.IsRange ? SettingErrors.ValueOutOfRange : ErrorCode.NotValid, definition, fault.Message);
         }
 
-        var ofRecord = place.Record is { } record ? await reader.OfRecordAsync(tenantId!.Value, item.Key, record, ct) : null;
         var old = new Resolver(now.Platform, own, facts).Find(item.Key, place, at, ofRecord);
         if (old.LockedBy < item.Level)
         {
             throw Refuse(SettingErrors.LevelLocked, definition);
         }
 
-        // A lock of this level stays: only «قفل» and «فك القفل» change it.
-        var row = new TimedValue(ids.Next(), value, old.LockedBy == item.Level, at, changeId);
+        var slot = new Slot(item.Key, item.Level, scope);
+        var table = item.Level >= SettingLevel.Company ? own.Values : now.Platform.Values;
+        var here = ofRecord is null ? table.InForce(slot, at) : ofRecord.InForce(at);
+        // A lock of this level stays: only «قفل», «فك القفل» and «ارجع للموروث» change it.
+        var (value, isLocked) = (item.Value, here?.IsLocked ?? false);
+        switch (item.Op)
+        {
+            case ChangeOp.Inherit:
+                (value, isLocked) = here?.Value is null ? throw Refuse(ErrorCode.NotValid, definition, NothingHere) : ((JsonElement?)null, false);
+                break;
+            case ChangeOp.Lock:
+                if (!Enum.GetValues<SettingLevel>().Any(l => l > item.Level && definition.Allows(l)))
+                {
+                    throw Refuse(SettingErrors.LevelNotAllowed, definition, NothingUnder);
+                }
+
+                // Without a value of its own, the level keeps the one that is in force there now.
+                (value, isLocked) = isLocked && value is null ? throw Refuse(ErrorCode.NotValid, definition, LockedAlready) : (value ?? old.Value, true);
+                break;
+            case ChangeOp.Unlock:
+                (value, isLocked) = isLocked ? (value ?? here!.Value, false) : throw Refuse(ErrorCode.NotValid, definition, NotLocked);
+                break;
+        }
+
+        // A planned row carries the lock as it was when it was planned, so it would undo this one on its day.
+        if (isLocked != (here?.IsLocked ?? false) && table.After(slot, at).Any())
+        {
+            throw Refuse(SettingErrors.PlannedChangeFirst, definition);
+        }
+
+        var row = new TimedValue(ids.Next(), value, isLocked, at, changeId) { IsRangeException = value is not null && item.Value is null && here?.IsRangeException == true };
         return new PlannedItem(new ChangedItem(item.Op, item.Key, item.Level, scope, item.RecordType, null, old.Value, old.Source, value), place.Record, row, null);
+    }
+
+    private PlannedItem PlanPolicy(ChangeItem item, Definition definition, Situation now, string scope, DateTime at, RecordId changeId)
+    {
+        if (item.Value is not null || item.Policy is not { } policy)
+        {
+            throw Refuse(ErrorCode.NotValid, definition);
+        }
+
+        // The values of records are not looked at here, so a range would leave some of them outside without a word (T267).
+        if (item.Level > SettingLevel.Market || definition.RecordTypes.Count > 0)
+        {
+            throw Refuse(SettingErrors.LevelNotAllowed, definition);
+        }
+
+        if (policy.Range is { } range && ValueRanges.Fault(definition, range) is { } fault)
+        {
+            throw Refuse(ErrorCode.NotValid, definition, fault);
+        }
+
+        var old = now.Platform.Policies.InForce(new Slot(item.Key, item.Level, scope), at)?.Range;
+        if (old is null && policy.Range is null)
+        {
+            throw Refuse(ErrorCode.NotValid, definition, NothingHere);
+        }
+
+        JsonElement? Json(ValueRange? r) => r is null ? null : SettingJson.Write(r);
+        return new PlannedItem(new ChangedItem(item.Op, item.Key, item.Level, scope, null, null, Json(old), null, Json(policy.Range)), null, null, null)
+        {
+            Policy = new TimedPolicy(ids.Next(), policy.Range, at, changeId),
+        };
     }
 
     private PlannedItem PlanOption(
@@ -184,7 +284,7 @@ internal sealed class ItemPlanner(SituationReader reader, IRecordIdMaker ids)
         return (company.Facts, company.Own, here, scope);
     }
 
-    private static DomainException Refuse(ErrorCode code, Definition definition, Text2? message = null) => new(code, definition.Key)
+    internal static DomainException Refuse(ErrorCode code, Definition definition, Text2? message = null) => new(code, definition.Key)
     {
         FieldTexts = message is null ? null : new Dictionary<string, Text2> { [definition.Key] = message },
     };

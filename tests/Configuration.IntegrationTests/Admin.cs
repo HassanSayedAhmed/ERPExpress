@@ -1,6 +1,8 @@
 using System.Text.Json;
 using Erp.Configuration.Changes;
 using Erp.Configuration.Contracts;
+using Erp.Configuration.Resolution;
+using Erp.Configuration.SettingSets.Data;
 using Erp.Kernel.Errors;
 using Erp.Kernel.Ids;
 using Erp.TestKits;
@@ -15,7 +17,8 @@ internal sealed class Person(TestDatabase db, string company = TestDatabase.Plat
 
     public Task<ChangePreview> PreviewAsync(ChangeInput input) => InCallAsync(s => s.PreviewAsync(input));
 
-    public Task<SavedChange> SaveAsync(string token, string reason = Reason) => InCallAsync(s => s.SaveAsync(token, reason));
+    public Task<SavedChange> SaveAsync(string token, string reason = Reason, OutOfRangeChoice? outOfRange = null) =>
+        InCallAsync(s => s.SaveAsync(token, reason, outOfRange));
 
     public Task<SavedChange> CancelAsync(SavedChange change, int? tenantId, string reason = Reason) => InCallAsync(s => s.CancelAsync(change.Id, tenantId, reason));
 
@@ -23,6 +26,10 @@ internal sealed class Person(TestDatabase db, string company = TestDatabase.Plat
 
     public Task<SavedChange> SetAsync<T>(SettingKey<T> key, SettingLevel level, T value, int? tenantId = null, string? scopeId = null, DateTime? from = null) =>
         ChangeAsync(new ChangeInput([ChangeItem.Set(key, level, value) with { ScopeId = scopeId }], tenantId, from));
+
+    /// <summary>«ارجع للموروث», «قفل» and «فك القفل», with a value or without.</summary>
+    public Task<SavedChange> DoAsync<T>(ChangeOp op, SettingKey<T> key, SettingLevel level, int? tenantId = null, string? scopeId = null, object? value = null, DateTime? from = null) =>
+        ChangeAsync(new ChangeInput([new ChangeItem(op, key.Key, level) { ScopeId = scopeId, Value = value is null ? null : SettingJson.Write(value) }], tenantId, from));
 
     private async Task<T> InCallAsync<T>(Func<ChangeService, Task<T>> work)
     {
@@ -33,6 +40,21 @@ internal sealed class Person(TestDatabase db, string company = TestDatabase.Plat
 
 internal static class Asking
 {
+    /// <summary>What the admin sees about one setting at one place.</summary>
+    public static async Task<ValueExplained> ExplainAsync<T>(this TestDatabase db, SettingKey<T> key, AskedPlace place)
+    {
+        await using var scope = await db.InAsync(TestDatabase.PlatformCompany, userId: new RecordId(501));
+        return await scope.ServiceProvider.GetRequiredService<ExplainValue>().FindAsync(key.Key, place);
+    }
+
+    /// <summary>Puts a company on a contract profile or a business type with this one value, or with none.</summary>
+    public static async Task PutOnAsync<T>(this TestDatabase db, int tenantId, SetKind kind, SettingKey<T> key, T? value, bool isLocked = false)
+    {
+        await using var scope = await db.InAsync(TestDatabase.PlatformCompany);
+        await scope.ServiceProvider.PutOnAsync(tenantId, kind, key.Key, value is null ? null : SettingJson.Write(value).GetRawText(), isLocked, db.Clock.UtcNow.AddSeconds(-1));
+        await scope.ServiceProvider.GetRequiredService<SettingsCache>().ReadAgainAsync(null);
+    }
+
     /// <summary>The value for a company, asked as a job of that company asks.</summary>
     public static async Task<T> ValueAsync<T>(this TestDatabase db, string company, SettingKey<T> key, IServiceProvider? services = null)
     {

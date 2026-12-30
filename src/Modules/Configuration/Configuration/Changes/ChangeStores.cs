@@ -4,6 +4,7 @@ using Erp.Configuration.Contracts;
 using Erp.Configuration.Data;
 using Erp.Configuration.Resolution;
 using Erp.Configuration.Resolution.Data;
+using Erp.Configuration.Catalogue.Data;
 using Erp.Configuration.Catalogue.Lists.Data;
 using Erp.Kernel.Ids;
 using Erp.Platform.Data;
@@ -14,6 +15,12 @@ namespace Erp.Configuration.Changes;
 public sealed record NewChange(
     RecordId Id, RecordId ActorId, ChangeActor ActorKind, string Reason, DateTime EffectiveFrom, ChangeState State, string Effect, IReadOnlyList<PlannedItem> Items)
 {
+    /// <summary>What a range did to companies has the same batch as the range, so they are cancelled together.</summary>
+    public RecordId? BatchId { get; init; }
+
+    /// <summary>For the platform's own record of the batch.</summary>
+    public IReadOnlyList<int> BatchCompanies { get; init; } = [];
+
     public string ItemsJson => SettingJson.Write(Items.Select(i => i.Item)).GetRawText();
 }
 
@@ -35,7 +42,11 @@ public interface IChangeStore
     /// <summary>Cancels the change and every row of it.</summary>
     Task CancelAsync(ISettingChange change, DateTime now, CancellationToken ct);
 
-    Task<LastEdit?> LastEditAsync(IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, CancellationToken ct);
+    /// <param name="keys">The settings.</param>
+    /// <param name="options">The items of lists.</param>
+    /// <param name="markets">Only these markets. Null: all of them.</param>
+    /// <param name="ct">To stop.</param>
+    Task<LastEdit?> LastEditAsync(IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, IReadOnlyCollection<string>? markets, CancellationToken ct);
 }
 
 public sealed class PlatformChangeStore(PlatformSettingsContext db) : IChangeStore
@@ -58,19 +69,36 @@ public sealed class PlatformChangeStore(PlatformSettingsContext db) : IChangeSto
     public async Task AddAsync(NewChange change, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(change);
+        if (change.BatchId is { } batch)
+        {
+            db.Batches.Add(new ChangeBatch { Id = batch, ActorId = change.ActorId, Reason = change.Reason, EffectiveFrom = change.EffectiveFrom, Items = change.ItemsJson });
+            // The companies were saved before this, so every line is done.
+            db.BatchLines.AddRange(change.BatchCompanies.Select(t => new ChangeBatchLine { BatchId = batch, TenantId = t, State = BatchLineState.Done }));
+        }
+
         db.Changes.Add(new PlatformSettingChange
         {
-            Id = change.Id, ActorId = change.ActorId, ActorKind = change.ActorKind, Reason = change.Reason, EffectiveFrom = change.EffectiveFrom,
+            Id = change.Id, BatchId = change.BatchId, ActorId = change.ActorId, ActorKind = change.ActorKind, Reason = change.Reason, EffectiveFrom = change.EffectiveFrom,
             State = change.State, Items = change.ItemsJson, Effect = change.Effect,
         });
-        foreach (var (item, _, value, state) in change.Items)
+        foreach (var planned in change.Items)
         {
+            var (item, _, value, state) = planned;
+            if (planned.Policy is { } policy)
+            {
+                db.Policies.Add(new SettingPolicy
+                {
+                    Id = policy.Id, Key = item.Key, Level = item.Level, ScopeId = item.ScopeId, Range = policy.Range is null ? null : SettingJson.Write(policy.Range).GetRawText(),
+                    EffectiveFrom = policy.From, ChangeId = change.Id,
+                });
+            }
+
             if (value is not null)
             {
                 db.Values.Add(new PlatformSettingValue
                 {
                     Id = value.Id, Key = item.Key, Level = item.Level, ScopeId = item.ScopeId, Value = Raw(value.Value), IsInherit = value.Value is null,
-                    IsLocked = value.IsLocked, EffectiveFrom = value.From, ChangeId = change.Id,
+                    IsLocked = value.IsLocked, IsRangeException = value.IsRangeException, EffectiveFrom = value.From, ChangeId = change.Id,
                 });
             }
 
@@ -92,13 +120,23 @@ public sealed class PlatformChangeStore(PlatformSettingsContext db) : IChangeSto
     public async Task CancelAsync(ISettingChange change, DateTime now, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(change);
-        ChangeRows.Cancel(change, now, [.. await db.Values.Where(v => v.ChangeId == change.Id).ToListAsync(ct), .. await db.ItemStates.Where(s => s.ChangeId == change.Id).ToListAsync(ct)]);
+        ChangeRows.Cancel(change, now,
+        [
+            .. await db.Values.Where(v => v.ChangeId == change.Id).ToListAsync(ct), .. await db.ItemStates.Where(s => s.ChangeId == change.Id).ToListAsync(ct),
+            .. await db.Policies.Where(p => p.ChangeId == change.Id).ToListAsync(ct),
+        ]);
         await db.SaveChangesAsync(ct);
     }
 
-    public async Task<LastEdit?> LastEditAsync(IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, CancellationToken ct) => ChangeRows.Last(
-        await db.Values.Where(v => keys.Contains(v.Key)).OrderByDescending(v => v.ChangedAt).Select(v => new LastEdit(v.ChangedBy, v.ChangedAt)).FirstOrDefaultAsync(ct),
-        await db.ItemStates.Where(s => options.Contains(s.ItemId)).OrderByDescending(s => s.ChangedAt).Select(s => new LastEdit(s.ChangedBy, s.ChangedAt)).FirstOrDefaultAsync(ct));
+    /// <summary>The companies that a range changed.</summary>
+    public async Task<IReadOnlyList<int>> CompaniesOfAsync(RecordId batch, CancellationToken ct) =>
+        await db.BatchLines.Where(l => l.BatchId == batch).Select(l => l.TenantId).ToListAsync(ct);
+
+    public async Task<LastEdit?> LastEditAsync(
+        IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, IReadOnlyCollection<string>? markets, CancellationToken ct) => ChangeRows.Last(
+        await db.Values.Where(v => keys.Contains(v.Key) && (markets == null || v.Level != SettingLevel.Market || markets.Contains(v.ScopeId))).OrderByDescending(v => v.ChangedAt).Select(v => new LastEdit(v.ChangedBy, v.ChangedAt)).FirstOrDefaultAsync(ct),
+        await db.Policies.Where(p => keys.Contains(p.Key) && (markets == null || p.Level != SettingLevel.Market || markets.Contains(p.ScopeId))).OrderByDescending(p => p.ChangedAt).Select(p => new LastEdit(p.ChangedBy, p.ChangedAt)).FirstOrDefaultAsync(ct),
+        await db.ItemStates.Where(s => options.Contains(s.ItemId) && (markets == null || s.Level != SettingLevel.Market || markets.Contains(s.ScopeId))).OrderByDescending(s => s.ChangedAt).Select(s => new LastEdit(s.ChangedBy, s.ChangedAt)).FirstOrDefaultAsync(ct));
 
     private static string? Raw(JsonElement? value) => value?.GetRawText();
 }
@@ -118,7 +156,7 @@ public sealed class CompanyChangeStore(CompanySettingsContext db) : IChangeStore
         ArgumentNullException.ThrowIfNull(change);
         db.Changes.Add(new SettingChange
         {
-            Id = change.Id, ActorId = change.ActorId, ActorKind = change.ActorKind, Reason = change.Reason, EffectiveFrom = change.EffectiveFrom,
+            Id = change.Id, BatchId = change.BatchId, ActorId = change.ActorId, ActorKind = change.ActorKind, Reason = change.Reason, EffectiveFrom = change.EffectiveFrom,
             State = change.State, Items = change.ItemsJson, Effect = change.Effect,
         });
         foreach (var (item, record, value, state) in change.Items)
@@ -136,7 +174,7 @@ public sealed class CompanyChangeStore(CompanySettingsContext db) : IChangeStore
                 db.Values.Add(new SettingValue
                 {
                     Id = value.Id, Key = item.Key, Level = item.Level, ScopeId = item.ScopeId, Value = Raw(value.Value), IsInherit = value.Value is null,
-                    IsLocked = value.IsLocked, EffectiveFrom = value.From, ChangeId = change.Id,
+                    IsLocked = value.IsLocked, IsRangeException = value.IsRangeException, EffectiveFrom = value.From, ChangeId = change.Id,
                 });
             }
 
@@ -155,6 +193,10 @@ public sealed class CompanyChangeStore(CompanySettingsContext db) : IChangeStore
 
     public async Task<ISettingChange?> FindAsync(RecordId id, CancellationToken ct) => await db.Changes.SingleOrDefaultAsync(c => c.Id == id, ct);
 
+    /// <summary>What a range planned here, while nobody has cancelled it.</summary>
+    public async Task<RecordId?> FindInBatchAsync(RecordId batch, CancellationToken ct) =>
+        (await db.Changes.SingleOrDefaultAsync(c => c.BatchId == batch && c.State == ChangeState.Scheduled, ct))?.Id;
+
     public async Task CancelAsync(ISettingChange change, DateTime now, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(change);
@@ -166,7 +208,8 @@ public sealed class CompanyChangeStore(CompanySettingsContext db) : IChangeStore
         await db.SaveChangesAsync(ct);
     }
 
-    public async Task<LastEdit?> LastEditAsync(IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, CancellationToken ct) => ChangeRows.Last(
+    public async Task<LastEdit?> LastEditAsync(
+        IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, IReadOnlyCollection<string>? markets, CancellationToken ct) => ChangeRows.Last(
         await db.Values.Where(v => keys.Contains(v.Key)).OrderByDescending(v => v.ChangedAt).Select(v => new LastEdit(v.ChangedBy, v.ChangedAt)).FirstOrDefaultAsync(ct),
         await db.RecordValues.Where(v => keys.Contains(v.Key)).OrderByDescending(v => v.ChangedAt).Select(v => new LastEdit(v.ChangedBy, v.ChangedAt)).FirstOrDefaultAsync(ct),
         await db.ItemStates.Where(s => options.Contains(s.ItemId)).OrderByDescending(s => s.ChangedAt).Select(s => new LastEdit(s.ChangedBy, s.ChangedAt)).FirstOrDefaultAsync(ct));

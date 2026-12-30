@@ -50,19 +50,19 @@ public sealed class SituationReader(IServiceScopeFactory scopes, EveryCompany ev
     }
 
     /// <summary>Who changed one of these last, and when, for «حد تاني غيّر الإعداد ده».</summary>
-    public async Task<LastEdit?> LastEditAsync(int? tenantId, IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, CancellationToken ct)
+    public async Task<LastEdit?> LastEditAsync(int? tenantId, IReadOnlyCollection<string> keys, IReadOnlyCollection<RecordId> options, IReadOnlyCollection<string>? markets, CancellationToken ct)
     {
         var edits = new List<LastEdit?>();
         await using (var scope = scopes.CreateAsyncScope())
         {
-            edits.Add(await scope.ServiceProvider.GetRequiredService<PlatformChangeStore>().LastEditAsync(keys, options, ct));
+            edits.Add(await scope.ServiceProvider.GetRequiredService<PlatformChangeStore>().LastEditAsync(keys, options, markets, ct));
         }
 
         if (tenantId is { } tenant)
         {
             await using var inside = scopes.CreateAsyncScope();
             await EnterAsync(inside.ServiceProvider, tenant, ct);
-            edits.Add(await inside.ServiceProvider.GetRequiredService<CompanyChangeStore>().LastEditAsync(keys, options, ct));
+            edits.Add(await inside.ServiceProvider.GetRequiredService<CompanyChangeStore>().LastEditAsync(keys, options, markets, ct));
         }
 
         return edits.OfType<LastEdit>().MaxBy(e => e.At);

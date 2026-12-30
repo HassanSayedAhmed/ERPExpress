@@ -6,8 +6,6 @@ GET /api/admin/partners
 GET /api/admin/setting-changes
 GET /api/admin/setting-sets
 GET /api/admin/setting-sets/compare
-GET /api/admin/settings
-GET /api/admin/settings/{key}
 GET /api/admin/tenants
 GET /api/admin/tenants/{id}
 GET /api/app/access-grants
@@ -38,9 +36,6 @@ PATCH /api/app/structure/{kind}/{id}
 POST /api/admin/access-grants
 POST /api/admin/change-requests/{id}/answer
 POST /api/admin/partners
-POST /api/admin/setting-changes
-POST /api/admin/setting-changes/preview
-POST /api/admin/setting-changes/{id}/cancel
 POST /api/admin/setting-sets
 POST /api/admin/setting-sets/{id}/archive
 POST /api/admin/setting-sets/{id}/publish

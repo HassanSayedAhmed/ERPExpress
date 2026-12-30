@@ -101,7 +101,7 @@
 - The change path does not check that a branch, a legal entity or a record exists, because those modules are not built. The task that builds each one adds the check.
 - The rules look at the company, its legal entities and its branches. They do not look at the value of a single record.
 - The first screen with a form must keep `X-Form-Opened` from its read and send it with its save (ST-140). The server side is ready and tested. No screen needs it yet.
-- `tests/Kits/SampleApi` has a route that changes ST-002, for the browser tests only. Remove it when T229 gives the real one.
+- `tests/Kits/SampleApi` had a route that changed ST-002 for the browser tests. T229 gave the real one, so it is removed.
 - A planned change starts at its time, but its row in `SettingChange` still says `scheduled` afterwards. **No task here writes `applied`** (data-model.md, SettingChange). T235 can read the time instead, or a small job can write it. It cannot be cancelled after its start in either case.
 - The targets with 1,400 companies were not measured. That is T278.
 - Every 10 seconds each process writes one log line for its version check, because every cross-company query is logged. This is about 8,600 lines a day for each process.
@@ -117,18 +117,48 @@
 
 ### Tests
 
-- [ ] T225 [P] [US3] Integration test in `tests/Configuration.IntegrationTests/ValueSourceTests.cs`: the source at each level, lock, «ارجع للموروث», «من غير حد», and a value outside a new range (US3.1 to US3.4, Edge Cases)
-- [ ] T226 [P] [US3] E2E test in `tests/e2e/settings/value-levels.spec.ts` for quickstart 7 and 10
+- [x] T225 [P] [US3] Integration test in `tests/Configuration.IntegrationTests/ValueSourceTests.cs`: the source at each level, lock, «ارجع للموروث», «من غير حد», and a value outside a new range (US3.1 to US3.4, Edge Cases)
+- [x] T226 [P] [US3] E2E test in `tests/e2e/settings/value-levels.spec.ts` for quickstart 7 and 10
 
 ### Implementation
 
-- [ ] T227 [US3] Build `Explain` in `src/Modules/Configuration/Configuration/Resolution/ExplainValue.cs`: the value at every level, its source, lock and planned changes (FR-022)
-- [ ] T228 [US3] Add «ارجع للموروث», lock and unlock, and range exceptions to `src/Modules/Configuration/Configuration/Changes/` (FR-021, FR-023)
-- [ ] T229 [US3] Add `GET /api/admin/settings`, `GET /api/admin/settings/{key}`, and the preview, save and cancel of changes in `src/Modules/Configuration/Configuration/Api/Admin/`, with search in Arabic and English (FR-004), after T227 and T228
-- [ ] T230 [P] [US3] Build screen 1 in `web/projects/admin/src/app/settings/list/`: market switch, groups, search, and the four fixed rules with a lock (FR-080, 002 FR-062, from `7 Platform admin.txt` PA-07), after T229
-- [ ] T231 [P] [US3] Build screen 2 in `web/projects/admin/src/app/settings/detail/`: effect text, the value at each level, who may change it, date, reason and history (PA-08), after T229
+- [x] T227 [US3] Build `Explain` in `src/Modules/Configuration/Configuration/Resolution/ExplainValue.cs`: the value at every level, its source, lock and planned changes (FR-022)
+- [x] T228 [US3] Add «ارجع للموروث», lock and unlock, and range exceptions to `src/Modules/Configuration/Configuration/Changes/` (FR-021, FR-023)
+- [x] T229 [US3] Add `GET /api/admin/settings`, `GET /api/admin/settings/{key}`, and the preview, save and cancel of changes in `src/Modules/Configuration/Configuration/Api/Admin/`, with search in Arabic and English (FR-004), after T227 and T228
+- [x] T230 [P] [US3] Build screen 1 in `web/projects/admin/src/app/settings/list/`: market switch, groups, search, and the four fixed rules with a lock (FR-080, 002 FR-062, from `7 Platform admin.txt` PA-07), after T229
+- [x] T231 [P] [US3] Build screen 2 in `web/projects/admin/src/app/settings/detail/`: effect text, the value at each level, who may change it, date, reason and history (PA-08), after T229
 
-**Checkpoint**: a setting is changed at five levels and the source is always right.
+**Checkpoint**: a setting is changed at five levels and the source is always right. **Reached on 2026-12-30.**
+
+### Notes from the build of phase 3 (2026-12-30)
+
+**Where things are**
+
+- T227: `ExplainValue` reads the stores and not the memory, so the drawer never shows a value that another server just changed. The list reads the memory, which can be 10 seconds behind.
+- T229: `GET /api/admin/setting-places` gives the markets and the companies to choose from. It is new in the contract. The platform's own row is not a company there, and it does not count in «شركات قيمتها هتتغيّر».
+- T230 and T231: screen 2 is a drawer over screen 1, as in PA-08. What is chosen is in the address of the page (`level`, `scope`, `group`, `q`, `key`), so a link opens the same thing and Back closes the drawer.
+- T226: the two languages of the settings tests run one after the other, because the settings of the platform are one for everybody. Quickstart 10 is in `push.spec.ts`.
+- `SettingSetsByHand` in the test kit puts a company on a business type and a contract. Remove it when T244 and T276 exist.
+
+**Decisions**
+
+- A range (`set_policy`) can be set at the platform and in a market. Its range is always inside the ranges above it, now and on each planned date. Who may change a setting, hiding it, and a policy for a contract or a company are T267. It is refused for settings that a single record can replace.
+- When a new range leaves companies outside, the preview lists them, and the admin must choose: change them to the nearest allowed value, or keep them as exceptions. There is no default choice. The changes of the companies are saved first, each in its own store, and are cancelled together with a planned range.
+- A value above the companies must fit the new range, or change in the same save.
+- «ارجع للموروث» also takes away the lock and the exception. A lock without a value of its own keeps the value that is in force there.
+- A lock cannot change while a later change of the same place is planned: the planned row would undo it. The answer is `planned_change_first`.
+- A preview gets old only when something that reaches its place changes. A change in another market does not count.
+- Screen 2 does not open the live connection. Quickstart 10 is about a screen of a company, and the admin app has no company. When two admins meet, the second save is refused with the name of the first one, the drawer reads the setting again, and what was typed stays.
+- A planned change is shown by its time and not by its state, also when the page stays open past its start. The row in the store still says `scheduled` (see T235).
+- A planned day starts at midnight in the time zone of the company. The platform and the markets use the time of Egypt until the markets have rows (T245).
+- A market without a row is named from its country code until T245.
+
+**What does not work from the screen yet**
+
+- The values of a business type and of a contract show, and change with their own screens (T248, T277). So «المستوى» has only the platform, the market and the company.
+- Lists, schedules and objects are shown and not edited (T264). «رجّع القيمة دي» is T233, «إعداد جديد» is T262, and who may change a setting is only text until T267.
+- The history shows changes of the platform, the market and the company. Changes of business types and contracts come with T276.
+- `tenantIds` with more than one company is refused until T234.
 
 ---
 

@@ -43,6 +43,7 @@ public sealed class PlatformSettingsReader(PlatformSettingsContext db)
         var lists = await db.Lists.AsNoTracking().Where(l => db.Definitions.Any(d => d.Key == l.Key && d.Status == SettingStatus.Published)).ToListAsync(ct);
         var items = await db.Items.AsNoTracking().ToListAsync(ct);
         var states = await db.ItemStates.AsNoTracking().Where(s => s.CancelledAt == null).ToListAsync(ct);
+        var policies = await db.Policies.AsNoTracking().Where(p => p.CancelledAt == null).ToListAsync(ct);
         var markets = await db.Markets.AsNoTracking().Select(m => m.Code).ToListAsync(ct);
         return new PlatformSettings
         {
@@ -61,6 +62,8 @@ public sealed class PlatformSettingsReader(PlatformSettingsContext db)
                 l => l.Key, l => new ListFacts(l.Key, l.MustHaveActive, l.AllowsAdding, RowReader.Read<FieldItem[]>(l.ItemSchema)), StringComparer.Ordinal),
             Items = items.Select(RowReader.Item).ToLookup(i => i.ListKey, StringComparer.Ordinal),
             ItemStates = new(states.Select(RowReader.State)),
+            Policies = new(policies.Select(p => (
+                new Slot(p.Key, p.Level, p.ScopeId), new TimedPolicy(p.Id, p.Range is null ? null : RowReader.Read<ValueRange>(p.Range), p.EffectiveFrom, p.ChangeId)))),
         };
     }
 
@@ -70,6 +73,8 @@ public sealed class PlatformSettingsReader(PlatformSettingsContext db)
         return new Definition(row.Key, row.Kind, RowReader.Json(row.DefaultValue!)!.Value, row.MostGeneralLevel, row.MostSpecificLevel)
         {
             CatalogueId = row.CatalogueId, Module = row.Module, Group = row.Group, Name = new Text2(row.NameAr, row.NameEn),
+            Effect = new Text2(row.EffectAr, row.EffectEn), Example = new Text2(row.ExampleAr, row.ExampleEn), SortOrder = row.SortOrder,
+            DependsOn = RowReader.Read<string[]>(row.DependsOn),
             Shape = RowReader.Read<ValueShape>(row.ValueSchema), Range = RowReader.Read<ValueRange>(row.Range), AllowsLegalEntity = row.AllowsLegalEntity,
             RecordTypes = RowReader.Read<string[]>(row.RecordTypes), ChangeRule = row.ChangeRule, ChangeableBy = row.ChangeableBy, ForScreens = row.ForScreens,
         };
@@ -116,7 +121,7 @@ public sealed class EveryCompanyReader(CrossCompanyReader reader)
         return values.Select(v => v.Key).Concat(items.Select(i => i.Key)).Concat(states.Select(s => s.Key)).Distinct().ToDictionary(t => t, t => new CompanySettings
         {
             Values = new(values[t].Select(v => (
-                new Slot(v.Key, Level(v.Level), v.ScopeId), new TimedValue(v.Id, RowReader.Json(v.Value), v.IsLocked, v.EffectiveFrom, v.ChangeId)))),
+                new Slot(v.Key, Level(v.Level), v.ScopeId), new TimedValue(v.Id, RowReader.Json(v.Value), v.IsLocked, v.EffectiveFrom, v.ChangeId) { IsRangeException = v.IsRangeException }))),
             Items = items[t].Select(i => new ItemFacts(i.Id, i.ListKey, Level(i.Level), i.ScopeId, i.Code, new Text2(i.NameAr, i.NameEn), RowReader.Json(i.Fields)!.Value))
                 .ToLookup(i => i.ListKey, StringComparer.Ordinal),
             ItemStates = new(states[t].Select(s => (
@@ -132,7 +137,7 @@ public sealed class EveryCompanyReader(CrossCompanyReader reader)
 internal static class RowReader
 {
     public static (Slot Slot, TimedValue Row) Value(ISettingValue v) =>
-        (new Slot(v.Key, v.Level, v.ScopeId), new TimedValue(v.Id, Json(v.Value), v.IsLocked, v.EffectiveFrom, v.ChangeId));
+        (new Slot(v.Key, v.Level, v.ScopeId), new TimedValue(v.Id, Json(v.Value), v.IsLocked, v.EffectiveFrom, v.ChangeId) { IsRangeException = v.IsRangeException });
 
     public static (Slot Slot, TimedState Row) State(IOptionState s) =>
         (Slot.Of(s.ItemId, s.Level, s.ScopeId), new TimedState(s.Id, s.State, s.SortOrder, s.NameAr, s.NameEn, s.IsLocked, s.EffectiveFrom, s.ChangeId));
