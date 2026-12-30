@@ -46,14 +46,18 @@ public sealed partial class ChangeService(
         return new ChangePreview
         {
             PreviewToken = _tokens.Make(new PreviewedChange(
-                input, call.SignedIn.UserId, call.Company.TenantId, ItemPlanner.Fingerprint(input, now, await _planner.OfRecordsAsync(input, ct)))),
+                input, call.SignedIn.UserId, call.Company.TenantId, ItemPlanner.Fingerprint(input, now, await _planner.OfRecordsAsync(input, ct)), Print(plan.Outside))),
             Companies = plan.Effect.Reached.Count, OrdersInProgress = impact.OrdersInProgress, Users = impact.Users,
             Stops = [.. impact.Stops.Select(s => new StoppedNow(s.Kind, s.Name, s.Count))],
-            Differences = [.. plan.Items.Select(i => i.Item)], BrokenRules = plan.Effect.BrokenRules,
+            Differences = [.. plan.Items.Select(i => i.Item)], BrokenRules = plan.Effect.BrokenRules, After = plan.After, OutOfRange = await NamedAsync(plan.Outside, ct),
         };
     }
 
-    public async Task<SavedChange> SaveAsync(string previewToken, string reason, CancellationToken ct = default)
+    /// <param name="previewToken">From the preview that the person saw.</param>
+    /// <param name="reason">Why.</param>
+    /// <param name="outOfRange">What happens to the companies that a new range leaves outside. Needed when the preview named some.</param>
+    /// <param name="ct">To stop.</param>
+    public async Task<SavedChange> SaveAsync(string previewToken, string reason, OutOfRangeChoice? outOfRange = null, CancellationToken ct = default)
     {
         var why = Checked(reason);
         var seen = _tokens.Read(previewToken);
@@ -66,14 +70,25 @@ public sealed partial class ChangeService(
         var input = seen.Input;
         var actor = await NeedPersonAsync(input.TenantId, ct);
         // The modules are asked before the lock, because they may take a while. The rules are checked again inside it.
-        var impact = await AskAsync(await PlanAsync(input, await ReadAsync(seen, ct), Start(input), ids.Next(), ct), ct);
+        var impact = await AskAsync(await PlanAsync(input, await ReadAsync(seen, ct), Start(input), ids.Next(), ct, outOfRange), ct);
         SavedChange? saved = null;
-        await InStoreAsync(input.TenantId, why, async (store, inside) =>
+        var touched = new List<int>();
+        await InStoreAsync(input.TenantId, why, touched, async (store, inside) =>
         {
             var now = await ReadAsync(seen, inside);
             var start = Start(input);
             var id = ids.Next();
-            var plan = await PlanAsync(input, now, start, id, inside);
+            var plan = await PlanAsync(input, now, start, id, inside, outOfRange);
+            if (Print(plan.Outside) != seen.Outside)
+            {
+                throw await StaleAsync(input, now, inside);
+            }
+
+            if (plan.Outside.Count > 0 && outOfRange is null)
+            {
+                throw new DomainException(SettingErrors.ValueOutOfRange, plan.Outside[0].Slot.Name);
+            }
+
             if (plan.Effect.BrokenRules is [var broken, ..])
             {
                 throw Broken(broken);
@@ -81,7 +96,20 @@ public sealed partial class ChangeService(
 
             var effect = SettingJson.Write(new { companies = plan.Effect.Reached.Count, ordersInProgress = impact.OrdersInProgress, users = impact.Users });
             var state = input.EffectiveFrom is null ? ChangeState.Applied : ChangeState.Scheduled;
-            await store.AddAsync(new NewChange(id, call.SignedIn.UserId, actor, why, start, state, effect.GetRawText(), plan.Items), inside);
+            var change = new NewChange(id, call.SignedIn.UserId, actor, why, start, state, effect.GetRawText(), plan.Items);
+            if (plan.Fixes.Count > 0)
+            {
+                change = change with { BatchId = ids.Next(), BatchCompanies = [.. plan.Fixes.Select(f => f.TenantId)] };
+                // The companies first. Each store has a transaction of its own (T-04), and a stop in the middle must not leave
+                // a range with values outside it. A company that was done already fits, so the admin only saves again.
+                foreach (var (tenant, fixId, items) in plan.Fixes)
+                {
+                    await InCompanyAsync(tenant, why, (own, token) => own.AddAsync(change with { Id = fixId, Items = items, BatchCompanies = [] }, token), inside);
+                    touched.Add(tenant);
+                }
+            }
+
+            await store.AddAsync(change, inside);
             saved = new SavedChange(id, state, start);
         }, ct);
         return saved!;
@@ -96,7 +124,8 @@ public sealed partial class ChangeService(
         var why = Checked(reason);
         await NeedPersonAsync(tenantId, ct);
         SavedChange? saved = null;
-        await InStoreAsync(tenantId, why, async (store, inside) =>
+        var touched = new List<int>();
+        await InStoreAsync(tenantId, why, touched, async (store, inside) =>
         {
             var change = await store.FindAsync(changeId, inside) ?? throw new DomainException(ErrorCode.NotFound);
             var now = Times.Stored(clock.UtcNow);
@@ -113,13 +142,35 @@ public sealed partial class ChangeService(
                 NeedOwner(before.Platform.Definitions.GetValueOrDefault(item.Key)?.ChangeableBy ?? SettingOwner.Admin);
             }
 
+            if (KeepsALock(before.Platform.Values, changeId) || before.Companies.Any(c => KeepsALock(c.Own.Values, changeId)))
+            {
+                throw new DomainException(SettingErrors.PlannedChangeFirst);
+            }
+
+            // What the change did to companies goes with it.
+            var fixes = tenantId is null && change.BatchId is { } batch ? await OfBatchAsync(batch, inside) : [];
+            IReadOnlySet<RecordId> gone = fixes.Values.Append(changeId).ToHashSet();
             var after = new Situation(
-                before.Platform.With(before.Platform.Values.Without(changeId), before.Platform.ItemStates.Without(changeId)),
-                [.. before.Companies.Select(c => c with { Own = c.Own.With(c.Own.Values.Without(changeId), c.Own.ItemStates.Without(changeId)) })]);
+                tenantId is null
+                    ? before.Platform.With(before.Platform.Values.Without(gone), before.Platform.ItemStates.Without(gone), before.Platform.Policies.Without(gone))
+                    : before.Platform,
+                [.. before.Companies.Select(c => c with { Own = c.Own.With(c.Own.Values.Without(gone), c.Own.ItemStates.Without(gone)) })]);
             var keys = items.Select(i => i.Key).Where(before.Platform.Definitions.ContainsKey).ToHashSet();
             if (EffectFinder.Find(before, after, keys, change.EffectiveFrom, _rules).BrokenRules is [var broken, ..])
             {
                 throw Broken(broken);
+            }
+
+            NeedInRange(before, after, keys, change.EffectiveFrom);
+            if (RangeFinder.OfCompanies(before, after, keys, change.EffectiveFrom) is [var outside, ..])
+            {
+                throw ItemPlanner.Refuse(SettingErrors.ValueOutOfRange, before.Platform.Define(outside.Slot.Name), outside.Fault.Message);
+            }
+
+            foreach (var (tenant, fixId) in fixes)
+            {
+                await InCompanyAsync(tenant, why, async (own, token) => await own.CancelAsync((await own.FindAsync(fixId, token))!, now, token), inside);
+                touched.Add(tenant);
             }
 
             await store.CancelAsync(change, now, inside);
@@ -128,9 +179,20 @@ public sealed partial class ChangeService(
         return saved!;
     }
 
-    private sealed record Plan(IReadOnlyList<PlannedItem> Items, Effect Effect, IReadOnlyCollection<(string Module, string Key)> Keys);
+    private sealed record Plan(IReadOnlyList<PlannedItem> Items, Effect Effect, IReadOnlyCollection<(string Module, string Key)> Keys)
+    {
+        public required IReadOnlyList<ValueAfter> After { get; init; }
 
-    private async Task<Plan> PlanAsync(ChangeInput input, Situation before, DateTime at, RecordId changeId, CancellationToken ct)
+        /// <summary>Values of companies that the new range does not allow.</summary>
+        public required IReadOnlyList<Outside> Outside { get; init; }
+
+        /// <summary>What the change does to them, once the admin has chosen.</summary>
+        public required IReadOnlyList<CompanyFix> Fixes { get; init; }
+    }
+
+    private sealed record CompanyFix(int TenantId, RecordId ChangeId, IReadOnlyList<PlannedItem> Items);
+
+    private async Task<Plan> PlanAsync(ChangeInput input, Situation before, DateTime at, RecordId changeId, CancellationToken ct, OutOfRangeChoice? choice = null)
     {
         if (input.Items.Count == 0)
         {
@@ -147,9 +209,34 @@ public sealed partial class ChangeService(
         var values = items.Where(i => i.Value is not null && i.Record is null).Select(i => (i.Slot, i.Value!)).ToList();
         var states = items.Where(i => i.State is not null).Select(i => (i.Slot, i.State!)).ToList();
         var after = input.TenantId is null
-            ? before with { Platform = before.Platform.With(before.Platform.Values.With(values), before.Platform.ItemStates.With(states)) }
+            ? before with
+            {
+                Platform = before.Platform.With(
+                    before.Platform.Values.With(values), before.Platform.ItemStates.With(states),
+                    before.Platform.Policies.With(items.Where(i => i.Policy is not null).Select(i => (i.Slot, i.Policy!)))),
+            }
             : before with { Companies = [.. before.Companies.Select(c => c with { Own = c.Own.With(c.Own.Values.With(values), c.Own.ItemStates.With(states)) })] };
         var keys = items.Select(i => i.Item.Key).ToHashSet();
+        var results = After(items, after, at);
+        NeedInRange(before, after, keys, at);
+        var outside = RangeFinder.OfCompanies(before, after, keys, at);
+        if (outside.FirstOrDefault(o => input.TenantId is not null || o.IsPlanned) is { } wrong)
+        {
+            // A company has its own value to correct. A planned value of a company would start outside, so somebody looks at it first.
+            throw ItemPlanner.Refuse(input.TenantId is null ? SettingErrors.PlannedChangeFirst : SettingErrors.ValueOutOfRange, before.Platform.Define(wrong.Slot.Name), wrong.Fault.Message);
+        }
+
+        var fixes = choice is { } chosen ? Fixes(outside, after, at, chosen) : [];
+        if (fixes.Count > 0)
+        {
+            // The rules look at what the companies get, too.
+            var rows = fixes.ToDictionary(f => f.TenantId, f => f.Items.Select(i => (i.Slot, i.Value!)));
+            after = after with
+            {
+                Companies = [.. after.Companies.Select(c => rows.GetValueOrDefault(c.Facts.TenantId ?? 0) is { } more ? c with { Own = c.Own.With(c.Own.Values.With(more), c.Own.ItemStates) } : c)],
+            };
+        }
+
         var effect = EffectFinder.Find(before, after, keys, at, _rules);
         if (input.TenantId is { } tenant && items.Any(i => i.Record is not null) && effect.Reached.Count == 0)
         {
@@ -157,7 +244,85 @@ public sealed partial class ChangeService(
             effect = effect with { Reached = [tenant] };
         }
 
-        return new Plan(items, effect, [.. keys.Select(k => (before.Platform.Define(k).Module, k))]);
+        return new Plan(items, effect, [.. keys.Select(k => (before.Platform.Define(k).Module, k))]) { After = results, Outside = outside, Fixes = fixes };
+    }
+
+    /// <summary>The value in force at each place when the change starts, without the choice about companies outside a range.</summary>
+    private static List<ValueAfter> After(IReadOnlyList<PlannedItem> items, Situation after, DateTime at)
+    {
+        var results = new List<ValueAfter>();
+        foreach (var item in items.Where(i => i.Item.OptionId is null))
+        {
+            var own = item.Facts.TenantId is null ? CompanySettings.Empty : after.Companies.Single(c => c.Facts.TenantId == item.Facts.TenantId).Own;
+            var found = new Resolver(after.Platform, own, item.Facts).Find(item.Item.Key, item.Place, at, item.Value is null ? [] : [item.Value]);
+            results.Add(new ValueAfter(item.Item.Key, item.Item.Level, item.Item.ScopeId, found.Value, found.Source));
+        }
+
+        return results;
+    }
+
+    private IReadOnlyList<CompanyFix> Fixes(IReadOnlyList<Outside> outside, Situation after, DateTime at, OutOfRangeChoice choice) =>
+    [
+        .. outside.GroupBy(o => o.TenantId).Select(company =>
+        {
+            var changeId = ids.Next();
+            var facts = after.Companies.Single(c => c.Facts.TenantId == company.Key).Facts;
+            return new CompanyFix(company.Key, changeId,
+            [
+                .. company.Select(o =>
+                {
+                    var keeps = choice == OutOfRangeChoice.KeepAsException;
+                    // Without a near value the place goes back to the inherited one. A lock cannot stay without a value, so it takes that value.
+                    var value = keeps ? o.Row.Value : o.Nearest
+                        ?? (o.Row.IsLocked ? new Resolver(after.Platform, CompanySettings.Empty, facts).Find(o.Slot.Name, SettingPlace.Platform, at).Value : null);
+                    var item = new ChangedItem(
+                        value is null ? ChangeOp.Inherit : ChangeOp.SetValue, o.Slot.Name, o.Slot.Level, o.Slot.ScopeId, null, null, o.Row.Value, o.Slot.Level, value);
+                    return new PlannedItem(item, null, new TimedValue(ids.Next(), value, o.Row.IsLocked, at, changeId) { IsRangeException = keeps }, null);
+                }),
+            ]);
+        }),
+    ];
+
+    /// <summary>The values above the companies fit the range, or the change that makes it narrower brings new ones with it.</summary>
+    private static void NeedInRange(Situation before, Situation after, IReadOnlySet<string> keys, DateTime from)
+    {
+        if (RangeFinder.Above(before, after, keys, from) is { } wrong)
+        {
+            throw ItemPlanner.Refuse(SettingErrors.ValueOutOfRange, before.Platform.Define(wrong.Key), wrong.Fault.Message);
+        }
+    }
+
+    /// <summary>
+    /// True when a planned row that starts after this change carries a lock, or the end of one, that this change brings. Without
+    /// this change, that row would still do it.
+    /// </summary>
+    private static bool KeepsALock(TimedTable<TimedValue> values, RecordId changeId) => values.All.Where(v => v.Row.ChangeId == changeId)
+        .Any(v => (values.InForce(v.Slot, v.Row.From.AddTicks(-1))?.IsLocked ?? false) != v.Row.IsLocked && values.After(v.Slot, v.Row.From).Any());
+
+    private static string Print(IReadOnlyList<Outside> outside) => string.Join(',', outside.Select(o => o.Row.Id).Order());
+
+    private async Task<IReadOnlyList<OutOfRangeNow>> NamedAsync(IReadOnlyList<Outside> outside, CancellationToken ct)
+    {
+        var names = outside.Count == 0 ? [] : (await companies.FindManyAsync([.. outside.Select(o => o.TenantId).Distinct()], ct)).ToDictionary(c => c.Place.TenantId, c => c.Name);
+        return [.. outside.Select(o => new OutOfRangeNow(o.TenantId, names[o.TenantId], o.Slot.Name, o.Slot.Level, o.Slot.ScopeId, o.Row.Value!.Value, o.Nearest))];
+    }
+
+    /// <summary>The change that a batch made in each company and that has not been cancelled there.</summary>
+    private async Task<Dictionary<int, RecordId>> OfBatchAsync(RecordId batch, CancellationToken ct)
+    {
+        var found = new Dictionary<int, RecordId>();
+        await using var above = scopes.CreateAsyncScope();
+        foreach (var tenant in await above.ServiceProvider.GetRequiredService<PlatformChangeStore>().CompaniesOfAsync(batch, ct))
+        {
+            await using var scope = scopes.CreateAsyncScope();
+            await EnterAsync(scope.ServiceProvider.GetRequiredService<CallContext>(), tenant, "", ct);
+            if (await scope.ServiceProvider.GetRequiredService<CompanyChangeStore>().FindInBatchAsync(batch, ct) is { } change)
+            {
+                found.Add(tenant, change);
+            }
+        }
+
+        return found;
     }
 
     /// <summary>Only the companies under the places that change, and each market also without a company, so that a rule holds there too.</summary>
@@ -192,45 +357,72 @@ public sealed partial class ChangeService(
             return now;
         }
 
+        throw await StaleAsync(seen.Input, now, ct);
+    }
+
+    private async Task<DomainException> StaleAsync(ChangeInput input, Situation now, CancellationToken ct)
+    {
         var last = await reader.LastEditAsync(
-            seen.Input.TenantId, [.. seen.Input.Items.Select(i => i.Key)], [.. seen.Input.Items.Select(i => i.OptionId).OfType<RecordId>()], ct);
-        throw new DomainException(SettingErrors.StalePreview) { ChangedByUserId = last?.By?.Value, ChangedAt = last?.At };
+            input.TenantId, [.. input.Items.Select(i => i.Key)], [.. input.Items.Select(i => i.OptionId).OfType<RecordId>()], ItemPlanner.Markets(input, now), ct);
+        return new DomainException(SettingErrors.StalePreview) { ChangedByUserId = last?.By?.Value, ChangedAt = last?.At };
     }
 
     /// <summary>
     /// Runs in the transaction of one store, after the number of the settings is raised. A change of a company also keeps the
     /// platform's settings still, through a connection of its own: it reads there and writes nothing (T-04).
     /// </summary>
-    private async Task InStoreAsync(int? tenantId, string reason, Func<IChangeStore, CancellationToken, Task> work, CancellationToken ct)
+    /// <param name="tenantId">The company. Null for the platform and for a market.</param>
+    /// <param name="reason">For the log.</param>
+    /// <param name="touched">The companies that a change of the platform wrote to as well.</param>
+    /// <param name="work">What to do.</param>
+    /// <param name="ct">To stop.</param>
+    private async Task InStoreAsync(int? tenantId, string reason, List<int> touched, Func<IChangeStore, CancellationToken, Task> work, CancellationToken ct)
+    {
+        await using var scope = scopes.CreateAsyncScope();
+        await EnterAsync(scope.ServiceProvider.GetRequiredService<CallContext>(), null, reason, ct);
+        var platform = scope.ServiceProvider.GetRequiredService<PlatformChangeStore>();
+        try
+        {
+            await platform.InTransactionAsync(
+                async inside =>
+                {
+                    if (tenantId is { } tenant)
+                    {
+                        await platform.HoldAsync(inside);
+                        await InCompanyAsync(tenant, reason, (own, token) => work(own, token), inside);
+                    }
+                    else
+                    {
+                        await platform.RaiseVersionAsync(inside);
+                        await work(platform, inside);
+                    }
+                },
+                ct);
+        }
+        finally
+        {
+            // Also after a stop: a company that is done is done.
+            foreach (var tenant in touched)
+            {
+                await cache.ReadAgainAsync(tenant, CancellationToken.None);
+            }
+        }
+
+        await cache.ReadAgainAsync(tenantId, CancellationToken.None);
+    }
+
+    private async Task InCompanyAsync(int tenantId, string reason, Func<CompanyChangeStore, CancellationToken, Task> work, CancellationToken ct)
     {
         await using var scope = scopes.CreateAsyncScope();
         await EnterAsync(scope.ServiceProvider.GetRequiredService<CallContext>(), tenantId, reason, ct);
-        IChangeStore store = tenantId is null ? scope.ServiceProvider.GetRequiredService<PlatformChangeStore>() : scope.ServiceProvider.GetRequiredService<CompanyChangeStore>();
-        Task ChangeAsync(CancellationToken token) => store.InTransactionAsync(
+        var store = scope.ServiceProvider.GetRequiredService<CompanyChangeStore>();
+        await store.InTransactionAsync(
             async inside =>
             {
                 await store.RaiseVersionAsync(inside);
                 await work(store, inside);
             },
-            token);
-        if (tenantId is null)
-        {
-            await ChangeAsync(ct);
-        }
-        else
-        {
-            await using var above = scopes.CreateAsyncScope();
-            var platform = above.ServiceProvider.GetRequiredService<PlatformChangeStore>();
-            await platform.InTransactionAsync(
-                async inside =>
-                {
-                    await platform.HoldAsync(inside);
-                    await ChangeAsync(inside);
-                },
-                ct);
-        }
-
-        await cache.ReadAgainAsync(tenantId, CancellationToken.None);
+            ct);
     }
 
     private async Task EnterAsync(CallContext inside, int? tenantId, string reason, CancellationToken ct)

@@ -543,6 +543,9 @@ input.switch:checked::after {
   max-height: none;
   border-radius: 0;
 }
+.drawer-pane .is-wide .dialog {
+  width: min(480px, 100vw);
+}
 @media (max-width: 767px) {
   .drawer-pane {
     align-self: flex-end;

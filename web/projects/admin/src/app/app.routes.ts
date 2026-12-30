@@ -14,6 +14,11 @@ export const routes: Routes = [
     canActivate: [signedIn],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },
+      { path: 'settings', pathMatch: 'full', redirectTo: 'settings/catalogue' },
+      {
+        path: 'settings/catalogue',
+        loadComponent: () => import('./settings/list/list').then((m) => m.SettingList),
+      },
       { path: ':group', component: NotBuilt },
     ],
   },

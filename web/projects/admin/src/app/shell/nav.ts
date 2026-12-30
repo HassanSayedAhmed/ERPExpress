@@ -13,5 +13,5 @@ export const groups: readonly NavGroup[] = [
 export const foot: readonly NavGroup[] = [
   { key: 'team', icon: 'people' },
   { key: 'log', icon: 'note' },
-  { key: 'settings', icon: 'gear' },
+  { key: 'settings', icon: 'gear', items: ['catalogue'] },
 ];

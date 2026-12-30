@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Text.Json;
 using Erp.Configuration.Contracts;
+using Erp.Configuration.Contracts.Manifest;
 using Erp.Kernel.Ids;
 
 namespace Erp.Configuration.Resolution;
@@ -17,7 +18,14 @@ public interface ITimed
 }
 
 /// <param name="Value">Null for «ارجع للموروث».</param>
-public sealed record TimedValue(RecordId Id, JsonElement? Value, bool IsLocked, DateTime From, RecordId? ChangeId) : ITimed;
+public sealed record TimedValue(RecordId Id, JsonElement? Value, bool IsLocked, DateTime From, RecordId? ChangeId) : ITimed
+{
+    /// <summary>The admin kept it outside a newer range, so the range is not asked about it.</summary>
+    public bool IsRangeException { get; init; }
+}
+
+/// <summary>A narrower range at one place (FR-040). Null: the place has none of its own from this time.</summary>
+public sealed record TimedPolicy(RecordId Id, ValueRange? Range, DateTime From, RecordId? ChangeId) : ITimed;
 
 /// <summary>What one level says about one item of a list. A null leaves what is above it.</summary>
 public sealed record TimedState(
@@ -46,14 +54,15 @@ public sealed class TimedTable<T> where T : class, ITimed
     /// <summary>What starts after the time, the nearest first.</summary>
     public IEnumerable<T> After(Slot slot, DateTime at) => _rows.TryGetValue(slot, out var rows) ? rows.Where(r => r.From > at) : [];
 
-    /// <summary>Every row of a setting or of an item, at any place and time.</summary>
-    public IEnumerable<T> OfName(string name) => _rows.Where(r => r.Key.Name == name).SelectMany(r => r.Value);
+    /// <summary>Every row of a setting or of an item, at any time. With markets, the rows of the other markets are left out.</summary>
+    public IEnumerable<T> OfName(string name, IReadOnlyCollection<string>? markets = null) => _rows
+        .Where(r => r.Key.Name == name && (markets is null || r.Key.Level != SettingLevel.Market || markets.Contains(r.Key.ScopeId))).SelectMany(r => r.Value);
 
     public IEnumerable<(Slot Slot, T Row)> All => _rows.SelectMany(r => r.Value.Select(v => (r.Key, v)));
 
     public TimedTable<T> With(IEnumerable<(Slot Slot, T Row)> more) => new(All.Concat(more));
 
-    public TimedTable<T> Without(RecordId changeId) => new(All.Where(r => r.Row.ChangeId != changeId));
+    public TimedTable<T> Without(IReadOnlySet<RecordId> changes) => new(All.Where(r => r.Row.ChangeId is not { } change || !changes.Contains(change)));
 }
 
 public static class TimedRows

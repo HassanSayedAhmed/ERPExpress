@@ -30,7 +30,13 @@ export default defineConfig({
     // A code of the second step works once, and one address may not sign in too often. So most tests share these sessions.
     { name: 'sessions', testDir: 'kit', testMatch: 'sessions.ts', metadata: { lang: 'ar' } },
     ...['foundation', 'settings'].flatMap((area) =>
-      (['ar', 'en'] as const).map((lang) => ({ name: `${area}-${lang}`, testDir: area, metadata: { lang }, dependencies: ['sessions'] })),
+      (['ar', 'en'] as const).map((lang) => ({
+        name: `${area}-${lang}`,
+        testDir: area,
+        metadata: { lang },
+        // The settings of the platform are one for everybody, so there the two languages take turns.
+        dependencies: area === 'settings' && lang === 'en' ? ['sessions', 'settings-ar'] : ['sessions'],
+      })),
     ),
   ],
   webServer: [

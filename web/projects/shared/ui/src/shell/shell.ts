@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -9,7 +10,7 @@ import { NavGroup } from './nav';
 /** The frame of the two apps: header, side menu, and a bottom bar on a phone (SH-01 to SH-05, SH-15). */
 @Component({
   selector: 'erp-shell',
-  imports: [Icon, RouterLink, RouterLinkActive, RouterOutlet, TranslocoPipe],
+  imports: [Icon, NgTemplateOutlet, RouterLink, RouterLinkActive, RouterOutlet, TranslocoPipe],
   templateUrl: './shell.html',
   styleUrl: './shell.css',
   host: { '[class.admin]': 'tone() === "admin"' },

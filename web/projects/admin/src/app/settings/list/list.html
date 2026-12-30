@@ -1,0 +1,216 @@
+<erp-page-head
+  [title]="'settings.title' | transloco"
+  [purpose]="'settings.purpose' | transloco"
+  [help]="'settings.help' | transloco"
+  [example]="'settings.example' | transloco"
+  [path]="['nav.settings.name' | transloco, 'settings.title' | transloco]"
+/>
+<div class="where">
+  <span class="t-ui" aria-hidden="true">{{ 'settings.level.name' | transloco }}</span>
+  <erp-chips
+    [label]="'settings.level.name' | transloco"
+    [choices]="levelChoices()"
+    [needed]="true"
+    [value]="[chosen()]"
+    (valueChange)="pickLevel($event)"
+  />
+  <span class="space"></span>
+  @if (chosen() === 'market' && markets().length > 0) {
+    <erp-chips
+      [label]="'settings.level.market' | transloco"
+      [choices]="markets()"
+      [needed]="true"
+      [value]="[place()?.scope ?? '']"
+      (valueChange)="go({ scope: $event[0] ?? place()?.scope ?? null })"
+    />
+  }
+  @if (place()?.level === 'company') {
+    @if (company(); as found) {
+      <b class="t-ui">{{ language.pick(found.name) }}</b>
+    }
+    <button type="button" class="btn btn-secondary btn-sm" (click)="go({ scope: null })">
+      {{ 'settings.other_company' | transloco }}
+    </button>
+  }
+</div>
+@if (chosen() === 'company' && !place()) {
+  <app-company-picker (picked)="pickCompany($event)" />
+} @else {
+  <div class="find">
+    <label class="search">
+      <span class="sr">{{ 'settings.search' | transloco }}</span>
+      <erp-icon name="search" />
+      <input
+        #box
+        class="input"
+        type="search"
+        [value]="typed()"
+        [attr.placeholder]="'settings.search' | transloco"
+        (input)="search(box.value)"
+      />
+    </label>
+    <erp-check
+      [label]="'settings.own_only' | transloco"
+      [value]="own() === '1'"
+      (valueChange)="go({ own: $event ? '1' : null })"
+    />
+  </div>
+  @if (shown(); as answer) {
+    <div class="columns" [attr.aria-busy]="rows.isLoading()">
+      <nav class="groups" [attr.aria-label]="'settings.groups' | transloco">
+        <button
+          type="button"
+          class="group"
+          [attr.aria-current]="!group() ? 'true' : null"
+          (click)="go({ group: null })"
+        >
+          <span>{{ 'settings.all_groups' | transloco }}</span>
+          <span class="muted num">{{ total() }}</span>
+        </button>
+        @for (row of answer.groups; track row.group) {
+          <button
+            type="button"
+            class="group"
+            [attr.aria-current]="group() === row.group ? 'true' : null"
+            (click)="go({ group: row.group })"
+          >
+            <span>{{ language.pick(row.name) }}</span>
+            <span class="muted num">{{ row.count }}</span>
+          </button>
+        }
+      </nav>
+      <div class="content">
+        <h2 class="t-h3">
+          {{ title().name }}
+          <span class="t-sm muted" role="status">{{ count(title().count) }}</span>
+        </h2>
+        @if (items().length > 0) {
+          <div class="scroll" tabindex="0" role="region" [attr.aria-label]="title().name">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'settings.columns.name' | transloco }}</th>
+                  <th scope="col">{{ 'settings.columns.value' | transloco }}</th>
+                  <th scope="col">{{ 'settings.columns.source' | transloco }}</th>
+                  <th scope="col">{{ 'settings.columns.owner' | transloco }}</th>
+                  <th scope="col">{{ 'settings.columns.last' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of items(); track row.key) {
+                  <tr>
+                    <th scope="row">
+                      <button type="button" class="name" (click)="go({ key: row.key })">
+                        {{ language.pick(row.name) }}
+                      </button>
+                      <span class="t-caption muted">{{ row.catalogueId }}</span>
+                    </th>
+                    <td>
+                      <bdi>{{ valueOf(row) }}</bdi>
+                      @if (row.nextChange; as next) {
+                        <span class="t-caption muted next">{{
+                          'settings.changes_on' | transloco: { date: formats.time(next) }
+                        }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (row.source; as source) {
+                        <span class="source">
+                          <erp-icon [name]="words.icon(source)" class="small" />{{
+                            'settings.from' | transloco: { level: words.level(source) }
+                          }}
+                        </span>
+                      }
+                      @if (row.lockedBy; as by) {
+                        <span class="badge lock">
+                          <erp-icon name="lock" class="small" />{{
+                            'settings.locked_by' | transloco: { level: words.level(by) }
+                          }}
+                        </span>
+                      }
+                    </td>
+                    <td>
+                      <span class="badge" [class.info]="row.changeableBy !== 'admin'">
+                        <erp-icon [name]="ownerIcon(row.changeableBy)" class="small" />{{
+                          'settings.owner.' + row.changeableBy | transloco
+                        }}
+                      </span>
+                    </td>
+                    <td class="muted">
+                      @if (row.lastChange; as last) {
+                        {{ formats.ago(last.at) }}
+                        @if (last.by) {
+                          · <bdi>{{ last.by }}</bdi>
+                        }
+                      } @else {
+                        —
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (answer.nextCursor) {
+            <button
+              type="button"
+              class="btn btn-secondary more"
+              [class.is-loading]="more().busy"
+              [attr.aria-busy]="more().busy"
+              (click)="loadMore()"
+            >
+              {{ 'settings.more' | transloco }}
+            </button>
+          }
+          <erp-fault [problem]="more().fault" />
+        } @else {
+          <erp-state
+            kind="empty"
+            icon="search"
+            [title]="
+              typed().trim()
+                ? ('settings.none_named' | transloco: { text: typed().trim() })
+                : ('settings.none' | transloco)
+            "
+            [text]="
+              (typed().trim() ? 'settings.none_named_text' : 'settings.none_text') | transloco
+            "
+          >
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="typed.set(''); go({ q: null, group: null, own: null })"
+            >
+              {{ 'settings.clear' | transloco }}
+            </button>
+          </erp-state>
+        }
+        @if (fixed().length > 0) {
+          <section class="fixed" aria-labelledby="fixed-rules">
+            <h2 class="t-h3" id="fixed-rules">
+              <erp-icon name="lock" />{{ 'settings.fixed' | transloco }}
+            </h2>
+            <ul>
+              @for (rule of fixed(); track rule.key) {
+                <li>
+                  <erp-icon name="lock" class="small" />
+                  <span>
+                    <b>{{ language.pick(rule.name) }}</b>
+                    <span class="t-sm muted">{{ language.pick(rule.effect) }}</span>
+                  </span>
+                </li>
+              }
+            </ul>
+            <p class="t-sm muted">{{ 'settings.fixed_note' | transloco }}</p>
+          </section>
+        }
+      </div>
+    </div>
+  } @else if (isDenied()) {
+    <erp-state kind="denied" [text]="'settings.denied' | transloco" />
+  } @else if (fault(); as kind) {
+    <erp-state [kind]="kind" (retry)="retry()" />
+  } @else {
+    <erp-state kind="loading" />
+  }
+}

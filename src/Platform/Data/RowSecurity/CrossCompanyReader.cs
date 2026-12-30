@@ -33,9 +33,10 @@ public sealed partial class CrossCompanyReader(IOptions<StoreSettings> settings,
     public Task<IReadOnlyList<CompanyValueRow>> SettingValuesAsync(string store, CancellationToken ct) =>
         ReadAsync(
             store, nameof(SettingValuesAsync),
-            "select TenantId, Id, [Key], Level, ScopeId, Value, IsLocked, EffectiveFrom, ChangeId from cfg.SettingValue where CancelledAt is null",
+            "select TenantId, Id, [Key], Level, ScopeId, Value, IsLocked, EffectiveFrom, ChangeId, IsRangeException from cfg.SettingValue where CancelledAt is null",
             r => new CompanyValueRow(
-                r.GetInt32(0), new RecordId(r.GetInt64(1)), r.GetString(2), r.GetString(3), r.GetString(4), Text(r, 5), r.GetBoolean(6), Utc(r, 7), new RecordId(r.GetInt64(8))),
+                r.GetInt32(0), new RecordId(r.GetInt64(1)), r.GetString(2), r.GetString(3), r.GetString(4), Text(r, 5), r.GetBoolean(6), Utc(r, 7), new RecordId(r.GetInt64(8)),
+                r.GetBoolean(9)),
             ct);
 
     /// <summary>The items that companies added to a list.</summary>

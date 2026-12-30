@@ -21,6 +21,8 @@ public static class SettingErrors
     public static readonly ErrorCode StalePreview = new("stale_preview", 409, "حد تاني غيّر الإعداد ده. راجع التأثير تاني", "Someone else changed this setting. Look at the effect again");
     public static readonly ErrorCode AlreadyStarted = new("already_started", 409, "التغيير ده بدأ خلاص", "This change has started already");
 
+    public static readonly ErrorCode PlannedChangeFirst = new("planned_change_first", 409, "في تغيير متحدد هنا لميعاد جاي. الغيه الأول", "A change is planned here for a later date. Cancel it first");
+
     /// <summary>A module did not say in time what the change does. Its silence is never read as "no effect".</summary>
     public static readonly ErrorCode EffectNotReady = new("effect_not_ready", 503, "لسه بنحسب التأثير. جرّب تاني بعد شوية", "The effect is not ready yet. Try again in a moment");
 }

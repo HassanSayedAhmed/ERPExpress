@@ -1,0 +1,107 @@
+section {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+h3,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+.effect {
+  font: 400 14px/22px var(--font-ui);
+}
+.start {
+  justify-self: start;
+}
+.levels li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  font: 400 14px/22px var(--font-ui);
+}
+.levels li.on {
+  background: var(--surface-2);
+  font-weight: 700;
+}
+.where {
+  display: flex;
+  flex: 1 1 160px;
+  align-items: center;
+  gap: 8px;
+}
+.where erp-icon {
+  color: var(--ink-2);
+}
+.value {
+  overflow-wrap: anywhere;
+}
+.lines li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  border-block-start: 1px solid var(--line);
+}
+.grow {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font: 600 14px/22px var(--font-ui);
+}
+.ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.wrong {
+  display: flex;
+  gap: 4px;
+  color: var(--danger);
+  font: 400 13px/20px var(--font-ui);
+}
+.options,
+.bullets {
+  padding-inline-start: 20px;
+  list-style: disc;
+  font: 400 14px/24px var(--font-ui);
+}
+.bullets erp-icon {
+  vertical-align: middle;
+}
+.box {
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+.box h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.box h3 erp-icon {
+  color: var(--info);
+}
+.outside {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

@@ -12,54 +12,18 @@
     <div class="menus">
       <nav [attr.aria-label]="'shell.menu' | transloco">
         @for (group of groups(); track group.key) {
-          <a
-            class="link"
-            [routerLink]="[base() + '/' + group.key]"
-            routerLinkActive="on"
-            ariaCurrentWhenActive="page"
-          >
-            <erp-icon [name]="group.icon" />
-            <span class="space">{{ 'nav.' + group.key + '.name' | transloco }}</span>
-            @if (group.items) {
-              <erp-icon
-                class="small"
-                [class.flip]="!isOpen(group)"
-                [name]="isOpen(group) ? 'down' : 'next'"
-              />
-            }
-          </a>
-          @if (group.items && isOpen(group)) {
-            <div
-              class="pages"
-              role="group"
-              [attr.aria-label]="'nav.' + group.key + '.name' | transloco"
-            >
-              @for (item of group.items; track item) {
-                <a
-                  class="page"
-                  [routerLink]="[base() + '/' + group.key + '/' + item]"
-                  routerLinkActive="on"
-                  ariaCurrentWhenActive="page"
-                >
-                  {{ 'nav.' + group.key + '.' + item | transloco }}
-                </a>
-              }
-            </div>
-          }
+          <ng-container
+            [ngTemplateOutlet]="groupLinks"
+            [ngTemplateOutletContext]="{ $implicit: group }"
+          />
         }
       </nav>
       <nav class="foot" [attr.aria-label]="'shell.foot' | transloco">
         @for (group of foot(); track group.key) {
-          <a
-            class="link"
-            [routerLink]="[base() + '/' + group.key]"
-            routerLinkActive="on"
-            ariaCurrentWhenActive="page"
-          >
-            <erp-icon [name]="group.icon" /><span>{{
-              'nav.' + group.key + '.name' | transloco
-            }}</span>
-          </a>
+          <ng-container
+            [ngTemplateOutlet]="groupLinks"
+            [ngTemplateOutletContext]="{ $implicit: group }"
+          />
         }
       </nav>
     </div>
@@ -89,3 +53,35 @@
     </a>
   </nav>
 }
+<ng-template #groupLinks let-group>
+  <a
+    class="link"
+    [routerLink]="[base() + '/' + group.key]"
+    routerLinkActive="on"
+    ariaCurrentWhenActive="page"
+  >
+    <erp-icon [name]="group.icon" />
+    <span class="space">{{ 'nav.' + group.key + '.name' | transloco }}</span>
+    @if (group.items) {
+      <erp-icon
+        class="small"
+        [class.flip]="!isOpen(group)"
+        [name]="isOpen(group) ? 'down' : 'next'"
+      />
+    }
+  </a>
+  @if (group.items && isOpen(group)) {
+    <div class="pages" role="group" [attr.aria-label]="'nav.' + group.key + '.name' | transloco">
+      @for (item of group.items; track item) {
+        <a
+          class="page"
+          [routerLink]="[base() + '/' + group.key + '/' + item]"
+          routerLinkActive="on"
+          ariaCurrentWhenActive="page"
+        >
+          {{ 'nav.' + group.key + '.' + item | transloco }}
+        </a>
+      }
+    </div>
+  }
+</ng-template>

@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Globalization;
 using System.Text.Json;
+using Erp.Configuration.Catalogue;
 using Erp.Configuration.Contracts;
 using Erp.Configuration.Contracts.Manifest;
 using Erp.Configuration.SettingSets.Data;
@@ -16,6 +17,12 @@ public sealed record Definition(string Key, SettingKind Kind, JsonElement Defaul
     public string Module { get; init; } = "";
     public string Group { get; init; } = "";
     public Text2 Name { get; init; } = new(Key, Key);
+
+    /// <summary>What changes for people when somebody changes it.</summary>
+    public Text2 Effect { get; init; } = new("", "");
+    public Text2 Example { get; init; } = new("", "");
+    public int SortOrder { get; init; }
+    public IReadOnlyList<string> DependsOn { get; init; } = [];
     public ValueShape Shape { get; init; } = new();
     public ValueRange Range { get; init; } = new();
     public bool AllowsLegalEntity { get; init; }
@@ -73,15 +80,25 @@ public sealed class PlatformSettings
 
     internal static readonly ILookup<string, ItemFacts> NoItems = Array.Empty<ItemFacts>().ToLookup(i => i.ListKey);
 
+    /// <summary>The ranges that the admin made narrower, for the platform and for a market.</summary>
+    public TimedTable<TimedPolicy> Policies { get; init; } = new([]);
+
     public Definition Define(string key) => Definitions.TryGetValue(key, out var found)
         ? found
         : throw new KeyNotFoundException($"The setting «{key}» is not in the catalogue. Is its module loaded, and did the Migrator run?");
 
+    /// <summary>What is allowed in a market at a time: the range of the setting, narrowed by the platform and then by the market.</summary>
+    public ValueRange RangeAt(string key, string? market, DateTime at)
+    {
+        var range = ValueRanges.Both(Define(key).Range, Policies.InForce(new Slot(key, SettingLevel.Platform, ""), at)?.Range);
+        return market is null ? range : ValueRanges.Both(range, Policies.InForce(new Slot(key, SettingLevel.Market, market), at)?.Range);
+    }
+
     /// <summary>The same settings with other values, to see the effect of a change before it is saved.</summary>
-    public PlatformSettings With(TimedTable<TimedValue> values, TimedTable<TimedState> states) => new()
+    public PlatformSettings With(TimedTable<TimedValue> values, TimedTable<TimedState> states, TimedTable<TimedPolicy>? policies = null) => new()
     {
         Version = Version, Markets = Markets, Definitions = Definitions, Values = values, SetValues = SetValues, CompanySets = CompanySets,
-        Features = Features, Lists = Lists, Items = Items, ItemStates = states,
+        Features = Features, Lists = Lists, Items = Items, ItemStates = states, Policies = policies ?? Policies,
     };
 }
 

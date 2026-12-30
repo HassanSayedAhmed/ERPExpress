@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Erp.Configuration.Changes.Data;
 using Erp.Configuration.Contracts;
+using Erp.Configuration.Contracts.Manifest;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Values;
 
@@ -10,6 +11,18 @@ namespace Erp.Configuration.Changes;
 public enum ChangeOp
 {
     SetValue,
+
+    /// <summary>«ارجع للموروث»: the level has no value any more, and no lock.</summary>
+    Inherit,
+
+    /// <summary>«قفل»: the levels under it only read. With a value, both start together.</summary>
+    Lock,
+
+    Unlock,
+
+    /// <summary>A narrower range for the platform or for a market. Who may change a setting comes with T267.</summary>
+    SetPolicy,
+
     OptionOn,
     OptionOff,
 }
@@ -28,8 +41,24 @@ public sealed record ChangeItem(ChangeOp Op, string Key, SettingLevel Level)
     /// <summary>For an item of a list.</summary>
     public RecordId? OptionId { get; init; }
 
+    /// <summary>For <see cref="ChangeOp.SetPolicy"/>.</summary>
+    public PolicyInput? Policy { get; init; }
+
     public static ChangeItem Set<T>(SettingKey<T> key, SettingLevel level, T value) =>
         new(ChangeOp.SetValue, (key ?? throw new ArgumentNullException(nameof(key))).Key, level) { Value = SettingJson.Write(value) };
+}
+
+/// <param name="Range">Inside the range of the setting. Null: the place goes back to the range above it.</param>
+public sealed record PolicyInput(ValueRange? Range = null);
+
+/// <summary>What happens to the values of companies that a new range leaves outside (FR-040).</summary>
+public enum OutOfRangeChoice
+{
+    /// <summary>The nearest value that is allowed. A choice that is not allowed any more goes back to the inherited one.</summary>
+    Fix,
+
+    /// <summary>They stay, and are marked.</summary>
+    KeepAsException,
 }
 
 /// <param name="Items">They start together.</param>
@@ -46,7 +75,7 @@ public sealed record ChangeInput(IReadOnlyList<ChangeItem> Items, int? TenantId 
 /// <param name="OptionId">The item of the list.</param>
 /// <param name="Old">What was in force at this place before.</param>
 /// <param name="OldFrom">The level that <paramref name="Old"/> came from.</param>
-/// <param name="New">What the level says from now on.</param>
+/// <param name="New">What the level says from now on. Null: it says nothing. For a range, both are the range of the place.</param>
 public sealed record ChangedItem(
     ChangeOp Op, string Key, SettingLevel Level, string ScopeId, string? RecordType = null, RecordId? OptionId = null, JsonElement? Old = null,
     SettingLevel? OldFrom = null, JsonElement? New = null);
@@ -67,8 +96,25 @@ public sealed record ChangePreview
     public required int Users { get; init; }
     public required IReadOnlyList<StoppedNow> Stops { get; init; }
     public required IReadOnlyList<ChangedItem> Differences { get; init; }
+
+    /// <summary>What each place gets, and from which level. After «ارجع للموروث» this is the value above it.</summary>
+    public required IReadOnlyList<ValueAfter> After { get; init; }
+
+    /// <summary>Companies with a value that the new range does not allow. The save needs a choice for them.</summary>
+    public required IReadOnlyList<OutOfRangeNow> OutOfRange { get; init; }
     public required IReadOnlyList<BrokenNow> BrokenRules { get; init; }
 }
+
+public sealed record ValueAfter(string Key, SettingLevel Level, string ScopeId, JsonElement Value, SettingLevel Source);
+
+/// <param name="TenantId">The company.</param>
+/// <param name="Name">Its name.</param>
+/// <param name="Key">The setting.</param>
+/// <param name="Level">The company itself, or a legal entity or a branch of it.</param>
+/// <param name="ScopeId">Which one.</param>
+/// <param name="Value">What it has.</param>
+/// <param name="Nearest">What a fix gives it. Null: the inherited value.</param>
+public sealed record OutOfRangeNow(int TenantId, Text2 Name, string Key, SettingLevel Level, string ScopeId, JsonElement Value, JsonElement? Nearest);
 
 public sealed record StoppedNow(string Kind, Text2 Name, int Count);
 

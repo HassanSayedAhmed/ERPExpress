@@ -1,11 +1,13 @@
 using Erp.Api;
-using Erp.Configuration.Changes;
-using Erp.Configuration.Contracts;
+using Erp.Configuration.Catalogue;
+using Erp.Configuration.Data;
+using Erp.Configuration.SettingSets.Data;
 using Erp.Kernel.Ids;
 using Erp.Kernel.Lists;
 using Erp.Platform.Context;
 using Erp.Platform.Http;
 using Erp.TestKits;
+using Erp.TestKits.SampleModule;
 using Erp.Workspace.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -18,6 +20,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 
 // The real API with one more list, for the browser tests and the page of the shared parts. No module has a list yet.
+// It also has the settings of the sample module: one of them can be set at every level, which no real module needs yet.
 // Everything is allowed here, because the roles come in stage 3.
 const int Rows = 120;
 var app = ApiHost.Create(
@@ -31,26 +34,11 @@ var app = ApiHost.Create(
         }
 
         ParcelList.AddTo(builder.Services);
+        new SampleModule().AddServices(builder.Services, builder.Configuration);
         builder.Services.Replace(ServiceDescriptor.Scoped<IPermissions>(_ => new TestPermissions()));
     },
     routes =>
     {
-        // What the admin does on the settings screen, until there is one (010 T229). It changes how a closed service looks.
-        routes.MapPost("/api/app/test-closed-style/{style}", async (string style, CallContext call, IServiceScopeFactory scopes, ICompanyDirectory companies, CancellationToken ct) =>
-        {
-            var admin = (await companies.FindPlatformAsync(ct))!.Place;
-            async Task<T> AsAdminAsync<T>(Func<ChangeService, Task<T>> work)
-            {
-                await using var scope = scopes.CreateAsyncScope();
-                scope.ServiceProvider.GetRequiredService<CallContext>().SetPerson(call.SignedIn);
-                scope.ServiceProvider.GetRequiredService<CallContext>().Enter(admin, ActorKind.User);
-                return await work(scope.ServiceProvider.GetRequiredService<ChangeService>());
-            }
-
-            var item = ChangeItem.Set(new SettingKey<string>("feature.closed_style"), SettingLevel.Company, style);
-            var preview = await AsAdminAsync(c => c.PreviewAsync(new ChangeInput([item], call.Company.TenantId), ct));
-            return Results.Ok(await AsAdminAsync(c => c.SaveAsync(preview.PreviewToken, "تجربة من المتصفح", ct)));
-        });
         routes.MapGet("/api/app/test-parcels", async (HttpRequest request, ILists lists, CancellationToken ct) =>
         {
             // The names of the fields are the keys of the columns. The shared list of the screens needs this.
@@ -84,6 +72,24 @@ await using (var scope = app.Services.CreateAsyncScope())
             IsFragile = i % 10 == 0, State = (ParcelState)(i % 3), Customer = "سر",
         }));
         await db.SaveChangesAsync();
+    }
+}
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<ManifestLoader>().LoadAsync();
+    var companies = scope.ServiceProvider.GetRequiredService<ICompanyDirectory>();
+    scope.ServiceProvider.GetRequiredService<CallContext>().Enter((await companies.FindPlatformAsync())!.Place, ActorKind.System);
+    // Both have a business type and a contract with a value, so the drawer shows five levels.
+    if (!await scope.ServiceProvider.GetRequiredService<PlatformSettingsContext>().Sets.AnyAsync())
+    {
+        foreach (var code in new[] { TestDatabase.Volt, TestDatabase.StyleCorner })
+        {
+            var tenant = (await companies.FindAsync(code))!.Place.TenantId;
+            var from = DateTime.UtcNow.AddMinutes(-1);
+            await scope.ServiceProvider.PutOnAsync(tenant, SetKind.BusinessType, SampleSettings.MaxNotes.Key, "13", false, from);
+            await scope.ServiceProvider.PutOnAsync(tenant, SetKind.Profile, SampleSettings.MaxNotes.Key, "14", false, from);
+        }
     }
 }
 

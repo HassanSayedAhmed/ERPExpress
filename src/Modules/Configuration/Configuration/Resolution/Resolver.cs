@@ -53,7 +53,7 @@ public sealed class Resolver(PlatformSettings platform, CompanySettings company,
             var row = RowAt(definition, level, place, at, ofRecord);
             levels.Add(new LevelValue(
                 level, scope.Length == 0 ? null : scope, row?.Value, row?.IsLocked ?? false, found.Source == level, row?.Value is null ? null : row.ChangeId,
-                [.. Planned(definition, level, place, at, ofRecord)]));
+                [.. Planned(definition, level, place, at, ofRecord)]) { IsRangeException = row is { Value: not null, IsRangeException: true } });
         }
 
         return new SettingExplained(key, found, levels);

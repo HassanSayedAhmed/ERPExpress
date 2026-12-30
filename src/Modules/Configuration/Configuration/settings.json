@@ -78,6 +78,36 @@
       "method": "GET",
       "path": "/api/app/config",
       "alwaysOn": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings",
+      "alwaysOn": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings/{key}",
+      "alwaysOn": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/setting-places",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/setting-changes/preview",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/setting-changes",
+      "alwaysOn": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/setting-changes/{id}/cancel",
+      "alwaysOn": true
     }
   ]
 }

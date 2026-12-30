@@ -1,12 +1,14 @@
-import { Page, dashboard, expect, ownerSession, test } from '../kit/test';
+import { Page, adminSession, dashboard, expect, ownerSession, test } from '../kit/test';
+import { companyOf, save } from './admin';
 
 const config = '/api/app/config';
 
-/** What the admin does, until there is a screen for it. Two runs can meet, and then one looks again, as a person would. */
+/** The admin changes «شكل الخدمة المقفولة» for Volt, with the real calls of the settings screen. */
 async function change(page: Page, style: 'hidden' | 'shown_locked'): Promise<void> {
-  await expect
-    .poll(async () => (await page.request.post(`${dashboard}/api/app/test-closed-style/${style}`, { headers: { 'X-Tenant': 'volt' } })).status())
-    .toBe(200);
+  const own = await page.context().browser()!.newContext({ storageState: adminSession });
+  const scopeId = await companyOf(own.request, 'volt');
+  await save(own.request, { op: 'set_value', key: 'feature.closed_style', level: 'company', scopeId, value: style });
+  await own.close();
 }
 
 const isConfig = (address: string) => new URL(address).pathname === config;

@@ -1,6 +1,7 @@
 using System.Reflection;
 using Erp.Configuration.Access;
 using Erp.Configuration.Api;
+using Erp.Configuration.Api.Admin;
 using Erp.Configuration.Catalogue;
 using Erp.Configuration.Changes;
 using Erp.Configuration.Contracts;
@@ -35,6 +36,7 @@ public sealed class ConfigurationModule : IModule
         services.AddScoped<ISettings, Settings>().AddScoped<IConfigVersion, CallConfigVersion>();
         services.AddScoped<ManifestLoader>().AddScoped<ChangeService>();
         services.AddScoped<PlatformChangeStore>().AddScoped<CompanyChangeStore>().AddSingleton<SituationReader>();
+        services.AddScoped<ExplainValue>().AddScoped<SettingList>();
         foreach (var rule in typeof(ConfigurationModule).Assembly.GetTypes().Where(t => t is { IsClass: true, IsAbstract: false } && t.IsAssignableTo(typeof(ISettingRule))))
         {
             services.AddSingleton(typeof(ISettingRule), rule);
@@ -48,7 +50,12 @@ public sealed class ConfigurationModule : IModule
         services.AddHostedService<SettingsWatch>();
     }
 
-    public void MapEndpoints(IEndpointRouteBuilder routes) => ConfigEndpoints.Map(routes);
+    public void MapEndpoints(IEndpointRouteBuilder routes)
+    {
+        ConfigEndpoints.Map(routes);
+        SettingEndpoints.Map(routes);
+        ChangeEndpoints.Map(routes);
+    }
 
     /// <summary>The settings.json of a module travels inside its program.</summary>
     private static void AddManifest(IServiceCollection services, string module)

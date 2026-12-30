@@ -55,15 +55,6 @@ export class Formats {
   private readonly days = computed(() =>
     this.dates({ day: 'numeric', month: 'long', year: 'numeric' }),
   );
-  private readonly clock = computed(
-    () =>
-      new Intl.DateTimeFormat(this.locale(), {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-        timeZone: this.company.timeZone(),
-      }),
-  );
   private readonly numbers = computed(
     () => new Intl.NumberFormat(this.locale(), { maximumFractionDigits: 6 }),
   );
@@ -114,10 +105,16 @@ export class Formats {
     return this.days().format(new Date(`${day}T00:00:00Z`));
   }
 
-  /** 1 ديسمبر 2026 · 11:58 ص */
-  time(at: string): string {
+  /** 1 ديسمبر 2026 · 11:58 ص. The administration looks at many companies, so it can say the zone. */
+  time(at: string, zone = this.company.timeZone()): string {
     const moment = new Date(at);
-    return `${this.date(this.dayOf(moment))} · ${this.clock().format(moment)}`;
+    const clock = new Intl.DateTimeFormat(this.locale(), {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: zone,
+    });
+    return `${this.date(this.dayOf(moment, zone))} · ${clock.format(moment)}`;
   }
 
   /** من دقيقتين. After a day, the date and the time say more. */
@@ -141,8 +138,8 @@ export class Formats {
     return isArabic ? text.replace(/^قبل /, 'من ') : text;
   }
 
-  today(): string {
-    return this.dayOf(new Date());
+  today(zone = this.company.timeZone()): string {
+    return this.dayOf(new Date(), zone);
   }
 
   month(day: string): string {
@@ -160,12 +157,12 @@ export class Formats {
   }
 
   /** The day in the company at a moment. */
-  private dayOf(moment: Date): string {
+  private dayOf(moment: Date, zone: string): string {
     return new Intl.DateTimeFormat('en-CA', {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
-      timeZone: this.company.timeZone(),
+      timeZone: zone,
     }).format(moment);
   }
 
