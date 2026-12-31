@@ -23,7 +23,7 @@ A multi-tenant store platform (Egypt first, then the Gulf) growing into a config
 9. **The admin controls the options (done, merged):** [specs/duet/11-admin-options.md](specs/duet/11-admin-options.md).
 10. **Everything is configured (done, merged):** [specs/duet/12-everything-configured.md](specs/duet/12-everything-configured.md) · [retest](specs/duet/retest-round10.md) · [fixes retest](specs/duet/retest-round10-fixes.md).
 11. **Fixes from the full review (done, merged):** [specs/duet/13-review-fixes.md](specs/duet/13-review-fixes.md) · [retest and our fixes](specs/duet/retest-round11.md).
-12. **Fixes from the completeness review (written, not sent yet):** [specs/duet/14-completeness-fixes.md](specs/duet/14-completeness-fixes.md). Until it is done, ER-01, IV-10 and IV-11 show the old monthly service charge. The rule is in 002 FR-011a.
+12. **Fixes from the completeness review (done, merged):** [specs/duet/14-completeness-fixes.md](specs/duet/14-completeness-fixes.md) · [retest and its fixes](specs/duet/retest-round12.md).
 13. **Fixes from the business review (written, send after round 13, the owner's decisions, is merged):** [specs/duet/16-business-fixes.md](specs/duet/16-business-fixes.md) · [100 scenarios scored again](specs/001-design-baseline/scenarios-retest-2026-12-28.md).
 14. **Fixes from the unslop review (written, send last, it is looks only):** [specs/duet/17-unslop-fixes.md](specs/duet/17-unslop-fixes.md) · [report](specs/duet/review-unslop-design-2026-12-28.md).
 

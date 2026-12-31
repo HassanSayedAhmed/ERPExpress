@@ -487,7 +487,7 @@ The specs are right in all six. The fix is in [Duet message 14](duet/14-complete
 | Z-05 | LOW | PA-07 (file 7) | The 12 groups add up to 140 settings | The catalogue has 197 since 2026-12-28 (176 at the time of the check) | R12-07 |
 | Z-06 | LOW | FN-01, FN-14 (file 10), RP-03 (file 12) | The numbers on the chart axis are cut | They must be readable | R12-08 |
 
-**Z-01 comes first.** The tasks of 002 tell the developer to build the services screen from ER-01. Until ER-01 is fixed, build the rule in 002 FR-011a, not the drawing.
+**Z-01 comes first.** The tasks of 002 tell the developer to build the services screen from ER-01. ER-01 was fixed with round 12, in `main` since 30 December. The rule is 002 FR-011a.
 
 ### 17c. States with no drawing
 
@@ -566,7 +566,7 @@ They wait for an answer in [open-items.md](open-items.md). Where the business is
 | V-03 | MEDIUM | ST-198 to ST-204 were added with 013. They are in no Duet message. R12-07 and message 15 still say 197, and the total is 204: confirmation 27, fees 21, store 20 | Add them to message 15 before it is sent. **Written in message 18 instead (R16-30), with ST-205 to ST-244. The total is 244** |
 | V-04 | MEDIUM | IN-06 (file 11): in the bar of the selected rows, «تجاهل» is black on black. It is in no message | Add it to message 17 |
 | V-05 | MEDIUM | «الدعم والشكاوى» can be turned on for 200 ج.م a month in ER-01, as customer complaints for a store. Its only requirement (009 FR-091) and its only screen (OP-24) are P3 and for a shipping company | Keep it closed until it is built. Decide if a store needs it, and write that requirement |
-| V-06 | MEDIUM | Round 12 was delivered and retested, but the reports are not committed: two worktrees have a different `retest-round12.md`. `main` still says that message 14 was not sent | Keep the newer one (`reverent-kepler-97d410`), fix R12G-01 to R12G-04, and merge |
+| V-06 | MEDIUM | Round 12 was delivered and retested, but the reports are not committed: two worktrees have a different `retest-round12.md`. `main` still says that message 14 was not sent | Keep the newer one (`reverent-kepler-97d410`), fix R12G-01 to R12G-04, and merge. **Done: merged on 30 December, and the report is [retest-round12.md](duet/retest-round12.md)** |
 | V-07 | LOW | README and the plans of 002 and 010 name constitution v2.0.0. It is v2.1.0. `design-quality.md` still has the failures of round 4 | The version was updated with v2.2.0. `design-quality.md` is still open |
 
 ## 19. Analysis of the store launch, 014 (2026-12-28)

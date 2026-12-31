@@ -1,6 +1,6 @@
 # Round 12 · fixes from the completeness review · message for Claude Duet
 
-One box, 16 items (R12-01 to R12-16). **Written on 23 December 2026, updated on 28 December (the numbers of R12-07, and ST-178). Not carried out yet: on 27 December the old texts were still in the drawings, and there is no branch after round 11.**
+One box, 16 items (R12-01 to R12-16). **Written on 23 December 2026, updated on 28 December (the numbers of R12-07, and ST-178). Delivered on 28 December, fixed twice, accepted, and merged into `main` on 30 December: [retest-round12.md](retest-round12.md).**
 
 Where each item comes from: [analysis-cross-feature.md](../analysis-cross-feature.md) §17, findings Z-01 to Z-12 and Z-25.
 

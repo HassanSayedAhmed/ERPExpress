@@ -6,7 +6,7 @@ Where each item comes from: the decisions in the specs, settings ST-179 to ST-19
 
 **قبل ما تبعتها:**
 
-- ابعت [رسالة 14](14-completeness-fixes.md) الأول، واستنى شغلها يتراجع ويتدمج في `main`. الرسالتين بيغيّروا في نفس الملفات.
+- شغل [رسالة 14](14-completeness-fixes.md) اتراجع واتدمج في `main` يوم 30 ديسمبر، فالرسالة دي عليها الدور.
 - الرسالة دي نفسها والـ specs بتاعتها لازم يكونوا على `main`.
 - انسخ اللي جوه الصندوق بس.
 
